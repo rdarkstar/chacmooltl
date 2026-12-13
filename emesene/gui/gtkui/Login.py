@@ -680,7 +680,7 @@ class ConnectingWindow(Login):
             elif attr == 1:#only account checked
                 self.remember_account.set_active(True)
 
-            password = base64.b64decode(config.d_accounts.get(account, ""))
+            password = base64.b64decode(config.d_accounts.get(account, "")).decode("utf-8")
             self.cmb_account.get_children()[0].set_text(account.rpartition('|')[0])
             self.txt_password.set_text(password)
 

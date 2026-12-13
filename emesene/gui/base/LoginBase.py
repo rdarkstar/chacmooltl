@@ -133,12 +133,12 @@ class LoginBase(object):
 
         if auto_login:#+1 account,+1 password,+1 autologin =  3
             self.check_and_set_uuid(account_and_session)
-            self.accounts[account_and_session] = base64.b64encode(account.password)
+            self.accounts[account_and_session] = base64.b64encode(account.password.encode('utf-8')).decode('ascii')
             self.remembers[account_and_session] = 3
 
         elif remember_password:#+1 account,+1 password = 2
             self.check_and_set_uuid(account_and_session)
-            self.accounts[account_and_session] = base64.b64encode(account.password)
+            self.accounts[account_and_session] = base64.b64encode(account.password.encode('utf-8')).decode('ascii')
             self.remembers[account_and_session] = 2
 
         elif remember_account:#+1 account = 1
@@ -172,7 +172,7 @@ class LoginBase(object):
 
     def decode_password(self, email):
         '''return password or "" if not found'''
-        return base64.b64decode(self.accounts.get(email, ""))
+        return base64.b64decode(self.accounts.get(email, "")).decode("utf-8")
 
     def forget_user(self, account, service):
         '''Remove stored information about an account and a service'''

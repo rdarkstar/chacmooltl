@@ -161,6 +161,7 @@ inherited by extensions.
                 lines_count = len(lines)
                 for i in range(0, lines_count):
                     lbl = Gtk.Label()
+                    lbl.show()  # GTK 3.24: un widget oculto mide 0x0
                     lbl.set_markup(lines[i])
                     layout = lbl.get_layout()
                     lblwidth = lbl.get_preferred_width()[1]
@@ -208,6 +209,7 @@ inherited by extensions.
                     if i < lines_count:
                         current_line += i
                     lbl = Gtk.Label()
+                    lbl.show()  # GTK 3.24: un widget oculto mide 0x0
                     lbl.set_markup(lines[i])
                     self._lines_height[current_line] = max(self._lines_height.get(current_line, 0), lbl.get_preferred_height()[1])
                     self._lines_width[current_line] = self._lines_width.get(current_line, 0) + lbl.get_preferred_width()[1]

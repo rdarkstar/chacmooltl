@@ -218,6 +218,6 @@ class OutputText(gui.base.OutputText, gtk.ScrolledWindow):
         ''' new p2p data has been received (custom emoticons) '''
         if _type == 'emoticon':
             _creator, _friendly, path = what
-            _id = base64.b64encode(_creator+xml.sax.saxutils.unescape(_friendly)) #see gui/base/MarkupParser.py
+            _id = base64.b64encode((_creator+xml.sax.saxutils.unescape(_friendly)).encode('utf-8')).decode('ascii') #see gui/base/MarkupParser.py
             mystr = "var now=new Date();var x=document.images;for(var i=0;i<x.length;i++){if(x[i].name=='%s'){x[i].src='%s?'+now.getTime();}}" % (_id, path)
             self.view.execute_script(mystr)

@@ -23,6 +23,15 @@ import gui
 from . import utils
 
 
+def _tool_button(icon):
+    '''ToolButton con un icono de stock (texto) o con una imagen (widget);
+    en GTK2 el constructor aceptaba ambos.'''
+    if isinstance(icon, str):
+        return gtk.ToolButton(stock_id=icon)
+    button = gtk.ToolButton()
+    button.set_icon_widget(icon)
+    return button
+
 class ConversationToolbar(gtk.Toolbar):
     """
     A class that represents the toolbar on the conversation window
@@ -155,13 +164,13 @@ class ConversationToolbar(gtk.Toolbar):
         theme_tool_video = utils.gtk_ico_image_load(image_theme.video, size)
         theme_tool_av = utils.gtk_ico_image_load(image_theme.av, size)
 
-        self.font = gtk.ToolButton(theme_tool_font)
+        self.font = _tool_button(theme_tool_font)
         self.font.set_label(_('Select font'))
         self.font.set_tooltip_text(_('Select font'))
         self.font.connect('clicked',
             lambda *args: self.handler.on_font_selected())
 
-        self.color = gtk.ToolButton(theme_tool_font_color)
+        self.color = _tool_button(theme_tool_font_color)
         self.color.set_label(_('Select font color'))
         self.color.set_tooltip_text(_('Select font color'))
         self.color.connect('clicked',
@@ -181,49 +190,49 @@ class ConversationToolbar(gtk.Toolbar):
         self.nudge.connect('clicked',
             lambda *args: self.handler.on_notify_attention_selected())
 
-        self.invite = gtk.ToolButton(theme_tool_invite)
+        self.invite = _tool_button(theme_tool_invite)
         self.invite.set_label(_('Invite a buddy'))
         self.invite.set_tooltip_text(_('Invite a buddy'))
         self.invite.connect('clicked',
             lambda *args: self.handler.on_invite_selected())
 
-        self.clean = gtk.ToolButton(theme_tool_clean)
+        self.clean = _tool_button(theme_tool_clean)
         self.clean.set_label(_('Clean the conversation'))
         self.clean.set_tooltip_text(_('Clean the conversation'))
         self.clean.connect('clicked',
             lambda *args: self.handler.on_clean_selected())
 
-        self.invite_file_transfer = gtk.ToolButton(theme_tool_file_transfer)
+        self.invite_file_transfer = _tool_button(theme_tool_file_transfer)
         self.invite_file_transfer.set_label(_('Send a file'))
         self.invite_file_transfer.set_tooltip_text(_('Send a file'))
         self.invite_file_transfer.connect('clicked',
             lambda *args: self.handler.on_invite_file_transfer_selected())
 
-        self.ublock = gtk.ToolButton(self.theme_tool_block)
+        self.ublock = _tool_button(self.theme_tool_block)
         self.ublock.set_label(_('Block/Unblock contact'))
         self.ublock.set_tooltip_text(_('Block/Unblock contact'))
         self.ublock.connect('clicked',
             lambda *args: self.handler.on_ublock_selected())
 
-        self.toggle_avatar = gtk.ToolButton(self.theme_tool_show_avatar)
+        self.toggle_avatar = _tool_button(self.theme_tool_show_avatar)
         self.toggle_avatar.set_label(_('Hide/Show avatar'))
         self.update_toggle_avatar_icon(self.session.config.b_show_info)
         self.toggle_avatar.connect('clicked',
             lambda *args: self.handler.on_toggle_avatar_selected())
 
-        self.invite_video_call = gtk.ToolButton(theme_tool_video)
+        self.invite_video_call = _tool_button(theme_tool_video)
         self.invite_video_call.set_label(_('Video Call'))
         self.invite_video_call.set_tooltip_text(_('Video Call'))
         self.invite_video_call.connect('clicked',
             lambda *args: self.handler.on_invite_video_call_selected())
 
-        self.invite_audio_call = gtk.ToolButton(theme_tool_call)
+        self.invite_audio_call = _tool_button(theme_tool_call)
         self.invite_audio_call.set_label(_('Voice Call'))
         self.invite_audio_call.set_tooltip_text(_('Voice Call'))
         self.invite_audio_call.connect('clicked',
             lambda *args: self.handler.on_invite_voice_call_selected())
 
-        self.invite_av_call = gtk.ToolButton(theme_tool_av)
+        self.invite_av_call = _tool_button(theme_tool_av)
         self.invite_av_call.set_label(_('Audio/Video Call'))
         self.invite_av_call.set_tooltip_text(_('Audio/Video Call'))
         self.invite_av_call.connect('clicked',

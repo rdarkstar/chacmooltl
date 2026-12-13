@@ -162,7 +162,7 @@ def replace_emotes(msgtext, cedict={}, cedir=None, sender=''):
             if path is not None:
                 # creating sort of uid for image name since different users
                 # may have different images with the same shortcut
-                _id = base64.b64encode(sender+shortcut)
+                _id = base64.b64encode((sender+shortcut).encode('utf-8')).decode('ascii')
                 imgtag = '<img src="%s" alt="%s" title="%s" name="%s"/>' % (path, eshort, eshort, _id)
                 #msgtext = msgtext.replace(eshort, imgtag)
                 msgtext = replace_shortcut_with_tag(msgtext, eshort, imgtag)

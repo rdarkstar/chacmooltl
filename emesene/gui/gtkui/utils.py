@@ -223,7 +223,8 @@ def makePreview(src):
     except glib.GError:
         return None
 
-    filetmp = tempfile.mkstemp(prefix=hashlib.md5(src).hexdigest(), suffix=hashlib.md5(src).hexdigest())[1]
+    src_hash = hashlib.md5(src.encode("utf-8")).hexdigest()
+    filetmp = tempfile.mkstemp(prefix=src_hash, suffix=src_hash)[1]
 
     pbf.save(filetmp,"png")
     

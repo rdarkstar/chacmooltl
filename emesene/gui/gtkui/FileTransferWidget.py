@@ -272,8 +272,12 @@ class FileTransferTooltip(gtk.Window):
 
         if self.transfer.preview is not None:
             if self.__fileprev is None:
-                self.__fileprev=tempfile.mkstemp(prefix=hashlib.md5(self.transfer.preview).hexdigest(), 
-                                                 suffix=hashlib.md5(self.transfer.preview).hexdigest())[1]
+                preview = self.transfer.preview
+                if isinstance(preview, str):
+                    preview = preview.encode('latin-1', 'replace')
+                prev_hash = hashlib.md5(preview).hexdigest()
+                self.__fileprev = tempfile.mkstemp(prefix=prev_hash,
+                                                   suffix=prev_hash)[1]
 
             tmpPrev = open( self.__fileprev, 'wb' )
             tmpPrev.write(self.transfer.preview)

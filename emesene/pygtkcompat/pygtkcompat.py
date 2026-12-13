@@ -523,6 +523,9 @@ def enable_gtk(version='3.0'):
 
     class _Keysyms(types.ModuleType):
         def __getattr__(self, name):
+            # El módulo antiguo nombraba las teclas de dígitos _0 ... _9
+            if name[:1] == '_' and name[1:2].isdigit():
+                name = name[1:]
             try:
                 return getattr(Gdk, 'KEY_' + name)
             except AttributeError:

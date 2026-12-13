@@ -1248,7 +1248,7 @@ class Worker(e3.base.Worker, papyon.Client):
 
         msn_object = papyon.p2p.MSNObject(self.profile, len(avatar),
                 papyon.p2p.MSNObjectType.DISPLAY_PICTURE,
-                hashlib.sha1(avatar).hexdigest() + '.tmp', "",
+                hashlib.sha1(to_wire_bytes(avatar)).hexdigest() + '.tmp', "",
                 data=StringIO.StringIO(avatar))
 
         self.profile.msn_object = msn_object
