@@ -195,9 +195,9 @@ class Window(gtk.Window):
             #if window isn't visible center on screen
             screen = self.get_screen()
             pwidth, pheight = screen.get_width(), screen.get_height()
-            if posx > pwidth:
+            if posx is not None and posx > pwidth:
                 posx = (pwidth - width) // 2
-            if posy > pheight:
+            if posy is not None and posy > pheight:
                 posy = (pheight - height) // 2
 
             self.move(self.set_or_get_posx(posx), self.set_or_get_posy(posy))

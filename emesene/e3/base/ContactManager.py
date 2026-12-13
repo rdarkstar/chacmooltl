@@ -21,6 +21,7 @@ from . import status
 
 from .Contact import Contact
 from functools import cmp_to_key
+from e3.py3compat import cmp
 
 class ContactManager(object):
     def __init__(self, account):

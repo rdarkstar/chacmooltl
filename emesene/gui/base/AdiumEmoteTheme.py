@@ -56,7 +56,8 @@ class AdiumEmoteTheme(MetaData):
 
         emote_config_file = os.path.join(self.path, "Emoticons.plist")
 
-        emote_data=plistlib.readPlist(emote_config_file)
+        with open(emote_config_file, 'rb') as handle:
+            emote_data = plistlib.load(handle)
         for key, val in emote_data['Emoticons'].items():
             self.emote_files.append(key)
             pointer_name = val['Name']

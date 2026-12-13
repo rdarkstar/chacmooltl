@@ -47,7 +47,8 @@ class SoundTheme(MetaData):
 
         sound_config_file = os.path.join(path, "Sounds.plist")
 
-        sound_data = plistlib.readPlist(file(sound_config_file))
+        with open(sound_config_file, 'rb') as handle:
+            sound_data = plistlib.load(handle)
         alert = sound_data['Sounds']['Error']
         nudge = sound_data['Sounds'].get('Notification received', None)
         if nudge is None:

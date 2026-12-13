@@ -356,7 +356,7 @@ class Conversation(object):
             if contact is None or contact.nick is None:
                 nick = account
             elif len(contact.nick) > 20 and i != len(self.members):
-                nick = Plus.msnplus_strip(contact.nick.decode('utf-8'))[:20] + '...'
+                nick = Plus.msnplus_strip(contact.nick)[:20] + '...'
             else:
                 nick = contact.nick
 

@@ -23,8 +23,11 @@ import sys
 try:
     import gi
     gi.require_version('Gtk', '3.0')
+    gi.require_version('Gdk', '3.0')
+    gi.require_version('GdkPixbuf', '2.0')
+    gi.require_version('Pango', '1.0')
     # Copia local de pygtkcompat (PyGObject lo eliminó en versiones nuevas)
-    from . import pygtkcompat
+    import pygtkcompat
 except (ImportError, ValueError) as ex:
     raise ImportError(str(ex))
 

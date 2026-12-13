@@ -19,6 +19,7 @@
 
 import e3
 import extension
+from e3.py3compat import cmp
 
 class ContactList(object):
     '''an abstract class that defines the api that the contact list should
@@ -57,7 +58,6 @@ class ContactList(object):
 
         self.group_state = {}
         for (group, state) in group_state.items():
-            group = group.encode("utf_8")
             try:
                 self.group_state[group] = bool(int(state))
             except ValueError:
@@ -584,7 +584,7 @@ class ContactList(object):
             return
 
         self.group_state[group.name] = False
-        self.session.config.d_group_state[group.name.decode("utf_8")] = "0"
+        self.session.config.d_group_state[group.name] = "0"
 
     def on_group_expanded(self, group):
         '''called when a group is expanded, update the status of the
@@ -593,7 +593,7 @@ class ContactList(object):
             return
 
         self.group_state[group.name] = True
-        self.session.config.d_group_state[group.name.decode("utf_8")] = "1"
+        self.session.config.d_group_state[group.name] = "1"
 
     def compare_groups(self, group1, group2, order1=0, order2=0):
         '''compare two groups and return 1 if group1 should go first, 0

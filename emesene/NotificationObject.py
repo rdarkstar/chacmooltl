@@ -20,7 +20,7 @@
 import logging
 log = logging.getLogger('NotificationObject')
 
-from .WeakMethod import WeakMethod
+from WeakMethod import WeakMethod
 
 class NotificationObject(object):
     '''a class that permits subcriptions to items changes'''

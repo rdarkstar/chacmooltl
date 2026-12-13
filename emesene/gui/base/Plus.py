@@ -103,7 +103,7 @@ def parse_emotes(markup):
 class Plus(object):
 
     def __init__(self, text, parse_emotes=True):
-        self.text = str(text, 'utf8') if not isinstance(text, str) else text
+        self.text = text.decode('utf-8', 'replace') if isinstance(text, bytes) else text
         self.stack = [{'tag':'', 'childs':[]}]
         self.tag_queue = []
         self.parse_emotes = parse_emotes

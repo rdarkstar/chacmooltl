@@ -43,7 +43,7 @@ class EmoticonCache(Cache.Cache):
         '''
         emotes = {}
         try:
-            with file(self.info_path) as handle:
+            with open(self.info_path, encoding='utf-8') as handle:
                 for line in handle.readlines():
                     shortcut, hash_ = line.split(' ', 1)
                     shortcut = urllib.parse.unquote(shortcut)
@@ -125,7 +125,7 @@ class EmoticonCache(Cache.Cache):
         '''add an entry to the information file with the current timestamp
         and the hash_ of the file that was saved
         '''
-        handle = file(self.info_path, 'a')
+        handle = open(self.info_path, 'a', encoding='utf-8')
         handle.write('%s %s\n' % (urllib.parse.quote(shortcut), hash_))
         handle.close()
 
@@ -138,7 +138,7 @@ class EmoticonCache(Cache.Cache):
         '''
         entries = self.list()
 
-        handle = file(self.info_path, 'w')
+        handle = open(self.info_path, 'w', encoding='utf-8')
 
         for stamp, hash_ in entries:
             if hash_ != hash_to_remove:

@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 
 if callable(ET.Element):
-    class Element(ET._ElementInterface, object):
+    class Element(ET.Element, object):
         pass
 else:
     class Element(ET.Element):

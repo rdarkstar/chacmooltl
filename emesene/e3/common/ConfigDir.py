@@ -60,7 +60,7 @@ class ConfigDir(object):
 
     def _get_default_base_dir(self):
         '''return the default base dir for configuration according to the OS'''
-        if sys.platform == 'linux2' or sys.platform == 'linux3':
+        if sys.platform.startswith('linux'):
             xdg_dir = os.environ.get('XDG_CONFIG_HOME', None)
             if xdg_dir is not None:
                 return os.path.join(xdg_dir, self.app_name)
@@ -122,14 +122,14 @@ class ConfigDir(object):
         '''return the content of a file if exists, none otherwise'''
 
         if self.file_readable(*paths):
-            return file(self.join(*paths), 'r').read()
+            return open(self.join(*paths), 'r', encoding='utf-8').read()
 
         return None
 
     def write(self, content, *paths):
         '''write the content of a file to the path specified'''
 
-        fd = file(self.join(*paths), 'w')
+        fd = open(self.join(*paths), 'w', encoding='utf-8')
         fd.write(content)
         fd.close()
 

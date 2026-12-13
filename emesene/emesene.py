@@ -25,11 +25,7 @@ import importlib
 # Python versions before 3.0 do not use UTF-8 encoding
 # by default. To ensure that Unicode is handled properly
 # we will set the default encoding ourselves to UTF-8.
-if sys.version_info < (3, 0):
-    importlib.reload(sys)
-    sys.setdefaultencoding('utf8')
-else:
-    raw_input = input
+raw_input = input
 
 if sys.platform == 'darwin':
     sys.path.append("/Applications/emesene.app/Contents/Resources/gtk/inst/lib/python2.7/site-packages")
@@ -57,28 +53,26 @@ def project_path():
     even if we are frozen using py2exe"""
 
     if we_are_frozen():
-        path = os.path.abspath(os.path.dirname(str(sys.executable,
-            sys.getfilesystemencoding())))
+        path = os.path.abspath(os.path.dirname(sys.executable))
         if sys.executable.endswith("portable.exe") or \
            sys.executable.endswith("portable_debug.exe"):
             os.environ['APPDATA'] = path
         return path
 
-    this_module_path = os.path.dirname(str(__file__,
-        sys.getfilesystemencoding()))
+    this_module_path = os.path.dirname(os.path.abspath(__file__))
 
     return os.path.abspath(this_module_path)
 
 os.chdir(os.path.abspath(project_path()))
 
-from .Language import get_language_manager
+from Language import get_language_manager
 language_management = get_language_manager()
 language_management.install_default_translation()
-from . import extension
+import extension
 
 if not 'USE_GTK2' in os.environ:
     try:
-        from . import pygicompat
+        import pygicompat
     except ImportError:
         print("error: pygi compat not found")
         pass
@@ -88,7 +82,7 @@ import shutil
 import signal
 import time
 import datetime
-from . import Info
+import Info
 try:
     contrib = open("CONTRIBUTORS", "r")
     Info.EMESENE_CONTRIBUTORS = contrib.read().split("\n")
@@ -96,44 +90,44 @@ try:
 except: #gotta catch 'em all!
     Info.EMESENE_CONTRIBUTORS = ['BUG: CONTRIBUTORS file is missing!',
                                  'Report this to whoever made the package you\'re using.']
-from . import debugger
+import debugger
 import logging
 log = logging.getLogger('emesene')
 
-from . import e3
-from .e3 import dummy
+import e3
+from e3 import dummy
 
 try:
-    from .gui import gtkui
+    from gui import gtkui
 except ImportError as exc:
     print('Cannot import gtkui: %s' % str(exc))
 
 try:
-    from .e3 import xmpp
+    from e3 import xmpp
 except ImportError as exc:
     xmpp = None
     print('Errors occurred while importing xmpp backend: %s' % str(exc))
 
 try:
-    from .gui import qt4ui
+    from gui import qt4ui
 except ImportError as exc:
     log.error('Cannot import qtui: %s' % str(exc))
 
 try:
-    from .e3 import papylib
+    from e3 import papylib
 except ImportError as exc:
     papylib = None
     print('Errors occurred while importing msn backend: %s' % str(exc))
 
 try:
-    from .e3 import webqq
+    from e3 import webqq
 except ImportError as exc:
     webqq = None
 
-from .e3.common.pluginmanager import get_pluginmanager
-from . import interfaces
-from . import gui
-from . import optionprovider
+from e3.common.pluginmanager import get_pluginmanager
+import interfaces
+import gui
+import optionprovider
 
 class Controller(object):
     '''class that handle the transition between states of the windows'''
@@ -246,9 +240,9 @@ class Controller(object):
         self.emesene_is_running = False
         try:
             if os.name == 'posix':
-                from .SingleInstance import SingleInstancePosix as SingleInstance
+                from SingleInstance import SingleInstancePosix as SingleInstance
             else:
-                from .SingleInstance import SingleInstanceWin32 as SingleInstance
+                from SingleInstance import SingleInstanceWin32 as SingleInstance
 
             self.single_instance = SingleInstance()
             if self.single_instance.emesene_is_running():

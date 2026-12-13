@@ -52,7 +52,7 @@ def get_resource_filename(resname):
     if os.path.exists(path):
         return path
     if hasattr(sys, "frozen"):
-        exe_path = str(sys.executable,sys.getfilesystemencoding())
+        exe_path = sys.executable
         exe_dir = os.path.dirname(exe_path)
         path = os.path.join(exe_dir, resname)
         if os.path.exists(path):
@@ -97,7 +97,7 @@ if sys.platform == "win32":
         # We need to use LoadLibraryEx with LOAD_WITH_ALTERED_SEARCH_PATH so
         # that we don't accidentally suck in other versions of e.g. glib.
         if not isinstance(e_path,str):
-            e_path = str(e_path,sys.getfilesystemencoding())
+            e_path = e_path.decode(sys.getfilesystemencoding())
         LoadLibraryEx = windll.kernel32.LoadLibraryExW
         LOAD_WITH_ALTERED_SEARCH_PATH = 0x00000008
         e_handle = LoadLibraryEx(e_path,None,LOAD_WITH_ALTERED_SEARCH_PATH)
@@ -171,8 +171,8 @@ def list_dicts():
     return l
 
 def __list_dicts_callback(tag, name, desc, file):
-    tag = tag.encode("utf-8")
-    name = name.encode("utf-8")
-    desc = desc.encode("utf-8")
-    file = file.encode("utf-8")
+    tag = tag.decode("utf-8") if isinstance(tag, bytes) else tag
+    name = name.decode("utf-8") if isinstance(name, bytes) else name
+    desc = desc.decode("utf-8") if isinstance(desc, bytes) else desc
+    file = file.decode("utf-8") if isinstance(file, bytes) else file
     __list_dicts_result.append((tag,(name,desc,file)))

@@ -33,6 +33,7 @@ from . import PluginWindow
 from . import ExtensionList
 
 import logging
+from e3.py3compat import cmp
 
 log = logging.getLogger('gtkui.Preferences')
 

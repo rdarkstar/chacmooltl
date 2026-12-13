@@ -53,7 +53,7 @@ class Config(BaseConfig.Config):
             log.warning("couldn't load config: " + path + " (no file)")
             return
 
-        handle = file(path)
+        handle = open(path, encoding='utf-8')
 
         if clear:
             self.__dict__ = {}
@@ -72,5 +72,5 @@ class Config(BaseConfig.Config):
         values = [(key, value) for (key, value) in self.__dict__.items()\
                 if not key.startswith("_")]
 
-        json.dump(values, file(path, "w"), ensure_ascii=False, indent=1)
+        json.dump(values, open(path, "w", encoding='utf-8'), ensure_ascii=False, indent=1)
 

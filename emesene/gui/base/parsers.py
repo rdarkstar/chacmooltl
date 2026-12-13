@@ -25,7 +25,6 @@ class Plist(object):
     def __init__(self, file_):
         self.parser = xml.parsers.expat.ParserCreate()
         self.parser.buffer_text = True
-        self.parser.returns_unicode = False
 
         self.info = {}
         self.current_key = None
@@ -67,14 +66,14 @@ if __name__ == '__main__':
     def test():
         '''test the module'''
         import pprint
-        info = Plist(file(
+        info = Plist(open(
             'themes/renkoo.AdiumMessageStyle/Contents/Info.plist')).info
         pprint.pprint(info)
-        info = Plist(file(
+        info = Plist(open(
             'themes/Modern Bubbling.AdiumMessageStyle/Contents/Info.plist')
             ).info
         pprint.pprint(info)
-        info = Plist(file(
+        info = Plist(open(
             'themes/renkooNaked.AdiumMessageStyle/Contents/Info.plist')).info
         pprint.pprint(info)
 

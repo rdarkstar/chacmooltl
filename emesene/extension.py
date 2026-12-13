@@ -72,7 +72,7 @@ import sys
 import weakref
 import logging
 
-from .NotificationObject import NotificationObject
+from NotificationObject import NotificationObject
 
 log = logging.getLogger('extension')
 

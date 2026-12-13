@@ -49,6 +49,7 @@ try:
     import papyon.event
     import papyon.service.ContentRoaming as CR
     import papyon.util.string_io as StringIO
+    from papyon.util.wire import to_wire_bytes
 
     papyver = papyon.version
     if papyver[1] == REQ_VER[1]:
@@ -534,7 +535,7 @@ class Worker(e3.base.Worker, papyon.Client):
             if shortcut in received_custom_emoticons:
                 break # avoid multi p2p
 
-            emoticon_hash = msn_object._data_sha.encode("hex")
+            emoticon_hash = to_wire_bytes(msn_object._data_sha).hex()
             emoticon_path = os.path.join(emotes.path, emoticon_hash)
             received_custom_emoticons[shortcut] = emoticon_path
 
@@ -727,7 +728,7 @@ class Worker(e3.base.Worker, papyon.Client):
             return
         if msn_object._type == papyon.p2p.MSNObjectType.DISPLAY_PICTURE:
             avatars = self.session.caches.get_avatar_cache(contact.account)
-            avatar_hash = msn_object._data_sha.encode("hex")
+            avatar_hash = to_wire_bytes(msn_object._data_sha).hex()
             avatar_path = os.path.join(avatars.path, avatar_hash)
             ctct = self.session.contacts.get(contact.account)
 
@@ -1175,7 +1176,7 @@ class Worker(e3.base.Worker, papyon.Client):
             self.session.contact_attr_changed(account, 'nick', old_nick)
 
         papycontact = self.contact_by_account(account)
-        new_alias = alias.encode("utf-8")
+        new_alias = alias
         constants = papyon.service.description.AB.constants
 
         infos = {constants.ContactGeneral.ANNOTATIONS:
@@ -1231,7 +1232,7 @@ class Worker(e3.base.Worker, papyon.Client):
                 data=StringIO.StringIO(avatar))
 
         self.profile.msn_object = msn_object
-        avatar_hash = msn_object._data_sha.encode("hex")
+        avatar_hash = to_wire_bytes(msn_object._data_sha).hex()
         avatar_path = os.path.join(self.my_avatars.path, avatar_hash)
 
         if avatar_hash in self.my_avatars:

@@ -65,7 +65,7 @@ class AdiumTheme(MetaData):
         self.path = path
         self.resources_path = os.path.join(path, 'Contents', 'Resources')
 
-        info_file = file(os.path.join(path, 'Contents', 'Info.plist'))
+        info_file = open(os.path.join(path, 'Contents', 'Info.plist'), 'rb')
         info = parsers.Plist(info_file).info
         theme_variants = sorted(self.get_theme_variants())
         self.default_variant = info.get('DefaultVariant', None) or \
@@ -202,9 +202,9 @@ class AdiumTheme(MetaData):
         msg.display_name = Plus.msnplus_strip(msg.display_name)
 
         if(len(msg.alias) > DISPLAY_NAME_LIMIT):
-            msg.alias = msg.alias.decode('utf-8')[0:DISPLAY_NAME_LIMIT] + "..."
+            msg.alias = msg.alias[0:DISPLAY_NAME_LIMIT] + "..."
         if(len(msg.display_name) > DISPLAY_NAME_LIMIT):
-            msg.display_name = msg.display_name.decode('utf-8')[0:DISPLAY_NAME_LIMIT] + "..."
+            msg.display_name = msg.display_name[0:DISPLAY_NAME_LIMIT] + "..."
 
         image_path = escape(MarkupParser.path_to_url(msg.image_path))
         status_path = escape(MarkupParser.path_to_url(msg.status_path))
@@ -335,7 +335,8 @@ def read_file(*args):
     '''
     path = os.path.join(*args)
     if os.access(path, os.R_OK):
-        return file(path).read()
+        with open(path, encoding='utf-8', errors='replace') as handle:
+            return handle.read()
 
     return None
 

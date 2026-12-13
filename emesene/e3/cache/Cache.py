@@ -37,13 +37,13 @@ def get_file_path_hash(file_path):
         log.warning("Can't read file to hash")
         return None
 
-    handle = file(file_path)
-    return get_file_hash(handle)
+    with open(file_path, "rb") as handle:
+        return get_file_hash(handle)
 
 def get_file_hash(file_like_obj):
     '''return the hash (base64) of a file like object
     '''
-    return get_file_digest(file_like_obj).encode("hex")
+    return get_file_digest(file_like_obj).hex()
 
 def get_file_digest(file_like_obj):
     '''return a sha digest of a file like object
@@ -80,7 +80,7 @@ class Cache(object, metaclass=abc.ABCMeta):
         '''
         os.makedirs(self.path)
         # just create the info file
-        file(self.info_path, 'w').close()
+        open(self.info_path, 'w', encoding='utf-8').close()
 
     @abc.abstractmethod
     def parse(self):
@@ -122,7 +122,7 @@ class Cache(object, metaclass=abc.ABCMeta):
         '''saves data to path
         '''
         data.seek(0)
-        handle = file(path, 'w+b', 0o700)
+        handle = open(path, 'w+b')
         handle.write(data.read())
         handle.close()
 

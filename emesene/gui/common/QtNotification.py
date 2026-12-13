@@ -79,7 +79,7 @@ class Notification(QDialog):
             title = Plus.msnplus_strip(title)
 
         self._caption = str(title)
-        self.__text = str(text, "utf8")
+        self.__text = text if isinstance(text, str) else text.decode("utf-8", "replace")
         self.__icon = QPixmap(picture_path[7:])
         self.__pos = QPoint(0,  0)
         self.connect(self, SIGNAL("clicked()"), SLOT("close()"))

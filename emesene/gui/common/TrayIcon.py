@@ -37,6 +37,7 @@ import gui.gtkui.StatusMenu as StatusMenu
 
 from gui import Plus
 from .NumerableTrayIcon import NumerableTrayIcon
+from e3.py3compat import cmp
 
 class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
     """
@@ -172,7 +173,7 @@ class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
         """
         position = None
         user_data = None
-        if os.name == 'mac' or sys.platform == 'linux2' or sys.platform == 'linux3':
+        if os.name == 'mac' or sys.platform.startswith('linux'):
             position = gtk.status_icon_position_menu
             user_data = trayicon
         self.menu.popup(None, None, position, button, activate_time, user_data)

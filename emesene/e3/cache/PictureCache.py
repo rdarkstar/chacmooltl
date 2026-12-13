@@ -38,7 +38,7 @@ class PictureCache(Cache.Cache):
         on the file
         '''
         lines = {}
-        with file(self.info_path) as handle:
+        with open(self.info_path, encoding='utf-8') as handle:
             for line in handle.readlines():
                 stamp, hash_ = line.split(' ', 1)
                 lines[int(stamp)] = hash_.strip()
@@ -110,7 +110,7 @@ class PictureCache(Cache.Cache):
         return (stamp, hash)
         '''
         time_info = int(time.time())
-        handle = file(self.info_path, 'a')
+        handle = open(self.info_path, 'a', encoding='utf-8')
         handle.write('%s %s\n' % (str(time_info), hash_))
         handle.close()
 
@@ -121,7 +121,7 @@ class PictureCache(Cache.Cache):
         '''
         entries = self.list()
 
-        handle = file(self.info_path, 'w')
+        handle = open(self.info_path, 'w', encoding='utf-8')
 
         for stamp, hash_ in entries:
             if hash_ != hash_to_remove:

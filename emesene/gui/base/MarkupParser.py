@@ -212,7 +212,6 @@ def path_to_url(path):
         #path = path[2:]
         path = "localhost/" + path
 
-    path = path.encode("iso-8859-1")
     path = urllib.parse.quote(path)
     path = "file://" + path
 

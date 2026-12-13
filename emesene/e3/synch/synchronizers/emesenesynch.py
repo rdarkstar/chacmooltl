@@ -299,5 +299,5 @@ class EmeseneSynch(Synch):
 
         def __data_conversion(self, data):
             d=data.partition("UTF-8\r\n")
-            end=d[2].encode('UTF-8')
+            end=d[2]
             return end

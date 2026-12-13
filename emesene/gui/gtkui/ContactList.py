@@ -29,6 +29,7 @@ import logging
 
 from . import Tooltips
 from gui.base import Plus
+from e3.py3compat import cmp
 
 log = logging.getLogger('gtkui.ContactList')
 

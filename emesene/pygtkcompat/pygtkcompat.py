@@ -517,9 +517,17 @@ def enable_gtk(version='3.0'):
 
     # gtk.keysyms
 
-    with warnings.catch_warnings():
-        warnings.simplefilter('ignore', category=RuntimeWarning)
-        from gi.overrides import keysyms
+    # emesene: gi.overrides.keysyms ya no existe en PyGObject reciente;
+    # se reemplaza por un módulo que traduce keysyms.X -> Gdk.KEY_X
+    import types
+
+    class _Keysyms(types.ModuleType):
+        def __getattr__(self, name):
+            try:
+                return getattr(Gdk, 'KEY_' + name)
+            except AttributeError:
+                raise AttributeError(name)
+    keysyms = _Keysyms('gtk.keysyms')
 
     _patch_module('gtk.keysyms', keysyms)
     _patch(Gtk, "keysyms", keysyms)
