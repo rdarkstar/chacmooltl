@@ -500,10 +500,9 @@ class NotificationProtocol(BaseProtocol, Timer):
             if contact is not self._client.profile:
                 contact._server_property_changed("client-capabilities", capabilities)
             contact._server_property_changed("display-name", display_name)
-            # only change MSNObject if the extended presence is known (MSNP18)
-            if self._protocol_version < 18 or \
-               contact.has_flag(profile.ContactFlag.EXTENDED_PRESENCE_KNOWN):
-                contact._server_property_changed("msn_object", msn_object)
+            # Escargot siempre manda la imagen en el NLN (y no en el UBX),
+            # así que el NLN es la fuente de la imagen del contacto
+            contact._server_property_changed("msn_object", msn_object)
             if icon_url is not None:
                 contact._server_attribute_changed('icon_url', icon_url)
 
@@ -546,6 +545,9 @@ class NotificationProtocol(BaseProtocol, Timer):
         ss = self.__find_node(tree, "./SignatureSound", None)
         mg = self.__find_node(tree, "./MachineGuid", "{}").lower()[1:-1]
 
+        # Escargot no incluye UserTileLocation en el UBX: si falta, no hay
+        # que borrar la imagen que ya llegó en el NLN
+        has_utl = tree.find("./UserTileLocation") is not None
         msn_object = None
         if utl != "" and utl != "0":
             msn_object = _parse_msn_object(self._client, utl)
@@ -574,7 +576,8 @@ class NotificationProtocol(BaseProtocol, Timer):
         if contact is not None:
             contact._add_flag(profile.ContactFlag.EXTENDED_PRESENCE_KNOWN)
             contact._server_property_changed("end-points", end_points)
-            contact._server_property_changed("msn-object", msn_object)
+            if has_utl:
+                contact._server_property_changed("msn-object", msn_object)
             contact._server_property_changed("current-media", cm)
             contact._server_property_changed("personal-message", pm)
             contact._server_property_changed("signature-sound", ss)

@@ -170,11 +170,15 @@ class HTTP(gobject.GObject):
             self._setup_transport()
             return
 
+        request = None
         if len(self._outgoing_queue) > 0:
-            self._outgoing_queue.pop(0) # pop the request from the queue
+            request = self._outgoing_queue.pop(0) # pop the request from the queue
         if response.status >= 400:
-            logger.error("Received error code %i (%s) from %s:%i" %
-                (response.status, response.reason, self._host, self._port))
+            # solo la ruta, sin parámetros (pueden llevar tokens de sesión)
+            resource = getattr(request, 'resource', '?').split('?')[0]
+            logger.error("Received error code %i (%s) from %s:%i%s" %
+                (response.status, response.reason, self._host, self._port,
+                 resource))
             self.emit("error", HTTPError(response))
         else:
             self.emit("response-received", response)

@@ -113,7 +113,8 @@ class Tooltips(gtk.Window):
             # TO on and mouse has moved to another element
             self.hide()
             self.path_array = path_array[0]
-            source_remove(self.tag)
+            if self.tag != -1:
+                source_remove(self.tag)
             eventCoords = (event.x_root, event.y_root, y)
             self.tag = timeout_add(Tooltips.DELAY, self.show_tooltip, \
                                             view, eventCoords, \

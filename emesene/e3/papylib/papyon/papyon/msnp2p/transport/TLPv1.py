@@ -106,7 +106,9 @@ class TLPHeader(object):
             logger.warning(str(TLPParseError(1, "chunk end exceeds blob size", header)))
             self.chunk_size = chunk_size
         if self.blob_size >= 0 and self.chunk_size == 0:
-            logger.warning(str(TLPParseError(1, "empty chunk for non-empty blob", header)))
+            # los ACK (flag 0x2) no llevan datos: no es un error
+            if not (self.flags & 0x2):
+                logger.warning(str(TLPParseError(1, "empty chunk for non-empty blob", header)))
             self.blob_size = 0
 
 

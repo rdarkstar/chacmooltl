@@ -27,8 +27,14 @@ def enable_pynotify():
     import gi
     gi.require_version('Notify', '0.7')
     from gi.repository import Notify
-    sys.modules['pynotify'] = Notify
-    Notify.Notification = Notify.Notification.new
+    # Antes se hacía Notify.Notification = Notify.Notification.new, pero eso
+    # cambia la clase por una función y GTK ya no reconoce los objetos
+    # (TypeError en set_icon_from_pixbuf). Un módulo aparte evita el problema.
+    import types
+    pynotify = types.ModuleType('pynotify')
+    pynotify.init = Notify.init
+    pynotify.Notification = Notify.Notification.new
+    sys.modules['pynotify'] = pynotify
 
 if check_gtk3():
     enable_pynotify()
