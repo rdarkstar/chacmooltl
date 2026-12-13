@@ -206,9 +206,20 @@ class Worker(e3.base.Worker, papyon.Client):
 
             # sin perfil guardado (p. ej. GetProfile falló): conservar el
             # nombre que dio el servidor de notificación
+            if picfail:
+                # no llegó imagen del servidor (Escargot da 404 al leer el
+                # perfil): anunciar la última imagen guardada localmente,
+                # si no, los contactos reciben "sin imagen"
+                last_avatar = self.session.config_dir.get_path("last_avatar")
+                if last_avatar and os.path.isfile(last_avatar):
+                    path = last_avatar
+                    picfail = False
+
             if not cr.display_name:
                 self.session.profile_get_succeed(self.profile.display_name,
                         self.profile.personal_message)
+                if not picfail:
+                    self._handle_action_set_picture(path, True)
                 return
 
             # update roaming stuff in papyon's session changing display_name
