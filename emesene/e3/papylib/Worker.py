@@ -191,6 +191,8 @@ class Worker(e3.base.Worker, papyon.Client):
             picfail = False
 
             try:
+                if cr.display_picture is None:
+                    raise ValueError("no stored picture")
                 type, data = cr.display_picture
                 handle, path = tempfile.mkstemp(
                     suffix="." + type.split('/')[1], prefix='emsnpic')
@@ -200,7 +202,14 @@ class Worker(e3.base.Worker, papyon.Client):
                 f.close()
             except Exception as e:
                 picfail = True
-                log.error("Writing of content roaming picture failed: %s" % e)
+                log.info("No content roaming picture: %s" % e)
+
+            # sin perfil guardado (p. ej. GetProfile falló): conservar el
+            # nombre que dio el servidor de notificación
+            if not cr.display_name:
+                self.session.profile_get_succeed(self.profile.display_name,
+                        self.profile.personal_message)
+                return
 
             # update roaming stuff in papyon's session changing display_name
             # doesn't seem to update its value istantly, wtf?  however, other

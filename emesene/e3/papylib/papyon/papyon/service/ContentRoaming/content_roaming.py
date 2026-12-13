@@ -128,7 +128,7 @@ class ContentRoaming(gobject.GObject):
         gp = GetStoredProfileScenario(self._storage,
                                       (self.__get_dn_and_pm_cb,),
                                       (self.__get_display_picture_cb,),
-                                      (self.__common_errback, None))
+                                      (self.__sync_errback,))
         gp.cid = self._ab.profile.cid
         gp()
 
@@ -203,6 +203,14 @@ class ContentRoaming(gobject.GObject):
         self.__display_picture = (type, data)
         self.notify("display-picture")
 
+        self._state = ContentRoamingState.SYNCHRONIZED
+
+    def __sync_errback(self, error, *args):
+        # Escargot responde 404 a GetProfile en algunas cuentas; guardar el
+        # perfil sí funciona, así que seguimos sin datos guardados en vez
+        # de marcar el servicio como roto.
+        logger.warning("Could not read stored profile, continuing without "
+                       "it: %s" % str(error))
         self._state = ContentRoamingState.SYNCHRONIZED
 
     def __common_errback(self, error, errback, *args):
