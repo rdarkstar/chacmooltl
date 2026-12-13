@@ -110,7 +110,7 @@ class Worker(threading.Thread):
         '''class constructor'''
         threading.Thread.__init__(self)
         self._continue = True
-        self.setDaemon(True)
+        self.daemon = True
 
         self.in_login = False
         self.session = session

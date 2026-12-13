@@ -34,9 +34,11 @@ class Session(e3.Session):
     AUTHOR = ", ".join(AUTHOR_LIST)
     WEBSITE = 'www.emesene.org'
 
+    # Microsoft cerró sus servidores de MSN; por defecto se usa Escargot
+    # (escargot.chat). Se puede cambiar en la ventana de inicio de sesión.
     SERVICES = {
         "msn": {
-            "host": "messenger.hotmail.com",
+            "host": "ds.escargot.nina.chat",
             "port": "1863"
         }
     }
@@ -77,11 +79,11 @@ class Session(e3.Session):
     def login(self, account, password, status, proxy, host, port,
               use_http=False, use_ipv6=False):
         '''start the login process'''
-        self.__worker = Worker(self, proxy, use_http, use_ipv6)
+        self.__worker = Worker(self, proxy, use_http, use_ipv6, host, port)
         self.__worker.start()
 
-        # msn password must have 16 chars max.
-        password = password[:16]
+        # (El MSN de Microsoft limitaba la contraseña a 16 caracteres;
+        # Escargot no, así que ya no se recorta.)
 
         self.account = e3.Account(account, password, status, host)
 

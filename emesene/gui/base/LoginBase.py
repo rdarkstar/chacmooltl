@@ -106,11 +106,11 @@ class LoginBase(object):
                     self.server_port = ext.SERVICES[self.config.service]['port']
             else:
                 self.config.service = 'msn'
-                self.server_host = 'messenger.hotmail.com'
+                self.server_host = 'ds.escargot.nina.chat'
                 self.server_port = '1863'
         else:
             self.config.service = 'msn'
-            self.server_host = 'messenger.hotmail.com'
+            self.server_host = 'ds.escargot.nina.chat'
             self.server_port = '1863'
 
     def check_and_set_uuid(self, account_and_service):

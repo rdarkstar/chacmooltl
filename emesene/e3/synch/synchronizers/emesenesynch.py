@@ -62,7 +62,7 @@ class EmeseneSynch(Synch):
             self.__source_path = os.path.join(os.path.expanduser("~"),".config","emesene1.0",
                                     emesene1_usr_acc)
             self.__dest_path = os.path.join(os.path.expanduser("~"),".config","emesene2",
-                                  "messenger.hotmail.com",user_account)
+                                  "ds.escargot.nina.chat",user_account)
 
             self.__src_db_path = os.path.join(self.__source_path, "cache",user_account + ".db")
             self.__dest_db_path = os.path.join(self.__dest_path, "log","base.db")

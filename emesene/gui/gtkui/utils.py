@@ -259,7 +259,7 @@ class GtkRunner(threading.Thread):
 
     def __init__(self, callback, func, *args, **kwargs):
         threading.Thread.__init__(self)
-        self.setDaemon(True)
+        self.daemon = True
 
         self.callback = callback
         self.func = func

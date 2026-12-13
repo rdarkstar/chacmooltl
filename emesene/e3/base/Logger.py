@@ -840,7 +840,7 @@ class LoggerOutputProcess(threading.Thread):
     def __init__(self):
         '''constructor'''
         threading.Thread.__init__(self)
-        self.setDaemon(True)
+        self.daemon = True
         self.output = queue.Queue()
         self._close = False
 
@@ -869,7 +869,7 @@ class LoggerProcess(threading.Thread):
     def __init__(self, path, db_name="base.db"):
         '''constructor'''
         threading.Thread.__init__(self)
-        self.setDaemon(True)
+        self.daemon = True
 
         self.path = path
         self.db_name = db_name

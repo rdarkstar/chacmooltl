@@ -54,12 +54,12 @@ class Collection(object):
         self.extensions_descs = {}
         self.theme = theme
         self.github = Github("emesene")
-        self._stop = False
+        self._stop_requested = False
         self._tree = None
         self.progress = 0.0
 
     def save_files(self, type_, label):
-        self._stop = False
+        self._stop_requested = False
         element = self.extensions_descs[type_].get(label)
         if element is None:
             return
@@ -67,7 +67,7 @@ class Collection(object):
         keys = list(element.files.keys())
         tmp_dir = tempfile.mkdtemp()
         for k, path in enumerate(keys):
-            if self._stop:
+            if self._stop_requested:
                 self.remove(tmp_dir)
                 return
 
@@ -118,7 +118,7 @@ class Collection(object):
         shutil.move(src, dst)
 
     def stop(self):
-        self._stop = True
+        self._stop_requested = True
 
     def set_tree(self, result):
         self._tree = result
@@ -137,14 +137,14 @@ class Collection(object):
         if not refresh and self._tree is not None:
             return
 
-        self._stop = False
+        self._stop_requested = False
         self._tree = None
         self.progress = 0.0
 
         AsyncAction(self.set_tree, self.github.fetch_tree, self.theme)
 
         while self._tree is None:
-            if self._stop:
+            if self._stop_requested:
                 return
 
         self.progress = 0.5
@@ -185,15 +185,15 @@ class Collection(object):
         return True
 
     def fetch_all_metadata(self, refresh=True):
-        self._stop = False
+        self._stop_requested = False
         for type_, exts in self.extensions_descs.items():
             try:
                 for name in exts.keys():
-                    if self._stop:
+                    if self._stop_requested:
                         return
                     self.fetch_metadata(type_, name, refresh)
             except RuntimeError:
-                self._stop = True
+                self._stop_requested = True
                 return
 
     def fetch_metadata(self, type_, name, refresh=False):

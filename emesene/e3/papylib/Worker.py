@@ -77,13 +77,33 @@ PAPY_HAS_AUDIOVIDEO = False
 #except ImportError, e:
 #    log.exception("You need gstreamer to use the Audio/Video calls support")
 
+OLD_MICROSOFT_HOSTS = ('messenger.hotmail.com',)
+
+def get_server(host=None, port=None):
+    '''Devuelve (host, puerto) del servidor de notificación y configura
+    papyon para usar los servicios web de Escargot.
+
+    Microsoft cerró sus servidores; si llega su dirección antigua (p. ej.
+    de una configuración vieja) se usa Escargot en su lugar.'''
+    import papyon.endpoints
+    default = papyon.endpoints.use_escargot()
+    if not host or host in OLD_MICROSOFT_HOSTS:
+        return default
+    try:
+        port = int(port)
+    except (TypeError, ValueError):
+        port = default[1]
+    return (host, port)
+
+
 class Worker(e3.base.Worker, papyon.Client):
     ''' papylib's worker - an emesene extension for papyon library '''
 
-    def __init__(self, session, proxy, use_http=False, use_ipv6=False):
+    def __init__(self, session, proxy, use_http=False, use_ipv6=False,
+                 host=None, port=None):
         '''class constructor'''
         e3.base.Worker.__init__(self, session)
-        server = ('messenger.hotmail.com', 1863)
+        server = get_server(host, port)
 
         if use_http:
             from papyon.transport import HTTPPollConnection

@@ -1,4 +1,4 @@
-from . import Worker
+from .Worker import Worker
 import e3
 import extension
 import gobject
@@ -33,7 +33,7 @@ class Session(e3.Session):
               use_http=False, use_ipv6=False):
         '''start the login process'''
         self.account = e3.Account(account, password, status, host)
-        worker = Worker.Worker(self, proxy, use_http, use_ipv6)
+        worker = Worker(self, proxy, use_http, use_ipv6)
         worker.start()
 
         self.add_action(e3.Action.ACTION_LOGIN, (account, password, status))

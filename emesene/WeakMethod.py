@@ -23,6 +23,9 @@ class WeakMethodBound(object):
     def __init__(self, f):
         self.f = weakref.ref(f.__func__)
         self.c = weakref.ref(f.__self__)
+        # Python 3: with __eq__ defined, __hash__ is needed to use this
+        # object as a dict key (Signal keeps subscribers in a dict).
+        self._hash = hash((id(f.__func__), id(f.__self__)))
 
     def __call__(self, *arg):
         if self.c() is None:
@@ -33,6 +36,9 @@ class WeakMethodBound(object):
     def __eq__(self, other):
         return self.f == other.f and self.c == other.c
 
+    def __hash__(self):
+        return self._hash
+
     def __str__(self):
         if self.f() is not None:
             return self.c().__class__.__name__ + "." + self.f().__name__
@@ -41,6 +47,7 @@ class WeakMethodFree(object):
 
     def __init__(self, f):
         self.f = weakref.ref(f)
+        self._hash = hash(id(f))
 
     def __call__(self, *arg):
         if self.f() is None:
@@ -50,6 +57,9 @@ class WeakMethodFree(object):
 
     def __eq__(self, other):
         return self.f == other.f
+
+    def __hash__(self):
+        return self._hash
 
     def __str__(self):
         if self.f() is not None:

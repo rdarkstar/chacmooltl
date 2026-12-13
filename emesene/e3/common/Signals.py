@@ -20,27 +20,27 @@ import queue
 import threading
 import glib
 
-from . import Signal
+from .Signal import Signal
 
 class Signals(threading.Thread):
     '''a class that conversats e3 signals into gui.Signal'''
 
     def __init__(self, events, event_queue):
         threading.Thread.__init__(self)
-        self.setDaemon(True)
+        self.daemon = True
 
-        self._stop = False
+        self._stop_requested = False
         self.events = events
         self.event_queue = event_queue
         self.event_names = tuple(sorted(events))
 
         for event in events:
             event = event.replace(' ', '_')
-            setattr(self, event, Signal.Signal())
+            setattr(self, event, Signal())
 
     def run(self):
         '''convert Event object on the queue to gui.Signal'''
-        while not self._stop:
+        while not self._stop_requested:
             event = self.event_queue.get()
             glib.idle_add(self.process, event)
 
@@ -62,6 +62,6 @@ class Signals(threading.Thread):
 
     def quit(self):
         '''stop the signals thread'''
-        self._stop = True
+        self._stop_requested = True
         for name in self.event_names:
             delattr(self, name.replace(' ', '_'))
