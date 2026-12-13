@@ -20,7 +20,7 @@
 name = "scenario"
 description = ""
 
-import base
+from . import base
 
-from get_stored_profile import *
-from store_profile import *
+from .get_stored_profile import *
+from .store_profile import *

@@ -21,11 +21,11 @@
 
 import socket
 
-import gobject
+from papyon.util import gobject_compat as gobject
 
 from papyon.gnet.errors import IoError
-from papyon.util.async import run
-from papyon.util.decorator import async
+from papyon.util.async_util import run
+from papyon.util.decorator import async_ as async_
 
 __all__ = ['HostnameResolver']
 
@@ -60,7 +60,7 @@ class HostnameResolver(object):
     def __init__(self):
         self._queries = {}
 
-    @async
+    @async_
     def query(self, host, callback, errback):
         try:
             result = socket.getaddrinfo(host, None, socket.AF_INET, socket.SOCK_STREAM)
@@ -80,19 +80,19 @@ class HostnameResolver(object):
 if __name__ == "__main__":
     mainloop = gobject.MainLoop(is_running=True)
     def print_throbber():
-        print "*"
+        print("*")
         return True
 
     def hostname_resolved(result):
-        print result
+        print(result)
         mainloop.quit()
 
     def hostname_failed(error):
-        print error
+        print(error)
         mainloop.quit()
 
     def resolve_hostname(resolver, host):
-        print "Resolving"
+        print("Resolving")
         resolver.query(host, (hostname_resolved,), (hostname_failed,))
         return False
 

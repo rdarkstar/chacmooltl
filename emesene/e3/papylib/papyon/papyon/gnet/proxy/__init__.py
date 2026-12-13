@@ -20,4 +20,4 @@
 """GNet proxy support, provides proxy classes to be used with proxifiable
 IO clients"""
 
-from proxy_infos import *
+from .proxy_infos import *

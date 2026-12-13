@@ -20,10 +20,10 @@
 
 """Incomming data parsers."""
 
-from constants import *
-from message.HTTP import HTTPResponse
+from .constants import *
+from .message.HTTP import HTTPResponse
 
-import gobject
+from papyon.util import gobject_compat as gobject
 
 __all__ = ['AbstractParser', 'DelimiterParser']
 

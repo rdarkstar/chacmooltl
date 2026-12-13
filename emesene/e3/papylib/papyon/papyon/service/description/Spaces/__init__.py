@@ -22,4 +22,4 @@ description = "MSN Live Spaces service"
 
 url = "http://cc.services.spaces.live.com/contactcard/contactcardservice.asmx"
 
-import GetXmlFeed
+from . import GetXmlFeed

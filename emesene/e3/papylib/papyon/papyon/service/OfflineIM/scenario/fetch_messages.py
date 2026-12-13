@@ -17,7 +17,7 @@
 # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #
 from papyon.service.OfflineIM.scenario.base import BaseScenario
-from papyon.util.async import *
+from papyon.util.async_util import *
 
 __all__ = ['FetchMessagesScenario']
 

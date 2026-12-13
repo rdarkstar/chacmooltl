@@ -20,7 +20,7 @@
 name = "scenario"
 description = ""
 
-from sync import *
-from contacts import *
-from groups import *
+from .sync import *
+from .contacts import *
+from .groups import *
 

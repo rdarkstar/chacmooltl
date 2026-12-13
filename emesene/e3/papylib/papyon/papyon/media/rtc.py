@@ -20,7 +20,7 @@
 
 from papyon.msnp.constants import *
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 
 logger = logging.getLogger('papyon.media.rtc')

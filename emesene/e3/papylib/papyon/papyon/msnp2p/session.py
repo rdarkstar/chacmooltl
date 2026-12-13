@@ -28,7 +28,7 @@ from papyon.util.parsing import build_account
 from papyon.util.timer import Timer
 import papyon.util.element_tree as ElementTree
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import base64
 import logging
 import random
@@ -316,7 +316,7 @@ class P2PSession(gobject.GObject, EventsDispatcher, Timer):
         if len(self._peer.end_points) > 0:
             return # if the peer supports MPOP, let him do the work
 
-        for end_point in self._client.profile.end_points.values():
+        for end_point in list(self._client.profile.end_points.values()):
             if end_point.id == self._client.machine_guid:
                 continue
             self._close_end_point(end_point, status)

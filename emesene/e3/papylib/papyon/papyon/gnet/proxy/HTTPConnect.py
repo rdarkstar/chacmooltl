@@ -17,13 +17,13 @@
 # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #
 
-from abstract import AbstractProxy
+from .abstract import AbstractProxy
 from papyon.gnet.io import TCPClient
 from papyon.gnet.constants import *
 from papyon.gnet.errors import *
 from papyon.gnet.parser import HTTPParser
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import base64
 import logging
 
@@ -56,7 +56,7 @@ class HTTPConnectProxy(AbstractProxy):
         proxy_protocol += 'Pragma: no-cache\r\n'
         proxy_protocol += 'User-Agent: %s/%s\r\n' % (GNet.NAME, GNet.VERSION)
         if self._proxy.user:
-            auth = base64.encodestring(self._proxy.user + ':' + self._proxy.password).strip()
+            auth = base64.b64encode((self._proxy.user + ':' + self._proxy.password).encode('utf-8')).decode('ascii').strip()
             proxy_protocol += 'Proxy-authorization: Basic ' + auth + '\r\n'
         proxy_protocol += '\r\n'
 

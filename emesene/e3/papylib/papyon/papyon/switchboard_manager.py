@@ -24,13 +24,13 @@ The switchboard manager is responsible for managing all the switchboards in
 use, it simplifies the complexity of the switchboard crack."""
 
 import logging
-import gobject
+from papyon.util import gobject_compat as gobject
 import weakref
 
 import papyon.msnp as msnp
 from papyon.profile import Presence
 from papyon.transport import ServerType
-from papyon.util.async import run
+from papyon.util.async_util import run
 try:
     from weakref import WeakSet
 except ImportError:
@@ -229,7 +229,7 @@ class SwitchboardHandler(object):
         for contact in self._pending_invites:
             if contact not in self.participants:
                 self.switchboard.invite_user(contact)
-        for contact, handle in self._pending_handles.items():
+        for contact, handle in list(self._pending_handles.items()):
             contact.disconnect(handle)
         self._pending_invites = set()
         self._pending_handles = dict()
@@ -309,14 +309,14 @@ class SwitchboardManager(gobject.GObject):
 
     def request_switchboard(self, handler, priority=99):
         handler_participants = handler.total_participants
-        participants = ", ".join(map(lambda c: c.account, handler_participants))
+        participants = ", ".join([c.account for c in handler_participants])
         logger.info("Requesting switchboard for participant(s) %s" % participants)
 
         # If the Handler was orphan, then it is no more
         self._orphaned_handlers.discard(handler)
 
         # Check already open switchboards
-        for switchboard in self._switchboards.keys():
+        for switchboard in list(self._switchboards.keys()):
             switchboard_participants = set(switchboard.participants.values())
             if handler_participants == switchboard_participants and \
                (switchboard.state == msnp.ProtocolState.OPEN or \
@@ -341,7 +341,7 @@ class SwitchboardManager(gobject.GObject):
                 return
 
         # Check pending switchboards
-        for switchboard, handlers in self._pending_switchboards.iteritems():
+        for switchboard, handlers in self._pending_switchboards.items():
             pending_handler = handlers.pop()
             handlers.add(pending_handler)
             switchboard_participants = pending_handler.total_participants
@@ -365,7 +365,7 @@ class SwitchboardManager(gobject.GObject):
         logger.info("Closing switchboard handler %s" % repr(handler))
         self._orphaned_handlers.discard(handler)
         handler._on_closed()
-        for switchboard in self._switchboards.keys():
+        for switchboard in list(self._switchboards.keys()):
             handlers = self._switchboards[switchboard]
             handlers.discard(handler)
             if len(handlers) == 0:
@@ -373,7 +373,7 @@ class SwitchboardManager(gobject.GObject):
                 del self._switchboards[switchboard]
                 self._orphaned_switchboards.add(switchboard)
 
-        for switchboard in self._pending_switchboards.keys():
+        for switchboard in list(self._pending_switchboards.keys()):
             handlers = self._pending_switchboards[switchboard]
             handlers.discard(handler)
             if len(handlers) == 0:
@@ -436,7 +436,7 @@ class SwitchboardManager(gobject.GObject):
                 self._orphaned_switchboards.add(switchboard)
 
         elif state == msnp.ProtocolState.CLOSED:
-            if switchboard in self._switchboards.keys():
+            if switchboard in list(self._switchboards.keys()):
                 for handler in self._switchboards[switchboard]:
                     self._orphaned_handlers.add(handler)
                     handler._on_switchboard_closed()
@@ -447,7 +447,7 @@ class SwitchboardManager(gobject.GObject):
         switchboard_participants = set(switchboard.participants.values())
 
         # Get current handlers for this switchboard
-        if switchboard in self._switchboards.keys():
+        if switchboard in list(self._switchboards.keys()):
             handlers = self._switchboards[switchboard]
             handlers_class = [type(handler) for handler in handlers]
         elif switchboard in list(self._orphaned_switchboards):

@@ -18,7 +18,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-import gobject
+from papyon.util import gobject_compat as gobject
 
 __all__ = ['Timer']
 
@@ -30,7 +30,7 @@ class Timer(object):
 
     @property
     def timeouts(self):
-        return self._timeout_sources.keys()
+        return list(self._timeout_sources.keys())
 
     def start_timeout(self, key, time, *cb_args):
         self.stop_timeout(key)
@@ -59,7 +59,7 @@ class Timer(object):
         self.stop_timeout(key)
 
     def stop_all_timeout(self):
-        for (key, source) in self._timeout_sources.items():
+        for (key, source) in list(self._timeout_sources.items()):
             if source is not None:
                 gobject.source_remove(source)
         self._timeout_sources.clear()

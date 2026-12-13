@@ -27,7 +27,7 @@ from papyon.sip.transport import SIPTunneledTransport
 from papyon.util.decorator import rw_property
 from papyon.util.timer import Timer
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 import uuid
 
@@ -433,11 +433,11 @@ class SIPCore(gobject.GObject, Timer):
 
     def _generate_tag(self):
         # 19.3 Tags
-        return uuid.uuid4().get_hex()
+        return uuid.uuid4().hex
 
     def _generate_call_id(self):
         # 20.8 Call-ID
-        return uuid.uuid4().get_hex()
+        return uuid.uuid4().hex
 
     def _generate_cseq(self):
         return 1 #FIXME random cseq

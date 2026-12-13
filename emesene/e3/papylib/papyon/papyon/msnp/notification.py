@@ -23,14 +23,14 @@
 """Notification protocol Implementation
 Implements the protocol used to communicate with the Notification Server."""
 
-from base import BaseProtocol
-from message import Message
-from constants import ProtocolConstant, ProtocolError, ProtocolState
-from challenge import _msn_challenge
+from .base import BaseProtocol
+from .message import Message
+from .constants import ProtocolConstant, ProtocolError, ProtocolState
+from .challenge import _msn_challenge
 
 import papyon
 from papyon.gnet.message.HTTP import HTTPMessage
-from papyon.util.async import run
+from papyon.util.async_util import run
 from papyon.util.queue import PriorityQueue, LastElementQueue
 from papyon.util.decorator import throttled
 from papyon.util.encoding import decode_rfc2047_string
@@ -49,8 +49,8 @@ import hashlib
 import time
 import logging
 import uuid
-import urllib
-import gobject
+import urllib.request, urllib.parse, urllib.error
+from papyon.util import gobject_compat as gobject
 import xml.sax.saxutils as xml_utils
 
 __all__ = ['NotificationProtocol']
@@ -119,10 +119,10 @@ class NotificationProtocol(BaseProtocol, Timer):
         if pspec.name == "state":
             return self.__state
         else:
-            raise AttributeError, "unknown property %s" % pspec.name
+            raise AttributeError("unknown property %s" % pspec.name)
 
     def do_set_property(self, pspec, value):
-        raise AttributeError, "unknown property %s" % pspec.name
+        raise AttributeError("unknown property %s" % pspec.name)
 
     # Public API -------------------------------------------------------------
     @throttled(2, LastElementQueue())
@@ -140,7 +140,7 @@ class NotificationProtocol(BaseProtocol, Timer):
             if msn_object:
                 self._client._msn_object_store.publish(msn_object)
             self._send_command('CHG',
-                    (presence, str(client_id), urllib.quote(str(msn_object))))
+                    (presence, str(client_id), urllib.parse.quote(str(msn_object))))
 
     @throttled(2, LastElementQueue())
     def set_display_name(self, display_name):
@@ -149,7 +149,7 @@ class NotificationProtocol(BaseProtocol, Timer):
             @param display_name: the new friendly name
             @type display_name: string"""
         self._send_command('PRP',
-                ('MFN', urllib.quote(display_name)))
+                ('MFN', urllib.parse.quote(display_name)))
 
     @throttled(2, LastElementQueue())
     def set_personal_message(self, personal_message='', current_media=None,
@@ -323,7 +323,7 @@ class NotificationProtocol(BaseProtocol, Timer):
     def __find_node(self, parent, name, default):
         node = parent.find(name)
         if node is not None and node.text is not None:
-            return node.text.encode("utf-8")
+            return node.text
         else:
             return default
 
@@ -401,7 +401,7 @@ class NotificationProtocol(BaseProtocol, Timer):
                         self._address_book_contact_disallowed_cb)
 
             elif command.arguments[0] == "TWN":
-                raise NotImplementedError, "Missing Implementation, please fix"
+                raise NotImplementedError("Missing Implementation, please fix")
 
     def _handle_SBS(self, command): # unknown command
         pass
@@ -438,7 +438,7 @@ class NotificationProtocol(BaseProtocol, Timer):
         if len(command.arguments) > 2:
             if command.arguments[2] != '0':
                 msn_object = papyon.p2p.MSNObject.parse(self._client,
-                               urllib.unquote(command.arguments[2]))
+                               urllib.parse.unquote(command.arguments[2]))
             else:
                 msn_object = None
             self._client.profile._server_property_changed("msn_object", msn_object)
@@ -459,7 +459,7 @@ class NotificationProtocol(BaseProtocol, Timer):
     def _handle_NLN(self, command):
         idx, network_id, account = self.__parse_network_and_account(command, 1)
         presence = command.arguments[0]
-        display_name = urllib.unquote(command.arguments[idx])
+        display_name = urllib.parse.unquote(command.arguments[idx])
         idx += 1
         capabilities = command.arguments[idx]
         idx += 1
@@ -470,7 +470,7 @@ class NotificationProtocol(BaseProtocol, Timer):
         if len(command.arguments) > idx:
             if command.arguments[idx] not in ('0', '1'):
                 msn_object = papyon.p2p.MSNObject.parse(self._client,
-                               urllib.unquote(command.arguments[idx]))
+                               urllib.parse.unquote(command.arguments[idx]))
 
         idx += 1
         if len(command.arguments) > idx:
@@ -496,7 +496,7 @@ class NotificationProtocol(BaseProtocol, Timer):
         if len(command.arguments) < 2: return
         if ctype == 'MFN':
             self._client.profile._server_property_changed('display-name',
-                    urllib.unquote(command.arguments[1]))
+                    urllib.parse.unquote(command.arguments[1]))
         # TODO: add support for other stuff
 
     def _handle_UUX(self, command):
@@ -667,6 +667,8 @@ class NotificationProtocol(BaseProtocol, Timer):
                 post_url='https://login.live.com/ppsecure/sha1auth.srf?',
                 post_id='2'):
 
+        import papyon.endpoints
+        post_url = papyon.endpoints.service_url(post_url)
         passportToken = self.tokens[SSO.LiveService.TB].security_token
         proofToken = self.tokens[SSO.LiveService.TB].proof_token
         nonce = ""
@@ -699,7 +701,7 @@ class NotificationProtocol(BaseProtocol, Timer):
             "nonce" : base64.b64encode(nonce)
         }
         # we have to replace manually -. because urllib doesn't do it
-        token = urllib.urlencode(token_args).replace("-", "%2D").replace(".", "%2E")
+        token = urllib.parse.urlencode(token_args).replace("-", "%2D").replace(".", "%2E")
         # Compute the keys with HMAC-Sha1 algorithm
         key1 = base64.b64decode(proofToken)
         magic = "WS-SecureConversation" + nonce
@@ -708,7 +710,7 @@ class NotificationProtocol(BaseProtocol, Timer):
         token_args_part_two = {
             "hash" : base64.b64encode(myhash)
         }
-        token += "&" + urllib.urlencode(token_args_part_two)
+        token += "&" + urllib.parse.urlencode(token_args_part_two)
 
         post_data = dict([('token', token)])
         return (post_url, post_data)
@@ -756,7 +758,7 @@ class NotificationProtocol(BaseProtocol, Timer):
         port = int(port)
         key = command.arguments[3]
         account = command.arguments[4]
-        display_name = urllib.unquote(command.arguments[5])
+        display_name = urllib.parse.unquote(command.arguments[5])
 
         session = ((host, port), session_id, key)
         inviter = (account, display_name)
@@ -801,7 +803,7 @@ class NotificationProtocol(BaseProtocol, Timer):
 
     #---------- Errors -------------------------------------------------------
     def _error_handler(self, error):
-        logger.error('Notification got error : ' + unicode(error))
+        logger.error('Notification got error : ' + str(error))
         self._command_error_cb(error.transaction_id, int(error.name))
 
 
@@ -871,7 +873,7 @@ class NotificationProtocol(BaseProtocol, Timer):
                 contact._remove_membership(profile.Membership.ALLOW)
 
         payloads = ['<ml l="1">']
-        for domain, contacts in contacts.iteritems():
+        for domain, contacts in contacts.items():
             payloads[-1] += '<d n="%s">' % domain
             for contact in contacts:
                 user = contact.account.split("@", 1)[0]

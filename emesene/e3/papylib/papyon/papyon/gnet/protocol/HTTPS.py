@@ -21,7 +21,7 @@ from papyon.gnet.constants import *
 from papyon.gnet.io import SSLTCPClient
 from papyon.gnet.proxy.factory import ProxyFactory
 from papyon.gnet.parser import HTTPParser
-from HTTP import HTTP
+from .HTTP import HTTP
 
 __all__ = ['HTTPS']
 

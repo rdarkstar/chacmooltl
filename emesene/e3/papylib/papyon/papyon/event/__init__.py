@@ -62,22 +62,22 @@ class BaseEventInterface(object):
     def _dispatch_event(self, event_name, *params):
         try:
             handler = getattr(self, event_name)
-        except Exception, e:
+        except Exception as e:
             return False
 
         handler(*params)
         return True
 
-from client import *
-from conversation import *
-from profile import *
-from contact import *
-from address_book import *
-from content_roaming import *
-from offline_messages import *
-from invite import *
-from mailbox import *
-from call import *
-from media import *
-from session import *
-from webcam import *
+from .client import *
+from .conversation import *
+from .profile import *
+from .contact import *
+from .address_book import *
+from .content_roaming import *
+from .offline_messages import *
+from .invite import *
+from .mailbox import *
+from .call import *
+from .media import *
+from .session import *
+from .webcam import *

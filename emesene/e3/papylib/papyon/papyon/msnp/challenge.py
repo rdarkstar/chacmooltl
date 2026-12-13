@@ -20,7 +20,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-from constants import ProtocolConstant
+from .constants import ProtocolConstant
 
 def _msn_challenge(data):
     """
@@ -35,15 +35,19 @@ def _msn_challenge(data):
         """Transform the given value into little endian"""
         return struct.unpack(">" + c_type, struct.pack("<" + c_type, value))[0]
 
-    md5_digest = hashlib.md5(data + ProtocolConstant.PRODUCT_KEY).digest()
+    def to_bytes(value):
+        return value if isinstance(value, bytes) else value.encode("latin-1")
+
+    data = to_bytes(data)
+    md5_digest = hashlib.md5(data + to_bytes(ProtocolConstant.PRODUCT_KEY)).digest()
     # Make array of md5 string ints
     md5_integers = struct.unpack("<llll", md5_digest)
     md5_integers = [(x & 0x7fffffff) for x in md5_integers]
     # Make array of chl string ints
-    data += ProtocolConstant.PRODUCT_ID
+    data += to_bytes(ProtocolConstant.PRODUCT_ID)
     amount = 8 - len(data) % 8
-    data += "".zfill(amount)
-    chl_integers = struct.unpack("<%di" % (len(data)/4), data)
+    data += b"0" * amount
+    chl_integers = struct.unpack("<%di" % (len(data) // 4), data)
     # Make the key
     high = 0
     low = 0
@@ -62,17 +66,12 @@ def _msn_challenge(data):
         i += 2
     high = little_endify((high + md5_integers[1]) % 0x7FFFFFFF)
     low = little_endify((low + md5_integers[3]) % 0x7FFFFFFF)
-    key = (high << 32L) + low
+    key = (high << 32) + low
     key = little_endify(key, "Q")
     longs = [x for x in struct.unpack(">QQ", md5_digest)]
     longs = [little_endify(x, "Q") for x in longs]
     longs = [x ^ key for x in longs]
     longs = [little_endify(abs(x), "Q") for x in longs]
-    out = ""
-    for value in longs:
-        value = hex(long(value))
-        value = value[2:-1]
-        value = value.zfill(16)
-        out += value.lower()
-    return out
+    # (Python 2's hex() of a long ended in "L", which the old code cut off)
+    return "".join("%016x" % value for value in longs)
 

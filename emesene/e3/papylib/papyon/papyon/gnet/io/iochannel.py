@@ -21,15 +21,16 @@
 from papyon.gnet.constants import *
 from papyon.gnet.errors import *
 from papyon.gnet.resolver import *
-from papyon.util.async import run
-from abstract import AbstractClient
+from papyon.util.async_util import run
+from .abstract import AbstractClient
 
-import glib
-import gobject
+from papyon.util import gobject_compat as gobject
 import socket
 from errno import *
 
-__all__ = ['GIOChannelClient']
+from papyon.util.wire import to_wire_bytes
+
+__all__ = ['GIOChannelClient', 'to_wire_bytes']
 
 class OutgoingPacket(object):
     """Represents a packet to be sent over the IO channel"""
@@ -75,8 +76,9 @@ class GIOChannelClient(AbstractClient):
 
     def _pre_open(self, io_object):
         io_object.setblocking(False)
-        channel = glib.IOChannel(io_object.fileno())
-        channel.set_flags(channel.get_flags() | glib.IO_FLAG_NONBLOCK)
+        # The GLib channel is only used to watch the file descriptor;
+        # reads and writes go straight through the Python socket.
+        channel = gobject.IOChannel(io_object.fileno())
         channel.set_encoding(None)
         channel.set_buffered(False)
 
@@ -103,11 +105,11 @@ class GIOChannelClient(AbstractClient):
         # sometimes it does, which is just great.
         try:
             err = self._transport.connect_ex((host, port))
-        except socket.error, e:
+        except socket.error as e:
             err = e.errno
 
-        self._watch_set_cond(glib.IO_PRI | glib.IO_IN | glib.IO_OUT |
-                glib.IO_HUP | glib.IO_ERR | glib.IO_NVAL,
+        self._watch_set_cond(gobject.IO_PRI | gobject.IO_IN | gobject.IO_OUT |
+                gobject.IO_HUP | gobject.IO_ERR | gobject.IO_NVAL,
                 lambda chan, cond: self._post_open())
         if err in (0, EINPROGRESS, EALREADY, EWOULDBLOCK, EISCONN):
             return
@@ -132,7 +134,7 @@ class GIOChannelClient(AbstractClient):
         self._source_condition = cond
         if handler is None:
             handler = self._io_channel_handler
-        self._source_id = self._channel.add_watch(cond, handler)
+        self._source_id = gobject.io_add_watch(self._channel, cond, handler)
 
     def _watch_add_cond(self, cond):
         if self._source_condition & cond == cond:
@@ -163,12 +165,16 @@ class GIOChannelClient(AbstractClient):
         self._outgoing_queue = []
 
         self._watch_remove()
+        # Don't close the GLib channel: it would close the socket's file
+        # descriptor behind Python's back.
         try:
-            self._channel.close()
             self._transport.shutdown(socket.SHUT_RDWR)
-        except:
+        except Exception:
             pass
-        self._transport.close()
+        try:
+            self._transport.close()
+        except Exception:
+            pass
         self._status = IoStatus.CLOSED
 
     def disable(self):
@@ -179,10 +185,11 @@ class GIOChannelClient(AbstractClient):
         self._watch_remove()
 
     def send(self, buffer, callback=None, errback=None):
+        buffer = to_wire_bytes(buffer)
         if self._status != IoStatus.OPEN:
             run(errback, IoConnectionClosed(self, self._status))
             return
         self._outgoing_queue.append(OutgoingPacket(buffer, len(buffer),
             callback, errback))
-        self._watch_add_cond(glib.IO_OUT)
+        self._watch_add_cond(gobject.IO_OUT)
 gobject.type_register(GIOChannelClient)

@@ -18,7 +18,7 @@
 #
 from papyon.service.AddressBook.scenario.base import BaseScenario
 from papyon.service.AddressBook.scenario.base import Scenario
-from update_memberships import UpdateMembershipsScenario
+from .update_memberships import UpdateMembershipsScenario
 
 from papyon.profile import Membership
 from papyon.profile import NetworkID

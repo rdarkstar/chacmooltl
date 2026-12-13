@@ -20,9 +20,9 @@
 name = "scenario"
 description = ""
 
-import base
+from . import base
 
-from sync_headers import *
-from fetch_messages import *
-from send_message import *
-from delete_messages import *
+from .sync_headers import *
+from .fetch_messages import *
+from .send_message import *
+from .delete_messages import *

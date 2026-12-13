@@ -22,7 +22,7 @@ from papyon.msnp.constants import *
 from papyon.sip.call import SIPCall
 from papyon.sip.core import SIPCore
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 import uuid
 
@@ -57,7 +57,7 @@ class SIPCallManager(gobject.GObject):
         return call
 
     def close(self):
-        for call, handle_id in self._calls.values():
+        for call, handle_id in list(self._calls.values()):
             call.end()
             self._remove_call(call)
 
@@ -110,6 +110,6 @@ class SIPCallManager(gobject.GObject):
     def _generate_id(self):
         id = None
         while True:
-            id = uuid.uuid4().get_hex()
+            id = uuid.uuid4().hex
             if id not in self._calls: break
         return id

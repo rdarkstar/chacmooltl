@@ -28,7 +28,7 @@ contacts in his/her contact list.
 
 from papyon.util.decorator import rw_property
 from papyon.service.description import AB
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 
 __all__ = ['Profile', 'Contact', 'Group', 'EndPoint',
@@ -514,7 +514,7 @@ class BaseContact(gobject.GObject):
             @rtype: utf-8 encoded string"""
         alias = self.infos.get(AB.constants.ContactGeneral.ANNOTATIONS,
                 {}).get(AB.constants.ContactAnnotations.NICKNAME, "")
-        return unicode(alias, 'utf-8')
+        return str(alias, 'utf-8')
 
     @property
     def end_points(self):

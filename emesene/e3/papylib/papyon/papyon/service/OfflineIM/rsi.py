@@ -18,12 +18,13 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-from papyon.util.async import *
+from papyon.util.async_util import *
 from papyon.util.element_tree import XMLTYPE
 from papyon.service.OfflineIM.constants import *
 from papyon.service.SingleSignOn import *
 from papyon.service.SOAPService import SOAPService
 
+import base64
 import email
 
 import logging
@@ -60,7 +61,7 @@ class RSI(SOAPService):
             # http://www.amsn-project.net/forums/viewtopic.php?p=21744
             # set a mobile sender flag
             return
-        run(callback, run_id, seq_num, m.get_payload().decode('base64'))
+        run(callback, run_id, seq_num, base64.b64decode(m.get_payload()).decode('latin-1'))
 
     def DeleteMessages(self, callback, errback, message_ids):
         self.__soap_request(callback, errback,

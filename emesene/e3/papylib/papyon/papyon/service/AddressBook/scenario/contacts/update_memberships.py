@@ -80,14 +80,14 @@ class UpdateMembershipsScenario(BaseScenario):
                 self._delete(Membership.PENDING):
             self.__late_pending_delete = True
 
-        self.__process_delete(UpdateMembershipsScenario.__mapping.keys(),
+        self.__process_delete(list(UpdateMembershipsScenario.__mapping.keys()),
                               Membership.NONE)
 
     def __process_delete(self, memberships, last):
         self.__done &= ~last
 
         if memberships == []:
-            self.__process_add(UpdateMembershipsScenario.__mapping.keys(),
+            self.__process_add(list(UpdateMembershipsScenario.__mapping.keys()),
                                Membership.NONE)
             return
 

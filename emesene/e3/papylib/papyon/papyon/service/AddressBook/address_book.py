@@ -19,9 +19,9 @@
 # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #
 
-import ab
-import sharing
-import scenario
+from . import ab
+from . import sharing
+from . import scenario
 
 import papyon
 import papyon.profile as profile
@@ -31,9 +31,9 @@ from papyon.profile import ContactType
 from papyon.service.AddressBook.constants import *
 from papyon.service.description.AB.constants import *
 from papyon.service.AddressBook.scenario.contacts import *
-from papyon.util.async import run
+from papyon.util.async_util import run
 
-import gobject
+from papyon.util import gobject_compat as gobject
 
 import logging
 logger = logging.getLogger('papyon.service.address_book')
@@ -70,7 +70,7 @@ class AddressBookStorage(set):
             group_by_func.__name__ = name
             return group_by_func
         else:
-            raise AttributeError, name
+            raise AttributeError(name)
 
     def search_by_memberships(self, memberships):
         result = []
@@ -108,11 +108,11 @@ class AddressBookStorage(set):
 
     def search_by(self, field, value):
         result = []
-        if isinstance(value, basestring):
+        if isinstance(value, str):
             value = value.lower()
         for contact in self:
             contact_field_value = getattr(contact, field)
-            if isinstance(contact_field_value, basestring):
+            if isinstance(contact_field_value, str):
                 contact_field_value = contact_field_value.lower()
             if contact_field_value == value:
                 result.append(contact)
@@ -583,8 +583,8 @@ class AddressBook(gobject.GObject):
 
             c = profile.Contact(contact.Id,
                     NetworkID.EXTERNAL,
-                    external_email.Email.encode("utf-8"),
-                    display_name.encode("utf-8"),
+                    external_email.Email,
+                    display_name,
                     contact.CID,
                     memberships,
                     contact.Type)
@@ -611,8 +611,8 @@ class AddressBook(gobject.GObject):
                 memberships = Membership.NONE
             c = profile.Contact(contact.Id,
                     NetworkID.MSN,
-                    contact.PassportName.encode("utf-8"),
-                    display_name.encode("utf-8"),
+                    contact.PassportName,
+                    display_name,
                     contact.CID,
                     memberships)
             contact_infos = contact.contact_infos
@@ -690,7 +690,7 @@ class AddressBook(gobject.GObject):
         members = []
         for member in memberships:
             member_repr = member.Account
-            for role, deleted in member.Roles.items():
+            for role, deleted in list(member.Roles.items()):
                 member_repr += ' %s-%s' % ('D' if deleted else 'A', role)
             members.append(member_repr)
         logger.info('[%s] Received sync request:\n'
@@ -711,7 +711,7 @@ class AddressBook(gobject.GObject):
                 if group is not None:
                     self.__remove_group(group)
             else:
-                group_name = group_infos.Name.encode("utf-8")
+                group_name = group_infos.Name
                 if group:
                     group._server_property_changed('name', group_name)
                 else:
@@ -789,7 +789,7 @@ class AddressBook(gobject.GObject):
             new_contact = False
             if contact is None:
                 member_deleted = True
-                for role, deleted in member.Roles.items():
+                for role, deleted in list(member.Roles.items()):
                     if not deleted:
                         member_deleted = False
                         break
@@ -798,12 +798,12 @@ class AddressBook(gobject.GObject):
 
                 new_contact = True
                 cid = getattr(member, "CID", None)
-                account = member.Account.encode("utf-8")
-                display_name = (member.DisplayName or member.Account).encode("utf-8")
-                msg = member.Annotations.get('MSN.IM.InviteMessage', u'')
+                account = member.Account
+                display_name = (member.DisplayName or member.Account)
+                msg = member.Annotations.get('MSN.IM.InviteMessage', '')
                 contact = profile.Contact(None, network, account, display_name, cid)
                 contact.freeze_notify()
-                contact._server_attribute_changed('invite_message', msg.encode("utf-8"))
+                contact._server_attribute_changed('invite_message', msg)
                 self.contacts.add(contact)
 
             if contact is self._client.profile:
@@ -815,7 +815,7 @@ class AddressBook(gobject.GObject):
             # for contacts.
 
             deleted_memberships = Membership.NONE
-            for role, deleted in member.Roles.items():
+            for role, deleted in list(member.Roles.items()):
                 membership = role_to_membership.get(role, None)
                 if membership is None:
                     raise NotImplementedError("Unknown Membership:" + membership)
@@ -851,14 +851,14 @@ gobject.type_register(AddressBook)
 
 if __name__ == '__main__':
     def get_proxies():
-        import urllib
-        proxies = urllib.getproxies()
+        import urllib.request, urllib.parse, urllib.error
+        proxies = urllib.request.getproxies()
         result = {}
         if 'https' not in proxies and \
                 'http' in proxies:
             url = proxies['http'].replace("http://", "https://")
             result['https'] = papyon.Proxy(url)
-        for type, url in proxies.items():
+        for type, url in list(proxies.items()):
             if type == 'no': continue
             if type == 'https' and url.startswith('http://'):
                 url = url.replace('http://', 'https://', 1)
@@ -868,7 +868,7 @@ if __name__ == '__main__':
     import sys
     import getpass
     import signal
-    import gobject
+    from papyon.util import gobject_compat as gobject
     import logging
     from papyon.service.SingleSignOn import *
     from papyon.service.description.AB.constants import ContactGeneral
@@ -876,7 +876,7 @@ if __name__ == '__main__':
     logging.basicConfig(level=logging.DEBUG)
 
     if len(sys.argv) < 2:
-        account = raw_input('Account: ')
+        account = input('Account: ')
     else:
         account = sys.argv[1]
 
@@ -893,15 +893,15 @@ if __name__ == '__main__':
     def address_book_state_changed(address_book, pspec):
         if address_book.state == AddressBookState.SYNCHRONIZED:
             for group in address_book.groups:
-                print "Group : %s " % group.name
+                print("Group : %s " % group.name)
 
             for contact in address_book.contacts:
-                print "Contact : %s (%s) %s" % \
+                print("Contact : %s (%s) %s" % \
                     (contact.account,
                      contact.display_name,
-                     contact.network_id)
+                     contact.network_id))
 
-            print address_book.contacts[0].account
+            print(address_book.contacts[0].account)
             address_book.update_contact_infos(address_book.contacts[0], {ContactGeneral.FIRST_NAME : "lolibouep"})
 
             #address_book.sync(True)
@@ -936,10 +936,10 @@ if __name__ == '__main__':
             #address_book.add_messenger_contact("johanssn.prieur@gmail.com")
 
     def messenger_contact_added(address_book, contact):
-        print "Added contact : %s (%s) %s %s" % (contact.account,
+        print("Added contact : %s (%s) %s %s" % (contact.account,
                                                  contact.display_name,
                                                  contact.network_id,
-                                                 contact.memberships)
+                                                 contact.memberships))
 
     sso = SingleSignOn(account, password, proxies=get_proxies())
     address_book = AddressBook(sso, proxies=get_proxies())

@@ -21,7 +21,7 @@
 from papyon.service.SOAPService import SOAPService
 from papyon.service.SingleSignOn import *
 from papyon.service.Spaces.constants import SpacesError
-from papyon.util.async import *
+from papyon.util.async_util import *
 
 __all__ = ['ContactCardService']
 

@@ -16,9 +16,9 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #
-from base import *
+from .base import *
 
-from papyon.util.async import *
+from papyon.util.async_util import *
 
 __all__ = ['StoreProfileScenario']
 
@@ -78,7 +78,7 @@ class StoreProfileScenario(BaseScenario):
             (self.__create_document_callback,), self._errback,
             self._scenario, self.__cid,
             "roaming", self.display_picture[0],
-            self.display_picture[1].encode('base64'))
+            base64.b64encode(self.display_picture[1] if isinstance(self.display_picture[1], bytes) else self.display_picture[1].encode('latin-1')).decode('ascii'))
         
     def __create_document_callback(self, document_rid):
         self.__storage.CreateRelationships(self._callback, self._errback,

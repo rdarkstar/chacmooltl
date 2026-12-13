@@ -103,13 +103,13 @@ class MediaStreamDescription(object):
 
     @property
     def valid_codecs(self):
-        return filter(lambda c: self.is_valid_codec(c), self.codecs)
+        return [c for c in self.codecs if self.is_valid_codec(c)]
 
     def is_valid_codec(self, codec):
         return True
 
     def set_codecs(self, codecs):
-        codecs = filter(lambda c: self.is_valid_codec(c), codecs)
+        codecs = [c for c in codecs if self.is_valid_codec(c)]
         self.codecs = codecs
 
     def get_codec(self, payload):

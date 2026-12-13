@@ -24,7 +24,7 @@ from papyon.msnp.constants import *
 from papyon.sip.message import SIPResponse, SIPRequest, SIPMessageParser, SIPVia
 
 import base64
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 import uuid
 import xml.dom.minidom
@@ -128,13 +128,13 @@ class SIPTunneledTransport(SIPBaseTransport):
             if msg is None or msg.tagName != 'msg':
                 raise ValueError("Expected node was 'msg' but is %r" % msg)
             chunk = msg.firstChild.data
-            if "e" in sip.attributes.keys():
+            if "e" in list(sip.attributes.keys()):
                 encoding = sip.attributes["e"].value
                 if encoding == "base64":
                     chunk = base64.b64decode(chunk)
                 else:
                     raise ValueError("Unknown message encoding %s" % encoding)
-        except Exception, err:
+        except Exception as err:
             logger.warning("Invalid tunneled SIP message: %s" % message)
             logger.exception(err)
         else:

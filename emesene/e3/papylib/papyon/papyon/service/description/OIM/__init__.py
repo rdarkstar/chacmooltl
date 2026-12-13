@@ -22,4 +22,4 @@ description = "Offline messages service"
 
 url = "https://ows.messenger.msn.com/OimWS/oim.asmx"
 
-import Store2
+from . import Store2

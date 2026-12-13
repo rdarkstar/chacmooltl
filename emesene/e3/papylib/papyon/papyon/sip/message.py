@@ -22,7 +22,7 @@ from papyon.errors import ParseError
 from papyon.sip.constants import *
 from papyon.util.decorator import rw_property
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 import re
 import weakref
@@ -79,9 +79,9 @@ class SIPMessage(object):
     def normalize_name(self, name):
         name = name.lower()
         if len(name) is 1:
-            for long, compact in COMPACT_HEADERS.iteritems():
+            for int, compact in COMPACT_HEADERS.items():
                 if name == compact:
-                    return long
+                    return int
         return name
 
     def add_header(self, name, value):
@@ -163,7 +163,7 @@ class SIPMessage(object):
 
     def __str__(self):
         s = [self.get_header_line()]
-        for k, v in self._headers.items():
+        for k, v in list(self._headers.items()):
             for value in v:
                 s.append("%s: %s" % (k, str(value)))
         s.append("")
@@ -266,7 +266,7 @@ class SIPMessageParser(gobject.GObject):
         try:
             while not finished:
                 finished = self.parse_buffer()
-        except Exception, err:
+        except Exception as err:
             logger.exception(err)
             logger.error("Error while parsing received message")
             self.reset()
@@ -374,7 +374,7 @@ class SIPContact(object):
         line += "<%s>" % str(self.uri)
         if self.tag:
             line += ";tag=%s" % self.tag
-        for key,value in self.params.items():
+        for key,value in list(self.params.items()):
             line += ";%s=%s" % (key, str(value))
         return line
 
@@ -409,14 +409,14 @@ class SIPRoute(object):
     @staticmethod
     def build(line):
         items = line.split(",")
-        route_set = map(lambda item: re.search("<([^>]*)>", item).group(1), items)
+        route_set = [re.search("<([^>]*)>", item).group(1) for item in items]
         return SIPRoute(route_set)
 
     def clone(self):
         return SIPRoute(self.route_set[:])
 
     def __str__(self):
-        return ",".join(map(lambda item: "<%s>" % item, self.route_set))
+        return ",".join(["<%s>" % item for item in self.route_set])
 
     def __eq__(self, other):
         return (self.route_set == other.route_set)

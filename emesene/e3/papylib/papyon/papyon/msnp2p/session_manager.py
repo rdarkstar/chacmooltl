@@ -26,7 +26,7 @@ from papyon.util.parsing import parse_account
 
 import papyon.profile
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import weakref
 import logging
 
@@ -66,7 +66,7 @@ class P2PSessionManager(gobject.GObject):
         self._handlers.append(handler_class)
 
     def close(self):
-        for session in self._sessions.values():
+        for session in list(self._sessions.values()):
             session._close()
         self._transport_manager.close()
 
@@ -89,13 +89,13 @@ class P2PSessionManager(gobject.GObject):
             return None
 
     def _search_session_by_peer(self, peer, peer_guid):
-        for session in self._sessions.itervalues():
+        for session in self._sessions.values():
             if session.peer == peer and session.peer_guid == peer_guid:
                 return session
         return None
 
     def _search_session_by_call(self, call_id):
-        for session in self._sessions.itervalues():
+        for session in self._sessions.values():
             if session.call_id == call_id:
                 return session
         return None
@@ -163,7 +163,7 @@ class P2PSessionManager(gobject.GObject):
                     if session is None:
                         logger.error("No handler could handle euf-guid %s" % (message.body.euf_guid))
                         return
-                except Exception, err: # Gotta catch 'em all!
+                except Exception as err: # Gotta catch 'em all!
                     #TODO: answer with a 603 Decline ?
                     logger.exception(err)
                     logger.error("Could not handle SLP invite message")

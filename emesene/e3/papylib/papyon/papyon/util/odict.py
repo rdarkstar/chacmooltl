@@ -23,7 +23,7 @@ class odict(UserDict):
         return dict
 
     def items(self):
-        return map(lambda key: (key, self[key]), self._keys)
+        return [(key, self[key]) for key in self._keys]
 
     def keys(self):
         return self._keys[:]
@@ -45,8 +45,8 @@ class odict(UserDict):
 
     def update(self, dict):
         UserDict.update(self, dict)
-        for key in dict.keys():
+        for key in list(dict.keys()):
             if key not in self._keys: self._keys.append(key)
 
     def values(self):
-        return map(self.get, self._keys)
+        return list(map(self.get, self._keys))

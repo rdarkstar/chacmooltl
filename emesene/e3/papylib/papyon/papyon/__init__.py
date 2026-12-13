@@ -33,12 +33,12 @@ __author__ = "Youness Alaoui <kakaroto@users.sourceforge.net>"
 __url__ = "http://telepathy.freedesktop.org/wiki/Papyon"
 __license__ = "GNU GPL"
 
-from client import *
-from conversation import *
-from profile import NetworkID, Presence, Privacy, Membership, Contact, Group
-import event
-import sip
+from .client import *
+from .conversation import *
+from .profile import NetworkID, Presence, Privacy, Membership, Contact, Group
+from . import event
+from . import sip
 
-import gnet.proxy
-Proxy = gnet.proxy.ProxyInfos.from_string
-ProxyInfos = gnet.proxy.ProxyInfos
+from .gnet import proxy as _gnet_proxy  # noqa
+Proxy = _gnet_proxy.ProxyInfos.from_string
+ProxyInfos = _gnet_proxy.ProxyInfos

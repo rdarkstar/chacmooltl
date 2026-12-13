@@ -19,4 +19,4 @@
 
 """MSNP2P transport layer"""
 
-from transport_manager import *
+from .transport_manager import *

@@ -20,6 +20,6 @@
 name = "scenario"
 description = ""
 
-import base
+from . import base
 
-from get_contact_card import *
+from .get_contact_card import *

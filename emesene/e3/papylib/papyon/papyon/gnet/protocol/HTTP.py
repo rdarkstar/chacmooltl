@@ -25,9 +25,10 @@ from papyon.gnet.io import TCPClient
 from papyon.gnet.parser import HTTPParser
 from papyon.gnet.proxy.factory import ProxyFactory
 
-from urlparse import urlsplit
+from urllib.parse import urlsplit
 
-import gobject
+from papyon.util import gobject_compat as gobject
+from papyon.gnet.io.iochannel import to_wire_bytes
 import base64
 import logging
 import platform
@@ -136,7 +137,7 @@ class HTTP(gobject.GObject):
 
     def _on_request_sent(self, transport, request, length):
         self._waiting_response = True
-        assert(str(self._outgoing_queue[0]) == request)
+        assert(to_wire_bytes(str(self._outgoing_queue[0])) == request)
         self.emit("request-sent", self._outgoing_queue[0])
 
     def _on_response_received(self, parser, response):
@@ -205,7 +206,7 @@ class HTTP(gobject.GObject):
             url = 'http://%s:%d%s' % (self._host, self._port, resource)
             if self._http_proxy.user:
                 auth = self._http_proxy.user + ':' + self._http_proxy.password
-                credentials = base64.encodestring(auth).strip()
+                credentials = base64.b64encode((auth).encode('utf-8')).decode('ascii').strip()
                 headers['Proxy-Authorization'] = 'Basic ' + credentials
         else:
             url = resource

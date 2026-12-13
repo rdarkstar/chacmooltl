@@ -22,6 +22,6 @@ description = "Membership address book service"
 
 url = "https://local-sn-people.directory.live.com/abservice/SharingService.asmx"
 
-import FindMembership
-import AddMember
-import DeleteMember
+from . import FindMembership
+from . import AddMember
+from . import DeleteMember

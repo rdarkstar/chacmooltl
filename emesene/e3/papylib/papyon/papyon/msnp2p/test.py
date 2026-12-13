@@ -9,7 +9,7 @@ from papyon.msnp2p.constants import EufGuid
 import papyon.util.string_io as StringIO
 
 import logging
-import gobject
+from papyon.util import gobject_compat as gobject
 import os
 
 logging.basicConfig(level=logging.DEBUG)
@@ -17,14 +17,14 @@ logging.basicConfig(level=logging.DEBUG)
 finished = False
 
 def get_proxies():
-    import urllib
-    proxies = urllib.getproxies()
+    import urllib.request, urllib.parse, urllib.error
+    proxies = urllib.request.getproxies()
     result = {}
     if 'https' not in proxies and \
             'http' in proxies:
         url = proxies['http'].replace("http://", "https://")
         result['https'] = papyon.Proxy(url)
-    for type, url in proxies.items():
+    for type, url in list(proxies.items()):
         if type == 'no': continue
         if type == 'https' and url.startswith('http://'):
             url = url.replace('http://', 'https://', 1)
@@ -55,7 +55,7 @@ class ClientEvents(papyon.event.ClientEventInterface):
             #gobject.timeout_add(3000, self._client.request_display_picture)
 
     def on_client_error(self, error_type, error):
-        print "ERROR :", error_type, " ->", error
+        print("ERROR :", error_type, " ->", error)
 
 class Client(papyon.Client):
     def __init__(self, account, msn_object_path, quit, http_mode=False):
@@ -80,18 +80,18 @@ class Client(papyon.Client):
                 search_by_presence(papyon.Presence.OFFLINE)
         contacts = self.address_book.contacts - contacts
         if len(contacts) == 0:
-            print "No online contacts"
+            print("No online contacts")
             return True
         else:
             contact = contacts[0]
-            print "CONTACT : ", contact.account, str(contact.msn_object)
+            print("CONTACT : ", contact.account, str(contact.msn_object))
             if not contact.msn_object:
                 return True
             self._msn_object_store.request(contact.msn_object, (self.__request_display_picture_callback,))
             return False
 
     def __request_display_picture_callback(self, msn_object):
-        print "Received %s" % str(msn_object)
+        print("Received %s" % str(msn_object))
 
 
 def main():
@@ -106,7 +106,7 @@ def main():
         http_mode = False
 
     if len(sys.argv) < 2:
-        account = raw_input('Account: ')
+        account = input('Account: ')
     else:
         account = sys.argv[1]
 
@@ -116,7 +116,7 @@ def main():
         passwd = sys.argv[2]
 
     if len(sys.argv) < 4:
-        path = raw_input('Display picture path: ')
+        path = input('Display picture path: ')
     else:
         path = sys.argv[3]
 

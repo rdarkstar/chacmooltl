@@ -24,4 +24,4 @@ description = "Microsoft Passport single sign on service."
 
 url = "https://login.live.com/RST.srf"
 
-import RequestMultipleSecurityTokens
+from . import RequestMultipleSecurityTokens

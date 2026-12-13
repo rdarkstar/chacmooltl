@@ -19,8 +19,8 @@
 #
 
 """HTTP Messages structures."""
-import cgi
 import gzip
+from email.message import Message as _EmailMessage
 from papyon.gnet.constants import *
 from papyon.gnet.errors import *
 try:
@@ -28,6 +28,7 @@ try:
 except ImportError:
     from papyon.util.odict import odict
 import papyon.util.string_io as StringIO
+from papyon.util.wire import to_wire_str
 
 __all__ = ['HTTPMessage', 'HTTPResponse', 'HTTPRequest']
 
@@ -87,21 +88,21 @@ class HTTPMessage(object):
            @note Only 'gzip' encoding is supported for now
            @raises HTTPParseError: if encoding is unknown"""
 
+        # self.body holds the raw bytes as a latin-1 str (one char per
+        # byte, see gnet/io); return real text decoded with the charset.
+        raw = self.body
+        if isinstance(raw, str):
+            raw = raw.encode("latin-1")
         encoding = self.headers.get("Content-Encoding", "")
         if encoding == "":
-            body = self.body
+            body = raw
         elif encoding == "gzip":
-            body_stream = StringIO.StringIO(self.body)
-            unzipper = gzip.GzipFile(fileobj=body_stream)
-            body = unzipper.read()
+            body = gzip.decompress(raw)
         else:
             raise HTTPParseError("%s is not implemented" % encoding)
 
         type, charset = self.content_type
-        if charset.lower() != "utf-8":
-            body = body.decode(charset).encode("utf-8")
-
-        return body
+        return body.decode(charset or "utf-8", "replace")
 
     def __get_content_type(self):
         if 'Content-Type' in self.headers:
@@ -123,7 +124,7 @@ class HTTPMessage(object):
 
     def __str__(self):
         result = []
-        for name in self.headers.keys():
+        for name in list(self.headers.keys()):
             result.append(": ".join((name, str(self.headers[name]))))
         #if "Content-Length" not in self.headers:
         #    result.append("Content-Length: %d" % len(body))
@@ -131,13 +132,14 @@ class HTTPMessage(object):
         if "Content-Encoding" in self.headers:
             result.append("<" + self.headers.get('Content-Encoding', '') + " encoded data>")
         else:
-            result.append(str(self.body))
+            result.append(to_wire_str(self.body))
         return "\r\n".join(result)
 
     def __unicode__(self):
-        header = self.headers.get('Content-Type', '')
-        charset = cgi.parse_header(header)[1].get('charset', 'iso8859-1')
-        return str(self).decode(charset)
+        msg = _EmailMessage()
+        msg['Content-Type'] = self.headers.get('Content-Type', 'text/plain')
+        charset = msg.get_param('charset', 'iso8859-1')
+        return str(self).encode('latin-1', 'replace').decode(charset, 'replace')
 
 
 class HTTPResponse(HTTPMessage):
@@ -145,7 +147,7 @@ class HTTPResponse(HTTPMessage):
         if headers is None:
             headers = {}
         HTTPMessage.__init__(self)
-        for header, value in headers.iteritems():
+        for header, value in headers.items():
             self.add_header(header, value)
         self.body = body
         self.status = status
@@ -173,7 +175,7 @@ class HTTPRequest(HTTPMessage):
         if headers is None:
             headers = {}
         HTTPMessage.__init__(self)
-        for header, value in headers.iteritems():
+        for header, value in headers.items():
             self.add_header(header, value)
         self.body = body
         self.method = method

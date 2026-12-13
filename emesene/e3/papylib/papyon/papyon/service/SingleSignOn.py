@@ -18,20 +18,24 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-from SOAPService import *
-from description.SingleSignOn.RequestMultipleSecurityTokens import LiveService
+from .SOAPService import *
+from .description.SingleSignOn.RequestMultipleSecurityTokens import LiveService
 
 from papyon.errors import ClientError, ClientErrorType
-from papyon.util.async import *
+from papyon.util.async_util import *
 
 import base64
 import struct
 import time
 import datetime
 import sys
-import Crypto.Util.randpool as randpool
-from Crypto.Hash import HMAC, SHA
-from Crypto.Cipher import DES3
+import os
+import hmac
+import hashlib
+try:
+    from Cryptodome.Cipher import DES3   # paquete pycryptodomex
+except ImportError:
+    from Crypto.Cipher import DES3       # paquete pycryptodome
 
 __all__ = ['SingleSignOn', 'LiveService', 'RequireSecurityTokens']
 
@@ -84,36 +88,39 @@ class SecurityToken(object):
 
         # Read key and generate two derived keys
         key1 = base64.b64decode(self.proof_token)
-        key2 = self._derive_key(key1, "WS-SecureConversationSESSION KEY HASH")
-        key3 = self._derive_key(key1, "WS-SecureConversationSESSION KEY ENCRYPTION")
+        key2 = self._derive_key(key1, b"WS-SecureConversationSESSION KEY HASH")
+        key3 = self._derive_key(key1, b"WS-SecureConversationSESSION KEY ENCRYPTION")
+        if isinstance(nonce, str):
+            nonce = nonce.encode('latin-1')
 
         # Create a HMAC-SHA-1 hash of nonce using key2
-        hash = HMAC.new(key2, nonce, SHA).digest()
+        hash = hmac.new(key2, nonce, hashlib.sha1).digest()
 
         #
         # Encrypt nonce with DES3 using key3
         #
 
         # IV (Initialization Vector): 8 bytes of random data
-        iv = randpool.RandomPool().get_bytes(8)
+        iv = os.urandom(8)
         obj = DES3.new(key3, DES3.MODE_CBC, iv)
 
         # XXX: win32's Crypt API seems to pad the input with 0x08 bytes
         # to align on 72/36/18/9 boundary
-        ciph = obj.encrypt(nonce + "\x08\x08\x08\x08\x08\x08\x08\x08")
+        ciph = obj.encrypt(nonce + b"\x08" * 8)
 
         blob = struct.pack("<LLLLLLL", 28, WINCRYPT_CRYPT_MODE_CBC,
                 WINCRYPT_CALC_3DES, WINCRYPT_CALC_SHA1, len(iv), len(hash),
                 len(ciph))
         blob += iv + hash + ciph
-        return base64.b64encode(blob)
+        return base64.b64encode(blob).decode('ascii')
 
     def _derive_key(self, key, magic):
-        hash1 = HMAC.new(key, magic, SHA).digest()
-        hash2 = HMAC.new(key, hash1 + magic, SHA).digest()
-
-        hash3 = HMAC.new(key, hash1, SHA).digest()
-        hash4 = HMAC.new(key, hash3 + magic, SHA).digest()
+        def h(data):
+            return hmac.new(key, data, hashlib.sha1).digest()
+        hash1 = h(magic)
+        hash2 = h(hash1 + magic)
+        hash3 = h(hash1)
+        hash4 = h(hash3 + magic)
         return hash2 + hash4[0:4]
 
     def __str__(self):
@@ -258,18 +265,18 @@ if __name__ == '__main__':
     import sys
     import getpass
     import signal
-    import gobject
+    from papyon.util import gobject_compat as gobject
     import logging
 
     def sso_cb(tokens):
-        print "Received tokens : "
+        print("Received tokens : ")
         for token in tokens:
-            print "token %s : %s" % (token, str(tokens[token]))
+            print("token %s : %s" % (token, str(tokens[token])))
 
     logging.basicConfig(level=logging.DEBUG)
 
     if len(sys.argv) < 2:
-        account = raw_input('Account: ')
+        account = input('Account: ')
     else:
         account = sys.argv[1]
 

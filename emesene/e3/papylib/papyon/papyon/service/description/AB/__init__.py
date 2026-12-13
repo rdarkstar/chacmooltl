@@ -22,18 +22,18 @@ description = "Hotmail address book service"
 
 url = "https://local-sn-people.directory.live.com/abservice/abservice.asmx"
 
-from constants import *
+from .constants import *
 
-import ABAdd
+from . import ABAdd
 
-import ABFindAll
+from . import ABFindAll
 
-import ABContactAdd
-import ABContactDelete
-import ABContactUpdate
+from . import ABContactAdd
+from . import ABContactDelete
+from . import ABContactUpdate
 
-import ABGroupAdd
-import ABGroupDelete
-import ABGroupUpdate
-import ABGroupContactAdd
-import ABGroupContactDelete
+from . import ABGroupAdd
+from . import ABGroupDelete
+from . import ABGroupUpdate
+from . import ABGroupContactAdd
+from . import ABGroupContactDelete

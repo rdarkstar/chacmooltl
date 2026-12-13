@@ -67,7 +67,7 @@ class TLV(object):
 
     def __len__(self):
         size = 0
-        for (t, v) in self._data.items():
+        for (t, v) in list(self._data.items()):
             size += 2 + self._length_dict[t]
         if (size % 4) != 0:
             size += 4 - (size % 4)
@@ -76,7 +76,7 @@ class TLV(object):
     def __str__(self):
         """Pack data in a string and add padding."""
         string = ""
-        for (t, v) in self._data.items():
+        for (t, v) in list(self._data.items()):
             if not t in self._length_dict: continue
             l = self._length_dict[t]
             f = self.size_to_packed_format(l)

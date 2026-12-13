@@ -20,9 +20,9 @@
 #
 from papyon.gnet.constants import *
 from papyon.gnet.errors import *
-from iochannel import GIOChannelClient
+from .iochannel import GIOChannelClient
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import socket
 import sys
 
@@ -71,13 +71,16 @@ class SocketClient(GIOChannelClient):
             return False
 
         if cond & (gobject.IO_IN | gobject.IO_PRI):
-            buf = ""
+            buf = b""
             try:
-                buf = self._channel.read(2048)
-            except gobject.GError:
+                buf = self._transport.recv(2048)
+            except (BlockingIOError, InterruptedError):
+                return True
+            except socket.error:
                 self.close()
                 return False
-            if buf != "":
+            if buf:
+                buf = buf.decode('latin-1')
                 self.emit("received", buf, len(buf))
             elif sys.platform != "win32":
                 self.close()
@@ -94,8 +97,10 @@ class SocketClient(GIOChannelClient):
 
                 # Deal with broken pipe from the socket.
                 try:
-                    item.sent(self._channel.write(item.read()))
-                except gobject.GError, err:
+                    item.sent(self._transport.send(item.read()))
+                except (BlockingIOError, InterruptedError):
+                    return True
+                except socket.error as err:
                     self.emit("error", IoConnectionFailed(self, str(err)))
                     return True
 

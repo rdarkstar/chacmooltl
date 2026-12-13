@@ -20,7 +20,7 @@
 #
 from papyon.gnet.constants import *
 
-import gobject
+from papyon.util import gobject_compat as gobject
 
 __all__ = ['AbstractClient']
 
@@ -172,9 +172,9 @@ class AbstractClient(gobject.GObject):
         if pspec.name == "status":
             return self.__status
         else:
-            raise AttributeError, "unknown property %s" % pspec.name
+            raise AttributeError("unknown property %s" % pspec.name)
 
     def do_set_property(self, pspec, value):
-         raise AttributeError, "unknown property %s" % pspec.name
+         raise AttributeError("unknown property %s" % pspec.name)
 
 gobject.type_register(AbstractClient)

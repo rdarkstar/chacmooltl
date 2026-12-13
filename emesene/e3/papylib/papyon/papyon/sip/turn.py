@@ -23,14 +23,14 @@ from papyon.gnet.constants import *
 from papyon.gnet.io.ssl_tcp import SSLTCPClient
 from papyon.media.relay import MediaRelay
 from papyon.service.SingleSignOn import *
-from papyon.util.async import run
+from papyon.util.async_util import run
 from papyon.util.debug import hexify_string
 from papyon.util.decorator import rw_property
 from papyon.util.timer import Timer
 
 import base64
 import getpass
-import gobject
+from papyon.util import gobject_compat as gobject
 import hashlib
 import hmac
 import logging
@@ -215,7 +215,7 @@ class TURNClient(gobject.GObject, Timer):
             else:
                 logger.warning("Received unexpected message: %i" % msg.type)
 
-        except Exception, e:
+        except Exception as e:
             logger.exception(e)
             logger.error("Received invalid TURN message")
 
@@ -256,7 +256,7 @@ class TURNClient(gobject.GObject, Timer):
 
     def on_relay_discovered(self, relay):
         logger.info("Discovered %s" % str(relay))
-        keys = self._requests.keys()
+        keys = list(self._requests.keys())
         if not keys:
             logger.warning("No active request necessitating new relay")
             return
@@ -403,7 +403,7 @@ def parse_server(value):
 if __name__ == "__main__":
 
     if len(sys.argv) < 2:
-        account = raw_input('Account: ')
+        account = input('Account: ')
     else:
         account = sys.argv[1]
 

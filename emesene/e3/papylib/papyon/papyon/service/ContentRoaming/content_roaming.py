@@ -16,15 +16,29 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-import storage
-import scenario
+from . import storage
+from . import scenario
 
 from papyon.service.ContentRoaming.constants import *
 from papyon.service.ContentRoaming.scenario import *
-from papyon.util.async import *
+from papyon.util.async_util import *
 
-import gobject
-import imghdr
+from papyon.util import gobject_compat as gobject
+
+
+def _image_type(data):
+    # Reemplazo mínimo de imghdr.what() (eliminado en Python 3.13)
+    if isinstance(data, str):
+        data = data.encode('latin-1', 'replace')
+    if data[:3] == b'\xff\xd8\xff':
+        return 'jpeg'
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return 'png'
+    if data[:6] in (b'GIF87a', b'GIF89a'):
+        return 'gif'
+    if data[:2] == b'BM':
+        return 'bmp'
+    return None
 import logging
 
 logger = logging.getLogger("papyon.service.content_roaming")
@@ -127,7 +141,7 @@ class ContentRoaming(gobject.GObject):
 
         picture_type = None
         if display_picture is not None:
-            picture_type = imghdr.what('', display_picture)
+            picture_type = _image_type(display_picture)
             if picture_type is None:
                 picture_type = 'png'
             display_picture = ('image/%s' % picture_type, display_picture)
@@ -191,7 +205,7 @@ if __name__ == '__main__':
     import sys
     import getpass
     import signal
-    import gobject
+    from papyon.util import gobject_compat as gobject
     import logging
     from papyon.service.SingleSignOn import *
     from papyon.service.AddressBook import *
@@ -199,7 +213,7 @@ if __name__ == '__main__':
     logging.basicConfig(level=logging.DEBUG)
 
     if len(sys.argv) < 2:
-        account = raw_input('Account: ')
+        account = input('Account: ')
     else:
         account = sys.argv[1]
 
@@ -218,7 +232,7 @@ if __name__ == '__main__':
 
             def content_roaming_state_changed(cr, pspec):
                  if cr.state == ContentRoamingState.SYNCHRONIZED:
-                     print "Content roaming service is now synchronized"
+                     print("Content roaming service is now synchronized")
                      
 #                     print cr.display_picture
 #                      type, data = cr.display_picture

@@ -21,6 +21,6 @@
 """Imports the fastest StringIO available"""
 
 try:
-    from cStringIO import *
+    from io import *
 except ImportError:
-    from StringIO import *
+    from io import *

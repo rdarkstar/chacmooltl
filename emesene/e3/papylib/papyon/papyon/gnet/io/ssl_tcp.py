@@ -20,9 +20,9 @@
 #
 from papyon.gnet.constants import *
 from papyon.gnet.proxy.proxyfiable import ProxyfiableClient
-from ssl_socket import SSLSocketClient
+from .ssl_socket import SSLSocketClient
 
-import gobject
+from papyon.util import gobject_compat as gobject
 
 __all__ = ['SSLTCPClient']
 

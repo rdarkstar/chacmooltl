@@ -24,7 +24,7 @@ from papyon.msnp2p.transport.notification import *
 from papyon.msnp2p.transport.direct import *
 from papyon.msnp2p.transport.TLP import MessageBlob
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import struct
 import logging
 import os
@@ -76,7 +76,7 @@ class P2PTransportManager(gobject.GObject):
 
     @property
     def supported_transports(self):
-        return self._supported_transports.keys()
+        return list(self._supported_transports.keys())
 
     # Public API -------------------------------------------------------------
 
@@ -199,7 +199,7 @@ class P2PTransportManager(gobject.GObject):
 
         try:
             blob.append_chunk(chunk)
-        except AssertionError, err:
+        except AssertionError as err:
             logger.warning("Couldn't append chunk to blob, ignoring it. Reason: %s" % err )
             return
 
@@ -237,7 +237,7 @@ class P2PTransportManager(gobject.GObject):
     def _parse_signaling_blob(self, blob):
         try:
             message = SLPMessage.build(blob.read_data())
-        except Exception, err:
+        except Exception as err:
             logger.exception(err)
             logger.error('Received invalid SLP message')
             return None

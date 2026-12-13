@@ -23,7 +23,7 @@ import sys
 import warnings
 import time
 
-import gobject
+from papyon.util import gobject_compat as gobject
 
 
 def decorator(function):
@@ -76,7 +76,7 @@ def unstable(func):
     return new_function
 
 @decorator
-def async(func):
+def async_(func):
     """Make a function mainloop friendly. the function will be called at the
     next mainloop idle state."""
     def new_function(*args, **kwargs):

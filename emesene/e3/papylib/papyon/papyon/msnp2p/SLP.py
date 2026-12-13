@@ -237,7 +237,7 @@ class SLPMessageBody(HTTPMessage):
 
     @staticmethod
     def build(content_type, content):
-        if content_type in SLPMessageBody.content_classes.keys():
+        if content_type in list(SLPMessageBody.content_classes.keys()):
             cls = SLPMessageBody.content_classes[content_type]
             body = cls();
         else:

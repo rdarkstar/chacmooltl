@@ -27,7 +27,7 @@ from papyon.util.decorator import rw_property
 import papyon.util.element_tree as ElementTree
 import struct
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 import base64
 import os
@@ -118,7 +118,7 @@ class WebcamSession(P2PSession, MediaCall):
     def _on_data_blob_received(self, blob):
         blob.data.seek(0, os.SEEK_SET)
         data = blob.data.read()
-        data = unicode(data[10:], "utf-16-le").rstrip("\x00")
+        data = str(data[10:], "utf-16-le").rstrip("\x00")
 
         if not self._sent_syn:
             self.send_binary_syn() #Send 603 first ?
@@ -133,7 +133,7 @@ class WebcamSession(P2PSession, MediaCall):
             str = ""
             for i in range(0, len(refldata), 2):
                 str += chr(int(refldata[i:i+2], 16))
-            print "Got ReflData :", str
+            print("Got ReflData :", str)
 
     def send_data(self, data):
         message_bytes = data.encode("utf-16-le") + "\x00\x00"

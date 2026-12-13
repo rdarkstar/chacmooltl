@@ -21,9 +21,9 @@
 
 """Base classes used by the specific classes of the Core Protocol"""
 
-from constants import ProtocolState, ProtocolError
+from .constants import ProtocolState, ProtocolError
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 
 __all__ = ['BaseProtocol']
@@ -98,7 +98,7 @@ class BaseProtocol(gobject.GObject):
             @param command: the received command
             @type command: L{command.Command}
         """
-        logger.warning('Notification unhandled command : ' + unicode(command))
+        logger.warning('Notification unhandled command : ' + str(command))
 
     def _error_handler(self, error):
         """Handles errors
@@ -106,7 +106,7 @@ class BaseProtocol(gobject.GObject):
             @param error: an error command object
             @type error: L{command.Command}
         """
-        logger.error('Notification unhandled error : ' + unicode(error))
+        logger.error('Notification unhandled error : ' + str(error))
 
     # callbacks
     def _dispatch_command(self, connection, command):
@@ -116,9 +116,9 @@ class BaseProtocol(gobject.GObject):
                     self._default_handler)
             try:
                 handler(command)
-            except Exception, err:
+            except Exception as err:
                 logger.error(str(err))
-                logger.error('Ignoring invalid command : ' + unicode(command))
+                logger.error('Ignoring invalid command : ' + str(command))
         else:
             self._error_handler(command)
    

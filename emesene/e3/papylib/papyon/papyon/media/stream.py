@@ -22,7 +22,7 @@ from papyon.event import EventsDispatcher
 from papyon.media.constants import *
 from papyon.util.timer import Timer
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 import weakref
 
@@ -185,12 +185,12 @@ class MediaStream(gobject.GObject, EventsDispatcher, Timer):
 
         if not self._local_active_candidates:
             return self._local_candidates
-        return self._local_active_candidates.values()
+        return list(self._local_active_candidates.values())
 
     def get_active_remote_candidates(self):
         """Returns the active remote candidates."""
 
-        return self._remote_active_candidates.values()
+        return list(self._remote_active_candidates.values())
 
     def get_default_address(self):
         """Returns the default address. We use the active local candidate if

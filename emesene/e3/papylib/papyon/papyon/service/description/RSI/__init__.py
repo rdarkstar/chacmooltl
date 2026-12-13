@@ -22,6 +22,6 @@ description = "Offline message service"
 
 url = "https://rsi.hotmail.com/rsi/rsi.asmx"
 
-import GetMetadata
-import GetMessage
-import DeleteMessages
+from . import GetMetadata
+from . import GetMessage
+from . import DeleteMessages

@@ -19,7 +19,7 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 from papyon.service.SOAPService import SOAPService
-from papyon.util.async import *
+from papyon.util.async_util import *
 from papyon.util.element_tree import XMLTYPE
 from papyon.service.SingleSignOn import *
 from papyon.service.AddressBook.common import *
@@ -152,7 +152,7 @@ class Contact(object):
     def contact_infos(self):
         annotations = {}
         for key in self.Annotations:
-            annotations[key] = self.Annotations[key].encode("utf-8")
+            annotations[key] = self.Annotations[key]
         return {ContactGeneral.ANNOTATIONS : annotations}
 
 
@@ -443,14 +443,14 @@ if __name__ == '__main__':
     import sys
     import getpass
     import signal
-    import gobject
+    from papyon.util import gobject_compat as gobject
     import logging
     from papyon.service.SingleSignOn import *
 
     logging.basicConfig(level=logging.DEBUG)
 
     if len(sys.argv) < 2:
-        account = raw_input('Account: ')
+        account = input('Account: ')
     else:
         account = sys.argv[1]
 
@@ -465,8 +465,8 @@ if __name__ == '__main__':
             lambda *args: gobject.idle_add(mainloop.quit()))
 
     def ab_callback(contacts, groups):
-        print contacts
-        print groups
+        print(contacts)
+        print(groups)
 
     sso = SingleSignOn(account, password)
     ab = AB(sso)

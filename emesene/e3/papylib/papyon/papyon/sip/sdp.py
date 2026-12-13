@@ -63,7 +63,7 @@ class SDPMessage(MediaSessionMessage):
             types = " ".join(desc.payload_types)
             out.append("m=%s %i RTP/AVP %s" % (desc.name, desc.port, types))
             out.append("c=IN IP4 %s" % desc.ip)
-            for (k, v) in desc.attributes.items():
+            for (k, v) in list(desc.attributes.items()):
                 for value in v:
                     out.append("a=%s:%s" % (k, value))
 
@@ -158,7 +158,7 @@ class SDPDescription(MediaStreamDescription):
     @rw_property
     def payload_types():
         def fget(self):
-            return map(lambda x: str(x.payload), self._codecs)
+            return [str(x.payload) for x in self._codecs]
         def fset(self, value):
             for payload in value:
                 codec = MediaCodec(int(payload))
@@ -222,7 +222,7 @@ class SDPCodecBuilder(object):
         if not codec.params:
             return ""
         params = []
-        for (key, value) in codec.params.items():
+        for (key, value) in list(codec.params.items()):
             if key == "events":
                 params.append("0-16")
             else:

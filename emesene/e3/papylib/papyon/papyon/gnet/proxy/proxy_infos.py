@@ -18,7 +18,7 @@
 #
 
 import base64
-import urlparse
+import urllib.parse
 
 __all__ = ['ProxyInfos']
 
@@ -70,7 +70,7 @@ class ProxyInfos(object):
                 url"""
         # scheme://netloc/path;parameters?query#fragment
         # (scheme, netloc, path;parameters, query, fragment)
-        url = urlparse.urlsplit(url, default_type)
+        url = urllib.parse.urlsplit(url, default_type)
         proxy_type = url[0]
         location = url[1]
         location = location.rsplit('@',1)

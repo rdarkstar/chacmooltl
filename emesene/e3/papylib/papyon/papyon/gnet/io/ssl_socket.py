@@ -20,17 +20,20 @@
 #
 from papyon.gnet.constants import *
 from papyon.gnet.errors import *
-from iochannel import GIOChannelClient
+from .iochannel import GIOChannelClient
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import socket
+import ssl
 import sys
-import OpenSSL.SSL as OpenSSL
 
 __all__ = ['SSLSocketClient']
 
+_WANT = (ssl.SSLWantReadError, ssl.SSLWantWriteError,
+         BlockingIOError, InterruptedError)
+
 class SSLSocketClient(GIOChannelClient):
-    """Asynchronous Socket client class.
+    """Asynchronous SSL/TLS socket client (Python 3 "ssl" module).
 
         @sort: __init__, open, send, close
         @undocumented: do_*, _watch_*, __io_*, _connect_done_handler
@@ -47,8 +50,9 @@ class SSLSocketClient(GIOChannelClient):
                 sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
             except AttributeError:
                 pass
-        context = OpenSSL.Context(OpenSSL.SSLv3_METHOD)
-        ssl_sock = OpenSSL.Connection(context, sock)
+        context = ssl.create_default_context()
+        ssl_sock = context.wrap_socket(sock, server_hostname=self._host,
+                do_handshake_on_connect=False)
         GIOChannelClient._pre_open(self, ssl_sock)
 
     def _post_open(self):
@@ -66,11 +70,10 @@ class SSLSocketClient(GIOChannelClient):
             return False
         if self._status == IoStatus.OPENING:
             try:
-                self._transport.set_connect_state()
-            except (OpenSSL.WantX509LookupError,
-                    OpenSSL.WantReadError, OpenSSL.WantWriteError):
+                self._transport.do_handshake()
+            except _WANT:
                 return True
-            except OpenSSL.Error, err:
+            except (ssl.SSLError, socket.error) as err:
                 self.emit("error", SSLError(str(err)))
                 self.close()
                 return False
@@ -79,18 +82,17 @@ class SSLSocketClient(GIOChannelClient):
         elif self._status == IoStatus.OPEN:
             if cond & (gobject.IO_IN | gobject.IO_PRI):
                 try:
-                    buf = ""
                     while True:
                         buf = self._transport.recv(2048)
-                        if buf != "":
+                        if buf:
+                            buf = buf.decode('latin-1')
                             self.emit("received", buf, len(buf))
-                        elif sys.platform != "win32":
+                        else:
                             self.close()
                             return False
-                except (OpenSSL.WantX509LookupError,
-                        OpenSSL.WantReadError, OpenSSL.WantWriteError):
+                except _WANT:
                     pass
-                except OpenSSL.Error:
+                except (ssl.SSLError, socket.error):
                     self.close()
                     return False
 
@@ -103,10 +105,9 @@ class SSLSocketClient(GIOChannelClient):
                     item = self._outgoing_queue[0]
                     try:
                         ret = self._transport.send(item.read())
-                    except (OpenSSL.WantX509LookupError,
-                            OpenSSL.WantReadError, OpenSSL.WantWriteError):
+                    except _WANT:
                         return True
-                    except OpenSSL.Error:
+                    except (ssl.SSLError, socket.error):
                         self.close()
                         return False
                     item.sent(ret)

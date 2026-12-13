@@ -20,7 +20,7 @@
 
 from papyon.util import Timer
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logger
 
 __all__ = ['SIPRegistration']
@@ -97,7 +97,7 @@ class SIPRegistration(gobject.GObject):
     @RequireSecurityTokens(LiveService.MESSENGER_SECURE)
     def _do_unregister(self, callback, errback):
         auth = "%s:%s" % (self._account, self._tokens[LiveService.MESSENGER_SECURE])
-        auth = base64.encodestring(auth).replace("\n", "")
+        auth = base64.b64encode((auth).encode('utf-8')).decode('ascii').replace("\n", "")
         self._send_register(0, auth)
 
     def _on_expire(self):

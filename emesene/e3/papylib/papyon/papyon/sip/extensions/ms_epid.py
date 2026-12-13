@@ -26,7 +26,7 @@ class MSEpidExtension(SIPExtension):
 
     def __init__(self, client, core):
         SIPExtension.__init__(self, client, core)
-        self._epid = uuid.uuid4().get_hex()[:10]
+        self._epid = uuid.uuid4().hex[:10]
 
     def extend_request(self, message):
         if message.From and "epid" not in message.From.params:

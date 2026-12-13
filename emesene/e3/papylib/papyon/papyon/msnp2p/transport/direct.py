@@ -26,7 +26,7 @@ from papyon.msnp2p.transport.TLP import MessageChunk
 from papyon.msnp2p.transport.base import BaseP2PTransport
 import papyon.util.debug as debug
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import random
 import struct
 import logging
@@ -164,7 +164,7 @@ class DirectP2PTransport(BaseP2PTransport):
             try:
                 s.bind(("", self._port))
                 s.listen(1)
-            except Exception, err:
+            except Exception as err:
                 self._port += 1
                 continue
             else:

@@ -24,7 +24,7 @@ from papyon.msnp2p.transport.base import BaseP2PTransport
 from papyon.switchboard_manager import SwitchboardHandler
 from papyon.util.parsing import build_account, parse_account
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import struct
 import logging
 
@@ -119,7 +119,7 @@ class SwitchboardP2PTransport(BaseP2PTransport, SwitchboardHandler):
 
         try:
             dest, dest_guid = parse_account(message.get_header('P2P-Dest'))
-        except Exception, err:
+        except Exception as err:
             logger.warning("Couldn't parse destination GUID: %s" % err)
             return
 
@@ -134,7 +134,7 @@ class SwitchboardP2PTransport(BaseP2PTransport, SwitchboardHandler):
         try:
             chunk = MessageChunk.parse(version, message.body[:-4])
             chunk.application_id = struct.unpack('>L', message.body[-4:])[0]
-        except Exception, err:
+        except Exception as err:
             logger.warning("Invalid TLP chunk in SB message: %s" % err)
             return
 

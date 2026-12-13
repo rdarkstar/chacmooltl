@@ -25,7 +25,7 @@ import pygst
 pygst.require('0.10')
 
 import farsight
-import gobject
+from papyon.util import gobject_compat as gobject
 import gst
 import logging
 import sys
@@ -205,7 +205,7 @@ class MediaStreamHandler(MediaStreamEventInterface):
         del self.fsstream
 
     def on_remote_candidates_received(self, candidates):
-        candidates = filter(lambda x: x.transport == "UDP", candidates)
+        candidates = [x for x in candidates if x.transport == "UDP"]
         candidates = convert_media_candidates(candidates)
         self.fsstream.set_remote_candidates(candidates)
 
@@ -250,7 +250,7 @@ def convert_media_candidates(candidates):
         if candidate.transport == "UDP":
             proto = farsight.NETWORK_PROTOCOL_UDP
         type = 0
-        for k,v in types.iteritems():
+        for k,v in types.items():
             if v == candidate.type:
                 type = k
         fscandidate = farsight.Candidate()
@@ -293,7 +293,7 @@ def convert_media_codecs(codecs, name):
             codec.encoding,
             media_type,
             codec.clockrate)
-        fscodec.optional_params = codec.params.items()
+        fscodec.optional_params = list(codec.params.items())
         fscodecs.append(fscodec)
     return fscodecs
 
@@ -313,7 +313,7 @@ def make_audio_source(name="audiotestsrc"):
     element.set_property("is-live", True)
     return element
 
-def make_audio_sink(async=False):
+def make_audio_sink(is_async=False):
     return gst.element_factory_make("autoaudiosink")
 
 def make_video_source(name="videotestsrc"):
@@ -333,12 +333,12 @@ def make_video_source(name="videotestsrc"):
     bin.add_pad(gst.GhostPad("src", videoscale.get_pad("src")))
     return bin
 
-def make_video_sink(async=False):
+def make_video_sink(is_async=False):
     "Make a bin with a video sink in it, that will be displayed on xid."
     bin = gst.Bin("videosink")
     sink = gst.element_factory_make("ximagesink", "imagesink")
-    sink.set_property("sync", async)
-    sink.set_property("async", async)
+    sink.set_property("sync", is_async)
+    sink.set_property("async", is_async)
     bin.add(sink)
     colorspace = gst.element_factory_make("ffmpegcolorspace")
     bin.add(colorspace)

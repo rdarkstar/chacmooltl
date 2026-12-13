@@ -44,7 +44,7 @@ class WeakSet(object):
             return
 
     def __iter__(self):
-        for obj in self._data.values():
+        for obj in list(self._data.values()):
             yield obj
 
     def __len__(self):
@@ -54,4 +54,4 @@ class WeakSet(object):
         return id(obj) in self._data
 
     def __hash__(self):
-        raise TypeError, "Can't hash a WeakSet."
+        raise TypeError("Can't hash a WeakSet.")

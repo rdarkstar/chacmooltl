@@ -17,9 +17,9 @@
 # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #
 
-import rsi
-import oim
-import scenario
+from . import rsi
+from . import oim
+from . import scenario
 
 from papyon.service.SOAPUtils import *
 from papyon.service.OfflineIM.constants import *
@@ -36,7 +36,7 @@ import papyon.util.guid as guid
 import papyon.util.iso8601 as iso8601
 
 import datetime
-import gobject
+from papyon.util import gobject_compat as gobject
 
 import logging
 
@@ -68,7 +68,7 @@ class OfflineMessagesStorage(list):
             group_by_func.__name__ = name
             return group_by_func
         else:
-            raise AttributeError, name
+            raise AttributeError(name)
         
     def search_by(self, field, value):
         result = []
@@ -160,6 +160,9 @@ class OfflineMessage(object):
         elif self.date >= other.date:
             return 1
         return -1
+
+    def __lt__(self, other):
+        return self.__cmp__(other) < 0
 
 class Metadata(ElementTree.XMLResponse):
     def __init__(self, metadata):
@@ -388,7 +391,7 @@ if __name__ == '__main__':
     import sys
     import getpass
     import signal
-    import gobject
+    from papyon.util import gobject_compat as gobject
     import logging
     from papyon.service.SingleSignOn import *
     from papyon.service.AddressBook import AddressBook
@@ -396,7 +399,7 @@ if __name__ == '__main__':
     logging.basicConfig(level=logging.DEBUG)
 
     if len(sys.argv) < 2:
-        account = raw_input('Account: ')
+        account = input('Account: ')
     else:
         account = sys.argv[1]
 
@@ -411,7 +414,7 @@ if __name__ == '__main__':
             lambda *args: gobject.idle_add(mainloop.quit()))
 
     def sso_callback(arg):
-        print arg
+        print(arg)
 
     def sso_errback():
         pass

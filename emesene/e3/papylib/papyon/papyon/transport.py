@@ -31,15 +31,18 @@ inside HTTP POST requests.
 The classes of this module are structured as follow:
 G{classtree BaseTransport}"""
 
-from gnet.proxy.factory import ProxyFactory
-from papyon.util.async import run
+from .gnet.proxy.factory import ProxyFactory
+from papyon.util.async_util import run
 
-import gnet
-import gnet.protocol
-import msnp
+from . import gnet
+from papyon import gnet
+import papyon.gnet.protocol
+import papyon.gnet.io
+import papyon.gnet.parser
+from . import msnp
 
 import logging
-import gobject
+from papyon.util import gobject_compat as gobject
 
 __all__=['ServerType', 'DirectConnection']
 
@@ -286,7 +289,7 @@ class DirectConnection(BaseTransport):
             logger.warning("Transport is errored, not sending %s" % command.name)
             run(errback, self.__error)
             return
-        logger.debug('>>> ' + unicode(command))
+        logger.debug('>>> ' + str(command))
         self._transport.send(str(command),
                 (self.__on_command_sent, command, callback), errback)
         if increment:
@@ -327,7 +330,7 @@ class DirectConnection(BaseTransport):
             cmd = msnp.Command()
             try:
                 cmd.parse(chunk)
-            except Exception, err:
+            except Exception as err:
                 logger.error("Received invalid command, closing connection")
                 self.lose_connection(err)
                 return
@@ -340,7 +343,7 @@ class DirectConnection(BaseTransport):
             cmd.payload = chunk
             self.__pending_command = None
             self._receiver.delimiter = "\r\n"
-        logger.debug('<<< ' + unicode(cmd))
+        logger.debug('<<< ' + str(cmd))
         self.emit("command-received", cmd)
 gobject.type_register(DirectConnection)
 
@@ -354,7 +357,8 @@ class HTTPPollConnection(BaseTransport):
         if server_type == ServerType.SWITCHBOARD:
             server = (server[0], 80)
         else:
-            server = ("gateway.messenger.hotmail.com", 80)
+            import papyon.endpoints
+            server = papyon.endpoints.HTTP_GATEWAY
         BaseTransport.__init__(self, server, server_type, proxies)
         self._setup_transport(server[0], server[1], proxies)
         
@@ -437,7 +441,7 @@ class HTTPPollConnection(BaseTransport):
         self._waiting_for_response = True
         
         if command is not None:
-            logger.debug('>>> ' + unicode(command))
+            logger.debug('>>> ' + str(command))
         
         if increment:
             self._increment_transaction_id()
@@ -484,7 +488,7 @@ class HTTPPollConnection(BaseTransport):
     def __extract_command(self, data):
         try:
             first, rest = data.split('\r\n', 1)
-        except ValueError, err:
+        except ValueError as err:
             logger.warning('Unable to extract a command: %s' % data)
             self.lose_connection(err)
             return []
@@ -495,11 +499,11 @@ class HTTPPollConnection(BaseTransport):
             if cmd.payload_len > 0:
                 cmd.payload = rest[:cmd.payload_len].strip()
                 rest = rest[cmd.payload_len:]
-        except Exception, err:
+        except Exception as err:
             logger.error("Received invalid command, closing connection")
             self.lose_connection(err)
             return []
 
-        logger.debug('<<< ' + unicode(cmd))
+        logger.debug('<<< ' + str(cmd))
         self.emit("command-received", cmd)
         return rest

@@ -21,7 +21,7 @@
 from papyon.event import EventsDispatcher
 from papyon.media.stream import *
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 
 logger = logging.getLogger('papyon.media.session')
@@ -154,7 +154,7 @@ class MediaSession(gobject.GObject, EventsDispatcher):
            @param name: Name of the stream to find
            @type name: string"""
 
-        matching = filter(lambda x: x.name == name, self._streams)
+        matching = [x for x in self._streams if x.name == name]
         if not matching:
             return None
         else:

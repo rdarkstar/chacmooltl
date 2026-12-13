@@ -24,7 +24,7 @@ from papyon.sip.sdp import SDPMessage
 from papyon.util.decorator import rw_property
 from papyon.util.timer import Timer
 
-import gobject
+from papyon.util import gobject_compat as gobject
 import logging
 import re
 
@@ -268,7 +268,7 @@ class SIPDialog(gobject.GObject, Timer):
             offer = SDPMessage(body=message.body)
             self._pending_remote_offer = True
             self.emit("offer-received", offer, initial)
-        except Exception, err:
+        except Exception as err:
             logger.error("Malformed body in media session offer")
             logger.exception(err)
             return False

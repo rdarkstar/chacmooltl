@@ -19,8 +19,7 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 """MSN protocol commands."""
-
-from urllib import quote, unquote
+from urllib.parse import quote, unquote
 
 from papyon.msnp.message import Message
 
@@ -43,7 +42,7 @@ class CommandPrinter(object):
             result += ' ' + str(command.transaction_id)
 
         if command.arguments is not None and len(command.arguments) > 0:
-            arguments = [str(argument).decode("utf-8") for argument in command.arguments]
+            arguments = [str(argument) for argument in command.arguments]
             result += ' ' + ' '.join(arguments)
 
         return result
@@ -102,6 +101,9 @@ class CommandPrinter(object):
                 else:
                     result += payload
         return result
+
+
+from papyon.util.wire import to_wire_str as _wire_str
 
 
 class Command(object):
@@ -173,7 +175,7 @@ class Command(object):
         self.arguments = arguments
         self.payload = payload
         if self.payload is not None:
-            self.payload_len = len(str(payload))
+            self.payload_len = len(_wire_str(payload))
 
     def parse(self, buf):
         """Fills the Command object according parsing a string.
@@ -210,11 +212,11 @@ class Command(object):
             result += ' ' + str(self.transaction_id)
 
         if self.arguments is not None and len(self.arguments) > 0:
-            arguments = [str(arg) for arg in self.arguments]
+            arguments = [_wire_str(arg) for arg in self.arguments]
             result += ' ' + ' '.join(arguments)
 
         if self.payload is not None:
-            payload = str(self.payload)
+            payload = _wire_str(self.payload)
             length = len(payload)
             if length > 0:
                 result += ' ' + str(length) + '\r\n' + payload
@@ -223,7 +225,7 @@ class Command(object):
         return result + '\r\n'
 
     def __unicode__(self):
-        return unicode(CommandPrinter(self))
+        return str(CommandPrinter(self))
 
     def __parse_command(self, buf):
         words = buf.split()

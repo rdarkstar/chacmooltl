@@ -64,7 +64,7 @@ def decode_rfc2047_string(string):
     if not ecre.search(string):
         return string
 
-    decoded = u""
+    decoded = ""
 
     try:
         for line in string.splitlines():
@@ -73,7 +73,7 @@ def decode_rfc2047_string(string):
                 unenc = parts.pop(0)
                 # don't append single spaces between encoded words to the result
                 if not decoded or not parts or unenc != ' ':
-                    decoded += unicode(unenc)
+                    decoded += str(unenc)
                 if parts:
                     charset, encoding = [s.lower() for s in parts[0:2]]
                     encoded = parts[2]
@@ -88,6 +88,6 @@ def decode_rfc2047_string(string):
     except:
         return string
 
-    if type(decoded) is unicode:
+    if type(decoded) is str:
         decoded = decoded.encode("utf-8")
     return decoded
