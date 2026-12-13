@@ -65,4 +65,7 @@ def pack(fmt, *values):
 def unpack(fmt, data):
     """struct.unpack que acepta una cadena de bytes (str latin-1) o bytes"""
     import struct
-    return struct.unpack(fmt, to_wire_bytes(data))
+    # los campos 's' salen como bytes: se devuelven como str latin-1,
+    # igual que el resto de los datos de red en papyon
+    return tuple(v.decode('latin-1') if isinstance(v, bytes) else v
+                 for v in struct.unpack(fmt, to_wire_bytes(data)))

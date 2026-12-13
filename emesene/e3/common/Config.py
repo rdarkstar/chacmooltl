@@ -32,7 +32,13 @@ def _json_default(value):
     if isinstance(value, bytes):
         log.warning("config: valor bytes convertido a texto: %r" % (value,))
         return value.decode('utf-8', 'replace')
-    raise TypeError(repr(value))
+    if isinstance(value, (set, tuple)):
+        return list(value)
+    # cualquier otro objeto: mejor guardarlo como texto que perder
+    # toda la configuración
+    log.warning("config: valor %s guardado como texto: %r" %
+                (type(value).__name__, value))
+    return str(value)
 
 
 class Config(BaseConfig.Config):

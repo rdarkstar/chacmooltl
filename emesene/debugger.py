@@ -66,19 +66,40 @@ class QueueHandler(logging.Handler):
             cls.instance = cls()
         return cls.instance
 
-def init(debuglevel=0):
-    root = logging.getLogger()
+_console_handler = None
 
-    console_handler = logging.StreamHandler()
-    formatter = logging.Formatter(
-            '[%(asctime)s %(levelname)s %(name)s] %(message)s', '%H:%M:%S')
-    console_handler.setFormatter(formatter)
+def init(debuglevel=0):
+    global _console_handler
+    root = logging.getLogger()
 
     levels = {
         0: logging.WARNING,
         1: logging.INFO,
         2: logging.DEBUG,
     }
+
+    # init() se llama dos veces al arrancar: no duplicar la salida
+    if _console_handler is not None:
+        _console_handler.setLevel(levels[min(debuglevel, 2)])
+        return
+
+    import os
+    if os.environ.get('EMESENE_DEBUG_P2P'):
+        # registro detallado solo de transferencias P2P (avatares,
+        # emoticonos, archivos); no incluye tokens de sesión
+        p2p_handler = logging.StreamHandler()
+        p2p_handler.setFormatter(logging.Formatter(
+            '[%(asctime)s P2P %(name)s] %(message)s', '%H:%M:%S'))
+        p2p_handler.setLevel(logging.DEBUG)
+        p2p_handler.addFilter(lambda record: record.levelno < logging.WARNING)
+        for name in ('papyon.msnp2p', 'papyon.p2p', 'msnp2p:transport'):
+            logging.getLogger(name).addHandler(p2p_handler)
+
+    console_handler = logging.StreamHandler()
+    _console_handler = console_handler
+    formatter = logging.Formatter(
+            '[%(asctime)s %(levelname)s %(name)s] %(message)s', '%H:%M:%S')
+    console_handler.setFormatter(formatter)
 
     console_handler.setLevel(levels[min(debuglevel, 2)])
     root.addHandler(console_handler)

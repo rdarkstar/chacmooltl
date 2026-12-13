@@ -149,8 +149,10 @@ class Session(object):
         if config_path:
             try:
                 self.config.save(config_path)
-            except:
-                print("Error on save configuration")
+            except Exception:
+                import logging
+                logging.getLogger('e3.base.Session').exception(
+                    "Error on save configuration: %s" % config_path)
 
     def save_extensions_config(self):
         '''save the state of the extensions to the config'''

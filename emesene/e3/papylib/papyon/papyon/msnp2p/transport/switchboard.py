@@ -99,9 +99,9 @@ class SwitchboardP2PTransport(BaseP2PTransport, SwitchboardHandler):
         logger.debug(">>> %s" % repr(chunk))
 
         msg = Message(self._client.profile)
-        if chunk.version is 1 or peer_guid is None:
+        if chunk.version == 1 or peer_guid is None:
             msg.add_header('P2P-Dest', peer.account)
-        elif chunk.version is 2:
+        elif chunk.version == 2:
             msg.add_header('P2P-Src', build_account(self._client.profile.account,
                                                     self._client.machine_guid))
             msg.add_header('P2P-Dest', build_account(peer.account, peer_guid))
