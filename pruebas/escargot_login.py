@@ -58,10 +58,10 @@ class Eventos(papyon.event.ClientEventInterface):
         gobject.idle_add(self.terminar)
 
     def mostrar_contactos(self):
-        perfil = self.client.profile
+        perfil = self._client.profile
         print("\n¡Sesión iniciada en Escargot!")
         print("Cuenta:", perfil.account, "| Nombre:", perfil.display_name)
-        ab = self.client.address_book
+        ab = self._client.address_book
         contactos = [c for c in ab.contacts
                      if c.is_member(papyon.Membership.FORWARD)]
         print("\nContactos (%d):" % len(contactos))
@@ -71,7 +71,7 @@ class Eventos(papyon.event.ClientEventInterface):
 
     def terminar(self):
         try:
-            self.client.logout()
+            self._client.logout()
         except Exception:
             pass
         self.loop.quit()
