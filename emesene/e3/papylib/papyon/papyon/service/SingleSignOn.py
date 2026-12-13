@@ -182,7 +182,7 @@ class SingleSignOn(SOAPService):
         
         requested_services = services
         services = list(services)
-        for service in services: # filter already available tokens
+        for service in list(services): # filter already available tokens
             service_url = service[0]
             if service_url in self.__storage:
                 try:

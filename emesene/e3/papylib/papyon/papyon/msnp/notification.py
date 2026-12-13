@@ -378,7 +378,15 @@ class NotificationProtocol(BaseProtocol, Timer):
                     (self._sso_cb, command.arguments[3]),
                     ((lambda error: self.emit("error",
                         ProtocolError.AUTHENTICATION_FAILED)),),
-                    SSO.LiveService.MESSENGER_CLEAR)
+                    # Request every token in a single RST call, like the
+                    # official client: servers such as Escargot issue a
+                    # new token per call and only accept, on the web
+                    # services, the one used to sign in.
+                    SSO.LiveService.MESSENGER_CLEAR,
+                    SSO.LiveService.CONTACTS,
+                    SSO.LiveService.STORAGE,
+                    SSO.LiveService.MESSENGER_SECURE,
+                    SSO.LiveService.SPACES)
 
                 self._client.address_book.connect("notify::state",
                     self._address_book_state_changed_cb)
