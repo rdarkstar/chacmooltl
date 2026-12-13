@@ -24,6 +24,8 @@ def is_gi():
     return hasattr(gobject, '_introspection_module')
 
 if is_gi():
+    import gi
+    gi.require_version('Gst', '1.0')
     from gi.repository import Gst
 
     class GstPlayer(object):

@@ -24,6 +24,8 @@ log = logging.getLogger('gui.common.PyNotification')
 from gui.gtkui import check_gtk3
 
 def enable_pynotify():
+    import gi
+    gi.require_version('Notify', '0.7')
     from gi.repository import Notify
     sys.modules['pynotify'] = Notify
     Notify.Notification = Notify.Notification.new

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 '''main module of emesene, does the startup and related stuff'''
 # -*- coding: utf-8 -*-
 
