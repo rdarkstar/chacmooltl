@@ -25,6 +25,7 @@ from papyon.msnp2p.errors import SLPParseError
 from papyon.util.encoding import b64_decode
 
 import base64
+from papyon.util.wire import b64encode_str
 import uuid
 
 __all__ = ['SLPMessage', 'SLPRequestMessage', 'SLPResponseMessage',
@@ -264,7 +265,7 @@ class SLPSessionRequestBody(SLPMessageBody):
         if app_id is not None:
             self.add_header("AppID", app_id)
         if context is not None:
-            self.add_header("Context",  base64.b64encode(context))
+            self.add_header("Context",  b64encode_str(context))
 
     @property
     def euf_guid(self):
@@ -426,7 +427,7 @@ class SLPSessionCloseBody(SLPMessageBody):
                 session_id, s_channel_state, capabilities_flags)
 
         if context is not None:
-            self.add_header("Context", base64.b64encode(context));
+            self.add_header("Context", b64encode_str(context));
         if reason is not None:
             if reason[0] == SLPStatus.ACCEPTED:
                 self.add_header("AcceptedBy", "{%s}" % str(reason[1]).upper())

@@ -45,6 +45,13 @@ def get_file_hash(file_like_obj):
     '''
     return get_file_digest(file_like_obj).hex()
 
+def _as_bytes(data):
+    '''papyon entrega datos binarios como str latin-1 (un carácter por
+    byte); los archivos y los hash necesitan bytes.'''
+    if isinstance(data, str):
+        return data.encode('latin-1')
+    return data
+
 def get_file_digest(file_like_obj):
     '''return a sha digest of a file like object
     '''
@@ -52,7 +59,7 @@ def get_file_digest(file_like_obj):
 
     chunk = file_like_obj.read(1024)
     while chunk:
-        sha.update(chunk)
+        sha.update(_as_bytes(chunk))
         chunk = file_like_obj.read(1024)
     return sha.digest()
 
@@ -123,7 +130,7 @@ class Cache(object, metaclass=abc.ABCMeta):
         '''
         data.seek(0)
         handle = open(path, 'w+b')
-        handle.write(data.read())
+        handle.write(_as_bytes(data.read()))
         handle.close()
 
     def resize_with_imagemagick(self, image_path, new_path, new_width, new_height):

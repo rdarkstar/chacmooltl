@@ -27,6 +27,14 @@ log = logging.getLogger('e3.common.Config')
 
 from . import BaseConfig
 
+def _json_default(value):
+    '''valores que json no sabe guardar (p. ej. bytes de Python 3)'''
+    if isinstance(value, bytes):
+        log.warning("config: valor bytes convertido a texto: %r" % (value,))
+        return value.decode('utf-8', 'replace')
+    raise TypeError(repr(value))
+
+
 class Config(BaseConfig.Config):
     '''a class that contains all the configurations of the user,
     the config keys follow a convention, all the names start with
@@ -72,5 +80,12 @@ class Config(BaseConfig.Config):
         values = [(key, value) for (key, value) in self.__dict__.items()\
                 if not key.startswith("_")]
 
-        json.dump(values, open(path, "w", encoding='utf-8'), ensure_ascii=False, indent=1)
+        # Se convierte todo a texto primero y se escribe en un archivo
+        # temporal: si algo falla, el archivo anterior queda intacto.
+        content = json.dumps(values, ensure_ascii=False, indent=1,
+                             default=_json_default)
+        tmp_path = path + '.tmp'
+        with open(tmp_path, "w", encoding='utf-8') as handle:
+            handle.write(content)
+        os.replace(tmp_path, path)
 

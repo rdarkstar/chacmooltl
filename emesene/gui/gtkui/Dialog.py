@@ -668,10 +668,11 @@ class Dialog(object):
         if hasattr(gtk, 'ColorChooserDialog'):
             def response_cb(dialog, response):
                 if response == -5:
-                    color = gtk.gdk.RGBA()
-                    dialog.get_rgba(color)
-                    colors = color.to_string()[4:-1].split(",")
-                    e3_color = e3.Color(int(colors[0]),int(colors[1]),int(colors[2]))
+                    # PyGObject devuelve el color en lugar de llenarlo
+                    color = dialog.get_rgba()
+                    e3_color = e3.Color(int(round(color.red * 255)),
+                                        int(round(color.green * 255)),
+                                        int(round(color.blue * 255)))
                     e3_color.aplha = color.alpha
                     callback(e3_color)
                 dialog.destroy()

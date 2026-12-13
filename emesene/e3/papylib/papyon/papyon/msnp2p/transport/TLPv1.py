@@ -18,6 +18,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+from papyon.util.wire import pack as _wire_pack, unpack as _wire_unpack
 from papyon.msnp2p.constants import ApplicationID
 from papyon.msnp2p.errors import TLPParseError
 from papyon.util import debug
@@ -69,7 +70,7 @@ class TLPHeader(object):
         self.qw1 = header[8]
 
     def __str__(self):
-        return struct.pack("<LLQQLLLLQ", self.session_id,
+        return _wire_pack("<LLQQLLLLQ", self.session_id,
                 self.blob_id,
                 self.blob_offset,
                 self.blob_size,
@@ -83,7 +84,7 @@ class TLPHeader(object):
         header = debug.hexify_string(data[:48])
 
         try:
-            fields = struct.unpack("<LLQQLLLLQ", data[:48])
+            fields = _wire_unpack("<LLQQLLLLQ", data[:48])
         except:
             raise TLPParseError(1, "invalid header", header)
 
@@ -221,24 +222,24 @@ class MessageChunk(object):
             return "00000000-0000-0000-0000-000000000000"
 
         bytes = ""
-        bytes += struct.pack(">L", self.header.dw1)
-        bytes += struct.pack(">H", self.header.dw2 & 0xFFFF)
-        bytes += struct.pack(">H", self.header.dw2 >> 16)
-        bytes += struct.pack("<Q", self.header.qw1)
+        bytes += _wire_pack(">L", self.header.dw1)
+        bytes += _wire_pack(">H", self.header.dw2 & 0xFFFF)
+        bytes += _wire_pack(">H", self.header.dw2 >> 16)
+        bytes += _wire_pack("<Q", self.header.qw1)
 
-        return uuid.UUID(bytes=bytes)
+        return uuid.UUID(bytes=bytes.encode("latin-1"))
 
     def set_nonce(self, nonce):
         """Set the chunk headers from a nonce and make it a nonce chunk by
            adding the KEY flag."""
         if isinstance(nonce, str):
             nonce = uuid.UUID(nonce)
-        bytes = nonce.bytes
+        bytes = nonce.bytes.decode("latin-1")
 
-        self.header.dw1 = struct.unpack(">L", bytes[0:4])[0]
-        self.header.dw2 = struct.unpack(">H", bytes[4:6])[0]
-        self.header.dw2 += struct.unpack(">H", bytes[6:8])[0] << 16
-        self.header.qw1 = struct.unpack("<Q", bytes[8:16])[0]
+        self.header.dw1 = _wire_unpack(">L", bytes[0:4])[0]
+        self.header.dw2 = _wire_unpack(">H", bytes[4:6])[0]
+        self.header.dw2 += _wire_unpack(">H", bytes[6:8])[0] << 16
+        self.header.qw1 = _wire_unpack("<Q", bytes[8:16])[0]
         self.header.flags |= TLPFlag.KEY
 
     @staticmethod

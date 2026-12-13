@@ -20,6 +20,9 @@ from .base import *
 
 from papyon.util.async_util import *
 
+import logging
+logger = logging.getLogger('papyon.service.content_roaming')
+
 __all__ = ['GetStoredProfileScenario']
 
 class GetStoredProfileScenario(BaseScenario):
@@ -51,5 +54,11 @@ class GetStoredProfileScenario(BaseScenario):
 
         if photo_rid is not None:
             self.__storage.get_display_picture(self.__dp_callback,
-                                               self._errback,
+                                               (self.__dp_errback,),
                                                photo_url, user_tile_url)
+
+    def __dp_errback(self, error, *args):
+        # Escargot responde 404 cuando la cuenta no tiene imagen guardada:
+        # no es un error del servicio, solo significa "sin imagen".
+        logger.warning("Could not download stored display picture: %s" % error)
+        run(self.__dp_callback, None, None)

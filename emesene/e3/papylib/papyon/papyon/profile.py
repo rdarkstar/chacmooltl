@@ -514,7 +514,9 @@ class BaseContact(gobject.GObject):
             @rtype: utf-8 encoded string"""
         alias = self.infos.get(AB.constants.ContactGeneral.ANNOTATIONS,
                 {}).get(AB.constants.ContactAnnotations.NICKNAME, "")
-        return str(alias, 'utf-8')
+        if isinstance(alias, bytes):
+            alias = alias.decode('utf-8', 'replace')
+        return alias
 
     @property
     def end_points(self):

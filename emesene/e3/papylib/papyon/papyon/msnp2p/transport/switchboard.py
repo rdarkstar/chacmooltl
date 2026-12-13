@@ -18,6 +18,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+from papyon.util.wire import pack as _wire_pack, unpack as _wire_unpack
 from papyon.msnp.message import Message, MessageAcknowledgement
 from papyon.msnp2p.transport.TLP import MessageChunk
 from papyon.msnp2p.transport.base import BaseP2PTransport
@@ -105,7 +106,7 @@ class SwitchboardP2PTransport(BaseP2PTransport, SwitchboardHandler):
                                                     self._client.machine_guid))
             msg.add_header('P2P-Dest', build_account(peer.account, peer_guid))
         msg.content_type = 'application/x-msnmsgrp2p'
-        msg.body = str(chunk) + struct.pack('>L', chunk.application_id)
+        msg.body = str(chunk) + _wire_pack('>L', chunk.application_id)
 
         self._oustanding_sends += 1
         self._send_message(msg, MessageAcknowledgement.MSNC,
@@ -133,7 +134,7 @@ class SwitchboardP2PTransport(BaseP2PTransport, SwitchboardHandler):
 
         try:
             chunk = MessageChunk.parse(version, message.body[:-4])
-            chunk.application_id = struct.unpack('>L', message.body[-4:])[0]
+            chunk.application_id = _wire_unpack('>L', message.body[-4:])[0]
         except Exception as err:
             logger.warning("Invalid TLP chunk in SB message: %s" % err)
             return

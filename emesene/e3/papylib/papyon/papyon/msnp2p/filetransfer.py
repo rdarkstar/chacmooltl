@@ -18,6 +18,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+from papyon.util.wire import pack as _wire_pack, unpack as _wire_unpack, to_wire_bytes
 from papyon.msnp2p.constants import ApplicationID, EufGuid
 from papyon.msnp2p.errors import FTParseError
 from papyon.msnp2p.session import P2PSession
@@ -79,10 +80,10 @@ class FileTransferSession(P2PSession):
 
     def parse_context(self, context):
         try:
-            info = struct.unpack("<5I", context[0:20])
+            info = _wire_unpack("<5I", context[0:20])
             self._size = info[2]
             self._has_preview = not bool(info[4])
-            self._filename = str(context[20:570], "utf-16-le").rstrip("\x00")
+            self._filename = to_wire_bytes(context[20:570]).decode("utf-16-le", "replace").rstrip("\x00")
 
             if self._has_preview:
                 self._preview = context[574:]
@@ -92,8 +93,8 @@ class FileTransferSession(P2PSession):
 
     def _build_context(self):
         filename = self._filename.encode('utf-16_le')
-        context = struct.pack("<5I", 574, 2, self._size, 0, int(self._has_preview))
-        context += struct.pack("550s", filename)
+        context = _wire_pack("<5I", 574, 2, self._size, 0, int(self._has_preview))
+        context += _wire_pack("550s", filename)
         context += "\xFF" * 4
         if self._has_preview:
             context += self._preview

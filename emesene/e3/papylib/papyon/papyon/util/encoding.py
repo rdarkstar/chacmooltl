@@ -35,9 +35,10 @@ def fix_b64_padding(string):
     return string
 
 def b64_decode(string):
+    # Python 3: devuelve una "cadena de bytes" (str latin-1), ver util/wire.py
     for pad in PADDING:
         try:
-            return base64.b64decode(string + pad)
+            return base64.b64decode(string + pad).decode('latin-1')
         except:
             continue
     raise TypeError
@@ -83,11 +84,11 @@ def decode_rfc2047_string(string):
                     elif encoding == 'b':
                         dec = email.base64mime.decode(encoded)
 
-                    decoded += dec.decode(charset) if charset else dec
+                    if isinstance(dec, bytes):
+                        dec = dec.decode(charset or 'utf-8', 'replace')
+                    decoded += dec
                 del parts[0:3]
     except:
         return string
 
-    if type(decoded) is str:
-        decoded = decoded.encode("utf-8")
     return decoded

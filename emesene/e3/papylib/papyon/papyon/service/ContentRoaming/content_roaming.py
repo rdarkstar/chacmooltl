@@ -178,6 +178,13 @@ class ContentRoaming(gobject.GObject):
         self._expression_profile_id = expression_profile_id
         self._display_picture_id = display_picture_id
 
+        # versiones anteriores mandaban el texto con espacios y saltos de
+        # línea alrededor, y Escargot los guardaba tal cual
+        if display_name is not None:
+            display_name = display_name.strip()
+        if personal_message is not None:
+            personal_message = personal_message.strip()
+
         self.__display_name = display_name
         self.notify("display-name")
 
@@ -188,6 +195,10 @@ class ContentRoaming(gobject.GObject):
             self._state = ContentRoamingState.SYNCHRONIZED
 
     def __get_display_picture_cb(self, type, data):
+        if data is None:
+            logger.info("No stored display picture")
+            self._state = ContentRoamingState.SYNCHRONIZED
+            return
         logger.info("Retrieved display picture")
         self.__display_picture = (type, data)
         self.notify("display-picture")

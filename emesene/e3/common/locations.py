@@ -58,8 +58,8 @@ def get_command_output(*args):
     return None if something fails
     '''
     try:
-        return subprocess.Popen(args,
-                stdout=subprocess.PIPE).communicate()[0].strip()
+        return subprocess.Popen(args, stdout=subprocess.PIPE,
+                universal_newlines=True).communicate()[0].strip() or None
     except OSError:
         return None
 

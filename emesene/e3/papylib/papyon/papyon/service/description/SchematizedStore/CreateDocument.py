@@ -36,42 +36,24 @@ def soap_body(cid, photo_name, photo_mime_type, photo_data):
     """
     return """<CreateDocument xmlns="http://www.msn.com/webservices/storage/w10">
             <parentHandle>
-                <RelationshipName>
-                    /UserTiles
-                </RelationshipName>
+                <RelationshipName>/UserTiles</RelationshipName>
                 <Alias>
-                    <Name>
-                        %s
-                    </Name>
-                    <NameSpace>
-                        MyCidStuff
-                    </NameSpace>
+                    <Name>%s</Name>
+                    <NameSpace>MyCidStuff</NameSpace>
                 </Alias>
             </parentHandle>
             <document xsi:type="Photo">
-                <Name>
-                    %s
-                </Name>
+                <Name>%s</Name>
                 <DocumentStreams>
                     <DocumentStream xsi:type="PhotoStream">
-                        <DocumentStreamType>
-                            UserTileStatic
-                        </DocumentStreamType>
-                        <MimeType>
-                            %s
-                        </MimeType>
-                        <Data>
-                            %s
-                        </Data>
-                        <DataSize>
-                            0
-                        </DataSize>
+                        <DocumentStreamType>UserTileStatic</DocumentStreamType>
+                        <MimeType>%s</MimeType>
+                        <Data>%s</Data>
+                        <DataSize>0</DataSize>
                     </DocumentStream>
                 </DocumentStreams>
             </document>
-            <relationshipName>
-                Messenger User Tile
-            </relationshipName>
+            <relationshipName>Messenger User Tile</relationshipName>
         </CreateDocument>""" % (cid, photo_name, photo_mime_type, photo_data) 
 
 def process_response(soap_response):

@@ -37,6 +37,7 @@ from papyon.util.async_util import *
 from papyon.util.encoding import b64_decode
 import papyon.util.element_tree as ElementTree
 import papyon.util.string_io as StringIO
+from papyon.util.wire import to_wire_bytes, b64encode_str
 
 from papyon.util import gobject_compat as gobject
 import xml.sax.saxutils as xml
@@ -136,7 +137,7 @@ class MSNObject(object):
         shad = self.__compute_data_hash(data)
         if self._data_sha != shad:
             logger.warning("Received data doesn't match the MSNObject data hash")
-            logger.warning("Got: %s Expected: %s" % (base64.b64encode(shad), base64.b64encode(self._data_sha)))
+            logger.warning("Got: %s Expected: %s" % (b64encode_str(shad), b64encode_str(self._data_sha)))
             logger.warning("Overriding the expected SHA1D")
             self._data_sha = shad
 
@@ -159,9 +160,13 @@ class MSNObject(object):
         except:
             raise MSNObjectParseError(xml_data)
 
-        creator = element["Creator"]
-        size = int(element["Size"])
-        type = int(element["Type"])
+        # Escargot manda "<msnobj/>" vacío cuando no hay imagen
+        try:
+            creator = element["Creator"]
+            size = int(element["Size"])
+            type = int(element["Type"])
+        except (KeyError, ValueError):
+            raise MSNObjectParseError(xml_data)
 
         if "Location" in element:
             location = xml.unescape(element["Location"])
@@ -202,17 +207,17 @@ class MSNObject(object):
         data.seek(0, os.SEEK_SET)
         read_data = data.read(1024)
         while len(read_data) > 0:
-            digest.update(read_data)
+            digest.update(to_wire_bytes(read_data))
             read_data = data.read(1024)
         data.seek(0, os.SEEK_SET)
-        return digest.digest()
+        return digest.digest().decode('latin-1')
 
     def __compute_checksum(self):
         input = "Creator%sSize%sType%sLocation%sFriendly%sSHA1D%s" % \
             (self._creator, str(self._size), str(self._type),\
-                 str(self._location), base64.b64encode(self._friendly), \
-                 base64.b64encode(self._data_sha))
-        return hashlib.sha1(input).hexdigest()
+                 str(self._location), b64encode_str(self._friendly), \
+                 b64encode_str(self._data_sha))
+        return hashlib.sha1(to_wire_bytes(input)).hexdigest()
 
     def __str__(self):
         return self.__repr__()
@@ -223,10 +228,10 @@ class MSNObject(object):
         dump = "<msnobj Creator=%s Type=%s SHA1D=%s Size=%s Location=%s Friendly=%s/>" % \
             (xml.quoteattr(self._creator),
                 xml.quoteattr(str(self._type)),
-                xml.quoteattr(base64.b64encode(self._data_sha)),
+                xml.quoteattr(b64encode_str(self._data_sha)),
                 xml.quoteattr(str(self._size)),
                 xml.quoteattr(str(self._location)),
-                xml.quoteattr(base64.b64encode(self._friendly)))
+                xml.quoteattr(b64encode_str(self._friendly)))
         return dump
 
 

@@ -18,6 +18,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+from papyon.util.wire import pack as _wire_pack, unpack as _wire_unpack
 from papyon.gnet.constants import *
 from papyon.gnet.io import *
 from papyon.msnp2p.constants import *
@@ -238,7 +239,7 @@ class DirectP2PTransport(BaseP2PTransport):
         self._on_chunk_sent(peer, peer_guid, chunk)
 
     def _send_data(self, data, callback=None):
-        body = struct.pack('<L', len(data)) + data
+        body = _wire_pack('<L', len(data)) + data
         self._transport.send(body, callback)
 
     def _remove_connect_timeout(self):
@@ -328,7 +329,7 @@ class DirectP2PTransport(BaseP2PTransport):
             if self.__pending_size is None:
                 if len(self.__pending_chunk) < 4:
                     return
-                self.__pending_size = struct.unpack('<L', self.__pending_chunk[:4])[0]
+                self.__pending_size = _wire_unpack('<L', self.__pending_chunk[:4])[0]
                 self.__pending_chunk = self.__pending_chunk[4:]
             if len(self.__pending_chunk) < self.__pending_size:
                 return

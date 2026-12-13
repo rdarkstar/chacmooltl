@@ -37,22 +37,12 @@ def soap_body(profile_rid, display_name, personal_status, flags=0):
     return """
         <UpdateProfile xmlns="http://www.msn.com/webservices/storage/w10">
             <profile>
-                <ResourceID>
-                    %s
-                </ResourceID>
+                <ResourceID>%s</ResourceID>
                 <ExpressionProfile>
-                    <FreeText>
-                        Update
-                    </FreeText>
-                    <DisplayName>
-                        %s
-                    </DisplayName>
-                    <PersonalStatus>
-                        %s
-                    </PersonalStatus>
-                    <Flags>
-                        %s
-                    </Flags>
+                    <FreeText>Update</FreeText>
+                    <DisplayName>%s</DisplayName>
+                    <PersonalStatus>%s</PersonalStatus>
+                    <Flags>%s</Flags>
                 </ExpressionProfile>
             </profile>
         </UpdateProfile>""" % (profile_rid, display_name, personal_status, flags)

@@ -25,13 +25,9 @@ def soap_header(scenario, security_token):
 
     return """<StorageApplicationHeader xmlns="http://www.msn.com/webservices/storage/w10">
             <ApplicationID>Messenger Client 8.0</ApplicationID>
-            <Scenario>
-                %s
-            </Scenario>
+            <Scenario>%s</Scenario>
         </StorageApplicationHeader>
         <StorageUserHeader xmlns="http://www.msn.com/webservices/storage/w10">
             <Puid>0</Puid>
-            <TicketToken>
-                %s
-            </TicketToken>
+            <TicketToken>%s</TicketToken>
         </StorageUserHeader>""" % (xml.escape(scenario), xml.escape(security_token))

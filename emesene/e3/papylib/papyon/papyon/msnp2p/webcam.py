@@ -19,6 +19,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+from papyon.util.wire import pack as _wire_pack, unpack as _wire_unpack
 from papyon.msnp2p.constants import *
 from papyon.msnp2p.SLP import *
 from papyon.msnp2p.transport import *
@@ -138,7 +139,7 @@ class WebcamSession(P2PSession, MediaCall):
     def send_data(self, data):
         message_bytes = data.encode("utf-16-le") + "\x00\x00"
         id = (self._generate_id() << 8) | 0x80
-        header = struct.pack("<LHL", id, 8, len(message_bytes))
+        header = _wire_pack("<LHL", id, 8, len(message_bytes))
         self._send_data(header + message_bytes)
 
     def send_binary_syn(self):

@@ -51,8 +51,12 @@ class StoreProfileScenario(BaseScenario):
                                      self.personal_message, 0)
 
     def __update_profile_callback(self):
-        if not self.display_picture or not self.__display_picture_id:
+        if not self.display_picture:
             run(self._callback)
+        elif not self.__display_picture_id:
+            # No había imagen guardada antes (cuenta nueva): no hay
+            # relaciones viejas que borrar, solo subir la imagen nueva.
+            self.__delete_relationship_expression_callback()
         elif not self.__cid:
             self.__delete_relationship_profile_callback()
         else:

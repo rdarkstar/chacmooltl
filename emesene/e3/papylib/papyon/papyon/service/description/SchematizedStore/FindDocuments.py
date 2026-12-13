@@ -36,43 +36,25 @@ def soap_body(cid):
     """
     return """<FindDocuments xmlns="http://www.msn.com/webservices/storage/w10">
             <objectHandle>
-                <RelationshipName>
-                    /UserTiles
-                </RelationshipName>
+                <RelationshipName>/UserTiles</RelationshipName>
                 <Alias>
-                    <Name>
-                        %s
-                    </Name>
-                    <NameSpace>
-                        MyCidStuff
-                    </NameSpace>
+                    <Name>%s</Name>
+                    <NameSpace>MyCidStuff</NameSpace>
                 </Alias>
             </objectHandle>
             <documentAttributes>
-                <ResourceID>
-                    true
-                </ResourceID>
-                <Name>
-                    true
-                </Name>
+                <ResourceID>true</ResourceID>
+                <Name>true</Name>
             </documentAttributes>
             <documentFilter>
-                <FilterAttributes>
-                    None
-                </FilterAttributes>
+                <FilterAttributes>None</FilterAttributes>
             </documentFilter>
             <documentSort>
-                <SortBy>
-                    DateModified
-                </SortBy>
+                <SortBy>DateModified</SortBy>
             </documentSort>
             <findContext>
-                <FindMethod>
-                    Default
-                </FindMethod>
-                <ChunkSize>
-                    25
-                </ChunkSize>
+                <FindMethod>Default</FindMethod>
+                <ChunkSize>25</ChunkSize>
             </findContext>
         </FindDocuments>""" % cid
 

@@ -24,6 +24,7 @@
 This module contains the classes needed to have a conversation with a
 contact."""
 
+from papyon.util.wire import from_wire_text, to_wire_str
 from . import msnp
 from . import p2p
 from .switchboard_manager import SwitchboardHandler
@@ -321,7 +322,7 @@ class AbstractConversation(ConversationInterface, EventsDispatcher):
             body = []
             for alias, msn_object in message.msn_objects.items():
                 self._client._msn_object_store.publish(msn_object)
-                body.append(alias.encode("utf-8"))
+                body.append(to_wire_str(alias.encode("utf-8")))
                 body.append(str(msn_object))
                 # FIXME : we need to distinguish animemoticon and emoticons
                 # and send the related msn objects in separated messages
@@ -385,11 +386,12 @@ class AbstractConversation(ConversationInterface, EventsDispatcher):
             message_formatting = '='
 
         if message_type == 'text/plain':
-            msg = ConversationMessage(str(message.body, message_encoding),
-                    TextFormat.parse(message_formatting),
+            msg = ConversationMessage(
+                    from_wire_text(message.body, message_encoding or 'utf-8'),
+                    TextFormat.parse(from_wire_text(message_formatting)),
                     self.__last_received_msn_objects)
             try:
-                display_name = message.get_header('P4-Context')
+                display_name = from_wire_text(message.get_header('P4-Context'))
             except KeyError:
                 display_name = sender.display_name
             msg.display_name = display_name
@@ -408,7 +410,7 @@ class AbstractConversation(ConversationInterface, EventsDispatcher):
                     msn_object = p2p.MSNObject.parse(self._client, parts[i+1])
                 except:
                     msn_object = None
-                msn_objects[parts[i]] = msn_object
+                msn_objects[from_wire_text(parts[i])] = msn_object
             self.__last_received_msn_objects = msn_objects
         elif message_type == 'text/x-msnmsgr-datacast' and \
                 message.body.strip() == "ID: 1":

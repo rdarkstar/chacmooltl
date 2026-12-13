@@ -18,6 +18,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+from papyon.util.wire import pack as _wire_pack, unpack as _wire_unpack
 from papyon.msnp2p.constants import ApplicationID, PeerInfo
 from papyon.msnp2p.errors import TLPParseError
 from papyon.util import debug
@@ -155,7 +156,7 @@ class TLPHeader(object):
     def set_sync(self, sync):
         if sync:
             self.op_code = TLPFlag.SYN | TLPFlag.RAK
-            self.peer_info = struct.pack(">HHHHI",
+            self.peer_info = _wire_pack(">HHHHI",
                     PeerInfo.PROTOCOL_VERSION, PeerInfo.IMPLEMENTATION_ID,
                     PeerInfo.VERSION, 0, PeerInfo.CAPABILITIES)
         else:
@@ -169,7 +170,7 @@ class TLPHeader(object):
         if data_size > 0:
             data_header_size, data_header = self.build_data_header()
             data_size += data_header_size
-        header = struct.pack(">BBHL", size, self.op_code, data_size,
+        header = _wire_pack(">BBHL", size, self.op_code, data_size,
                 self.chunk_id)
         header += str(self.tlv)
         header += data_header
@@ -177,7 +178,7 @@ class TLPHeader(object):
     
     def parse(self, data):
         try:
-            fields = struct.unpack(">BBHL", data[:8])
+            fields = _wire_unpack(">BBHL", data[:8])
         except:
             header = debug.hexify_string(data[:8])
             raise TLPParseError(2, "invalid header", header)
@@ -195,14 +196,14 @@ class TLPHeader(object):
 
     def build_data_header(self):
         size = len(self.data_tlv) + 8
-        header = struct.pack(">BBHL", size, self.tf_combination,
+        header = _wire_pack(">BBHL", size, self.tf_combination,
                 self.package_number, self.session_id)
         header += str(self.data_tlv)
         return size, header
 
     def parse_data_header(self, data):
         try:
-            fields = struct.unpack(">BBHI", data[:8])
+            fields = _wire_unpack(">BBHI", data[:8])
         except:
             header = debug.hexify_string(data[:8])
             raise TLPParseError(2, "invalid data header", header)

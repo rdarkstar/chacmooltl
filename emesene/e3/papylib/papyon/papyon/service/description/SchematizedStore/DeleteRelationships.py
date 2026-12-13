@@ -35,29 +35,19 @@ def soap_body(cid, source_rid, target_rid):
     """Returns the SOAP xml body
     """
     if cid is not None:
-        source_handle = """<RelationshipName>
-                               /UserTiles
-                           </RelationshipName>
+        source_handle = """<RelationshipName>/UserTiles</RelationshipName>
                            <Alias>
-                               <Name>
-                                   %s
-                               </Name>
-                               <NameSpace>
-                                   MyCidStuff
-                               </NameSpace>
+                               <Name>%s</Name>
+                               <NameSpace>MyCidStuff</NameSpace>
                            </Alias>""" % cid
     else:
         source_handle = "<ResourceID>%s</ResourceID>" % source_rid
 
     return """<DeleteRelationships xmlns="http://www.msn.com/webservices/storage/w10">
-            <sourceHandle>            
-                %s
-            </sourceHandle>
+            <sourceHandle>%s</sourceHandle>
             <targetHandles>
                 <ObjectHandle>
-                    <ResourceID>
-                        %s
-                    </ResourceID>
+                    <ResourceID>%s</ResourceID>
                 </ObjectHandle>
             </targetHandles>
         </DeleteRelationships>""" % (source_handle, target_rid)

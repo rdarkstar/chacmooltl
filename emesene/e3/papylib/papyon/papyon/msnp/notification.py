@@ -58,6 +58,15 @@ __all__ = ['NotificationProtocol']
 logger = logging.getLogger('papyon.protocol.notification')
 
 
+def _parse_msn_object(client, data):
+    '''Lee un MSNObject; si está vacío o es inválido devuelve None en lugar
+    de descartar todo el comando (Escargot manda "<msnobj/>").'''
+    try:
+        return papyon.p2p.MSNObject.parse(client, data)
+    except papyon.p2p.MSNObjectParseError:
+        return None
+
+
 class NotificationProtocol(BaseProtocol, Timer):
     """Protocol used to communicate with the Notification Server
 
@@ -445,7 +454,7 @@ class NotificationProtocol(BaseProtocol, Timer):
                 command.arguments[0])
         if len(command.arguments) > 2:
             if command.arguments[2] != '0':
-                msn_object = papyon.p2p.MSNObject.parse(self._client,
+                msn_object = _parse_msn_object(self._client,
                                urllib.parse.unquote(command.arguments[2]))
             else:
                 msn_object = None
@@ -477,7 +486,7 @@ class NotificationProtocol(BaseProtocol, Timer):
 
         if len(command.arguments) > idx:
             if command.arguments[idx] not in ('0', '1'):
-                msn_object = papyon.p2p.MSNObject.parse(self._client,
+                msn_object = _parse_msn_object(self._client,
                                urllib.parse.unquote(command.arguments[idx]))
 
         idx += 1
@@ -539,7 +548,7 @@ class NotificationProtocol(BaseProtocol, Timer):
 
         msn_object = None
         if utl != "" and utl != "0":
-            msn_object = papyon.p2p.MSNObject.parse(self._client, utl)
+            msn_object = _parse_msn_object(self._client, utl)
 
         cm = None
         if len(cm_parts) >= 6 and cm_parts[1] == 'Music' and cm_parts[2] == '1':

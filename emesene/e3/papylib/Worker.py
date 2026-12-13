@@ -737,6 +737,8 @@ class Worker(e3.base.Worker, papyon.Client):
         if msn_object is None:
             if STATUS_PAPY_TO_E3[contact.presence] != status.OFFLINE:
                 ctct = self.session.contacts.get(contact.account)
+                if ctct is None:
+                    return
                 ctct.picture = None
                 avatars = self.session.caches.get_avatar_cache(contact.account)
                 if 'last' in avatars:

@@ -18,6 +18,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+from papyon.util.wire import pack as _wire_pack, unpack as _wire_unpack
 from papyon.errors import ParseError
 from papyon.util.debug import hexify_string
 
@@ -80,7 +81,7 @@ class TLV(object):
             if not t in self._length_dict: continue
             l = self._length_dict[t]
             f = self.size_to_packed_format(l)
-            string += struct.pack(">BB%s" % f, t, l, v)
+            string += _wire_pack(">BB%s" % f, t, l, v)
         if (len(string) % 4) != 0:
             string += '\x00' * (4 - (len(string) % 4))
         return string
@@ -89,7 +90,7 @@ class TLV(object):
         """Parse the given TLV data and add values to the internal dict."""
         offset = 0
         while offset < size:
-            if ord(data[offset]) is 0: break # ignore padding bytes
+            if ord(data[offset]) == 0: break # ignore padding bytes
             t = ord(data[offset])
             l = ord(data[offset + 1])
             f = self.size_to_packed_format(l)
@@ -99,7 +100,7 @@ class TLV(object):
                 raise TLVParseError("Overflow (%i > %i)" % (end, size))
 
             try:
-                self._data[t] = struct.unpack(">%s" % f, data[offset + 2:end])[0]
+                self._data[t] = _wire_unpack(">%s" % f, data[offset + 2:end])[0]
             except:
                 infos = hexify_string(data[offset + 2:end])
                 raise TLVParseError("Couldn't unpack format %s" % f, infos)

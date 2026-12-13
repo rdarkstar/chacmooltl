@@ -37,21 +37,11 @@ def soap_body(source_rid, target_rid):
     return """<CreateRelationships xmlns="http://www.msn.com/webservices/storage/w10">
             <relationships>
                 <Relationship>
-                    <SourceID>
-                        %s
-                    </SourceID>
-                    <SourceType>
-                        SubProfile
-                    </SourceType>
-                    <TargetID>
-                        %s
-                    </TargetID>
-                    <TargetType>
-                        Photo
-                    </TargetType>
-                    <RelationshipName>
-                        ProfilePhoto
-                    </RelationshipName>
+                    <SourceID>%s</SourceID>
+                    <SourceType>SubProfile</SourceType>
+                    <TargetID>%s</TargetID>
+                    <TargetType>Photo</TargetType>
+                    <RelationshipName>ProfilePhoto</RelationshipName>
                 </Relationship>
             </relationships>
         </CreateRelationships>""" % (source_rid, target_rid)
