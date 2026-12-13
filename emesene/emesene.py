@@ -357,6 +357,15 @@ class Controller(object):
         if pref:
             pref.hide()
 
+        # guardar la configuración de la cuenta primero: si algún paso del
+        # cierre falla, por lo menos esto ya quedó guardado
+        if self.session and self.logged_in:
+            try:
+                self.session.save_extensions_config()
+            except Exception:
+                log.exception("Error saving extensions config")
+            self.session.save_config()
+
         # close all dialogs that are open
         extension.get_default('dialog').close_all()
 
