@@ -34,9 +34,9 @@ log = logging.getLogger('e3.common.Collections')
 
 import extension
 import Info
-import MetaData
-from Github import Github
-from utils import AsyncAction
+from . import MetaData
+from .Github import Github
+from .utils import AsyncAction
 
 class ExtensionDescriptor(object):
 
@@ -64,7 +64,7 @@ class Collection(object):
         if element is None:
             return
 
-        keys = element.files.keys()
+        keys = list(element.files.keys())
         tmp_dir = tempfile.mkdtemp()
         for k, path in enumerate(keys):
             if self._stop:
@@ -84,7 +84,7 @@ class Collection(object):
 
             try:
                 rq = self.github.get_raw(self.theme, element.files[path])
-            except Exception, ex:
+            except Exception as ex:
                 log.exception(str(ex))
                 self.remove(tmp_dir)
                 return
@@ -104,13 +104,13 @@ class Collection(object):
     def download(self, download_item=None):
         self.progress = 0.0
         if download_item is not None:
-            for element in self.extensions_descs.iterkeys():
+            for element in self.extensions_descs.keys():
                 self.save_files(element, download_item)
 
     def remove(self, path):
         try:
             shutil.rmtree(path)
-        except OSError, e:
+        except OSError as e:
             if e.errno != 2: # code 2 - no such file or directory
                 raise
 
@@ -186,9 +186,9 @@ class Collection(object):
 
     def fetch_all_metadata(self, refresh=True):
         self._stop = False
-        for type_, exts in self.extensions_descs.iteritems():
+        for type_, exts in self.extensions_descs.items():
             try:
-                for name in exts.iterkeys():
+                for name in exts.keys():
                     if self._stop:
                         return
                     self.fetch_metadata(type_, name, refresh)
@@ -205,11 +205,11 @@ class Collection(object):
         if not refresh and current_ext.metadata:
             return current_ext.metadata
 
-        for path in current_ext.files.keys():
+        for path in list(current_ext.files.keys()):
             if os.path.basename(path) == 'meta.json':
                 try:
                     rq = self.github.get_raw(self.theme, current_ext.files[path])
-                except Exception, ex:
+                except Exception as ex:
                     log.exception(str(ex))
                     return None
                 current_ext.metadata = json.loads(rq)

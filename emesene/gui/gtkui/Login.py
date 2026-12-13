@@ -23,10 +23,10 @@ import sys
 
 import e3
 import gui
-import utils
+from . import utils
 import extension
-import StatusButton
-import stock
+from . import StatusButton
+from . import stock
 
 import logging
 log = logging.getLogger('gtkui.Login')

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import Queue
+import queue
 import random
 
 import e3
@@ -317,6 +317,6 @@ class Worker(e3.Worker):
             return # Do NOT process other message types
 
         self.session.conv_message_send_succeed(cid, message)
-        account = random.choice(self.session.contacts.contacts.keys())
+        account = random.choice(list(self.session.contacts.contacts.keys()))
         e3.Logger.log_message(self.session, [account], message, True)
         gobject.timeout_add_seconds(1, self._return_message, cid, account, message)

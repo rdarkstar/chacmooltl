@@ -37,8 +37,8 @@ import xml.sax.saxutils
 import e3
 import gui
 from gui.base import Plus
-import utils
-import Queue
+from . import utils
+import queue
 
 class OutputView(webkit.WebView):
     '''a class that represents the output widget of a conversation
@@ -58,7 +58,7 @@ class OutputView(webkit.WebView):
         self.theme = theme
         self.ready = True
         self.load_ready = True
-        self.pending = Queue.Queue()
+        self.pending = queue.Queue()
         self.connect('load-finished', self._loading_finished_cb)
         self.connect('populate-popup', self.on_populate_popup)
         self.connect('navigation-requested', self.on_navigation_requested)

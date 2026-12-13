@@ -17,20 +17,20 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-from Proxy import Proxy
-from Group import Group
-from Event import Event
-from Action import Action
-from Worker import Worker
-from Message import Message
-from Message import Style
-from Message import Color
-from Contact import Contact
-from Session import Session
-from Account import Account
-from Transfer import FileTransfer
-from Call import Call
+from .Proxy import Proxy
+from .Group import Group
+from .Event import Event
+from .Action import Action
+from .Worker import Worker
+from .Message import Message
+from .Message import Style
+from .Message import Color
+from .Contact import Contact
+from .Session import Session
+from .Account import Account
+from .Transfer import FileTransfer
+from .Call import Call
 
-from ContactManager import ContactManager
+from .ContactManager import ContactManager
 
-import status
+from . import status

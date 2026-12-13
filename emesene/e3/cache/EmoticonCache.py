@@ -17,12 +17,12 @@
 #    You should have received a copy of the GNU General Public License
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-import Cache
+from . import Cache
 
 import os
 import tempfile
 import shutil
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 class EmoticonCache(Cache.Cache):
     '''a class to maintain a cache of an user emoticons
@@ -46,7 +46,7 @@ class EmoticonCache(Cache.Cache):
             with file(self.info_path) as handle:
                 for line in handle.readlines():
                     shortcut, hash_ = line.split(' ', 1)
-                    shortcut = urllib.unquote(shortcut)
+                    shortcut = urllib.parse.unquote(shortcut)
                     emotes[shortcut] = hash_.strip()
         except:
             pass
@@ -119,14 +119,14 @@ class EmoticonCache(Cache.Cache):
     def has_emote(self, shortcut):
         '''Search an emote into cache.
         '''
-        return shortcut in self.parse().keys()
+        return shortcut in list(self.parse().keys())
 
     def __add_entry(self, shortcut, hash_):
         '''add an entry to the information file with the current timestamp
         and the hash_ of the file that was saved
         '''
         handle = file(self.info_path, 'a')
-        handle.write('%s %s\n' % (urllib.quote(shortcut), hash_))
+        handle.write('%s %s\n' % (urllib.parse.quote(shortcut), hash_))
         handle.close()
 
         return shortcut, hash_

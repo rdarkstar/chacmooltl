@@ -20,7 +20,7 @@
 import logging
 log = logging.getLogger('NotificationObject')
 
-from WeakMethod import WeakMethod
+from .WeakMethod import WeakMethod
 
 class NotificationObject(object):
     '''a class that permits subcriptions to items changes'''
@@ -44,7 +44,7 @@ class NotificationObject(object):
         for callback in self._item_callbacks.get(item, ()):
             try:
                 callback(value)
-            except TypeError, ex:
+            except TypeError as ex:
                 log.exception("Error calling config callback %s for %s" %
                                 (callback.f, item))
                 raise ex

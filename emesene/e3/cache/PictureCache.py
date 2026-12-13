@@ -16,7 +16,7 @@
 #    You should have received a copy of the GNU General Public License
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-import Cache
+from . import Cache
 
 class PictureCache(Cache.Cache):
     '''a class to maintain a cache of pictures
@@ -48,7 +48,7 @@ class PictureCache(Cache.Cache):
     def list(self):
         '''return a list of tuples (stamp, hash) of the elements on cache
         '''
-        return self.parse().items()
+        return list(self.parse().items())
 
     def insert(self, item):
         '''insert a new item into the cache

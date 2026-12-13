@@ -136,7 +136,8 @@ class ImageAreaSelector(Gtk.DrawingArea):
     def _get_selection(self):
         return (self._x, self._y, self._width, self._height)
         
-    def _set_selection(self, (x, y, width, height)):
+    def _set_selection(self, xxx_todo_changeme):
+        (x, y, width, height) = xxx_todo_changeme
         self._x = x
         self._y = y
         self._width = width
@@ -165,7 +166,7 @@ class ImageAreaSelector(Gtk.DrawingArea):
         if y1 > y2:
             y2 = y1
 
-        self.selection = map(int, (x1, y1, x2-x1, y2-y1))
+        self.selection = list(map(int, (x1, y1, x2-x1, y2-y1)))
 
     def reset_selection(self):
         self.selection = (0,0,0,0)

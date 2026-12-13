@@ -21,8 +21,8 @@ import os
 import logging
 log = logging.getLogger('gui.base.AdiumEmoteThemes')
 
-import ThemesManager
-import AdiumEmoteTheme
+from . import ThemesManager
+from . import AdiumEmoteTheme
 
 class AdiumEmoteThemes(ThemesManager.ThemesManager):
     '''a class to handle adium themes

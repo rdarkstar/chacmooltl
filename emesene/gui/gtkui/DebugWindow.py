@@ -185,9 +185,10 @@ class DebugStore( gtk.ListStore, logging.Handler ):
         self.custom_filter = self.filter_new()
         self.custom_filter.set_visible_func(filter_func, (name, level))
 
-def filter_func(model, iter, (name, required_level)):
+def filter_func(model, iter, xxx_todo_changeme):
     '''returns true if the caller column matches name
     AND level is at least required_level'''
+    (name, required_level) = xxx_todo_changeme
     level = model.get_value(iter, 2)
     if level < required_level:
         return False

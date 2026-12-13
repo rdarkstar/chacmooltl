@@ -17,7 +17,7 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import optparse
-import extension
+from . import extension
 
 class MinimizedOption(object):
     '''option parser'''
@@ -92,8 +92,8 @@ class ExtensionDefault(object):
 
             if not extension.get_category(category_name)\
                     .set_default_by_name(ext_name):
-                print 'Error setting extension "%s" default session to "%s"'\
-                        % (category_name, ext_name)
+                print('Error setting extension "%s" default session to "%s"'\
+                        % (category_name, ext_name))
 
 extension.implements('option provider')(ExtensionDefault)
 extension.get_category('option provider').activate(ExtensionDefault)
@@ -107,7 +107,7 @@ class PluggableOptionParser(object):
         self.args = args
         custom_options = extension.get_category('option provider').use()()\
                 .option_register().get_result()
-        for opt in custom_options.values():
+        for opt in list(custom_options.values()):
             self.parser.add_option(opt)
 
     def read_options(self):

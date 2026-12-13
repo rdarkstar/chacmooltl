@@ -17,9 +17,10 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import status
+from . import status
 
-from Contact import Contact
+from .Contact import Contact
+from functools import cmp_to_key
 
 class ContactManager(object):
     def __init__(self, account):
@@ -47,7 +48,7 @@ class ContactManager(object):
     # actions on our contact
     def get_no_group(self):
         '''return a list of contacts that dont belong to any group'''
-        return [contact for contact in self.contacts.values() \
+        return [contact for contact in list(self.contacts.values()) \
             if not contact.groups]
 
     def get_contacts(self, accounts):
@@ -65,14 +66,14 @@ class ContactManager(object):
         if contacts is None, then use the internal list of contacts
         contacts should be a list of contact objects'''
         sorted_dict = {}
-        contacts = contacts or self.contacts.values()
+        contacts = contacts or list(self.contacts.values())
 
         for stat in status.ORDERED:
             sorted_dict[stat] = [contact for contact in contacts \
                 if contact.status == stat]
 
-            sorted_dict[stat].sort(cmp=lambda x, y: cmp(x.display_name,
-                y.display_name))
+            sorted_dict[stat].sort(key=cmp_to_key(lambda x, y: cmp(x.display_name,
+                y.display_name)))
 
         return sorted_dict
 
@@ -85,14 +86,14 @@ class ContactManager(object):
         sorted_dict = {}
 
         for group in groups:
-            contacts = [contact for contact in self.contacts.values() \
+            contacts = [contact for contact in list(self.contacts.values()) \
                 if group in contact.groups]
 
             if sort_by_status:
                 sorted_dict[group] = self.get_sorted_list_by_status(contacts)
             else:
-                contacts.sort(cmp=lambda x, y: cmp(x.display_name,
-                    y.display_name))
+                contacts.sort(key=cmp_to_key(lambda x, y: cmp(x.display_name,
+                    y.display_name)))
                 sorted_dict[group] = contacts
 
         return sorted_dict
@@ -113,14 +114,14 @@ class ContactManager(object):
 
     def get_online_list(self, contacts=None):
         '''return a list of non offline contacts'''
-        contacts = contacts or self.contacts.values()
+        contacts = contacts or list(self.contacts.values())
 
         return [contact for contact in contacts \
                 if contact.status != status.OFFLINE]
 
     def get_offline_list(self, contacts=None):
         '''return a list of non offline contacts'''
-        contacts = contacts or self.contacts.values()
+        contacts = contacts or list(self.contacts.values())
 
         return [contact for contact in contacts \
                 if contact.status == status.OFFLINE]

@@ -20,7 +20,7 @@
 from e3.synch.synchronizer import *
 import gui
 import extension
-import utils
+from . import utils
 
 class SyncTool(object):
     '''a tool to call the synch procedure'''

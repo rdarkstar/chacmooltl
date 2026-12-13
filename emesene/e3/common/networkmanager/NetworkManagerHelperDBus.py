@@ -73,7 +73,7 @@ class AlertWatcher(gobject.GObject):
             #self._power_changed()
             # 3g
             #self._update_3g_state()
-        except dbus.exceptions.DBusException, e:
+        except dbus.exceptions.DBusException as e:
             pass
 
     def _on_network_state_changed(self, state):
@@ -298,13 +298,13 @@ if __name__ == "__main__":
     # test code
     if sys.argv[1:] and sys.argv[1] == "--test":
         mmhelper = ModemManagerHelper()
-        print "is_gsm_roaming", mmhelper.is_gsm_roaming()
-        print "is_cdma_romaing", mmhelper.is_cdma_roaming()
+        print("is_gsm_roaming", mmhelper.is_gsm_roaming())
+        print("is_cdma_romaing", mmhelper.is_cdma_roaming())
 
     # roaming?
     nmhelper = NetworkManagerHelper()
     is_roaming = nmhelper.is_active_connection_gsm_or_cdma_roaming()
-    print "roam: ", is_roaming
+    print("roam: ", is_roaming)
     if is_roaming:
         sys.exit(1)
     sys.exit(0)

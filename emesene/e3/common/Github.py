@@ -19,7 +19,7 @@
 #    module created by Andrea Stagi stagi.andrea(at)gmail.com
 #
 
-from urllib import urlopen
+from urllib.request import urlopen
 import base64
 
 try:

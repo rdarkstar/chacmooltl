@@ -19,10 +19,10 @@
 import os
 
 from e3.common import ConfigDir
-import AdiumThemes
-import AdiumEmoteThemes
-import SoundThemes
-import ImagesThemes
+from . import AdiumThemes
+from . import AdiumEmoteThemes
+from . import SoundThemes
+from . import ImagesThemes
 
 class Theme(object):
     '''this class contains all the paths and information regarding a theme'''

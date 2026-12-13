@@ -66,7 +66,7 @@ class LoginBase(object):
     def _setup_account(self, account):
         #convert old configs to the new format
         if len(account.split('|')) == 1:
-            config_keys = self.config.d_remembers.keys()
+            config_keys = list(self.config.d_remembers.keys())
             for _account in config_keys:
                 if len(_account.split('|')) != 1:
                     continue
@@ -96,8 +96,8 @@ class LoginBase(object):
 
     def _setup_services(self, session_id):
         if session_id is not None:
-            for ext_id, ext in extension.get_extensions('session').iteritems():
-                for service_name, service_data in ext.SERVICES.iteritems():
+            for ext_id, ext in extension.get_extensions('session').items():
+                for service_name, service_data in ext.SERVICES.items():
                     self.services[service_name] = service_data
                     self.service2id[service_name] = (ext_id, ext)
 
@@ -179,7 +179,7 @@ class LoginBase(object):
         try: # Delete user's folder
             rmtree(self.config_dir.join(self.server_host, account))
         except:
-            print(_('Error while deleting user'))
+            print((_('Error while deleting user')))
 
         account_and_service =  account + '|' + service
         if account_and_service in self.accounts:
@@ -219,11 +219,11 @@ class LoginBase(object):
         else:
             service = self.config.service
 
-        for ext_id, ext in extension.get_extensions('session').iteritems():
+        for ext_id, ext in extension.get_extensions('session').items():
             if default_session.NAME == ext.NAME:
                 default_session_index = count
 
-            for service_name, service_data in ext.SERVICES.iteritems():
+            for service_name, service_data in ext.SERVICES.items():
                 if service == service_name:
                     index = count
                     session_found = True

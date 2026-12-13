@@ -19,7 +19,7 @@
 
 import extension
 
-import Desktop
+from . import Desktop
 import webbrowser
 import time
 import logging

@@ -181,13 +181,13 @@ if __name__ == '__main__':
     # real life.
     from threading import Thread
     def connected():
-        print 'Connected'
+        print('Connected')
 
     def connected_info():
-        print 'Connected'
+        print('Connected')
         
     def disconnected():
-        print 'Disconnected'
+        print('Disconnected')
  
     manager = NetworkManager(connected, connected_info, disconnected)
     p = Thread(target=manager.register)

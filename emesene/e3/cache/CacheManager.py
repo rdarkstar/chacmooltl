@@ -16,9 +16,9 @@
 #    You should have received a copy of the GNU General Public License
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-from AvatarCache import AvatarCache
-from EmoticonCache import EmoticonCache
-from PictureCache import PictureCache
+from .AvatarCache import AvatarCache
+from .EmoticonCache import EmoticonCache
+from .PictureCache import PictureCache
 
 class CacheManager(object):
     '''a cache manager class

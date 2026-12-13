@@ -17,16 +17,16 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import Queue
+import queue
 import threading
 import traceback
 
-import Logger
+from . import Logger
 import logging
 log = logging.getLogger('e3.base.Worker')
 
-from Event import Event
-from Action import Action
+from .Event import Event
+from .Action import Action
 
 EVENTS = (\
  'login started'         , 'login info'           ,
@@ -181,7 +181,7 @@ class Worker(threading.Thread):
             try:
                 action = self.session.actions.get(True, 0.1)
                 self._process_action(action)
-            except Queue.Empty:
+            except queue.Empty:
                 pass
 
     def _process_action(self, action):

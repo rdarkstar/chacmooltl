@@ -22,9 +22,9 @@ nothing more'''
 import extension
 import e3
 import gui
-import MarkupParser
-import Plus
-import ConversationStatus
+from . import MarkupParser
+from . import Plus
+from . import ConversationStatus
 
 from e3.common.RingBuffer import RingBuffer
 

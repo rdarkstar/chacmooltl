@@ -21,10 +21,10 @@ import os
 import logging
 log = logging.getLogger('gui.base.AdiumThemes')
 
-import ThemesManager
-import AdiumTheme
+from . import ThemesManager
+from . import AdiumTheme
 
-DIRECTORY, FILE = range(2)
+DIRECTORY, FILE = list(range(2))
 
 REQUIRED_FILES = [
         {'name': 'Contents', 'type': DIRECTORY, 'childs': [

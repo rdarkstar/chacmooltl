@@ -19,7 +19,7 @@
 import e3
 import gtk
 import gui
-import utils
+from . import utils
 from gui.base import Plus
 
 class ContactMenu(gtk.Menu):
@@ -182,7 +182,7 @@ class ContactMenu(gtk.Menu):
         contact_groups = self.handler.get_contact_groups()
 
         if all_groups:
-            all_groups = sorted(all_groups.items(),
+            all_groups = sorted(list(all_groups.items()),
                              key = lambda x: Plus.msnplus_strip(x[1].name).lower())
 
         for key, group in all_groups:

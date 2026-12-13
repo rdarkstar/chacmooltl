@@ -21,7 +21,7 @@ log = logging.getLogger("gui.common.UnityLauncher")
 
 import dbus, dbus.service
 import gui
-from NumerableTrayIcon import NumerableTrayIcon
+from .NumerableTrayIcon import NumerableTrayIcon
 
 class UnityDBusController(dbus.service.Object):
     def __init__(self, app_uri):

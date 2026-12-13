@@ -21,7 +21,7 @@ import glib
 
 import os
 import gui
-import utils
+from . import utils
 import extension
 
 

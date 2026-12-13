@@ -16,23 +16,23 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-from NetworkManagerHelperDummy import DummyNetworkChecker
+from .NetworkManagerHelperDummy import DummyNetworkChecker
 
 try_dbus = True
 try:
-    from NetworkManagerHelperGio import GioNetworkChecker
+    from .NetworkManagerHelperGio import GioNetworkChecker
     try_dbus = False
 except ImportError:
     pass
 
 if try_dbus:
     try:
-        from NetworkManagerHelperDBus import DBusNetworkChecker
+        from .NetworkManagerHelperDBus import DBusNetworkChecker
     except ImportError:
         pass
 
 try:
-    from NetworkManagerHelperWin32 import Win32NetworkChecker as NetworkChecker
+    from .NetworkManagerHelperWin32 import Win32NetworkChecker as NetworkChecker
 except ImportError:
     pass
 

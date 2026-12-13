@@ -17,7 +17,7 @@
 #    You should have received a copy of the GNU General Public License
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-from __future__ import with_statement
+
 import os
 import time
 import shutil
@@ -26,9 +26,9 @@ import tempfile
 import logging
 log = logging.getLogger('e3.cache.Cache.py')
 
-from urllib import urlretrieve
+from urllib.request import urlretrieve
 
-import Cache
+from . import Cache
 
 class AvatarCache(Cache.Cache):
     '''a class to maintain a cache of an user avatars
@@ -58,7 +58,7 @@ class AvatarCache(Cache.Cache):
     def list(self):
         '''return a list of tuples (stamp, hash) of the elements on cache
         '''
-        return self.parse().items()
+        return list(self.parse().items())
 
     def insert(self, item):
         '''insert a new item into the cache

@@ -20,36 +20,21 @@
 import os
 import sys
 
-#XXX: since we can't do import gi to check gtk3 avariability because that pull gi
-# and replaces gtk classes making old biddings unusabled in case gi was avariable
-#but version isn't enought
-#minimun vesion is pygobject >=3.2
-def check_gtk_version():
-    result = False
-    paths = sys.path
-    for i in paths:
-        if i.endswith("site-packages") or i.endswith("dist-packages"):
-            check = os.path.join(i, "gi/pygtkcompat.py")
-            result = os.path.isfile(check)
-    return result
-
-if not check_gtk_version():
-    raise ImportError
-
 try:
     import gi
     gi.require_version('Gtk', '3.0')
-    import gi.pygtkcompat
+    # Copia local de pygtkcompat (PyGObject lo eliminó en versiones nuevas)
+    from . import pygtkcompat
 except (ImportError, ValueError) as ex:
-    raise ImportError
+    raise ImportError(str(ex))
 
 from gi.repository import Gdk
 from gi.repository import GdkPixbuf
 from gi.repository import Gtk
 from gi.repository import Pango
 
-gi.pygtkcompat.enable()
-gi.pygtkcompat.enable_gtk(version='3.0')
+pygtkcompat.enable()
+pygtkcompat.enable_gtk(version='3.0')
 
 Pango.SCALE_SMALL = 0.8333333333333
 

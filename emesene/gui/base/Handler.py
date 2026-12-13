@@ -19,12 +19,12 @@
 import os
 import re
 import time
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 import e3.base
 import gui
 import extension
-import Desktop
+from . import Desktop
 import Info
 
 import logging
@@ -178,7 +178,7 @@ class HelpHandler(object):
 
     def on_check_update_selected(self):
         ''' checks if a new stable version of emesene is available '''
-        f = urllib.urlopen("https://github.com/emesene/emesene/raw/master/emesene/Info.py")
+        f = urllib.request.urlopen("https://github.com/emesene/emesene/raw/master/emesene/Info.py")
         s = f.read()
         f.close()
         s = re.findall(r'EMESENE_LAST_STABLE = "(([^"\\]+|\\.)*)"', s)
@@ -236,14 +236,14 @@ class ContactHandler(object):
             to the defined group'''
             if response == gui.stock.ADD:
                 if group:
-                    for group_to_find,group_obj in self.session.groups.iteritems():
+                    for group_to_find,group_obj in self.session.groups.items():
                         if(group_obj.name == group):
                             self.session.add_to_group(account, group_obj.identifier)
                 else:
                     self.session.add_contact(account)
 
         group = self.contact_list.get_contact_selected_group()
-        self.dialog.add_contact(self.session.groups.values(),
+        self.dialog.add_contact(list(self.session.groups.values()),
                                 (group.name if group else None), add_cb)
 
     def on_remove_contact_selected(self):

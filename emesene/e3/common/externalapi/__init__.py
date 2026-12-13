@@ -16,9 +16,9 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-from ExternalApiDummy import DummyExternalAPI
+from .ExternalApiDummy import DummyExternalAPI
 
 try:
-    from ExternalApiDBus import DBusController
+    from .ExternalApiDBus import DBusController
 except ImportError:
     pass

@@ -141,7 +141,7 @@ class ConversationManager(gtk.Notebook, gui.ConversationManager):
         """
         parent = self.get_parent()
 
-        if parent is not None and conversation in self.conversations.values():
+        if parent is not None and conversation in list(self.conversations.values()):
             if (is_waiting and not parent.is_active()) or not is_waiting:
                 parent.set_urgency_hint(is_waiting)
                 conversation.message_waiting = is_waiting
@@ -188,7 +188,7 @@ class ConversationManager(gtk.Notebook, gui.ConversationManager):
 
     def update_tab_indices(self):
         '''called when tabs are closed or pages are reordered'''
-        for conv in self.conversations.itervalues():
+        for conv in self.conversations.values():
             conv.tab_index = self.page_num(conv)
 
     def remove_conversation(self, conversation):

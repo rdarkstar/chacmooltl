@@ -72,7 +72,7 @@ import sys
 import weakref
 import logging
 
-from NotificationObject import NotificationObject
+from .NotificationObject import NotificationObject
 
 log = logging.getLogger('extension')
 
@@ -122,36 +122,36 @@ class MultipleObjects(object):
 
     def __getattr__(self, attr):
         result = {}
-        for (name, obj) in self.objects.items():
+        for (name, obj) in list(self.objects.items()):
             try:
                 result[name] = getattr(obj, attr)
-            except Exception, e:
-                print e
+            except Exception as e:
+                print(e)
         return MultipleObjects(result)
 
     def __setitem__(self, key, value):
-        for (name, obj) in self.objects.items():
+        for (name, obj) in list(self.objects.items()):
             try:
                 obj[key] = value
-            except Exception, e:
-                print e
+            except Exception as e:
+                print(e)
 
     def __getitem__(self, key):
         result = {}
-        for (name, obj) in self.objects.items():
+        for (name, obj) in list(self.objects.items()):
             try:
                 result[name] = obj[key]
-            except Exception, e:
-                print e
+            except Exception as e:
+                print(e)
         return MultipleObjects(result)
 
     def __call__(self, *args, **kwargs):
         result = {}
-        for (name, obj) in self.objects.items():
+        for (name, obj) in list(self.objects.items()):
             try:
                 result[name] = obj(*args, **kwargs)
-            except Exception, e:
-                print e
+            except Exception as e:
+                print(e)
         return MultipleObjects(result)
 
 
@@ -273,7 +273,7 @@ class Category(object):
         if not self.default_id:
             if not self.get_extensions():
                 return None
-            self.default = self.get_extensions().values()[0]
+            self.default = list(self.get_extensions().values())[0]
             log.info('Choosing a default extension for %s RANDOMLY! --> %s'\
                     % (self.name, self.default))
 
@@ -315,14 +315,14 @@ class Category(object):
 
     def set_default_by_name(self, name):
         '''set the default extension throught its name'''
-        for cls in self.classes.values():
+        for cls in list(self.classes.values()):
             if hasattr(cls, 'NAME'):
                 if cls.NAME == name:
                     self.default = cls
                     log.info('Default for "%s" is "%s"' % (self.name, name))
                     return True
         log.info('Cannot save default for "%s" as "%s"' % (self.name, name))
-        print self.classes.values()
+        print(list(self.classes.values()))
         return False
 
     def set_default_by_id(self, id_):
@@ -357,7 +357,7 @@ class Category(object):
         if not self.interfaces:
             self.interfaces = tuple(interfaces)
             #check if the current extensions satisfy the new interface
-            for cls in self.classes.values():
+            for cls in list(self.classes.values()):
                 for interface in self.interfaces:
                     if not is_implementation(cls, interface):
                         log.warning("Extension %s of category %s\
@@ -442,7 +442,7 @@ class ExtensionManager(NotificationObject):
                                     'quit',
                                     'main',
                                     'network checker']
-        categories = [ctg for ctg in self.get_categories().keys()
+        categories = [ctg for ctg in list(self.get_categories().keys())
                         if len(self.get_extensions(ctg)) > 1 and not ctg in categories_blacklisted]
         categories.sort()
         return categories

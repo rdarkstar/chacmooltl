@@ -36,7 +36,7 @@ else:
 import logging
 log = logging.getLogger('gui.common.Indicator')
 
-import TrayIcon
+from . import TrayIcon
 
 # This line will except with too old version of appindicator
 # so you'll get your nice gtk trayicon

@@ -1,2 +1,2 @@
-from external import IExternalAPI
-from standard import *
+from .external import IExternalAPI
+from .standard import *

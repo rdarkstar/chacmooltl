@@ -25,9 +25,9 @@ import xml.sax.saxutils
 import e3
 from e3.common.MetaData import MetaData
 
-import parsers
-import MarkupParser
-import Plus
+from . import parsers
+from . import MarkupParser
+from . import Plus
 
 DISPLAY_NAME_LIMIT = 25
 
@@ -364,7 +364,7 @@ def escape(string_):
 def escape_no_xml(string_):
     '''replace the values on dic keys with the values
     without using xml.sax.saxutils'''
-    for key, value in __dic.iteritems():
+    for key, value in __dic.items():
         if key not in MarkupParser.dic:
             string_ = string_.replace(key, value)
     return string_

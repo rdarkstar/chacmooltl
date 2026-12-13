@@ -1,4 +1,4 @@
-import Worker
+from . import Worker
 import e3
 import extension
 import gobject

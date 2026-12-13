@@ -25,7 +25,7 @@ except ImportError:
 import logging
 log = logging.getLogger('e3.common.Config')
 
-import BaseConfig
+from . import BaseConfig
 
 class Config(BaseConfig.Config):
     '''a class that contains all the configurations of the user,
@@ -69,7 +69,7 @@ class Config(BaseConfig.Config):
 
     def save(self, path):
         '''save to a config file'''
-        values = [(key, value) for (key, value) in self.__dict__.iteritems()\
+        values = [(key, value) for (key, value) in self.__dict__.items()\
                 if not key.startswith("_")]
 
         json.dump(values, file(path, "w"), ensure_ascii=False, indent=1)

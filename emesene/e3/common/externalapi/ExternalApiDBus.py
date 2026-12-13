@@ -29,7 +29,7 @@ try:
     import dbus.glib
     from dbus.mainloop.glib import DBusGMainLoop
     DBusGMainLoop(set_as_default=True)
-except ImportError, e:
+except ImportError as e:
     log.warning('Failed some import on dbus: %s' % str(e))
     raise e
 
@@ -97,8 +97,8 @@ class EmeseneObject(dbus.service.Object):
     def __init__(self, bus_name, object_path, session, window):
         try:
             dbus.service.Object.__init__(self, bus_name, object_path)
-        except Exception, ex:
-            print 'Emesene DBUS error: %s' % str(ex)
+        except Exception as ex:
+            print('Emesene DBUS error: %s' % str(ex))
 
         self.__session = session
         self.__window = window

@@ -11,14 +11,14 @@ else:
 
 def quote(text):
     """encode html entities"""
-    text = unicode(text)
+    text = str(text)
     return text.translate({
-        ord('&'): u'&amp;',
-        ord('<'): u'&lt;',
-        ord('"'): u'&quot;',
-        ord('>'): u'&gt;',
-        ord('@'): u'&#64;',
-        0xa0: u'&nbsp;'})
+        ord('&'): '&amp;',
+        ord('<'): '&lt;',
+        ord('"'): '&quot;',
+        ord('>'): '&gt;',
+        ord('@'): '&#64;',
+        0xa0: '&nbsp;'})
 
 def nop(text):
     return text
@@ -33,18 +33,18 @@ class TagBase(Element):
     def __init__(self, childs, attrs):
         "add childs and call parent constructor"
         clean_attrs = dict([(key.rstrip("_"), val)
-            for (key, val) in attrs.iteritems()])
+            for (key, val) in attrs.items()])
 
         tag = self.__class__.__name__.lower()
 
         Element.__init__(self, tag, clean_attrs)
 
         for child in childs:
-            if isinstance(child, basestring):
+            if isinstance(child, str):
                 if self.text is None:
-                    self.text = self.maybe_quote(unicode(child))
+                    self.text = self.maybe_quote(str(child))
                 else:
-                    self.text += self.maybe_quote(unicode(child))
+                    self.text += self.maybe_quote(str(child))
             else:
                 self.append(child)
 
@@ -57,7 +57,7 @@ class TagBase(Element):
     def append(self, element):
         '''override Element.append to support appending strings'''
 
-        if isinstance(element, basestring):
+        if isinstance(element, str):
             if self.text is None:
                 self.text = self.maybe_quote(element)
             else:
@@ -81,7 +81,7 @@ class TagBase(Element):
         if isinstance(child, TagBase):
             result = child.format(level + 1, increment)
         else:
-            child = unicode(child)
+            child = str(child)
 
             child = self.maybe_quote(child)
 
@@ -106,7 +106,7 @@ class TagBase(Element):
             one_indent = ""
 
         attrs = " ".join(['%s="%s"' % (name, val)
-            for (name, val) in self.attrib.iteritems()])
+            for (name, val) in self.attrib.items()])
 
         if attrs:
             attrs = " " + attrs
@@ -121,7 +121,7 @@ class TagBase(Element):
         for child in list(self):
             item = self._format_child(child, be_compact=should_be_compact)
             formatted.append(item)
-            should_be_compact = isinstance(child, basestring)
+            should_be_compact = isinstance(child, str)
 
         childs += "".join(formatted)
 
@@ -142,7 +142,7 @@ class TagBase(Element):
     def to_string(self, level=0):
         indent = " " * level
         attrs = " ".join(['%s="%s"' % (name, val)
-            for (name, val) in self.attrib.iteritems()])
+            for (name, val) in self.attrib.items()])
 
         accum = []
 
@@ -150,7 +150,7 @@ class TagBase(Element):
             if hasattr(child, "to_string"):
                 accum.append(child.to_string(level + 1))
             else:
-                print "not a tag", child
+                print("not a tag", child)
 
         childs = "".join(accum)
 
@@ -288,7 +288,7 @@ TAGS = {
 def create_tags(ctx):
     "create all classes and put them in ctx"
 
-    for (tag, info) in TAGS.iteritems():
+    for (tag, info) in TAGS.items():
         class_name = tag.title()
         quote, compact, self_closing, docs = info
 

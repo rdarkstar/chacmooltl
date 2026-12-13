@@ -19,7 +19,7 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 import e3
-from Worker import Worker
+from .Worker import Worker
 
 import extension
 from papyon.profile import Membership
@@ -71,7 +71,7 @@ class Session(e3.Session):
             self.add_action(e3.Action.ACTION_DISCONNECT_OTHER_ENDPOINTS)
         # we fire the event for every endpoint because otherwise we lose
         # endpoints that were present before we logged in
-        for endp in self.__worker.profile.end_points.values():
+        for endp in list(self.__worker.profile.end_points.values()):
             self.__worker._on_profile_end_point_added(endp)
 
     def login(self, account, password, status, proxy, host, port,

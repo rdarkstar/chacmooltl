@@ -20,8 +20,8 @@ import e3
 import gtk
 import gui
 import extension
-import utils
-import Tooltips
+from . import utils
+from . import Tooltips
 
 import pango
 

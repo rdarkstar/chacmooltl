@@ -20,8 +20,8 @@ import gtk
 import e3
 import gui
 
-import TextField
-import StatusButton
+from . import TextField
+from . import StatusButton
 
 import extension
 

@@ -56,7 +56,7 @@ class ContactList(object):
         group_state = self.session.config.get_or_set('d_group_state', {})
 
         self.group_state = {}
-        for (group, state) in group_state.iteritems():
+        for (group, state) in group_state.items():
             group = group.encode("utf_8")
             try:
                 self.group_state[group] = bool(int(state))
@@ -195,7 +195,7 @@ class ContactList(object):
 
         if self.session.contacts.pending:
             accounts = []
-            for contact in self.session.contacts.pending.values():
+            for contact in list(self.session.contacts.pending.values()):
                 accounts.append((contact.account, contact.display_name))
 
             dialog = extension.get_default('dialog')
@@ -540,7 +540,7 @@ class ContactList(object):
             if not self.clear():
                 return
 
-        for group in self.groups.values():
+        for group in list(self.groups.values()):
             # get a list of contact objects from a list of accounts
             contacts = self.contacts.get_contacts(group.contacts)
             if not self.order_by_status:

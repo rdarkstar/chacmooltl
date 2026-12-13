@@ -52,13 +52,13 @@ class Signal(object):
         '''
         to_remove = []
 
-        for callback, cargs in self._subscribers.items():
+        for callback, cargs in list(self._subscribers.items()):
             cargs, ckwargs = cargs
             args += cargs
             kwargs.update(ckwargs)
 
             if callback is None:
-                print "callback is None in emit"
+                print("callback is None in emit")
                 continue
 
             try:
@@ -68,7 +68,7 @@ class Signal(object):
                 to_remove.append(callback)
                 log.exception('Method called on dead object: %s' %
                         str(callback))
-            except Exception, error:
+            except Exception as error:
                 log.exception('Signal handler (%s) error: %s' %
                         (str(callback), str(error)))
 

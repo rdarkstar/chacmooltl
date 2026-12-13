@@ -22,7 +22,7 @@ import e3
 import gobject
 
 try:
-    import sound_gst
+    from . import sound_gst
     HAVE_GSTREAMER = True
 except ImportError:
     HAVE_GSTREAMER = False
@@ -82,7 +82,7 @@ class SoundPlayer(object):
         """
         dummy method used when no method is available
         """
-        print "can't play", path
+        print("can't play", path)
 
     def mac_play(self, path):
         """

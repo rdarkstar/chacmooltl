@@ -19,7 +19,7 @@
 
 class Call(object):
     '''a class that represent a call'''
-    (WAITING, INVITING, INVITED, ESTABLISHED, FAILED) = range(5)
+    (WAITING, INVITING, INVITED, ESTABLISHED, FAILED) = list(range(5))
 
     def __init__(self, obj, peer):
         self.object = obj

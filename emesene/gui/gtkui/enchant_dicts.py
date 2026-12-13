@@ -52,7 +52,7 @@ def get_resource_filename(resname):
     if os.path.exists(path):
         return path
     if hasattr(sys, "frozen"):
-        exe_path = unicode(sys.executable,sys.getfilesystemencoding())
+        exe_path = str(sys.executable,sys.getfilesystemencoding())
         exe_dir = os.path.dirname(exe_path)
         path = os.path.join(exe_dir, resname)
         if os.path.exists(path):
@@ -96,8 +96,8 @@ if sys.platform == "win32":
     if e_path is not None:
         # We need to use LoadLibraryEx with LOAD_WITH_ALTERED_SEARCH_PATH so
         # that we don't accidentally suck in other versions of e.g. glib.
-        if not isinstance(e_path,unicode):
-            e_path = unicode(e_path,sys.getfilesystemencoding())
+        if not isinstance(e_path,str):
+            e_path = str(e_path,sys.getfilesystemencoding())
         LoadLibraryEx = windll.kernel32.LoadLibraryExW
         LOAD_WITH_ALTERED_SEARCH_PATH = 0x00000008
         e_handle = LoadLibraryEx(e_path,None,LOAD_WITH_ALTERED_SEARCH_PATH)

@@ -20,7 +20,7 @@ import gtk
 
 import e3
 import gui
-import utils
+from . import utils
 
 class StatusMenu(gtk.Menu):
     """

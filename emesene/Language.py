@@ -120,7 +120,7 @@ class Language(object):
         if language is not None:
             #if default_locale is something like es_UY or en_XX, strip the end
             #if it's not in LANGUAGES_DICT
-            if language not in self.LANGUAGES_DICT.keys():
+            if language not in list(self.LANGUAGES_DICT.keys()):
                 language = language.split("_")[0]
 
             self._lang = language

@@ -18,7 +18,7 @@
 
 import gtk
 import extension
-import utils
+from . import utils
 from gui.base import Plus
 import gui
 

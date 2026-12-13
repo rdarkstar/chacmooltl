@@ -16,11 +16,11 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import Queue
+import queue
 import threading
 import glib
 
-import Signal
+from . import Signal
 
 class Signals(threading.Thread):
     '''a class that conversats e3 signals into gui.Signal'''

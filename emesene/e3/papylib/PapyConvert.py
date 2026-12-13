@@ -68,15 +68,15 @@ def formatting_e3_to_papy(format = e3.base.Style()):
         right_alignment)
 
 def get_proxies():
-    import urllib
-    proxies = urllib.getproxies()
+    import urllib.request, urllib.parse, urllib.error
+    proxies = urllib.request.getproxies()
     result = {}
     #see https://github.com/emesene/emesene/issues/289#comment_852091
     if 'https' not in proxies and \
             'http' in proxies:
         url = proxies['http'].replace("http://", "https://")
         result['https'] = papyon.Proxy(url)
-    for type, url in proxies.items():
+    for type, url in list(proxies.items()):
         if type == 'no': continue
         if type == 'ftp' and url.startswith('ftp://'):
             url = url.replace('ftp://', 'https://', 1)

@@ -18,23 +18,23 @@
 
 import sys
 sys.path.append('..')
-import html
-import locations
-import notification
-import Collections
-import networkmanager
-import externalapi
+from . import html
+from . import locations
+from . import notification
+from . import Collections
+from . import networkmanager
+from . import externalapi
 
-import XmlParser
+from . import XmlParser
 
-from utils import *
-from Config import Config
-from Signal import Signal
-from Signals import Signals
-from ConfigDir import ConfigDir
-from RingBuffer import RingBuffer
-from MessageFormatter import MessageFormatter
-from Sounds import SoundPlayer
-from OrderedDict import OrderedDict
-from PriorityList import PriorityList
+from .utils import *
+from .Config import Config
+from .Signal import Signal
+from .Signals import Signals
+from .ConfigDir import ConfigDir
+from .RingBuffer import RingBuffer
+from .MessageFormatter import MessageFormatter
+from .Sounds import SoundPlayer
+from .OrderedDict import OrderedDict
+from .PriorityList import PriorityList
 

@@ -44,7 +44,7 @@ class XmlParser(object):
 
         self.current = {}
 
-        for (key, value) in attrs.iteritems():
+        for (key, value) in attrs.items():
             self.current[str(key)] = value
 
         self.current['tag'] = name
@@ -91,7 +91,7 @@ class DictObj(dict):
         xml = ''
         if self.tag:
             attrs = " ".join("%s=\"%s\"" % (attr, value) for attr, value in
-                    self.iteritems() if attr not in ['tag', 'childs'] and value)
+                    self.items() if attr not in ['tag', 'childs'] and value)
 
             if attrs:
                 xml = '<%s %s>' % (self.tag, attrs)
@@ -100,7 +100,7 @@ class DictObj(dict):
 
         childs = []
         for child in self.childs:
-            if isinstance(child, basestring):
+            if isinstance(child, str):
                 childs.append(child)
             else:
                 childs.append(child.to_xml())
@@ -154,7 +154,7 @@ def raw_string(dct_):
             return result
 
         for child in dct.childs:
-            if isinstance(child, basestring):
+            if isinstance(child, str):
                 result.append(str(child))
             else:
                 result = result + helper(child)

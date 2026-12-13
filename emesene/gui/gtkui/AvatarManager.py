@@ -17,7 +17,7 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-from __future__ import division
+
 import gtk
 import cairo
 import gobject
@@ -65,7 +65,7 @@ class AvatarManager(gobject.GObject):
         elif property.name == 'crossfade':
             return self._crossfade
         else:
-            raise AttributeError, 'unknown property %s' % property.name
+            raise AttributeError('unknown property %s' % property.name)
 
     def do_set_property(self, property, value):
         if property.name == 'image':
@@ -83,7 +83,7 @@ class AvatarManager(gobject.GObject):
         elif property.name == 'crossfade':
             self._crossfade = value
         else:
-            raise AttributeError, 'unknown property %s' % property.name
+            raise AttributeError('unknown property %s' % property.name)
 
     def _set_pixbuf(self, pixbuf):
         '''set the pixbuf or crossfades to it'''

@@ -23,6 +23,7 @@ import gobject
 import time
 
 from gui.gtkui import check_gtk3
+from functools import cmp_to_key
 if check_gtk3():
     from gi.repository import Gio
 
@@ -35,7 +36,7 @@ import gui.gtkui.utils as utils
 import gui.gtkui.StatusMenu as StatusMenu
 
 from gui import Plus
-from NumerableTrayIcon import NumerableTrayIcon
+from .NumerableTrayIcon import NumerableTrayIcon
 
 class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
     """
@@ -325,7 +326,7 @@ class ContactsMenu(gtk.Menu):
         self.contactmanager = self.handler.session.contacts
 
         for contact in sorted(self.contactmanager.get_online_list(),
-                              cmp = strip_nick):
+                              key =cmp_to_key( strip_nick)):
             self.__append_contact(contact)
 
     def __append_contact(self, contact):

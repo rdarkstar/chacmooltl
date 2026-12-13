@@ -20,7 +20,7 @@ import gtk
 import gobject
 import extension
 
-import utils
+from . import utils
 
 class TabWidget(gtk.HBox):
     '''a widget that is placed on the tab on a notebook'''

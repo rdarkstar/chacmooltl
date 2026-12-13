@@ -18,7 +18,7 @@
 #
 #    Module written by Andrea Stagi <stagi.andrea(at)gmail.com>
 
-from synch import Synch
+from .synch import Synch
 
 class NoneSynch(Synch):
 

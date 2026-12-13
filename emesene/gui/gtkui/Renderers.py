@@ -17,7 +17,7 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-from __future__ import division
+
 
 import sys
 import gtk
@@ -27,7 +27,7 @@ import gobject
 from gui.base import Plus
 from gui.base import MarkupParser
 import extension
-from AvatarManager import AvatarManager
+from .AvatarManager import AvatarManager
 
 import logging
 log = logging.getLogger('gtkui.Renderers')
@@ -51,7 +51,7 @@ class CellRendererFunction(gtk.GenericCellRenderer):
                 gobject.PARAM_READWRITE)
             }
 
-    property_names = __gproperties__.keys()
+    property_names = list(__gproperties__.keys())
 
     def __init__(self, function):
         self.__gobject_init__()
@@ -69,7 +69,7 @@ class CellRendererFunction(gtk.GenericCellRenderer):
         try:
             return self.get_property(name)
         except TypeError:
-            raise AttributeError, name
+            raise AttributeError(name)
 
     def __setattr__(self, name, value):
         try:
@@ -152,12 +152,12 @@ def plus_text_parse(item):
     if plus_or_noplus:
         try:
             item = Plus.msnplus_parse(item)
-        except Exception, error: # We really want to catch all exceptions
+        except Exception as error: # We really want to catch all exceptions
             log.exception("Text: '%s' made the parser go crazy, stripping. Error: %s" % (
                       item, error))
             try:
                 item = Plus.msnplus_strip(item)
-            except Exception, error: # We really want to catch all exceptions
+            except Exception as error: # We really want to catch all exceptions
                 log.exception("Even stripping plus markup doesn't help. Error: %s" % error)
     else:
         item = Plus.msnplus_strip(item)
@@ -297,13 +297,13 @@ class SmileyLayout(pango.Layout):
         self._base_attrlist = pango.AttrList()
         text = ''
 
-        if isinstance(elements_list, basestring):
+        if isinstance(elements_list, str):
             elements_list = [elements_list]
 
         for element in elements_list:           
-            if isinstance(element, basestring):
+            if isinstance(element, str):
                 try:
-                    attrl, ptxt, unused = pango.parse_markup(element, u'\x00')
+                    attrl, ptxt, unused = pango.parse_markup(element, '\x00')
                 except:
                     attrl, ptxt = pango.AttrList(), element
 
@@ -318,7 +318,7 @@ class SmileyLayout(pango.Layout):
                         attr.start_index += shift
                         self._base_attrlist.insert(attr)
 
-                    if not itter.next():
+                    if not next(itter):
                         break
 
                 text += ptxt
@@ -348,9 +348,9 @@ class SmileyLayout(pango.Layout):
         if self._scaling >= 0:
             max_height = self._text_height * self._scaling
         else:
-            max_height = sys.maxint
+            max_height = sys.maxsize
 
-        for index, pixbuf in self._smilies.iteritems():
+        for index, pixbuf in self._smilies.items():
 
             if pixbuf:
                 height, width = pixbuf.get_height(), pixbuf.get_width()
@@ -400,7 +400,7 @@ class SmileyLayout(pango.Layout):
                     pango.ATTR_BACKGROUND)):
                     self._override_attrlist.insert(attr.copy())
 
-            if not itter.next():
+            if not next(itter):
                 break
 
         self._update_attributes()
@@ -480,7 +480,7 @@ class SmileyLayout(pango.Layout):
                                         n_attr.end_index = 3
                                         attrlist.insert(n_attr)
 
-                            if not itter.next():
+                            if not next(itter):
                                 break
 
                         self._elayout.set_attributes(attrlist)
@@ -521,7 +521,7 @@ class SmileyLayout(pango.Layout):
         ctx.show_layout(self)
         #smilies
 
-        for index in self._smilies.keys():
+        for index in list(self._smilies.keys()):
             try:
                 x, y, width, height = self.index_to_pos(index)
                 pixbuf = self._smilies_scaled[index]
@@ -529,7 +529,7 @@ class SmileyLayout(pango.Layout):
                 ty = pxls(y) + (pxls(height) // 2) - (pixbuf.get_height() // 2)
                 ctx.set_source_pixbuf(pixbuf, tx, ty)
                 ctx.paint()
-            except Exception, error:
+            except Exception as error:
                 log.error("Error when painting smilies: %s" % error)
 
 class SmileyLabel(gtk.Label):

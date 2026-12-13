@@ -24,8 +24,8 @@ import e3
 from e3.common import MessageFormatter
 import gui
 from gui.gtkui import check_gtk3
-import utils
-import RichBuffer
+from . import utils
+from . import RichBuffer
 
 from gui.base import Plus
 
@@ -90,7 +90,7 @@ class TextBox(gtk.ScrolledWindow):
     def append(self, text, scroll=True):
         '''append formatted text to the widget'''
         self._buffer.put_formatted(text)
-        for anchor in self._buffer.widgets.keys():
+        for anchor in list(self._buffer.widgets.keys()):
             obj = self._buffer.widgets[anchor]
             if obj is not None:
                 if isinstance(obj, gtk.Widget):
@@ -117,7 +117,7 @@ class TextBox(gtk.ScrolledWindow):
     def add_widget_at_anchor(self, anchor, widget):
         self._textbox.add_child_at_anchor(widget, anchor)
         self.widgets[anchor] = widget
-        if anchor in self._buffer.widgets.keys():
+        if anchor in list(self._buffer.widgets.keys()):
             del self._buffer.widgets[anchor]
         widget.show()
 
@@ -145,10 +145,10 @@ class TextBox(gtk.ScrolledWindow):
             start, end = end, start #set the right begining
 
         selection = self._buffer.get_slice(start, end, include_hidden_chars=False)
-        char = u"\uFFFC" #it means "widget or pixbuf here"
+        char = "\uFFFC" #it means "widget or pixbuf here"
 
         return_string = ""
-        for part in unicode(selection):
+        for part in str(selection):
             if part == char:
                 anchor = start.get_child_anchor()
                 if anchor is not None:
@@ -245,7 +245,7 @@ class InputText(TextBox):
                 import gtkspell
                 spell_lang = self.config.get_or_set("spell_lang", "en")
                 self.spell_checker = gtkspell.Spell(self._textbox, spell_lang)
-            except Exception, e:
+            except Exception as e:
                 log.warning("Could not load spell-check: %s" % e)
 
         self._textbox.connect_after('message-send', self._on_message_send)
@@ -433,7 +433,7 @@ class OutputText(gui.base.OutputText, TextBox):
     def update_p2p(self, account, _type, *what):
         ''' new p2p data has been received (custom emoticons) '''
         if _type == 'emoticon':
-            for anchor in self._buffer.widgets.keys():
+            for anchor in list(self._buffer.widgets.keys()):
                 obj = self._buffer.widgets[anchor]
                 if not isinstance(obj, gtk.Widget):
                     path, tip = obj

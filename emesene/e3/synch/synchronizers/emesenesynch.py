@@ -18,7 +18,7 @@
 #
 #    Module written by Andrea Stagi <stagi.andrea(at)gmail.com>
 
-from synch import Synch
+from .synch import Synch
 import sqlite3.dbapi2 as sqlite
 from datetime import date
 from time import sleep
@@ -271,7 +271,7 @@ class EmeseneSynch(Synch):
 
         def __user_to_account(self,user):
 
-            for account in self._session.contacts.contacts.keys():
+            for account in list(self._session.contacts.contacts.keys()):
                 if(account.lower() == user.lower()):
                     user = account
 

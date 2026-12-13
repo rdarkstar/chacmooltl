@@ -30,68 +30,68 @@ def gtk_main(Controller):
     import gtk
     import gobject
 
-    import utils
+    from . import utils
 
-    import AccountMenu
-    import Avatar
-    import AvatarChooser
-    import AvatarManager
-    import CallWidget
-    import ContactMenu
-    import ContactList
-    import SyncTool
-    import ContactInfoRotate
-    import ContactInfoList
-    import Conversation
-    import ConversationManager
-    import ConversationToolbar
-    import DebugWindow
-    import Dialog
-    import EmptyWidget
-    import FileTransferBarWidget
-    import FileTransferWidget
-    import GroupMenu
+    from . import AccountMenu
+    from . import Avatar
+    from . import AvatarChooser
+    from . import AvatarManager
+    from . import CallWidget
+    from . import ContactMenu
+    from . import ContactList
+    from . import SyncTool
+    from . import ContactInfoRotate
+    from . import ContactInfoList
+    from . import Conversation
+    from . import ConversationManager
+    from . import ConversationToolbar
+    from . import DebugWindow
+    from . import Dialog
+    from . import EmptyWidget
+    from . import FileTransferBarWidget
+    from . import FileTransferWidget
+    from . import GroupMenu
 
-    import Header
+    from . import Header
     if not check_gtk3():
-        import ImageAreaSelector
+        from . import ImageAreaSelector
     else:
-        import ImageAreaSelectorNew as ImageAreaSelector
+        from . import ImageAreaSelectorNew as ImageAreaSelector
 
-    import Login
-    import MainMenu
-    import MainWindow
+    from . import Login
+    from . import MainMenu
+    from . import MainWindow
 
     try:
-        import InfoBar
+        from . import InfoBar
     except ImportError:
         INFOBARERROR = True
-    import NiceBar
+    from . import NiceBar
 
-    import Preferences
+    from . import Preferences
 
     if not check_gtk3():
-        import Renderers
+        from . import Renderers
     else:
-        import RenderersNew as Renderers
+        from . import RenderersNew as Renderers
 
-    import StatusMenu
-    import TabWidget
-    import TextBox
-    import UserPanel
-    import Window
+    from . import StatusMenu
+    from . import TabWidget
+    from . import TextBox
+    from . import UserPanel
+    from . import Window
 
     try:
-        import AdiumTextBox
+        from . import AdiumTextBox
     except ImportError:
         WEBKITERROR = True
 
-    import PictureHandler
+    from . import PictureHandler
 
     if check_gtk3():
-        import TinyButtonNew
+        from . import TinyButtonNew
     else:
-        import TinyButton
+        from . import TinyButton
 
     setup()
     gobject.threads_init()

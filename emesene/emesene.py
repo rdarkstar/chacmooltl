@@ -20,12 +20,13 @@
 
 import os
 import sys
+import importlib
 
 # Python versions before 3.0 do not use UTF-8 encoding
 # by default. To ensure that Unicode is handled properly
 # we will set the default encoding ourselves to UTF-8.
 if sys.version_info < (3, 0):
-    reload(sys)
+    importlib.reload(sys)
     sys.setdefaultencoding('utf8')
 else:
     raw_input = input
@@ -56,30 +57,30 @@ def project_path():
     even if we are frozen using py2exe"""
 
     if we_are_frozen():
-        path = os.path.abspath(os.path.dirname(unicode(sys.executable,
+        path = os.path.abspath(os.path.dirname(str(sys.executable,
             sys.getfilesystemencoding())))
         if sys.executable.endswith("portable.exe") or \
            sys.executable.endswith("portable_debug.exe"):
             os.environ['APPDATA'] = path
         return path
 
-    this_module_path = os.path.dirname(unicode(__file__,
+    this_module_path = os.path.dirname(str(__file__,
         sys.getfilesystemencoding()))
 
     return os.path.abspath(this_module_path)
 
 os.chdir(os.path.abspath(project_path()))
 
-from Language import get_language_manager
+from .Language import get_language_manager
 language_management = get_language_manager()
 language_management.install_default_translation()
-import extension
+from . import extension
 
 if not 'USE_GTK2' in os.environ:
     try:
-        import pygicompat
+        from . import pygicompat
     except ImportError:
-        print "error: pygi compat not found"
+        print("error: pygi compat not found")
         pass
 
 import glib
@@ -87,7 +88,7 @@ import shutil
 import signal
 import time
 import datetime
-import Info
+from . import Info
 try:
     contrib = open("CONTRIBUTORS", "r")
     Info.EMESENE_CONTRIBUTORS = contrib.read().split("\n")
@@ -95,44 +96,44 @@ try:
 except: #gotta catch 'em all!
     Info.EMESENE_CONTRIBUTORS = ['BUG: CONTRIBUTORS file is missing!',
                                  'Report this to whoever made the package you\'re using.']
-import debugger
+from . import debugger
 import logging
 log = logging.getLogger('emesene')
 
-import e3
-from e3 import dummy
+from . import e3
+from .e3 import dummy
 
 try:
-    from gui import gtkui
-except ImportError, exc:
-    print 'Cannot import gtkui: %s' % str(exc)
+    from .gui import gtkui
+except ImportError as exc:
+    print('Cannot import gtkui: %s' % str(exc))
 
 try:
-    from e3 import xmpp
-except ImportError, exc:
+    from .e3 import xmpp
+except ImportError as exc:
     xmpp = None
-    print 'Errors occurred while importing xmpp backend: %s' % str(exc)
+    print('Errors occurred while importing xmpp backend: %s' % str(exc))
 
 try:
-    from gui import qt4ui
-except ImportError, exc:
+    from .gui import qt4ui
+except ImportError as exc:
     log.error('Cannot import qtui: %s' % str(exc))
 
 try:
-    from e3 import papylib
-except ImportError, exc:
+    from .e3 import papylib
+except ImportError as exc:
     papylib = None
-    print 'Errors occurred while importing msn backend: %s' % str(exc)
+    print('Errors occurred while importing msn backend: %s' % str(exc))
 
 try:
-    from e3 import webqq
-except ImportError , exc:
+    from .e3 import webqq
+except ImportError as exc:
     webqq = None
 
-from e3.common.pluginmanager import get_pluginmanager
-import interfaces
-import gui
-import optionprovider
+from .e3.common.pluginmanager import get_pluginmanager
+from . import interfaces
+from . import gui
+from . import optionprovider
 
 class Controller(object):
     '''class that handle the transition between states of the windows'''
@@ -236,25 +237,25 @@ class Controller(object):
         debugger.init(debuglevel=options.debuglevel)
 
         if options.version:
-            print "Current Emesene Version: " + Info.EMESENE_VERSION
-            print "Last Stable Version: " + Info.EMESENE_LAST_STABLE
-            print "\n" + Info.EMESENE_WEBSITE
+            print("Current Emesene Version: " + Info.EMESENE_VERSION)
+            print("Last Stable Version: " + Info.EMESENE_LAST_STABLE)
+            print("\n" + Info.EMESENE_WEBSITE)
             sys.exit(0)
 
         #needed to check for autologin
         self.emesene_is_running = False
         try:
             if os.name == 'posix':
-                from SingleInstance import SingleInstancePosix as SingleInstance
+                from .SingleInstance import SingleInstancePosix as SingleInstance
             else:
-                from SingleInstance import SingleInstanceWin32 as SingleInstance
+                from .SingleInstance import SingleInstanceWin32 as SingleInstance
 
             self.single_instance = SingleInstance()
             if self.single_instance.emesene_is_running():
                 self.emesene_is_running = True
                 # try to show the instance that's already running
                 if options.single_instance:
-                    print "Another instance of emesene is already running."
+                    print("Another instance of emesene is already running.")
                     self.single_instance.show()
                     extension.get_and_instantiate('quit')
         except ImportError:
@@ -787,7 +788,7 @@ class Controller(object):
             else:
                 try:
                     os.remove(last_avatar_path)
-                except OSError, e:
+                except OSError as e:
                     log.warning("Cannot remove file: %s" % e)
 
     def check_for_updates(self):

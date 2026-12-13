@@ -21,7 +21,7 @@ import gtk
 import e3
 
 from e3.common.pluginmanager import get_pluginmanager
-from ExtensionList import DownloadList
+from .ExtensionList import DownloadList
 
 class PluginMainVBox(DownloadList):
     def __init__(self, session, init_path):

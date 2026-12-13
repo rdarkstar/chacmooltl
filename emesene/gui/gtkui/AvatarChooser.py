@@ -21,12 +21,12 @@ import os
 import gtk
 
 import gui
-import utils
+from . import utils
 import extension
 
 import gc
 
-from IconView import IconView
+from .IconView import IconView
 
 class AvatarChooser(gtk.Window):
     '''A dialog to choose an avatar'''

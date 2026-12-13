@@ -25,7 +25,7 @@ import hashlib
 import tempfile
 
 import glib
-import Queue
+import queue
 import threading
 
 import logging
@@ -33,7 +33,7 @@ log = logging.getLogger('gtkui.utils')
 
 import extension
 import e3
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 pixbufs = {}
 
@@ -240,7 +240,7 @@ def path_to_url(path):
         path = path[2:]
 
     path = path.encode("iso-8859-1")
-    path = urllib.quote(path)
+    path = urllib.parse.quote(path)
     path = "file://" + path
 
     return path
@@ -267,7 +267,7 @@ class GtkRunner(threading.Thread):
         self.args = args
         self.kwargs = kwargs
 
-        self.result = Queue.Queue()
+        self.result = queue.Queue()
 
         self.start()
         glib.timeout_add_seconds(1, self.check)
@@ -281,7 +281,7 @@ class GtkRunner(threading.Thread):
         '''
         try:
             result = (True, self.func(*self.args, **self.kwargs))
-        except Exception, ex:
+        except Exception as ex:
             log.exception(ex)
             result = (False, ex)
 
@@ -293,7 +293,7 @@ class GtkRunner(threading.Thread):
         '''
         try:
             result = self.result.get(False, 0.1)
-        except Queue.Empty:
+        except queue.Empty:
             return True
 
         self.callback(result)

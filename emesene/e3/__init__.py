@@ -16,6 +16,6 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-from base import *
-from cache import *
-import common
+from .base import *
+from .cache import *
+from . import common

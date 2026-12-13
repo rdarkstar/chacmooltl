@@ -59,5 +59,5 @@ def PyNotification(title, text, picture_path=None, const=None,
 
     try:
         notification.show()
-    except Exception, err:
+    except Exception as err:
         log.warning('An error occurred while showing a notification: %s' % str(err))

@@ -22,7 +22,7 @@ import os
 import xml.sax.saxutils
 import re
 import base64
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 import extension
 import gui
@@ -125,7 +125,7 @@ def get_full_shortcuts_list(cedict):
     and ce shortcuts'''
     celist = None
     if cedict is not None:
-        celist = cedict.items()
+        celist = list(cedict.items())
     shortcuts = gui.theme.emote_theme.shortcuts_by_length(celist)
     return [x[0] for x in shortcuts]
 
@@ -177,7 +177,7 @@ def get_custom_emotes(message, cedict={}):
     l = []
     if cedict is None:
         return l
-    shortcuts = cedict.keys()
+    shortcuts = list(cedict.keys())
     while len(shortcuts) > 0:
         shortcut = shortcuts.pop()
 
@@ -213,7 +213,7 @@ def path_to_url(path):
         path = "localhost/" + path
 
     path = path.encode("iso-8859-1")
-    path = urllib.quote(path)
+    path = urllib.parse.quote(path)
     path = "file://" + path
 
     return path

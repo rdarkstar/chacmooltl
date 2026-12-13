@@ -18,8 +18,8 @@
 #
 #    Module written by Andrea Stagi <stagi.andrea(at)gmail.com>
 
-from synchronizers import nonesynch
-from synchronizers import emesenesynch
+from .synchronizers import nonesynch
+from .synchronizers import emesenesynch
 
 SYNCHLIST={
 
@@ -28,7 +28,7 @@ SYNCHLIST={
 }
 
 def get_synchronizer(session_type):
-    sessions = SYNCHLIST.keys()
+    sessions = list(SYNCHLIST.keys())
 
     if session_type == "msn":
         return SYNCHLIST[session_type]()

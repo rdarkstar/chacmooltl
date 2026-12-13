@@ -19,10 +19,10 @@
 
 import gtk
 import pango
-import urllib
+import urllib.request, urllib.parse, urllib.error
 import gobject
 
-import RichWidget
+from . import RichWidget
 from gui import MarkupParser
 import gui.base.Desktop
 
@@ -74,7 +74,7 @@ class RichBuffer(gtk.TextBuffer, RichWidget.RichWidget):
         and the text copied to the clipboard'''
         if path.startswith("file://localhost/"):
             if path.count("@") == 0: #if quoted, @ is %40, not @
-                path = urllib.unquote(path)
+                path = urllib.parse.unquote(path)
             path = path[17:]
         elif path.startswith("file://"):
             path = path[7:]

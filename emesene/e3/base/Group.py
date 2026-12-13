@@ -19,7 +19,7 @@
 
 class Group(object):
     '''a class representing a group'''
-    (ONLINE, OFFLINE, NONE, STANDARD) = range(4)
+    (ONLINE, OFFLINE, NONE, STANDARD) = list(range(4))
     def __init__(self, name, identifier=None, contacts=None, type_=None):
         '''class constructor'''
         self.name = name

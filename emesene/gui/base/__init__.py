@@ -16,24 +16,24 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import MarkupParser
+from . import MarkupParser
 
-from Theme import Theme
-from Handler import *
-from Message import Message
-from ContactList import ContactList
-from Conversation import Conversation
-from LoginBase import LoginBase
-from ConversationManager import ConversationManager
-from AvatarManager  import AvatarManager
-from PictureHandler import PictureHandler
-from ContactInformation import ContactInformation
-from BaseTray import BaseTray
-from MainWindowBase import MainWindowBase
-from OutputText import OutputText
+from .Theme import Theme
+from .Handler import *
+from .Message import Message
+from .ContactList import ContactList
+from .Conversation import Conversation
+from .LoginBase import LoginBase
+from .ConversationManager import ConversationManager
+from .AvatarManager  import AvatarManager
+from .PictureHandler import PictureHandler
+from .ContactInformation import ContactInformation
+from .BaseTray import BaseTray
+from .MainWindowBase import MainWindowBase
+from .OutputText import OutputText
 
 theme = Theme()
 
-import stock
+from . import stock
 import extension
 import e3

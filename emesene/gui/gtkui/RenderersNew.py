@@ -17,7 +17,7 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-from __future__ import division
+
 
 from gi.repository import Gtk, GObject, GdkPixbuf
 from gi.repository import Pango
@@ -25,7 +25,7 @@ from gi.repository import Pango
 from gui.base import Plus
 from gui.base import MarkupParser
 import extension
-from AvatarManager import AvatarManager
+from .AvatarManager import AvatarManager
 
 import logging
 log = logging.getLogger('gtkui.Renderers')
@@ -50,7 +50,7 @@ inherited by extensions.
                 GObject.PARAM_READWRITE)
             }
 
-    property_names = __gproperties__.keys()
+    property_names = list(__gproperties__.keys())
 
     def __init__(self, is_plus):
         Gtk.CellRenderer.__init__(self)
@@ -65,7 +65,7 @@ inherited by extensions.
         try:
             return self.get_property(name)
         except TypeError:
-            raise AttributeError, name
+            raise AttributeError(name)
 
     def __setattr__(self, name, value):
         try:
@@ -113,14 +113,14 @@ inherited by extensions.
     def calculate_lines_height(self):
         '''return the minimum height needed to display the text'''
         total_height = 0
-        for i in self._lines_height.itervalues():
+        for i in self._lines_height.values():
             total_height += i
         return total_height
 
     def calculate_lines_width(self):
         '''return the minimum width needed to display the text'''
         total_width = 0
-        for i in self._lines_width.itervalues():
+        for i in self._lines_width.values():
             total_width += i
         return total_width
 
@@ -156,7 +156,7 @@ inherited by extensions.
             #calculate remaining space in current line
             avariable_width = width - x_coord
 
-            if isinstance(w, basestring):
+            if isinstance(w, str):
                 lines = w.split("\n")
                 lines_count = len(lines)
                 for i in range(0, lines_count):
@@ -201,7 +201,7 @@ inherited by extensions.
         self._lines_width = {}
 
         for w in self.update_markup():
-            if isinstance(w, basestring):
+            if isinstance(w, str):
                 lines = w.split("\n")
                 lines_count = len(lines)
                 for i in range(0, lines_count):
@@ -232,12 +232,12 @@ inherited by extensions.
         '''Gets the Pango layout used in the cell in a TreeView widget.'''
         try:
             decorated_markup = self._prepare_markup(self.markup, self.is_plus)
-        except Exception, error: #We really want to catch all exceptions
+        except Exception as error: #We really want to catch all exceptions
             log.info("Text: '%s' made the parser go crazy, striping. Error: %s" % (
                     self.markup, error))
             try:
                 decorated_markup = self._prepare_markup(self.markup, False)
-            except Exception, error: #We really want to catch all exceptions
+            except Exception as error: #We really want to catch all exceptions
                 log.info("Even stripping plus markup doesn't help. Error: %s" % error)
                 decorated_markup = self.markup
 

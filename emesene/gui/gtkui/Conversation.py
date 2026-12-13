@@ -20,10 +20,10 @@ import os
 import re
 import gtk
 import glib
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
-import stock
-import utils
+from . import stock
+from . import utils
 import gui
 from gui.gtkui import check_gtk3
 import extension
@@ -177,7 +177,7 @@ class Conversation(gtk.VBox, gui.Conversation):
         '''receives the path or the uri for the emoticon to be added'''
         if path_uri.startswith("file://"):
             path_uri = path_uri[7:]
-            path_uri = urllib.url2pathname(path_uri)
+            path_uri = urllib.request.url2pathname(path_uri)
         directory = os.path.dirname(path_uri).lower()
         emcache = self.session.caches.get_emoticon_cache(self.session.account.account)
         dialog = extension.get_default('dialog')
@@ -479,9 +479,9 @@ class Conversation(gtk.VBox, gui.Conversation):
         '''Parses an URI received from dnd and return the real path'''
 
         if os.name != 'nt':
-            path = urllib.url2pathname(uri) # escape special chars
+            path = urllib.request.url2pathname(uri) # escape special chars
         else:
-            path = urllib.unquote(uri) # escape special chars
+            path = urllib.parse.unquote(uri) # escape special chars
         path = path.strip('\r\n\x00') # remove \r\n and NULL
 
         # get the path to file

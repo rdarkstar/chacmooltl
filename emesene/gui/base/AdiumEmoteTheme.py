@@ -57,7 +57,7 @@ class AdiumEmoteTheme(MetaData):
         emote_config_file = os.path.join(self.path, "Emoticons.plist")
 
         emote_data=plistlib.readPlist(emote_config_file)
-        for key, val in emote_data['Emoticons'].iteritems():
+        for key, val in emote_data['Emoticons'].items():
             self.emote_files.append(key)
             pointer_name = val['Name']
             pointer_key = val['Equivalents'][0]
@@ -96,14 +96,14 @@ class AdiumEmoteTheme(MetaData):
 
     def _get_emotes_shortcuts(self):
         '''return the list of shortcuts'''
-        return self.emotes.keys()
+        return list(self.emotes.keys())
 
     shortcuts = property(fget=_get_emotes_shortcuts, fset=None)
 
     def shortcuts_by_length(self, celist=None):
         '''return the list of shortcuts ordered from longest to shortest with
         it's corresponding path or hash '''
-        l = [(x, self.emote_to_path(x, True)) for x in self.emotes.keys()]
+        l = [(x, self.emote_to_path(x, True)) for x in list(self.emotes.keys())]
         if celist is not None:
             l += celist
         
@@ -121,6 +121,6 @@ class AdiumEmoteTheme(MetaData):
         and the text as second item.
         example : [(False, "hi! "), (True, ":)")]
         '''
-        keys = self.emotes.keys()
+        keys = list(self.emotes.keys())
         return [(item in keys, item) for item in self.emote_regex.split(text)
                 if item is not None]

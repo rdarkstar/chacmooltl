@@ -28,12 +28,12 @@ import tempfile
 
 import e3
 import gui
-import utils
-import stock
+from . import utils
+from . import stock
 import extension
 
-import ContactInformation
-import SearchEntry
+from . import ContactInformation
+from . import SearchEntry
 
 import logging
 log = logging.getLogger('gtkui.Dialog')
@@ -1424,7 +1424,7 @@ class EmotesWindow(gtk.Window):
             button.connect('clicked', self._on_emote_selected, shortcut)
             return (column, row, button)
 
-        for shortcut, name in emote_theme.emotes.iteritems():
+        for shortcut, name in emote_theme.emotes.items():
             path = emote_theme.emote_to_path(shortcut, True)
 
             if path is None or name in emotes:

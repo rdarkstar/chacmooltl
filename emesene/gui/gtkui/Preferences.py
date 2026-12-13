@@ -24,20 +24,20 @@ from gui.gtkui import check_gtk3
 import subprocess
 import sys
 import extension
-import stock
+from . import stock
 from Language import Language, get_language_manager
 
 from gui.base import MarkupParser
 
-import PluginWindow
-import ExtensionList
+from . import PluginWindow
+from . import ExtensionList
 
 import logging
 
 log = logging.getLogger('gtkui.Preferences')
 
 try:
-    from enchant_dicts import list_dicts
+    from .enchant_dicts import list_dicts
 except:
     def list_dicts():
         return []
@@ -612,8 +612,8 @@ class BaseTable(gtk.Table):
         """try to get the value of the attribute 'name' from obj, if it
         doesn't exist return default"""
         if not hasattr(obj, name):
-            if hasattr(obj, 'func_globals') and name in obj.func_globals.keys():
-                return obj.func_globals[name]
+            if hasattr(obj, 'func_globals') and name in list(obj.__globals__.keys()):
+                return obj.__globals__[name]
 
             return default
 
@@ -724,7 +724,7 @@ class ConversationWindow(BaseTable):
 
         self.session.config.get_or_set('i_tab_position', 0)
         self.tab_pos_cb = self.create_combo_with_label(_('Tab position'),
-            self.get_tab_positions, 'session.config.i_tab_position',range(4))
+            self.get_tab_positions, 'session.config.i_tab_position',list(range(4)))
 
         self.int_mode = 2
         if session.config.b_single_window:
@@ -733,7 +733,7 @@ class ConversationWindow(BaseTable):
             self.int_mode = 1
 
         self.integrated_mode_cb = self.create_combo_with_label(_('Integrated mode'),
-            self.get_integrated_mode, 'int_mode', range(3),
+            self.get_integrated_mode, 'int_mode', list(range(3)),
             self._on_integrated_mode_change)
 
         self.session.config.get_or_set('b_avatar_on_left', False)
@@ -1107,7 +1107,7 @@ class Extension(BaseTable):
 
         count = 0
         selected = 0
-        for identifier, ext in extensions.iteritems():
+        for identifier, ext in extensions.items():
             if default is ext:
                 selected = count
 
@@ -1219,7 +1219,7 @@ class GeneralTab(BaseTable):
 
         #in case we have some new language and it's not already on the DICT
         for lang_key in self._language_management.get_available_languages():
-            if lang_key not in self._language_management.LANGUAGES_DICT.keys():
+            if lang_key not in list(self._language_management.LANGUAGES_DICT.keys()):
                 combo_store.append((lang_key, lang_key))
                 if lang_key == self.session.config.language_config:
                     default = index

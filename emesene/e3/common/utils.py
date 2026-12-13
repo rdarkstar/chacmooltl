@@ -16,7 +16,7 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import MessageFormatter
+from . import MessageFormatter
 import threading
 
 def add_style_to_message(text, stl, escape=True):

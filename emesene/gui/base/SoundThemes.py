@@ -21,8 +21,8 @@ import os
 import logging
 log = logging.getLogger('gui.base.SoundThemes')
 
-import ThemesManager
-import SoundTheme
+from . import ThemesManager
+from . import SoundTheme
 
 class SoundThemes(ThemesManager.ThemesManager):
     '''a class to handle sound themes

@@ -24,7 +24,7 @@ import datetime
 
 import e3
 import gui
-import utils
+from . import utils
 import extension
 import gobject
 import gui.base.ConversationStatus as ConversationStatus
@@ -32,8 +32,8 @@ import gui.base.ConversationStatus as ConversationStatus
 import logging
 log = logging.getLogger('gtkui.ContactInformation')
 
-from IconView import IconView
-from SearchEntry import SearchEntry
+from .IconView import IconView
+from .SearchEntry import SearchEntry
 
 class ContactInformation(gtk.Window, gui.base.ContactInformation):
     '''a window that displays information about a contact'''

@@ -103,7 +103,7 @@ def parse_emotes(markup):
 class Plus(object):
 
     def __init__(self, text, parse_emotes=True):
-        self.text = unicode(text, 'utf8') if not isinstance(text, unicode) else text
+        self.text = str(text, 'utf8') if not isinstance(text, str) else text
         self.stack = [{'tag':'', 'childs':[]}]
         self.tag_queue = []
         self.parse_emotes = parse_emotes
@@ -232,7 +232,7 @@ class Plus(object):
         '''count how many character are there'''
         nchars = 0
         for child in msgdict['childs']:
-            if isinstance(child, basestring):
+            if isinstance(child, str):
                 nchars += len(special_character_re.sub('a', child))
             else:
                 nchars += self._nchars_dict(child)
@@ -312,7 +312,7 @@ class Plus(object):
                 msgdict[tag] = self._color_to_hex(param)
 
         for child in msgdict['childs']:
-            if child and not isinstance(child, basestring):
+            if child and not isinstance(child, str):
                 self._hex_colors(child)
 
     def _gradientify_string(self, msg, attr, colors):
@@ -353,7 +353,7 @@ class Plus(object):
             return
 
         for i, child in enumerate(msgdict['childs']):
-            if isinstance(child, basestring):
+            if isinstance(child, str):
                  msgdict['childs'][i] = self._gradientify_string(child, attr, colors) #will consumate some items from colors!
             else:
                 self._gradientify(child, attr, colors)
@@ -435,7 +435,7 @@ class Plus(object):
 
         # we only need position of paired tags in strip mode
         if strip:
-            self.tag_queue = filter(lambda x: x[2], self.tag_queue)
+            self.tag_queue = [x for x in self.tag_queue if x[2]]
             for index, tag in enumerate(self.tag_queue):
                 self.tag_queue[index] = tag[3]
 

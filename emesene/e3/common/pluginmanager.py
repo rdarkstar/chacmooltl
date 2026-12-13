@@ -87,7 +87,7 @@ class PluginHandler(MetaData):
             self.module = __import__(self.name, globals(), None, ['plugin'])
             if hasattr(self.module, 'plugin'):
                 self.module = self.module.plugin
-        except Exception, reason:
+        except Exception as reason:
             log.warning('error importing "%s": %s' % (self.name, reason))
             self.module = None
         finally:
@@ -99,7 +99,7 @@ class PluginHandler(MetaData):
             return self._instance
         try:
             self._instance = self.module.Plugin()
-        except Exception, reason:
+        except Exception as reason:
             self._instance = None
             log.warning('error creating instance for "%s": %s' % (
                 self.name, reason))
@@ -123,7 +123,7 @@ class PluginHandler(MetaData):
             inst.start(session)
             inst.extension_register()
             inst.active = True
-        except Exception, reason:
+        except Exception as reason:
             log.warning('error starting "%s": %s' % (self.name, reason))
             raise reason
 
@@ -188,11 +188,11 @@ class PluginManager(object):
                     self._plugins[mod.name] = old_plugins[mod.name]
                 else:
                     self._plugins[mod.name] = mod
-            except Exception, reason:
+            except Exception as reason:
                 log.warning('Exception while importing %s:\n%s' % (
                     filename, reason))
 
-        log.debug('Imported plugins: %s' % ', '.join(self._plugins.keys()))
+        log.debug('Imported plugins: %s' % ', '.join(list(self._plugins.keys())))
 
     def rescan_directories(self):
         '''Rescan all directories for new plugins'''
@@ -245,7 +245,7 @@ class PluginManager(object):
     def get_plugins(self):
         '''return the list of plugin names'''
         self.rescan_directories()
-        return self._plugins.items()
+        return list(self._plugins.items())
 
     def plugin_description(self, name):
         '''Get the plugin description.

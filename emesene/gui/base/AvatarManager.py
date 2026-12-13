@@ -66,7 +66,7 @@ class AvatarManager(object):
                             app_data_folder, "Microsoft", \
                             "User Account Pictures", "Default Pictures")
             # little hack to fix problems with encoding
-            unicodepath = u"%s" % faces_path
+            unicodepath = "%s" % faces_path
             faces_paths = [unicodepath]
         elif sys.platform == 'darwin':
             faces_paths = ['/Library/User Pictures/Animals', \
@@ -108,8 +108,8 @@ class AvatarManager(object):
             pix_96.save(fpath)
             return fpath
 
-        except OSError, error:
-            print error
+        except OSError as error:
+            print(error)
             return None, fpath
 
     def add_new_avatar_from_toolkit_pix(self, toolkit_pix):
@@ -149,8 +149,8 @@ class AvatarManager(object):
                 if os.path.exists(self.avatar_path):
                     os.remove(self.avatar_path)
                 shutil.copy(fpath, self.avatar_path)
-            except OSError, error:
-                print error
+            except OSError as error:
+                print(error)
 
     def remove_avatar(self, path):
         '''remove the avatar file from disk'''
@@ -158,4 +158,4 @@ class AvatarManager(object):
             os.remove(path)
             parts = os.path.splitext(path)
         except OSError:
-            print _("could not remove"), path
+            print(_("could not remove"), path)

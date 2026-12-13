@@ -21,7 +21,7 @@ import os
 import gtk
 import gobject
 
-import thread
+import _thread
 import time
 import gc
 
@@ -32,7 +32,7 @@ from gui.base import MarkupParser
 class IconView(gtk.HBox):
     ''' class representing a listview in icon mode
         (using gtk.IconView + gtk.ListStore)        '''
-    TYPE_SYSTEM_PICS, TYPE_CONTACTS_PICS, TYPE_SELF_PICS = range(3)
+    TYPE_SYSTEM_PICS, TYPE_CONTACTS_PICS, TYPE_SELF_PICS = list(range(3))
     def __init__(self, label, path_list, on_remove_cb, on_accept_cb,
                  iconv_type, on_drag_data_accepted):
         gtk.HBox.__init__(self)
@@ -69,7 +69,7 @@ class IconView(gtk.HBox):
 
         self.stop = False
         # Start a new thread to fill the iconview with images from path_list
-        thread.start_new_thread(self.fill, (path_list,))
+        _thread.start_new_thread(self.fill, (path_list,))
 
     def stop_and_clear(self):
         ''' stop the threads and clean the model '''
@@ -140,12 +140,12 @@ class IconView(gtk.HBox):
                 if os.path.exists(path):
                     self.on_drag_data_accepted(path,
                         gtk.gdk.PixbufAnimation(path).is_static_image())
-            except TypeError, error:
+            except TypeError as error:
                 if self.on_drag_data_accepted is None:
-                    print _("Could not add picture:\n %s") % \
-                        _("Drag and drop to this IconView is not allowed.")
+                    print(_("Could not add picture:\n %s") % \
+                        _("Drag and drop to this IconView is not allowed."))
                 else:
-                    print _("Could not add picture:\n %s") % (str(error),)
+                    print(_("Could not add picture:\n %s") % (str(error),))
 
     def add_picture(self, path):
         '''Adds an avatar into the IconView'''
@@ -160,8 +160,8 @@ class IconView(gtk.HBox):
                         pixbuf = animation.get_static_image().scale_simple( \
                                     64, 64, gtk.gdk.INTERP_BILINEAR)
                 except gobject.GError:
-                    print _('image at %s could not be loaded') % (path, )
-                    print gobject.GError
+                    print(_('image at %s could not be loaded') % (path, ))
+                    print(gobject.GError)
                     return
 
                 # On nt images are 128x128 (48x48 on xp)
@@ -177,9 +177,9 @@ class IconView(gtk.HBox):
                     # Esplicitely delete gtkpixbuf
                     del pixbuf
             else:
-                print path, 'not readable'
+                print(path, 'not readable')
         except gobject.GError:
-            print "image at %s could not be loaded" % path
+            print("image at %s could not be loaded" % path)
 
     def is_in_view(self, filename):
         '''return True if filename already on the iconview'''

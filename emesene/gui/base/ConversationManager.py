@@ -108,7 +108,7 @@ class ConversationManager(object):
             conversation.on_receive_message(message, account, cedict)
         else:
             log.error('No conversation found. Available cids are:')
-            for conv in self.conversations.itervalues():
+            for conv in self.conversations.values():
                 log.error('%f, %s' % (conv.cid, conv.members))
 
     def _on_user_typing(self, cid, account, *args):
@@ -196,13 +196,13 @@ class ConversationManager(object):
             return self.conversations[cid]
 
         if members is not None:
-            for conversation in self.conversations.itervalues():
+            for conversation in self.conversations.values():
                 if conversation.members == members:
                     log.debug('A similar conversation was found with the '
                               'same members and cid: %f' % conversation.cid)
                     return conversation
 
-        for conversation in self.conversations.itervalues():
+        for conversation in self.conversations.values():
             if conversation.icid == cid:
                 log.debug('A similar conversation was found with the '
                           'same icid: %f' % conversation.icid)
@@ -276,7 +276,7 @@ class ConversationManager(object):
         '''reopen all conversations when the user reconnects'''
         self.session = session
         self.subscribe_signals()
-        for cid, conversation in self.conversations.iteritems():
+        for cid, conversation in self.conversations.items():
             conversation.session = session
             conversation.subscribe_signals()
             account = conversation.members[0]
@@ -289,7 +289,7 @@ class ConversationManager(object):
     def close_session(self):
         '''unsubscribe all signals when the user gets disconnected
         and make the conversations insensitive'''
-        for conversation in self.conversations.itervalues():
+        for conversation in self.conversations.values():
             conversation.unsubscribe_signals()
             conversation.set_sensitive(False)
         self.unsubscribe_signals() # but keep alive conversations
@@ -297,13 +297,13 @@ class ConversationManager(object):
     def _on_contact_attr_changed(self, account, change_type, old_value,
             do_notify=True):
         '''called when an attribute of a contact changes'''
-        for conversation in self.conversations.values():
+        for conversation in list(self.conversations.values()):
             if account in conversation.members:
                 conversation.update_data()
 
     def _on_p2p_finished(self, account, _type, *what):
         ''' called when a p2p is finished - currently custom emoticons only '''
-        for conversation in self.conversations.values():
+        for conversation in list(self.conversations.values()):
             if account in conversation.members:
                 conversation.update_p2p(account, _type, *what)
 
@@ -323,7 +323,7 @@ class ConversationManager(object):
 
     def close_all(self):
         '''close and finish all conversations'''
-        for conversation in self.conversations.values():
+        for conversation in list(self.conversations.values()):
             self.close(conversation)
 
     def present(self, conversation):

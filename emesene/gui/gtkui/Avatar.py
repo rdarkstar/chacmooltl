@@ -15,18 +15,18 @@
 #    You should have received a copy of the GNU General Public License
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-from __future__ import division
+
 
 import gtk
 import gtk.gdk
 import gobject
 
 import gui
-import utils
+from . import utils
 
 from gui.gtkui import check_gtk3
 
-from AvatarManager import AvatarManager
+from .AvatarManager import AvatarManager
 
 class Avatar(gtk.Widget, AvatarManager):
     """AvatarWidget """

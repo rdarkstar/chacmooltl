@@ -20,12 +20,12 @@ import os
 import csv
 import json
 import time
-import Queue
+import queue
 import shutil
 import threading
 import sqlite3.dbapi2 as sqlite
 
-import status as pstatus
+from . import status as pstatus
 
 import logging
 log = logging.getLogger('e3.base.Logger')  # oh snap!
@@ -456,7 +456,7 @@ class Logger(object):
         id_account = self.insert_account(account, cid, True)
 
         self.execute(Logger.INSERT_INFO,
-            (id_account, unicode(nick), unicode(message), unicode(path)))
+            (id_account, str(nick), str(message), str(path)))
 
         id_info = self.cursor.lastrowid
         self.accounts[account] = Account(id_info, id_account, account,
@@ -478,7 +478,7 @@ class Logger(object):
         if account in self.accounts and self.accounts[account].id_account:
             return self.accounts[account].id_account
 
-        self.execute(Logger.INSERT_ACCOUNT, (unicode(account), unicode(cid),
+        self.execute(Logger.INSERT_ACCOUNT, (str(account), str(cid),
             int(enabled)))
         id_account = self.cursor.lastrowid
 
@@ -494,7 +494,7 @@ class Logger(object):
         if gid in self.groups and self.groups[gid].id:
             return self.groups[gid].id
 
-        self.execute(Logger.INSERT_GROUP, (unicode(name), unicode(gid),
+        self.execute(Logger.INSERT_GROUP, (str(name), str(gid),
             int(enabled)))
         id_ = self.cursor.lastrowid
 
@@ -509,7 +509,7 @@ class Logger(object):
         if name in self.events:
             return self.events[name]
 
-        self.execute(Logger.INSERT_EVENT, (unicode(name),))
+        self.execute(Logger.INSERT_EVENT, (str(name),))
         id_event = self.cursor.lastrowid
 
         self.events[name] = id_event
@@ -523,7 +523,7 @@ class Logger(object):
         '''insert a row into the fact_event table, returns the id'''
         self.execute(Logger.INSERT_FACT_EVENT,
             (id_time, id_event, id_src_info, id_dest_info, id_src_acc,
-                id_dest_acc, status, unicode(payload), timestamp, cid))
+                id_dest_acc, status, str(payload), timestamp, cid))
 
         self._stat()
 
@@ -533,8 +533,8 @@ class Logger(object):
         message, path):
         '''insert a row into the d_account table, returns the id'''
         self.execute(Logger.INSERT_LAST_ACCOUNT,
-            (id_info, id_account, unicode(account), status, unicode(nick),
-                unicode(message), unicode(path)))
+            (id_info, id_account, str(account), status, str(nick),
+                str(message), str(path)))
 
         self._stat()
 
@@ -542,14 +542,14 @@ class Logger(object):
         message, path):
         '''update a row into the last_account table'''
         self.execute(Logger.UPDATE_LAST_ACCOUNT,
-            (id_info, id_account, status, unicode(nick), unicode(message),
-                unicode(path), unicode(account)))
+            (id_info, id_account, status, str(nick), str(message),
+                str(path), str(account)))
 
         self._stat()
 
     def update_group(self, id_, name, enabled=True):
         '''update a group based on the id, the gid is never updated'''
-        self.execute(Logger.UPDATE_GROUP, (unicode(name), int(enabled), id_))
+        self.execute(Logger.UPDATE_GROUP, (str(name), int(enabled), id_))
 
         self._stat()
 
@@ -564,7 +564,7 @@ class Logger(object):
         try:
             self.execute(Logger.INSERT_ACCOUNT_BY_GROUP,
                          (id_account, id_group))
-        except sqlite.IntegrityError, e:
+        except sqlite.IntegrityError as e:
             log.error(str(e))
 
         self._stat()
@@ -743,7 +743,7 @@ class Logger(object):
         id_dest = self.accounts[dest].id_account
 
         #FIXME: escape keywords??
-        keywords = "%" + unicode(keywords, 'utf8') + "%"
+        keywords = "%" + str(keywords, 'utf8') + "%"
 
         self.execute(Logger.SELECT_CHATS_KEYWORDS,
                      (id_event, id_src, id_dest, id_src, id_dest, id_dest,
@@ -806,7 +806,7 @@ class Logger(object):
         self.add_contacts(accounts)
         self.add_groups(groups)
 
-        for (cid, account) in accounts.iteritems():
+        for (cid, account) in accounts.items():
             local_account = self.accounts.get(account.account, None)
 
             if local_account is None:
@@ -839,7 +839,7 @@ class LoggerOutputProcess(threading.Thread):
         '''constructor'''
         threading.Thread.__init__(self)
         self.setDaemon(True)
-        self.output = Queue.Queue()
+        self.output = queue.Queue()
         self._close = False
 
     def run(self):
@@ -851,7 +851,7 @@ class LoggerOutputProcess(threading.Thread):
             try:
                 action, result, callback = self.output.get(True)
                 callback(result)
-            except Queue.Empty:
+            except queue.Empty:
                 pass
 
     def close(self):
@@ -872,7 +872,7 @@ class LoggerProcess(threading.Thread):
         self.path = path
         self.db_name = db_name
         self.logger = None
-        self.input = Queue.Queue()
+        self.input = queue.Queue()
         self.output = LoggerOutputProcess()
 
         self.actions = {}
@@ -905,7 +905,7 @@ class LoggerProcess(threading.Thread):
                     self.output.close()
                     self.logger.close()
                     return
-            except Queue.Empty:
+            except queue.Empty:
                 pass
 
     def _process(self, data):
@@ -937,7 +937,7 @@ class LoggerProcess(threading.Thread):
 
                 if callback:
                     self.output.put((action, result, callback))
-            except Exception, e:
+            except Exception as e:
                 log.error('error calling action %s on LoggerProcess: %s' %
                     (action, e))
         else:
@@ -1189,7 +1189,7 @@ body{
                 account))
 
         styles = []
-        for account, color in colors.items():
+        for account, color in list(colors.items()):
             account_class = ".account-" + str(hash(account))
             styles.append(account_class + "{background-color:" + color + "}")
 

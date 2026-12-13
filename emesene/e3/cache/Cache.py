@@ -56,10 +56,9 @@ def get_file_digest(file_like_obj):
         chunk = file_like_obj.read(1024)
     return sha.digest()
 
-class Cache(object):
+class Cache(object, metaclass=abc.ABCMeta):
     '''a base class to manage cache subdirectories
     '''
-    __metaclass__ = abc.ABCMeta
 
     def __init__(self, base_path, name='cache', init=True):
         '''constructor
@@ -123,7 +122,7 @@ class Cache(object):
         '''saves data to path
         '''
         data.seek(0)
-        handle = file(path, 'w+b', 0700)
+        handle = file(path, 'w+b', 0o700)
         handle.write(data.read())
         handle.close()
 

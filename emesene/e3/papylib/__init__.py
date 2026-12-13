@@ -18,6 +18,14 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
-from Session import Session
-from Worker import Worker
+import os as _os
+import sys as _sys
+
+# papyon (incluido en esta carpeta) se importa como paquete independiente
+_PAPYPATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "papyon")
+if _PAPYPATH not in _sys.path:
+    _sys.path.insert(0, _PAPYPATH)
+
+from .Session import Session
+from .Worker import Worker
 

@@ -24,7 +24,7 @@ import extension
 
 import sys
 import logging
-import SearchEntry
+from . import SearchEntry
 
 log = logging.getLogger('gtkui.MainWindow')
 

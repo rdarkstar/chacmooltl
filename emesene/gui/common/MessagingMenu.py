@@ -62,7 +62,7 @@ class MessagingMenu(gui.BaseTray):
 
     def unsubscribe(self):
         self.disconnect_signals()
-        for key in self.r_indicator_dict.keys():
+        for key in list(self.r_indicator_dict.keys()):
             ind = self.r_indicator_dict[key]
             if ind is not None:
                 ind.hide()
@@ -93,7 +93,7 @@ class MessagingMenu(gui.BaseTray):
             return # it can happen, just quickly open/close a conv
         icid = conv.icid
 
-        if icid not in self.indicator_dict.values() and conv_manager and \
+        if icid not in list(self.indicator_dict.values()) and conv_manager and \
             not (conv_manager.is_active() and conv.members == [account]):
 
             self._create_indicator("im", gui.Plus.msnplus_strip(
@@ -103,7 +103,7 @@ class MessagingMenu(gui.BaseTray):
         """
         This is called when the user read the message.
         """
-        if conv and conv.icid in self.r_indicator_dict.keys():
+        if conv and conv.icid in list(self.r_indicator_dict.keys()):
             ind = self.r_indicator_dict[conv.icid]
 
             if ind is not None:
@@ -120,7 +120,7 @@ class MessagingMenu(gui.BaseTray):
         Called when the user close the conversation.
         """
         conv = self.handler.session.get_conversation(cid)
-        if conv and conv.icid in self.r_indicator_dict.keys():
+        if conv and conv.icid in list(self.r_indicator_dict.keys()):
             ind = self.r_indicator_dict[conv.icid]
             ind.hide()
             del self.r_indicator_dict[conv.icid]
@@ -159,8 +159,8 @@ class MessagingMenu(gui.BaseTray):
                 self.indicator_dict[ind] = icid
                 self.r_indicator_dict[icid] = ind
 
-            for old_icid in self.indicator_dict.values():
-                if old_icid not in self.handler.session.conversations.keys():
+            for old_icid in list(self.indicator_dict.values()):
+                if old_icid not in list(self.handler.session.conversations.keys()):
                     # workaround: kill the orphan indicator
                     ind = self.r_indicator_dict[old_icid]
                     del self.indicator_dict[ind]

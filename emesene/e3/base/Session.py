@@ -19,16 +19,16 @@
 
 import os
 import time
-import Queue
+import queue
 
-from Worker import EVENTS
-from Event import Event
-from Action import Action
+from .Worker import EVENTS
+from .Event import Event
+from .Action import Action
 
 import e3
-import Logger
+from . import Logger
 import extension
-from ContactManager import ContactManager
+from .ContactManager import ContactManager
 
 class Session(object):
     NAME = 'Base session'
@@ -37,7 +37,7 @@ class Session(object):
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'www.emesene.org'
 
-    CAPABILITIES = range(12)
+    CAPABILITIES = list(range(12))
 
     (SERVICE_CONTACT_MANAGING, SERVICE_CONTACT_ALIAS, SERVICE_CONTACT_BLOCK,
      SERVICE_CONTACT_INVITE, SERVICE_GROUP_MANAGING, SERVICE_FILETRANSFER,
@@ -59,8 +59,8 @@ class Session(object):
         self.conversation_managers = []
         self.extras = {}
 
-        self.events = Queue.Queue()
-        self.actions = Queue.Queue()
+        self.events = queue.Queue()
+        self.actions = queue.Queue()
 
         if account is not None:
             self.account = account
@@ -150,14 +150,14 @@ class Session(object):
             try:
                 self.config.save(config_path)
             except:
-                print "Error on save configuration"
+                print("Error on save configuration")
 
     def save_extensions_config(self):
         '''save the state of the extensions to the config'''
         if self.config.d_extensions is None:
             self.config.d_extensions = {}
 
-        for name, category in extension.get_categories().iteritems():
+        for name, category in extension.get_categories().items():
             self.config.d_extensions[name] = \
                 category.default_id
 
@@ -166,7 +166,7 @@ class Session(object):
         and set them as default on the extensions module'''
 
         if self.config.d_extensions is not None:
-            for cat_name, ext_id in self.config.d_extensions.iteritems():
+            for cat_name, ext_id in self.config.d_extensions.items():
                 extension.set_default_by_id(cat_name, ext_id)
 
     def start_mail_client(self):

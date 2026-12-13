@@ -22,7 +22,7 @@
 import os
 import sys
 import time
-import Queue
+import queue
 import glib
 import hashlib
 import tempfile
@@ -56,14 +56,14 @@ try:
             raise Exception
     elif papyver[1] < REQ_VER[1]:
         raise Exception
-except ImportError, ie:
-    print ie
-except Exception, e:
+except ImportError as ie:
+    print(ie)
+except Exception as e:
     log.exception("python-papyon(>=%s.%s.%s) required "
         "in order to use this extension" % REQ_VER)
 
-from PapyEvents import *
-from PapyConvert import *
+from .PapyEvents import *
+from .PapyConvert import *
 
 PAPY_HAS_AUDIOVIDEO = False
 
@@ -530,7 +530,7 @@ class Worker(e3.base.Worker, papyon.Client):
             self.session.p2p_finished(account, 'emoticon', msnobj._creator,
                                       shortcut, path)
 
-        for shortcut, msn_object in papymessage.msn_objects.iteritems():
+        for shortcut, msn_object in papymessage.msn_objects.items():
             if shortcut in received_custom_emoticons:
                 break # avoid multi p2p
 
@@ -721,7 +721,7 @@ class Worker(e3.base.Worker, papyon.Client):
                 if 'last' in avatars:
                     try:
                         os.remove(os.path.join(avatars.path, 'last'))
-                    except OSError, e:
+                    except OSError as e:
                         log.warning("Last picture remove failed: %s" % e)
                 self.session.picture_change_succeed(contact.account, None)
             return

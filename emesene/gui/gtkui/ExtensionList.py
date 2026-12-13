@@ -22,7 +22,7 @@ import gtk
 import logging
 log = logging.getLogger('gtkui.ExtensionList')
 
-import utils
+from . import utils
 import extension
 import e3
 import gobject
@@ -272,7 +272,7 @@ class DownloadListBase(ExtensionListTab):
         '''update the collection data'''
         self.updated_amount = 0
         for list_type in self.list_types:
-            for current_collection in self.collections[list_type].itervalues():
+            for current_collection in self.collections[list_type].values():
                 current_collection.fetch(refresh)
                 if self.progress is None:
                     return
@@ -288,8 +288,8 @@ class DownloadListBase(ExtensionListTab):
             return False
 
         progress = self.updated_amount / (len(self.list_types) * 2.0)
-        for collection in self.collections.itervalues():
-            for current_collection in collection.itervalues():
+        for collection in self.collections.values():
+            for current_collection in collection.values():
                 progress += current_collection.progress / (len(self.list_types) * 2.0)
 
         self.update_action(100.0 * progress)
@@ -310,8 +310,8 @@ class DownloadListBase(ExtensionListTab):
 
     def _end_progress_cb(self, *args):
         '''stops download of plugins'''
-        for collection in self.collections.itervalues():
-            for current_collection in collection.itervalues():
+        for collection in self.collections.values():
+            for current_collection in collection.values():
                 current_collection.stop()
         self.show_update_callback()
 
@@ -607,9 +607,9 @@ class UpdateList(DownloadListBase):
 
     def download_updates(self):
         self.updated_amount = 0
-        for collection_name, items in self.update_list.iteritems():
-            for ext_type, ext_list in items.iteritems():
-                for ext, path in ext_list.iteritems():
+        for collection_name, items in self.update_list.items():
+            for ext_type, ext_list in items.items():
+                for ext, path in ext_list.items():
                     if self.progress is None:
                         return
 
@@ -627,8 +627,8 @@ class UpdateList(DownloadListBase):
             progress = 1.0
         else:
             progress = self.updated_amount / float(self.update_amount)
-            for collection in self.collections.itervalues():
-                for current_collection in collection.itervalues():
+            for collection in self.collections.values():
+                for current_collection in collection.values():
                     progress += current_collection.progress / float(self.update_amount)
 
         self.update_action(100.0 * progress)
@@ -652,7 +652,7 @@ class UpdateList(DownloadListBase):
         self.clear_all()
         self.update_amount = 0
 
-        for theme_type in self.themes.iterkeys():
+        for theme_type in self.themes.keys():
             first = True
             if theme_type not in self.update_list['themes']:
                 self.update_list['themes'][theme_type] = {}

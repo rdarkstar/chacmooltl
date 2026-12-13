@@ -21,8 +21,8 @@ import os
 import logging
 log = logging.getLogger('gui.base.ImageThemes')
 
-import ThemesManager
-import ImageTheme
+from . import ThemesManager
+from . import ImageTheme
 
 IMAGE_FILES = ['audiovideo.png', 'away.png', 'busy.png', 'blocked-overlay.png',
     'blocked-overlay-big.png','call.png', 'chat.png', 'connect.png', 'email.png',

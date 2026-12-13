@@ -23,11 +23,11 @@ import gobject
 
 import e3
 import gui
-import utils
+from . import utils
 import extension
 import logging
 
-import Tooltips
+from . import Tooltips
 from gui.base import Plus
 
 log = logging.getLogger('gtkui.ContactList')
@@ -899,11 +899,11 @@ class ContactList(gui.ContactList, gtk.TreeView):
                                 (display_name[x]["src"], display_name[x]["alt"])
 
                 selection.set(selection.get_target(),
-                    8, u'{0} &lt;<a href="mailto:{1}">{1}</a>&gt;'.format(''.join(display_name), account))
+                    8, '{0} &lt;<a href="mailto:{1}">{1}</a>&gt;'.format(''.join(display_name), account))
             elif selection.get_target() == 'text/plain':
-                selection.set(selection.get_target(), 8, u'%s <%s>' % (Plus.msnplus_strip(display_name), account))
+                selection.set(selection.get_target(), 8, '%s <%s>' % (Plus.msnplus_strip(display_name), account))
             elif selection.get_target() == 'emesene-invite':
-                selection.set(selection.get_target(), 8, u'%s' % (account))
+                selection.set(selection.get_target(), 8, '%s' % (account))
 
     def _on_drag_drop(self, widget, drag_context, x, y, time):
         drag_context.finish(True, False, time)

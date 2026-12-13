@@ -42,7 +42,7 @@ class NumerableTrayIcon(gui.BaseTray):
 
         conv = conv_manager.has_similar_conversation(cid, [account])
         icid = conv.icid
-        if icid in self.icid_dict.keys():
+        if icid in list(self.icid_dict.keys()):
             self.icid_dict[icid] += 1
         elif conv_manager.is_active():
             return
@@ -71,7 +71,7 @@ class NumerableTrayIcon(gui.BaseTray):
 
     def _hide_count(self, icid):
         ''' Hide the message count if nessecary '''
-        if icid in self.icid_dict.keys():
+        if icid in list(self.icid_dict.keys()):
             self.count -= self.icid_dict[icid]
             del self.icid_dict[icid]
         if self.icid_dict == {}:

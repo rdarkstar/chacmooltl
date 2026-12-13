@@ -20,7 +20,7 @@ import gtk
 
 import e3
 import gui
-import utils
+from . import utils
 import extension
 
 class StatusButton(gtk.Button):

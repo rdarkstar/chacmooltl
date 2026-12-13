@@ -49,20 +49,20 @@ def main():
     p.append(5)
     p.append(5, 0)
 
-    print p.items
-    print p.sorted()
-    print "========================="
+    print(p.items)
+    print(p.sorted())
+    print("=========================")
 
     for item in p.sorted():
-        print item
+        print(item)
 
-    print "========================="
+    print("=========================")
 
     p.remove(5)
     p.remove(1)
 
-    print p.items
-    print p.sorted()
+    print(p.items)
+    print(p.sorted())
 
 if __name__ == "__main__":
     main()
