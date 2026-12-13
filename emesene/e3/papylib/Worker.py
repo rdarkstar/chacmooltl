@@ -743,6 +743,8 @@ class Worker(e3.base.Worker, papyon.Client):
     def _on_contact_msnobject_changed(self, contact):
         '''called when a contact changes his display picture'''
         msn_object = contact.msn_object
+        logging.getLogger('papyon.p2p.emesene').debug(
+            "msn_object changed for %s: %r" % (contact.account, msn_object))
         if msn_object is None:
             if STATUS_PAPY_TO_E3[contact.presence] != status.OFFLINE:
                 ctct = self.session.contacts.get(contact.account)

@@ -58,6 +58,8 @@ __all__ = ['NotificationProtocol']
 logger = logging.getLogger('papyon.protocol.notification')
 
 
+_p2p_log = logging.getLogger('papyon.p2p.presence')
+
 def _parse_msn_object(client, data):
     '''Lee un MSNObject; si está vacío o es inválido devuelve None en lugar
     de descartar todo el comando (Escargot manda "<msnobj/>").'''
@@ -148,6 +150,7 @@ class NotificationProtocol(BaseProtocol, Timer):
         else:
             if msn_object:
                 self._client._msn_object_store.publish(msn_object)
+            _p2p_log.debug("CHG %s msnobj=%r" % (presence, str(msn_object)))
             self._send_command('CHG',
                     (presence, str(client_id), urllib.parse.quote(str(msn_object))))
 
@@ -494,6 +497,8 @@ class NotificationProtocol(BaseProtocol, Timer):
             icon_url = command.arguments[idx]
 
         contact = self.__search_account(account, network_id)
+        _p2p_log.debug("NLN %s found=%s msnobj=%r" % (account,
+                contact is not None, msn_object))
         if contact is not None:
             contact._server_property_changed("presence", presence)
             # don't change capabilities
@@ -539,6 +544,7 @@ class NotificationProtocol(BaseProtocol, Timer):
             return
 
         utl = self.__find_node(tree, "./UserTileLocation", "")
+        _p2p_log.debug("UBX %s utl=%r" % (account, utl))
         cm_parts = self.__find_node(tree, "./CurrentMedia", "").split('\\0')
         pm = self.__find_node(tree, "./PSM", "")
         rmu = self.__find_node(tree, "./RMU", "")
