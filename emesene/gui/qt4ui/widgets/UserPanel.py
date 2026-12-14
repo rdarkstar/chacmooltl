@@ -30,7 +30,7 @@ class UserPanel(QtGui.QWidget):
     NAME = 'User Panel'
     DESCRIPTION = 'A widget to display/modify the account information on the main window'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session, main_window):
         QtGui.QWidget.__init__(self)

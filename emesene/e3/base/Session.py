@@ -35,7 +35,7 @@ class Session(object):
     DESCRIPTION = '''This is a base session implementation,
     other classes inherit from this one'''
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     CAPABILITIES = list(range(12))
 

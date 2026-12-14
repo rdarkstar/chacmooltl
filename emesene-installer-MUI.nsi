@@ -26,7 +26,7 @@
     !define /date PROGRAM_BUILDTIME "%Y%m%d_%H%M"
     !define PROGRAM_TYPE "installer"
     !define PROGRAM_PUBLISHER "emesene team"
-    !define PROGRAM_WEBSITE "http://www.emesene.org"
+    !define PROGRAM_WEBSITE "https://github.com/rdarkstar/ChacMool/"
     !define PROGRAM_ISSUE "https://github.com/emesene/emesene/issues/"
 
     ; File info

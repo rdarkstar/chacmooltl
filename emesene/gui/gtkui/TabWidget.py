@@ -27,7 +27,7 @@ class TabWidget(gtk.HBox):
     NAME = 'Tab Widget'
     DESCRIPTION = 'A widget to display the tab information'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, text, on_tab_menu,
                  on_close_clicked, conversation):

@@ -120,7 +120,7 @@ class SingleInstanceWin32:
             '''Pass to win32gui.EnumWindows() to generate list of window handle, window text tuples.'''
             result_list.append((hwnd, win32gui.GetWindowText(hwnd)))
 
-        window_text = "emesene"
+        window_text = "Chac Mool"
         top_windows = []
         win32gui.EnumWindows(window_enumeration_handler, top_windows)
         print(len(top_windows))

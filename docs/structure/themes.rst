@@ -26,7 +26,7 @@ Conversations
 This directory contains `Adium Style Themes`__ used by ``adium output`` extension. See the documentation for more
 information about layout and formats.
 
-`Emesene <http://blog.emesene.org/>`_ contains two default adium conversation styles **Ravenant** and **Renkoo**, but you can add
+`Emesene <https://github.com/rdarkstar/ChacMool/>`_ contains two default adium conversation styles **Ravenant** and **Renkoo**, but you can add
 more themes instaling **emesene-supported-themes** package or from `Adium Xtras site <http://www.adiumxtras.com>`_.
 
 __ http://trac.adium.im/wiki/CreatingMessageStyles
@@ -35,7 +35,7 @@ Emotes
 ~~~~~~
 
 This directory contains the emoticons used in conversations.
-`Emesene <http://blog.emesene.org/>`_ uses adium emoticon themes,
+`Emesene <https://github.com/rdarkstar/ChacMool/>`_ uses adium emoticon themes,
 witch consist in files mapping to emoticons acording to a 
 **.AdiumEmoticonSet** file.
 
@@ -55,7 +55,7 @@ Sounds
 This directory contains themes to change the sounds that are played when 
 different events happen.
 
-`Emesene <http://blog.emesene.org/>`_ uses `adium sounds themes <http://trac.adium.im/wiki/CreatingSoundSets>`_,
+`Emesene <https://github.com/rdarkstar/ChacMool/>`_ uses `adium sounds themes <http://trac.adium.im/wiki/CreatingSoundSets>`_,
 witch consist in files mapping to sounds acording to a **.AdiumSoundSet** file.
 
 Many Sounds sets are available at the `Adium Xtras site <http://www.adiumxtras.com>`_.

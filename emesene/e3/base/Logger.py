@@ -1033,7 +1033,7 @@ class ExporterCsv():
     NAME = 'Exporter CSV'
     DESCRIPTION = 'export logs as csv'
     AUTHOR = 'marianoguerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     @classmethod
     def export(cls, results, handle):
@@ -1052,7 +1052,7 @@ class ExporterJSON():
     NAME = 'Exporter JSON'
     DESCRIPTION = 'export logs as json'
     AUTHOR = 'marianoguerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     @classmethod
     def export(cls, results, handle):
@@ -1079,7 +1079,7 @@ class ExporterHtml():
     NAME = 'Exporter Html'
     DESCRIPTION = 'export logs as html'
     AUTHOR = 'marianoguerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     BASE_STYLE = """
 html, body, div, span{
@@ -1204,7 +1204,7 @@ class ExporterTxt():
     NAME = 'Exporter Txt'
     DESCRIPTION = 'export logs as simple text'
     AUTHOR = 'emesene team'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     @staticmethod
     def export(results, handle):
@@ -1222,7 +1222,7 @@ class ExporterXml():
     NAME = 'Exporter Xml'
     DESCRIPTION = 'export logs as xml data'
     AUTHOR = 'emesene team'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     @staticmethod
     def export(results, handle):

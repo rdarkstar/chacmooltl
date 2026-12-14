@@ -31,7 +31,7 @@ class Notification():
     NAME = 'Notification'
     DESCRIPTION = 'emesene\'s notification system'
     AUTHOR = 'Cando'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session):
         """

@@ -23,7 +23,7 @@ class EmptyWidget(gtk.VBox):
     NAME = 'Empty Widget'
     DESCRIPTION = 'Empty placeholder'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, *args, **kwargs):
         gtk.VBox.__init__(self)

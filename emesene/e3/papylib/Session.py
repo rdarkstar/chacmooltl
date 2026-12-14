@@ -32,7 +32,7 @@ class Session(e3.Session):
     NAME = 'Papyon session'
     DESCRIPTION = 'MSN session (papyon)'
     AUTHOR = ", ".join(AUTHOR_LIST)
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     # Microsoft cerró sus servidores de MSN; por defecto se usa Escargot
     # (escargot.chat). Se puede cambiar en la ventana de inicio de sesión.

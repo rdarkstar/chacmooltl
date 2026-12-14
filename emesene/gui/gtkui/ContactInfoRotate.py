@@ -28,7 +28,7 @@ class ContactInfoRotate(gtk.VBox):
     NAME = 'Contact info rotate'
     DESCRIPTION = 'The panel to show contact display pictures'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session, members):
         gtk.VBox.__init__(self)

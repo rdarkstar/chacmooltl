@@ -8,7 +8,7 @@ class Session(e3.Session):
     NAME = 'Dummy session'
     DESCRIPTION = 'Session to test the client (no connection)'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     SERVICES = {
         "dummy": {

@@ -32,7 +32,7 @@ class MainMenu(gtk.MenuBar):
     NAME = 'Main Menu'
     DESCRIPTION = 'The Main Menu of the main window'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handlers, session):
         """

@@ -136,7 +136,7 @@ class ContactsMenu(QtGui.QMenu):
     NAME = 'Contacts Menu'
     DESCRIPTION = tr('A menu with sessions\' contacts')
     AUTHOR = 'Riccardo (C10uD)'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler, main_window=None, parent=None):
         """

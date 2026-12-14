@@ -231,7 +231,7 @@ class Controller(object):
         debugger.init(debuglevel=options.debuglevel)
 
         if options.version:
-            print("Current Emesene Version: " + Info.EMESENE_VERSION)
+            print("Current " + Info.EMESENE_NAME + " Version: " + Info.EMESENE_VERSION)
             print("Last Stable Version: " + Info.EMESENE_LAST_STABLE)
             print("\n" + Info.EMESENE_WEBSITE)
             sys.exit(0)
@@ -249,7 +249,7 @@ class Controller(object):
                 self.emesene_is_running = True
                 # try to show the instance that's already running
                 if options.single_instance:
-                    print("Another instance of emesene is already running.")
+                    print("Another instance of " + Info.EMESENE_NAME + " is already running.")
                     self.single_instance.show()
                     extension.get_and_instantiate('quit')
         except ImportError:

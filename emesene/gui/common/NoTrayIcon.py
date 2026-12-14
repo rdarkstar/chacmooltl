@@ -25,7 +25,7 @@ class NoTrayIcon(gui.BaseTray):
     NAME = 'No Tray Icon'
     DESCRIPTION = 'No tray icon at all'
     AUTHOR = 'Sbte'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler, main_window=None):
         """

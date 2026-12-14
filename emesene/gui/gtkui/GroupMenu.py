@@ -27,7 +27,7 @@ class GroupMenu(gtk.Menu):
     NAME = 'Group Menu'
     DESCRIPTION = 'The menu that displays all the group options'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler):
         """

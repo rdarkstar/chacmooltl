@@ -22,7 +22,7 @@ class ConversationToolbar (QtGui.QToolBar):
     NAME = 'Conversation Toolbar'
     DESCRIPTION = 'The toolbar for a conversation'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler, session):
         """

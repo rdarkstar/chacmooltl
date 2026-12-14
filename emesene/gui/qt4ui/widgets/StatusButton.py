@@ -29,7 +29,7 @@ class StatusButton(QtGui.QToolButton):
     NAME = 'Status Button'
     DESCRIPTION = 'A button to select the status'
     AUTHOR = 'Jose Rostagno'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session=None):
         QtGui.QToolButton.__init__(self, None)

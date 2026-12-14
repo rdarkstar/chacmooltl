@@ -49,7 +49,7 @@ import gui.gtkui.utils as utils
 NAME = 'PyNotification'
 DESCRIPTION = 'Wrapper around pynotify for the notification system'
 AUTHOR = 'arielj'
-WEBSITE = 'www.emesene.org'
+WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
 def PyNotification(title, text, picture_path=None, const=None,
                    callback=None, tooltip=None):

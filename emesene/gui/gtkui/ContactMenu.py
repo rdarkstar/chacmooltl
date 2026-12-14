@@ -29,7 +29,7 @@ class ContactMenu(gtk.Menu):
     NAME = 'Contact Menu'
     DESCRIPTION = 'The menu that displays contact options'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler, session):
         """

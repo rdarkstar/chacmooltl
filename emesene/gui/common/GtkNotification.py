@@ -31,7 +31,7 @@ log = logging.getLogger('gui.common.GtkNotification')
 NAME = 'GtkNotification'
 DESCRIPTION = 'emesene\'s notification system\'s gtk ui'
 AUTHOR = 'arielj'
-WEBSITE = 'www.emesene.org'
+WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
 
 # This code is used only on Windows to get the location on the taskbar

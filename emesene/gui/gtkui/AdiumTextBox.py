@@ -173,7 +173,7 @@ class OutputText(gui.base.OutputText, gtk.ScrolledWindow):
     NAME = 'Adium Output'
     DESCRIPTION = _('A widget to display conversation messages using adium style')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     __gsignals__ = {
             "search_request": (gobject.SIGNAL_RUN_FIRST,

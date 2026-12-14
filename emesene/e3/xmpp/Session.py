@@ -36,7 +36,7 @@ class Session(e3.Session):
     NAME = 'XMPP Session'
     DESCRIPTION = 'Session to connect to the XMPP network'
     AUTHOR = 'Riccardo (c10ud)'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     SERVICES = {
         "gtalk": {

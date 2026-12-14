@@ -21,6 +21,7 @@ import glib
 
 import os
 import gui
+import Info
 from . import utils
 import extension
 
@@ -31,7 +32,7 @@ class Window(gtk.Window):
     NAME = 'Window'
     DESCRIPTION = 'The window used to contain all the content of emesene'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, cb_on_close, height=410, width=250, posx=100, posy=100):
         gtk.Window.__init__(self)
@@ -51,7 +52,7 @@ class Window(gtk.Window):
         self._content_conv = None
 
         self.set_location(width, height, posx, posy)
-        self.set_title("emesene")
+        self.set_title(Info.EMESENE_NAME)
         image_theme = gui.theme.image_theme
         try:
             gtk.window_set_default_icon_list(

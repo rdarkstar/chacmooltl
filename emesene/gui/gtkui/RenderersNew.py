@@ -253,7 +253,7 @@ class CellRendererPlus(CellRendererFunction):
     NAME = 'Cell Renderer Plus'
     DESCRIPTION = _('Parse MSN+ markup, showing colors, gradients and effects')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self):
         CellRendererFunction.__init__(self, True)
@@ -268,7 +268,7 @@ class CellRendererNoPlus(CellRendererFunction):
     NAME = 'Cell Renderer No Plus'
     DESCRIPTION = _('Strip MSN+ markup, not showing any effect/color, but improving the readability')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self):
         CellRendererFunction.__init__(self, False)

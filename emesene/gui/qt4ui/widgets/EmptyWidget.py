@@ -24,7 +24,7 @@ class EmptyWidget(QtGui.QWidget):
     NAME = 'Empty Widget'
     DESCRIPTION = 'Empty placeholder'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, *args, **kwargs):
         QtGui.QWidget.__init__(self)

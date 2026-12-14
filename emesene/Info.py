@@ -16,11 +16,12 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
+EMESENE_NAME = "Chac Mool Messenger"
 # Use the -dev suffix for development releases, it will enable the dummy backend
-EMESENE_VERSION = "2.12.10-dev"
+EMESENE_VERSION = "3.0.1-dev"
 EMESENE_LAST_STABLE = "2.12.9"
-EMESENE_WEBSITE = "http://www.emesene.org"
-EMESENE_AUTHORS = "c10ud, pepeleproso, sbte & marianoguerra"
+EMESENE_WEBSITE = "https://github.com/rdarkstar/ChacMool/"
+EMESENE_AUTHORS = "c10ud, pepeleproso, sbte, marianoguerra & rdarkstar"
 EMESENE_CONTRIBUTORS = [] # Loaded in emesene.py at runtime from CONTRIBUTORS
 EMESENE_LICENSE = '''
     emesene is free software; you can redistribute it and/or modify

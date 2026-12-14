@@ -28,7 +28,7 @@ class MessagingMenuNew(gui.BaseTray):
     NAME = 'Messaging Menu'
     DESCRIPTION = 'The Messaging Menu extension'
     AUTHOR = 'Sven (Sbte)'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__ (self, handler, main_window=None):
         '''constructor'''

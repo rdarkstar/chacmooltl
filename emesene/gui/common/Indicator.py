@@ -19,6 +19,7 @@
 import os
 
 import gui
+import Info
 from gui.gtkui import check_gtk3
 
 if check_gtk3():
@@ -56,7 +57,7 @@ class Indicator(gui.BaseTray):
     NAME = 'Indicator'
     DESCRIPTION = _('The Ayatana Indicator applet extension')
     AUTHOR = 'Riccardo (C10ud), Stefano(Cando)'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler, main_window=None):
         """
@@ -74,7 +75,7 @@ class Indicator(gui.BaseTray):
             self._get_icon_directory(self.handler.theme.image_theme.logo_panel))
 
         if hasattr(self.indicator.props, 'title'):
-            self.indicator.set_property('title', 'emesene')
+            self.indicator.set_property('title', Info.EMESENE_NAME)
 
         self.main_window = main_window
 

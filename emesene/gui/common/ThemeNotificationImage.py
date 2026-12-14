@@ -21,7 +21,7 @@ import gui
 NAME = 'ThemeNotificationImage'
 DESCRIPTION = 'Returns an image path depending on current theme'
 AUTHORS = ['Andrea Stagi', 'arielj']
-WEBSITE = 'www.emesene.org'
+WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
 def ThemeNotificationImage(picture, const_value):
     ''' decides which theme picture to use '''

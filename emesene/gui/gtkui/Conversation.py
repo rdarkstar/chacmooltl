@@ -35,7 +35,7 @@ class Conversation(gtk.VBox, gui.Conversation):
     NAME = 'Conversation'
     DESCRIPTION = 'The widget that displays a conversation'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session, cid, update_win, tab_label, members=None):
         '''constructor'''

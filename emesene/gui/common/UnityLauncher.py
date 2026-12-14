@@ -54,7 +54,7 @@ class UnityLauncher(NumerableTrayIcon):
     NAME = 'Unity Launcher'
     DESCRIPTION = 'Unity message count and quicklist'
     AUTHOR = 'Sven (Sbte)'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__ (self, handler=None):
         '''constructor'''

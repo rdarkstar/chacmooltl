@@ -29,7 +29,7 @@ class StatusMenu(gtk.Menu):
     NAME = 'Status Menu'
     DESCRIPTION = 'A menu to select the status'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, on_status_selected):
         """

@@ -35,7 +35,7 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
     NAME = 'Main Window'
     DESCRIPTION = 'The window used when an account is logged in'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session, on_new_conversation):
         '''class constructor'''

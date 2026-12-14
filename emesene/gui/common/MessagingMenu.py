@@ -36,7 +36,7 @@ class MessagingMenu(gui.BaseTray):
     NAME = 'Messaging Menu'
     DESCRIPTION = 'The Ayatana Messaging Menu extension'
     AUTHOR = 'Cando, Tom Cowell'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__ (self, handler, main_window=None):
         '''constructor'''

@@ -27,7 +27,7 @@ class SyncTool(object):
     NAME = 'Synch tool'
     DESCRIPTION = 'A tool to show a dialog to launch synch procedure'
     AUTHOR = 'Andrea Stagi'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session, synch_type):
         '''class constructor'''

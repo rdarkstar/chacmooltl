@@ -29,7 +29,7 @@ class StatusButton(gtk.Button):
     NAME = 'Status Button'
     DESCRIPTION = 'A button to select the status'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session=None):
         gtk.Button.__init__(self)

@@ -32,6 +32,7 @@ import e3
 from e3 import status
 
 import gui
+import Info
 import gui.gtkui.utils as utils
 import gui.gtkui.StatusMenu as StatusMenu
 
@@ -46,7 +47,7 @@ class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
     NAME = 'Tray Icon'
     DESCRIPTION = 'The gtk tray icon'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler, main_window=None):
         """
@@ -70,7 +71,7 @@ class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
         self.set_login()
         gtk.StatusIcon.set_visible(self, True)
 
-        self.set_tooltip("emesene")
+        self.set_tooltip(Info.EMESENE_NAME)
 
     def set_login(self):
         """
@@ -97,7 +98,7 @@ class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
             self.menu.connect('leave-notify-event', self.on_leave_notify_event)
             self.menu.connect('enter-notify-event', self.on_enter_notify_event)
 
-        self.set_tooltip("emesene - " + self.handler.session.account.account)
+        self.set_tooltip(Info.EMESENE_NAME + " - " + self.handler.session.account.account)
         self._on_status_change_succeed(self.handler.session.account.status)
 
     def windows_workaround(self, *args):
@@ -307,7 +308,7 @@ class ContactsMenu(gtk.Menu):
     NAME = 'Contacts Menu'
     DESCRIPTION = _('A menu with sessions\' contacts')
     AUTHOR = 'Riccardo (C10uD)'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, handler, main_window=None):
         """

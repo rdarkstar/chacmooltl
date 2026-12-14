@@ -30,7 +30,7 @@ class ContactInfoRotate(QtGui.QWidget):
     NAME = 'Contact info rotate'
     DESCRIPTION = 'The panel to show contact display pictures'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     def __init__(self, session, members, parent=None):
         QtGui.QWidget.__init__(self, parent)

@@ -11,7 +11,7 @@ class Session(e3.Session):
     NAME = 'WebQQ Session'
     DESCRIPTION = 'Session to connect to the WebQQ network'
     AUTHOR = 'Xiang Wang (Devil Wang)'
-    WEBSITE = 'www.emesene.org'
+    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
     SERVICES = {
         "webqq": {
