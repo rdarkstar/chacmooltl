@@ -197,7 +197,7 @@ class Conversation(gtk.VBox, gui.Conversation):
                         dialog.information(_("Shortcut already in use"))
 
             matches = re.search(r'<img src="' + path_uri + \
-                '" alt="(?P<alt>\S*)" name="(?P<name>\w*)"',
+                r'" alt="(?P<alt>\S*)" name="(?P<name>\w*)"',
                 self.output.view.text)
             groupdict = {'alt': ''} if not matches else matches.groupdict()
             dialog = dialog.entry_window(

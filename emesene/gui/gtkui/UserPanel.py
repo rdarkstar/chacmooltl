@@ -179,7 +179,7 @@ class UserPanel(gtk.VBox):
 
     def on_message_change_succeed(self, message):
         '''callback called when the message has been changed successfully'''
-        if self.session.contacts.me.media is None or self.session.contacts.me.media is "":
+        if self.session.contacts.me.media is None or self.session.contacts.me.media == "":
             self.message.text = message
         else:
             self.message.text = '♫ ' + self.session.contacts.me.media
@@ -203,7 +203,7 @@ class UserPanel(gtk.VBox):
         '''method called when information about our profile is obtained
         '''
         self.nick.text = nick
-        if message is not '':
+        if message != '':
             self.message.text = message
 
     def on_avatar_click(self, widget, data):
