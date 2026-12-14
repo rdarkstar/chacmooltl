@@ -96,6 +96,7 @@ class LoginBase(object):
 
     def _setup_services(self, session_id):
         if session_id is not None:
+            found = False
             for ext_id, ext in extension.get_extensions('session').items():
                 for service_name, service_data in ext.SERVICES.items():
                     self.services[service_name] = service_data
@@ -104,7 +105,8 @@ class LoginBase(object):
                 if session_id == ext_id and self.config.service in ext.SERVICES:
                     self.server_host = ext.SERVICES[self.config.service]['host']
                     self.server_port = ext.SERVICES[self.config.service]['port']
-            else:
+                    found = True
+            if not found:
                 self.config.service = 'msn'
                 self.server_host = 'ds.escargot.nina.chat'
                 self.server_port = '1863'

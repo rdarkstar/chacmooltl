@@ -13,7 +13,7 @@ NOTE: Packagers might want to set recommended packages as hard dependencies
  * python-openssl (>= 0.6) 
  * python-farstream (optional, UNUSED)
  * python-gupnp-igd (optional)
- * python-sleekxmppy (built-in)
+ * python3-slixmpp (optional, for XMPP/Jabber accounts)
  * python-dnspython
 
 === Gtk2 UI === (default, recommended)

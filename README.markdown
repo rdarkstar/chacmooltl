@@ -4,7 +4,7 @@
 
 Chac Mool Messenger es un cliente de mensajería instantánea al estilo de MSN
 Messenger para Linux. Se conecta al servidor [Escargot](https://escargot.chat),
-que mantiene viva la red de MSN. Es un fork de
+que mantiene viva la red de MSN, y a cualquier servidor XMPP (Jabber). Es un fork de
 [emesene](https://github.com/emesene/emesene), portado a **Python 3** y **GTK3**.
 
 > **Estado:** versión de desarrollo (3.0.1-dev). Ya funcionan el inicio de
@@ -15,7 +15,7 @@ que mantiene viva la red de MSN. Es un fork de
 
 ```bash
 sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
-    python3-pycryptodome python3-requests \
+    python3-pycryptodome python3-requests python3-slixmpp \
     gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
 ```
 
@@ -36,6 +36,10 @@ Necesitas una cuenta de Escargot. Puedes crearla en
 el servicio MSN (viene elegido de fábrica) y escribe tu correo y contraseña de
 Escargot.
 
+También puedes usar una cuenta **XMPP (Jabber)** de cualquier servidor, por
+ejemplo jabberes.org: elige el servicio *jabber* y escribe tu dirección
+completa (`usuario@servidor`). El programa encuentra solo el servidor.
+
 ## Versión anterior
 
 La versión original en Python 2 (GTK2) se conserva en la etiqueta
@@ -47,7 +51,7 @@ La versión original en Python 2 (GTK2) se conserva en la etiqueta
 
 Chac Mool Messenger is an MSN Messenger–style instant messaging client for
 Linux. It connects to the [Escargot](https://escargot.chat) server, which keeps
-the MSN network alive. It is a fork of
+the MSN network alive, and to any XMPP (Jabber) server. It is a fork of
 [emesene](https://github.com/emesene/emesene), ported to **Python 3** and
 **GTK3**.
 
@@ -58,7 +62,7 @@ the MSN network alive. It is a fork of
 
 ```bash
 sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
-    python3-pycryptodome python3-requests \
+    python3-pycryptodome python3-requests python3-slixmpp \
     gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
 ```
 
@@ -77,6 +81,10 @@ There is nothing to compile: it is Python and runs directly.
 You need an Escargot account; you can create one at
 [escargot.chat](https://escargot.chat). In the login window keep the MSN
 service (selected by default) and enter your Escargot email and password.
+
+You can also use an **XMPP (Jabber)** account from any server, e.g.
+jabberes.org: choose the *jabber* service and enter your full address
+(`user@server`). The program finds the server on its own.
 
 ### Previous version
 
