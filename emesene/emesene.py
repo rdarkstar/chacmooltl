@@ -177,7 +177,9 @@ class Controller(object):
         '''register core extensions'''
         extension.category_register('session', dummy.Session,
                 single_instance=True)
-        if Info.EMESENE_VERSION.endswith("dev"):
+        # El servicio "dummy" (contactos falsos, para pruebas sin red) solo
+        # se muestra si se abre el programa con: EMESENE_DUMMY=1 ./emesene
+        if os.environ.get('EMESENE_DUMMY'):
             extension.register('session', dummy.Session)
 
         if webqq is not None:
