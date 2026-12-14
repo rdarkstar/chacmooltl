@@ -124,6 +124,14 @@ def setup():
     import gtk
     gtk.settings_get_default().set_property("gtk-error-bell", False)
 
+    # nombre visible de la aplicación (menú global, gestores de ventanas)
+    try:
+        import Info
+        from gi.repository import GLib
+        GLib.set_application_name(Info.EMESENE_NAME)
+    except Exception:
+        pass
+
     extension.register('quit', gtk.main_quit)
 
     extension.category_register('dialog', Dialog.Dialog)
