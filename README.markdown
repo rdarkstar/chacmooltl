@@ -1,23 +1,98 @@
-# ChacMool
+# Chac Mool Messenger
 
-ChacMool is a fork of emesene, an instant messenger capable of connecting to XMPP
-that uses different graphical toolkits.
-Currently XMPP (jabber) it's supported through papyon and Slixmpp,
-which allows emesene to connect to various IM services such as
-Windows Live Messenger, GTalk, Facebook Chat, etc.
+*[English below](#english)*
 
-## Useful links
+Chac Mool Messenger es un cliente de mensajería instantánea al estilo de MSN
+Messenger para Linux. Se conecta al servidor [Escargot](https://escargot.chat),
+que mantiene viva la red de MSN. Es un fork de
+[emesene](https://github.com/emesene/emesene), portado a **Python 3** y **GTK3**.
 
-* [Main repository](https://github.com/rdarkstar/ChacMool/)
-* [Old Wiki](http://wiki.github.com/emesene/emesene)
+> **Estado:** versión de desarrollo (3.0.1-dev). Ya funcionan el inicio de
+> sesión, la lista de contactos, los mensajes, los avatares y la configuración.
+> Puede haber errores.
 
-## Upstream libraries repositories
+## Requisitos (Ubuntu / Debian)
 
-emesene embeds in its codebase a number of python libraries for the different
-service it supports. We embed them instead of using git submodules so we can
-make packagers' life better and hotfix eventual bugs.
+```bash
+sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
+    python3-pycryptodome python3-requests \
+    gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
+```
 
-* [papyon] (https://github.com/emesene/papyon)
-* [SleekXMPP] (https://github.com/fritzy/SleekXMPP) (OLD)
-* [pyfb] (https://github.com/jmg/pyfb)
-* [libwebqq](https://github.com/linuxqq/libwebqq)
+## Descargar y abrir
+
+```bash
+git clone https://github.com/rdarkstar/ChacMool.git
+cd ChacMool/emesene
+./emesene
+```
+
+No hace falta compilar nada: es Python, se abre directamente.
+
+## Cuenta
+
+Necesitas una cuenta de Escargot. Puedes crearla en
+[escargot.chat](https://escargot.chat). En la ventana de inicio de sesión deja
+el servicio MSN (viene elegido de fábrica) y escribe tu correo y contraseña de
+Escargot.
+
+## Versión anterior
+
+La versión original en Python 2 (GTK2) se conserva en la etiqueta
+[`v2-python2`](https://github.com/rdarkstar/ChacMool/tree/v2-python2).
+
+---
+
+## English
+
+Chac Mool Messenger is an MSN Messenger–style instant messaging client for
+Linux. It connects to the [Escargot](https://escargot.chat) server, which keeps
+the MSN network alive. It is a fork of
+[emesene](https://github.com/emesene/emesene), ported to **Python 3** and
+**GTK3**.
+
+> **Status:** development version (3.0.1-dev). Login, contact list, messages,
+> avatars and settings work. Expect bugs.
+
+### Requirements (Ubuntu / Debian)
+
+```bash
+sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
+    python3-pycryptodome python3-requests \
+    gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
+```
+
+### Download and run
+
+```bash
+git clone https://github.com/rdarkstar/ChacMool.git
+cd ChacMool/emesene
+./emesene
+```
+
+There is nothing to compile: it is Python and runs directly.
+
+### Account
+
+You need an Escargot account; you can create one at
+[escargot.chat](https://escargot.chat). In the login window keep the MSN
+service (selected by default) and enter your Escargot email and password.
+
+### Previous version
+
+The original Python 2 (GTK2) version is kept in the
+[`v2-python2`](https://github.com/rdarkstar/ChacMool/tree/v2-python2) tag.
+
+---
+
+## Créditos / Credits
+
+c10ud, pepeleproso, sbte, marianoguerra & rdarkstar, y todos los
+colaboradores de emesene (ver `emesene/CONTRIBUTORS`).
+
+Licencia / License: GNU GPL v3 o posterior / or later.
+
+## Bibliotecas incluidas / Embedded libraries
+
+* [papyon](https://github.com/emesene/papyon) (MSN, portada a Python 3 / ported to Python 3)
+* [pygtkcompat](https://gitlab.gnome.org/GNOME/pygobject) (copia local / local copy, LGPL)
