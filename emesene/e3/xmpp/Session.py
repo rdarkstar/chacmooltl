@@ -48,7 +48,9 @@ class Session(e3.Session):
 
     CAPABILITIES = [e3.Session.SERVICE_PROFILE_PICTURE,
                     e3.Session.SERVICE_CONTACT_NICK,
-                    e3.Session.SERVICE_CONTACT_PM]
+                    e3.Session.SERVICE_CONTACT_PM,
+                    # sin esto la interfaz esconde el selector de estado
+                    e3.Session.SERVICE_STATUS]
 
     def __init__(self, id_=None, account=None):
         '''constructor'''

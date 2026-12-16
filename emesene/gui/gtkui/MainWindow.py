@@ -76,6 +76,14 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
         self.pack_start(scroll, True, True)
         self.pack_start(self.below_userlist, False)
 
+        # selector de estado al pie, como en Pidgin
+        self.status_combo = None
+        if self.session.session_has_service(e3.Session.SERVICE_STATUS):
+            from .StatusCombo import StatusCombo
+            self.status_combo = StatusCombo(session)
+            self.status_combo.set_border_width(2)
+            self.pack_start(self.status_combo, False)
+
         self.contact_list.contact_selected.subscribe(self._on_contact_selected)
         self.contact_list.group_selected.subscribe(self._on_group_selected)
         self.contact_list.contact_menu_selected.subscribe(
@@ -212,6 +220,8 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
         self.below_menu.show()
         self.below_panel.show()
         self.below_userlist.show()
+        if self.status_combo is not None:
+            self.status_combo.show_all()
         self.contact_list._set_accels(self.get_parent())
 
     def _on_entry_changed(self, entry, *args):
@@ -287,6 +297,8 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
                 self._on_group_menu_selected)
         self.contact_list.remove_subscriptions()
         self.panel.remove_subscriptions()
+        if self.status_combo is not None:
+            self.status_combo.remove_subscriptions()
         self.panel = None
 
     def _on_search_toggled(self, button):

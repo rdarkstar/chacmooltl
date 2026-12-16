@@ -89,6 +89,11 @@ class Worker(e3.Worker):
         self._logged_in = False
         self._quitting = False
         self.muc = None  # se crea al hacer login (necesita self.client)
+        # modo invisible: activo, cómo se logró ('xep0186' o 'unavailable')
+        # y si el servidor tiene XEP-0186 (None = aún no se sabe)
+        self._invisible = False
+        self._invisible_mode = None
+        self._can_invisible = None
 
     # ------------------------------------------------------------------
     # bucle principal
@@ -168,13 +173,67 @@ class Worker(e3.Worker):
 
     def _send_my_presence(self):
         '''send our presence with the current status and message'''
+        self.loop.create_task(self._apply_presence())
+
+    async def _apply_presence(self):
+        '''manda la presencia según el estado actual. "Invisible" (estado
+        OFFLINE estando conectado) se resuelve aparte, ver _go_invisible'''
         me = self.session.contacts.me
-        show = STATUS_MAP.get(me.status)
         message = me.message or None
+
+        if me.status == e3.status.OFFLINE:
+            if not self._invisible:
+                await self._go_invisible(message)
+            return
+
+        if self._invisible:
+            self._invisible = False
+            if self._invisible_mode == 'xep0186':
+                try:
+                    await self.client['xep_0186'].set_visible()
+                except Exception as ex:
+                    log.debug('could not leave invisible mode: %s', ex)
+
+        # la presencia general también llega a las salas en que estamos
+        show = STATUS_MAP.get(me.status)
         if show is None:
             self.client.send_presence(pstatus=message)
         else:
             self.client.send_presence(pshow=show, pstatus=message)
+
+    async def _go_invisible(self, message):
+        '''aparecer desconectado sin desconectarse.
+        Si el servidor tiene el modo invisible (XEP-0186) se usa ese. Si no,
+        se avisa "desconectado" a todos; eso también nos saca de las salas,
+        así que se vuelve a entrar a ellas de inmediato (sin historial).
+        Con este segundo método, los mensajes que alguien mande a nuestra
+        dirección sin recurso pueden quedar guardados en el servidor hasta
+        que volvamos a estar visibles.'''
+        self._invisible = True
+        if await self._server_supports_invisible():
+            self._invisible_mode = 'xep0186'
+            try:
+                await self.client['xep_0186'].set_invisible()
+                if self.muc is not None:
+                    self.muc.refresh_room_presence(None, message)
+                return
+            except Exception as ex:
+                log.debug('XEP-0186 invisible failed, falling back: %s', ex)
+        self._invisible_mode = 'unavailable'
+        self.client.send_presence(ptype='unavailable')
+        if self.muc is not None:
+            self.muc.rejoin_rooms(None, message)
+
+    async def _server_supports_invisible(self):
+        if self._can_invisible is None:
+            try:
+                iq = await self.client['xep_0030'].get_info(
+                    jid=self.client.boundjid.domain, timeout=10)
+                self._can_invisible = ('urn:xmpp:invisible:0' in
+                                       iq['disco_info']['features'])
+            except Exception:
+                self._can_invisible = False
+        return self._can_invisible
 
     def _store_avatar(self, account, data):
         '''save avatar bytes in the cache and tell the gui'''
@@ -462,6 +521,7 @@ class Worker(e3.Worker):
         client.register_plugin('xep_0199', {'keepalive': True,
                                             'interval': 60})  # ping
         client.register_plugin('xep_0045')  # Multi-User Chat (grupos)
+        client.register_plugin('xep_0186')  # modo invisible, si el servidor
 
         client.add_event_handler('session_start', self._on_session_start)
         client.add_event_handler('changed_status', self._on_presence)
@@ -522,11 +582,10 @@ class Worker(e3.Worker):
     def _handle_action_change_status(self, status_):
         '''handle Action.ACTION_CHANGE_STATUS
         '''
-        if status_ == e3.status.OFFLINE:
-            self.client.send_presence(ptype='unavailable')
-        else:
-            self.session.contacts.me.status = status_
-            self._send_my_presence()
+        # OFFLINE estando conectado = invisible (lo resuelve
+        # _apply_presence sin sacarnos de las salas)
+        self.session.contacts.me.status = status_
+        self._send_my_presence()
         e3.base.Worker._handle_action_change_status(self, status_)
 
     def _handle_action_set_message(self, message):

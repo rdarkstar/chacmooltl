@@ -62,6 +62,7 @@ class MucManager(object):
         self.rooms = {}       # sala -> nuestro apodo en ella
         self.occupants = {}   # sala -> {apodo: {'jid', 'role', 'message'}}
         self._registered_rooms = set()
+        self._rejoining = set()  # salas a las que volvemos sin abrir ventana
 
     # ------------------------------------------------------------------
     # utilidades
@@ -210,6 +211,8 @@ class MucManager(object):
             self.rooms[room] = nick
             self._remember_room(room, nick)
             self._ensure_room_contact(room)
+            if room in self._rejoining:
+                return  # volvimos a entrar por el modo invisible
             # nos unimos nosotros: la ventana se abre al frente
             self._open_conversation(room, user_started=True)
 
@@ -421,6 +424,35 @@ class MucManager(object):
         # pedir los últimos mensajes de la sala al entrar
         self.worker.client.plugin['xep_0045'].join_muc(
             room, nick, maxhistory=str(HISTORY_MESSAGES))
+
+    def refresh_room_presence(self, show, status):
+        '''manda nuestra presencia (estado y mensaje) a cada sala en que
+        estamos, sin volver a entrar'''
+        for room, nick in list(self.rooms.items()):
+            kwargs = {'pto': '%s/%s' % (room, nick), 'pstatus': status}
+            if show:
+                kwargs['pshow'] = show
+            self.worker.client.send_presence(**kwargs)
+
+    def rejoin_rooms(self, show, status):
+        '''vuelve a entrar a las salas sin pedir historial (después de
+        avisar "desconectado" a todos para aparecer invisible)'''
+        options = {'pstatus': status or ''}
+        if show:
+            options['pshow'] = show
+        for room, nick in list(self.rooms.items()):
+            self.worker.loop.create_task(self._rejoin(room, nick, options))
+
+    async def _rejoin(self, room, nick, options):
+        self._rejoining.add(room)
+        try:
+            await self.worker.client.plugin['xep_0045'].join_muc_wait(
+                room, nick, maxstanzas=0, presence_options=options,
+                timeout=30)
+        except Exception as ex:
+            log.warning('could not rejoin %s: %s', room, ex)
+        finally:
+            self._rejoining.discard(room)
 
     def leave_room(self, room):
         room = self._room_of(room)
