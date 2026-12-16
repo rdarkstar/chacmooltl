@@ -21,6 +21,9 @@ STATUS_SELF_PRESENCE = 110
 # cuántos mensajes anteriores pedir al entrar a una sala
 HISTORY_MESSAGES = 20
 
+# grupo de la lista de contactos donde aparecen las salas
+ROOMS_GROUP = 'Rooms'
+
 
 class MucManager(object):
     '''Salas XMPP (MUC) sin tocar las conversaciones 1 a 1.
@@ -69,33 +72,56 @@ class MucManager(object):
         return self.rooms.get(room)
 
     def _ensure_room_contact(self, room):
-        '''Crea un contacto para la sala en session.contacts si no existe,
-        con avatar de grupo y en el grupo "Rooms", para que la interfaz
-        tenga datos con qué dibujar la ventana.'''
-        contacts = self.session.contacts.contacts
-        if room not in contacts:
+        '''Crea el contacto de la sala (grupo "Rooms", avatar de grupo) y
+        le avisa a la lista de contactos para que aparezca de inmediato,
+        sin tener que cambiar la vista. Mientras estemos dentro de la
+        sala, su contacto queda como conectado.'''
+        session = self.session
+        contacts = session.contacts.contacts
+
+        if ROOMS_GROUP not in session.groups:
+            session.groups[ROOMS_GROUP] = e3.base.Group(ROOMS_GROUP,
+                                                        ROOMS_GROUP)
+            session.group_add_succeed(ROOMS_GROUP)
+
+        contact = contacts.get(room)
+        if contact is None:
             contact = e3.Contact(room, room, room)
             contact.nick = room
             contact.blocked = False
-            contact.groups = ['Rooms']
+            contact.groups = [ROOMS_GROUP]
+            contact.status = e3.status.ONLINE
             try:
                 import gui
                 contact.picture = gui.theme.image_theme.group_chat
             except Exception:
                 contact.picture = ''
             contacts[room] = contact
-            if 'Rooms' not in self.session.groups:
-                self.session.groups['Rooms'] = e3.base.Group('Rooms', 'Rooms')
-            if room not in self.session.groups['Rooms'].contacts:
-                self.session.groups['Rooms'].contacts.append(room)
-        return contacts[room]
+            if room not in session.groups[ROOMS_GROUP].contacts:
+                session.groups[ROOMS_GROUP].contacts.append(room)
+            session.group_add_contact_succeed(ROOMS_GROUP, room)
+        else:
+            self._set_room_status(room, e3.status.ONLINE)
+        return contact
 
-    def _open_conversation(self, room):
+    def _set_room_status(self, room, new_status):
+        '''conectada mientras estamos dentro de la sala, desconectada al
+        salir; la lista de contactos se actualiza con el aviso'''
+        contact = self.session.contacts.contacts.get(room)
+        if contact is None or contact.status == new_status:
+            return
+        old_status = contact.status
+        contact.status = new_status
+        self.session.contact_attr_changed(room, 'status', old_status)
+
+    def _open_conversation(self, room, user_started=False):
         '''devuelve el cid de la ventana de la sala, abriéndola si hace
-        falta'''
+        falta. user_started=True la abre al frente; si no, la interfaz la
+        trata como abierta por otro (según la configuración, minimizada),
+        igual que un chat 1 a 1 que empieza otra persona.'''
         cid, new = self.worker._get_cid(room)
         if new:
-            self.session.conv_first_action(cid, [room])
+            self.session.conv_first_action(cid, [room], not user_started)
             self.session.conv_group_started(cid)
         return cid
 
@@ -134,7 +160,8 @@ class MucManager(object):
             # puede no ser el que pedimos): abrir la ventana de la sala
             self.rooms[room] = nick
             self._ensure_room_contact(room)
-            self._open_conversation(room)
+            # nos unimos nosotros: la ventana se abre al frente
+            self._open_conversation(room, user_started=True)
 
     def on_got_offline(self, presence):
         room = self._room_of(presence['from'])
@@ -226,6 +253,7 @@ class MucManager(object):
         room = self._room_of(room)
         nick = self.rooms.pop(room, None)
         self.occupants.pop(room, None)
+        self._set_room_status(room, e3.status.OFFLINE)
         if nick:
             try:
                 self.worker.client.plugin['xep_0045'].leave_muc(room, nick)
