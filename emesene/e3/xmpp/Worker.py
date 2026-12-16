@@ -356,6 +356,9 @@ class Worker(e3.Worker):
             return  # solo estado de escritura, lo atiende _on_composing
 
         account = self._sender_account(message['from'])
+        if self._is_muc(message['from']) and message['from'].resource:
+            # privado desde una sala: que la ventana muestre el apodo
+            self.muc.ensure_occupant_contact(account)
         cid, new = self._get_cid(account)
         if new:
             self.session.conv_first_action(cid, [account])
@@ -546,6 +549,10 @@ class Worker(e3.Worker):
     def _handle_action_change_room_nick(self, room, nick):
         '''handle Action.ACTION_CHANGE_ROOM_NICK'''
         self.muc.change_nick(room, nick)
+
+    def _handle_action_muc_occupant_info(self, room, nick):
+        '''handle Action.ACTION_MUC_OCCUPANT_INFO'''
+        self.muc.request_occupant_info(room, nick)
 
     # --- resto de acciones ---
 

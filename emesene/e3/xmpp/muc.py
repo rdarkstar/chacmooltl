@@ -27,6 +27,15 @@ ROOMS_GROUP = 'Rooms'
 # cuántas salas recientes recordar para el diálogo de unirse
 RECENT_ROOMS_MAX = 10
 
+# <show> de XMPP (slixmpp lo da como tipo de presencia) -> estado de emesene
+SHOW_TO_STATUS = {
+    'available': e3.status.ONLINE,
+    'chat': e3.status.ONLINE,
+    'away': e3.status.AWAY,
+    'xa': e3.status.IDLE,
+    'dnd': e3.status.BUSY,
+}
+
 
 class MucManager(object):
     '''Salas XMPP (MUC) sin tocar las conversaciones 1 a 1.
@@ -156,23 +165,42 @@ class MucManager(object):
     # ------------------------------------------------------------------
     # eventos de slixmpp
 
-    def on_got_online(self, presence):
+    def on_presence(self, presence):
+        '''cualquier presencia de un participante (llega antes que
+        got_online/got_offline): alta o cambio de estado en la lista'''
         room = self._room_of(presence['from'])
         nick = self._nick_of(presence['from'])
         if not nick or room not in self.rooms:
             return
+        if presence['type'] == 'unavailable':
+            return  # la baja la atiende on_got_offline
         jid = presence['muc']['jid']
         self.occupants.setdefault(room, {})[nick] = {
             # en salas semianónimas la dirección real solo la ven
             # los moderadores; puede venir vacía
             'jid': str(jid) if jid else '',
-            'role': presence['muc']['role'],
+            'role': presence['muc']['role'] or '',
+            'affiliation': presence['muc']['affiliation'] or '',
+            'status': SHOW_TO_STATUS.get(presence['type'], e3.status.ONLINE),
             'message': presence['status'] or '',
         }
-
+        # cambio de apodo propio: el servidor manda la presencia nueva
+        # con el código 110
         if STATUS_SELF_PRESENCE in presence['muc']['status_codes']:
-            # el servidor confirma que entramos (y con qué apodo, que
-            # puede no ser el que pedimos): abrir la ventana de la sala
+            if room in self.rooms and self.rooms.get(room) != nick:
+                self._remember_room(room, nick)
+            self.rooms[room] = nick
+        self._occupants_changed(room)
+
+    def on_got_online(self, presence):
+        '''el servidor confirma nuestra entrada (presencia con el código
+        110, y con el apodo final, que puede no ser el que pedimos): abrir
+        la ventana de la sala'''
+        room = self._room_of(presence['from'])
+        nick = self._nick_of(presence['from'])
+        if not nick or room not in self.rooms:
+            return
+        if STATUS_SELF_PRESENCE in presence['muc']['status_codes']:
             self.rooms[room] = nick
             self._remember_room(room, nick)
             self._ensure_room_contact(room)
@@ -184,25 +212,74 @@ class MucManager(object):
         nick = self._nick_of(presence['from'])
         if not nick:
             return
-        self.occupants.setdefault(room, {}).pop(nick, None)
+        if self.occupants.setdefault(room, {}).pop(nick, None) is not None:
+            self._occupants_changed(room)
 
-    def on_presence(self, presence):
-        '''cambios de estado de los participantes y de nuestro apodo'''
-        room = self._room_of(presence['from'])
-        nick = self._nick_of(presence['from'])
-        if not nick or room not in self.rooms:
-            return
-        info = self.occupants.setdefault(room, {}).get(nick)
+    # ------------------------------------------------------------------
+    # lista de participantes para la interfaz
+
+    def get_occupants(self, room):
+        '''copia de los participantes de la sala: {apodo: {datos}}'''
+        room = self._room_of(room)
+        return dict((nick, dict(info)) for nick, info
+                    in self.occupants.get(room, {}).items())
+
+    def _occupants_changed(self, room):
+        '''avisa a la ventana de la sala que la lista cambió'''
+        self.session.muc_occupants_changed(room, self.get_occupants(room))
+
+    def ensure_occupant_contact(self, full_jid):
+        '''contacto para un privado con un participante (sala/apodo), con
+        el apodo como nombre. No se agrega a ningún grupo: no aparece en
+        la lista de contactos, solo da nombre a la ventana del privado.'''
+        full_jid = str(full_jid)
+        room = self._room_of(full_jid)
+        nick = self._nick_of(full_jid) or full_jid
+        contacts = self.session.contacts.contacts
+        contact = contacts.get(full_jid)
+        if contact is None:
+            contact = e3.Contact(full_jid, full_jid, nick)
+            contact.groups = []
+            contacts[full_jid] = contact
+        contact.nick = '%s (%s)' % (nick, room.split('@')[0])
+        info = self.occupants.get(room, {}).get(nick)
         if info is not None:
-            info['role'] = presence['muc']['role']
-            info['message'] = presence['status'] or ''
-        # cambio de apodo propio: el servidor manda la presencia nueva
-        # con el código 110
-        if (presence['type'] != 'unavailable' and
-                STATUS_SELF_PRESENCE in presence['muc']['status_codes']):
-            if self.rooms.get(room) != nick:
-                self._remember_room(room, nick)
-            self.rooms[room] = nick
+            contact.status = info['status']
+            contact.message = info['message']
+        else:
+            contact.status = e3.status.ONLINE
+        return contact
+
+    def request_occupant_info(self, room, nick):
+        '''pide al servidor el vCard del participante (a través de la sala,
+        así funciona aunque no conozcamos su dirección real) y avisa a la
+        interfaz con lo que se sepa'''
+        self.worker.loop.create_task(self._fetch_occupant_info(room, nick))
+
+    async def _fetch_occupant_info(self, room, nick):
+        room = self._room_of(room)
+        info = dict(self.occupants.get(room, {}).get(nick, {}))
+        info['nick'] = nick
+        info['room'] = room
+        try:
+            vcard = await self.worker.client['xep_0054'].get_vcard(
+                '%s/%s' % (room, nick), timeout=15)
+            card = vcard['vcard_temp']
+            for key, field in (('fullname', 'FN'), ('nickname', 'NICKNAME'),
+                               ('birthday', 'BDAY'), ('url', 'URL'),
+                               ('description', 'DESC')):
+                value = card[field]
+                if isinstance(value, (list, tuple)):
+                    value = value[0] if value else ''
+                if value:
+                    info[key] = str(value)
+            photo = card['PHOTO']['BINVAL']
+            if photo:
+                info['avatar'] = bytes(photo)
+        except Exception as ex:
+            # mucha gente no tiene vCard o su cliente no lo responde
+            log.debug('no vcard for %s/%s: %s', room, nick, ex)
+        self.session.muc_occupant_info(room, nick, info)
 
     def on_groupchat_message(self, msg):
         room = self._room_of(msg['from'])
@@ -271,6 +348,7 @@ class MucManager(object):
         room = self._room_of(room)
         nick = self.rooms.pop(room, None)
         self.occupants.pop(room, None)
+        self.session.muc_occupants_changed(room, {})
         self._set_room_status(room, e3.status.OFFLINE)
         if nick:
             try:

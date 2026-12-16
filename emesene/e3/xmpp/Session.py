@@ -21,6 +21,8 @@
 
 from .Worker import Worker
 
+import time
+
 import e3
 
 import logging
@@ -95,6 +97,38 @@ class Session(e3.Session):
         worker = getattr(self, '_Session__worker', None)
         muc = getattr(worker, 'muc', None)
         return muc is not None and muc.is_room(account)
+
+    def _muc(self):
+        worker = getattr(self, '_Session__worker', None)
+        return getattr(worker, 'muc', None)
+
+    def is_muc_room(self, account):
+        '''True solo si account es la sala misma (sala@servidor), no un
+        participante. La ventana de la sala muestra la lista de gente.'''
+        muc = self._muc()
+        return muc is not None and muc.is_room_bare(account)
+
+    def get_muc_occupants(self, room):
+        '''copia de los participantes de la sala: {apodo: {datos}}'''
+        muc = self._muc()
+        return muc.get_occupants(room) if muc is not None else {}
+
+    def request_muc_occupant_info(self, room, nick):
+        '''pide la información (vCard) de un participante; la respuesta
+        llega con el evento muc_occupant_info'''
+        self.add_action(e3.Action.ACTION_MUC_OCCUPANT_INFO, (room, nick))
+
+    def open_muc_private(self, room, nick):
+        '''abre (o trae al frente) un chat privado con un participante'''
+        muc = self._muc()
+        if muc is None:
+            return
+        account = '%s/%s' % (room, nick)
+        muc.ensure_occupant_contact(account)
+        cid = time.time()
+        self.new_conversation(account, cid)
+        # False: la abrimos nosotros, va al frente
+        self.conv_first_action(cid, [account], False)
 
     def join_room(self, room, nick):
         '''join a MUC room with the given nick'''

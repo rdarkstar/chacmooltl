@@ -81,6 +81,16 @@ class Conversation(gtk.VBox, gui.Conversation):
                 is_muc = False
         self._is_muc = is_muc
 
+        # ventana de la sala misma (no un privado): lleva lista de gente
+        self._is_muc_room = False
+        is_muc_room = getattr(session, 'is_muc_room', None)
+        if self._is_muc and self.members and is_muc_room is not None:
+            try:
+                self._is_muc_room = bool(is_muc_room(self.members[0]))
+            except Exception:
+                self._is_muc_room = False
+        self.occupant_list = None
+
         # En grupos el header se crea igual, pero sin interacción. No se
         # destruye ningún widget: el resto del código sigue usándolos y
         # tocar un widget ya destruido tumba el programa (segfault).
@@ -137,6 +147,11 @@ class Conversation(gtk.VBox, gui.Conversation):
         self.hbox = gtk.HBox()
         if self._is_muc:
             self.hbox.pack_start(self.panel, True, True)
+            if self._is_muc_room:
+                from .MucOccupants import MucOccupantList
+                self.occupant_list = MucOccupantList(self.session,
+                                                     self.members[0])
+                self.hbox.pack_start(self.occupant_list, False, False)
         elif self.session.config.get_or_set('b_avatar_on_left', False):
             self.hbox.pack_start(self.info, False)
             self.hbox.pack_start(self.panel, True, True)
@@ -310,6 +325,8 @@ class Conversation(gtk.VBox, gui.Conversation):
 
     def on_close(self):
         '''called when the conversation is closed'''
+        if self.occupant_list is not None:
+            self.occupant_list.unsubscribe()
         self.unsubscribe_signals()
         self.destroy()
         self.info.destroy()
@@ -329,6 +346,8 @@ class Conversation(gtk.VBox, gui.Conversation):
 
         self.hbox.show()
         self.panel.show_all()
+        if self.occupant_list is not None:
+            self.occupant_list.show_all()
 
         if not self.session.config.b_show_toolbar:
             self.toolbar.hide()

@@ -73,7 +73,9 @@ EVENTS = (\
  'mail received', 'mail count changed',
  'broken profile', 'close', 'social request',
  'gui message', 'endpoint added', 'endpoint removed',
- 'endpoint updated')
+ 'endpoint updated',
+ # chat de grupo (XMPP MUC)
+ 'muc occupants changed', 'muc occupant info')
 
 ACTIONS = (\
  'login'            , 'logout'           ,
@@ -98,7 +100,8 @@ ACTIONS = (\
  'send oim',
  'disconnect other endpoints', 'disconnect endpoint',
  'set endpoint name',
- 'join room', 'leave room', 'send group message', 'change room nick')
+ 'join room', 'leave room', 'send group message', 'change room nick',
+ 'muc occupant info')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -179,6 +182,8 @@ class Worker(threading.Thread):
             self._handle_action_send_group_message
         dah[Action.ACTION_CHANGE_ROOM_NICK] = \
             self._handle_action_change_room_nick
+        dah[Action.ACTION_MUC_OCCUPANT_INFO] = \
+            self._handle_action_muc_occupant_info
 
         self.action_handlers = dah
 
@@ -449,4 +454,8 @@ class Worker(threading.Thread):
 
     def _handle_action_change_room_nick(self, room, nick):
         '''handle Action.ACTION_CHANGE_ROOM_NICK'''
+        pass
+
+    def _handle_action_muc_occupant_info(self, room, nick):
+        '''handle Action.ACTION_MUC_OCCUPANT_INFO'''
         pass
