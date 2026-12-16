@@ -92,6 +92,9 @@ class ActionsHandler(object):
     def on_join_room_selected(self):
         '''called when "Join group chat..." is selected in the menu'''
         default_nick = self.session.contacts.me.nick or 'user'
+        if isinstance(default_nick, (list, tuple)):
+            default_nick = default_nick[0] if default_nick else 'user'
+        default_nick = str(default_nick)
 
         def join(room, nick):
             room = (room or '').strip()
@@ -107,7 +110,7 @@ class ActionsHandler(object):
                 room, nick = item
             except (TypeError, ValueError):
                 continue
-            recent.append((room, nick))
+            recent.append((str(room), str(nick)))
 
         # interfaz con diálogo propio (GTK): sala con lista de recientes
         # y apodo en una sola ventana

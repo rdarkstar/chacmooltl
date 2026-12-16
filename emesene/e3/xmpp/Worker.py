@@ -222,7 +222,12 @@ class Worker(e3.Worker):
             data = vcard['vcard_temp']['PHOTO']['BINVAL']
             if data:
                 self._store_avatar(my_account, data)
+            # slixmpp entrega NICKNAME como lista (el vCard admite varios
+            # apodos); el resto del programa espera texto
             nick = vcard['vcard_temp']['NICKNAME']
+            if isinstance(nick, (list, tuple)):
+                nick = nick[0] if nick else ''
+            nick = str(nick).strip() if nick else ''
             if nick:
                 me.nick = nick
                 self.session.nick_change_succeed(nick)
