@@ -397,6 +397,24 @@ class InputText(TextBox):
                 self._buffer.get_end_iter())
 
 
+# burbujas de los mensajes (ver OutputText.add_message)
+BUBBLE_IN = 'bubble-in'
+BUBBLE_OUT = 'bubble-out'
+BUBBLE_GAP = 'bubble-gap'
+BUBBLE_SIDE = 56    # espacio libre del lado contrario, en píxeles
+BUBBLE_PAD = 6      # separación del borde de la ventana
+BUBBLE_INDENT = 6   # aire entre el borde de la burbuja y el texto
+
+
+def _mix(color_a, color_b, amount):
+    '''color entre a y b (amount=0 → a, 1 → b)'''
+    from gi.repository import Gdk
+    return Gdk.RGBA(color_a.red + (color_b.red - color_a.red) * amount,
+                    color_a.green + (color_b.green - color_a.green) * amount,
+                    color_a.blue + (color_b.blue - color_a.blue) * amount,
+                    1.0)
+
+
 class OutputText(gui.base.OutputText, TextBox):
     '''a widget that is used to display the messages on the conversation'''
     NAME = 'Output Text'
@@ -409,18 +427,14 @@ class OutputText(gui.base.OutputText, TextBox):
         TextBox.__init__(self, config)
         gui.base.OutputText.__init__(self, config)
         self.formatter = MessageFormatter()
+        self._last_bubble = None
         self.set_shadow_type(gtk.SHADOW_IN)
         self._textbox.set_editable(False)
         self._textbox.set_cursor_visible(False)
         self.clear()
 
-    def clear(self, source="", target="", target_display="",
-            source_img="", target_img=""):
-        '''clear the content'''
-        TextBox.clear(self)
-        gui.base.OutputText.clear(self)
-
     def add_message(self, msg, scroll):
+        bubble = None
         if msg.type == "status":
             msg.message = Plus.msnplus_strip(msg.message)
             text = self.formatter.format_information(msg.message)
@@ -430,7 +444,75 @@ class OutputText(gui.base.OutputText, TextBox):
                 msg.display_name = msg.display_name[0] if msg.display_name else ''
                 msg.display_name = Plus.msnplus_strip(str(msg.display_name))
             text = self.formatter.format(msg)
-        TextBox.append(self, text, scroll)
+            if self.config.get_or_set('b_conversation_bubbles', True):
+                bubble = BUBBLE_IN if msg.incoming else BUBBLE_OUT
+
+        if bubble is None:
+            self._last_bubble = None
+            TextBox.append(self, text, scroll)
+            return
+
+        self._ensure_bubble_tags()
+        buf = self._buffer
+        # cada vez que cambia quien escribe va una línea delgada sin fondo
+        # que separa las burbujas; los mensajes seguidos de la misma persona
+        # quedan juntos en una sola burbuja
+        if buf.get_char_count() > 0 and (msg.first or
+                                         self._last_bubble != bubble):
+            buf.insert_with_tags_by_name(buf.get_end_iter(), '\n',
+                                         BUBBLE_GAP)
+        start = buf.create_mark(None, buf.get_end_iter(), True)
+        TextBox.append(self, text, False)
+        buf.apply_tag_by_name(bubble, buf.get_iter_at_mark(start),
+                              buf.get_end_iter())
+        buf.delete_mark(start)
+        self._last_bubble = bubble
+        if scroll:
+            self.scroll_to_end()
+
+    def clear(self, *args, **kwargs):
+        '''clear the content'''
+        self._last_bubble = None
+        TextBox.clear(self)
+        gui.base.OutputText.clear(self)
+
+    # ------------------------------------------------------------------
+    # burbujas: fondo de color por mensaje, recibidos a la izquierda y
+    # enviados a la derecha. Los colores salen del tema (claro u oscuro).
+
+    def _ensure_bubble_tags(self):
+        table = self._buffer.get_tag_table()
+        if table.lookup(BUBBLE_IN) is not None:
+            return
+        base, text, accent = self._theme_colors()
+        self._buffer.create_tag(BUBBLE_IN,
+            paragraph_background_rgba=_mix(base, text, 0.10),
+            left_margin=BUBBLE_PAD, right_margin=BUBBLE_SIDE,
+            indent=BUBBLE_INDENT)
+        self._buffer.create_tag(BUBBLE_OUT,
+            paragraph_background_rgba=_mix(base, accent, 0.28),
+            left_margin=BUBBLE_SIDE, right_margin=BUBBLE_PAD,
+            indent=BUBBLE_INDENT)
+        self._buffer.create_tag(BUBBLE_GAP, size_points=2,
+            pixels_above_lines=0, pixels_below_lines=0)
+
+    def _theme_colors(self):
+        '''(fondo, texto, color de selección) del tema actual'''
+        from gi.repository import Gdk
+        context = self._textbox.get_style_context()
+
+        def lookup(names, fallback):
+            for name in names:
+                found, color = context.lookup_color(name)
+                if found:
+                    return color
+            return Gdk.RGBA(*fallback)
+
+        base = lookup(('theme_base_color', 'base_color'), (1, 1, 1, 1))
+        text = lookup(('theme_text_color', 'text_color'), (0, 0, 0, 1))
+        accent = lookup(('theme_selected_bg_color', 'selected_bg_color'),
+                        (0.21, 0.52, 0.89, 1))
+        return base, text, accent
 
     def update_p2p(self, account, _type, *what):
         ''' new p2p data has been received (custom emoticons) '''

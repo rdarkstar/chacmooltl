@@ -758,6 +758,8 @@ class ConversationWindow(BaseTable):
         self.append_markup('<b>'+_('Appearance')+'</b>')
         self.append_check(_('Show emoticons'),
                           'session.config.b_show_emoticons')
+        self.append_check(_('Show messages in colored bubbles'),
+                          'session.config.b_conversation_bubbles')
         # small-toolbar sensitivity depends on conversation toolbar visibility
         self.cb_small_toolbar = self.create_check(_('Small conversation toolbar'),
             'session.config.b_toolbar_small')
