@@ -37,6 +37,7 @@ How to use
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import logging
+import re
 import collections
 
 class QueueHandler(logging.Handler):
@@ -66,6 +67,47 @@ class QueueHandler(logging.Handler):
             cls.instance = cls()
         return cls.instance
 
+class HideSecrets(logging.Filter):
+    '''Tapa contraseñas y credenciales antes de que una línea llegue a la
+    terminal o a la ventana de depuración, para que no se compartan por
+    error al copiar y pegar un registro.'''
+    HIDDEN = '[oculto]'
+    PATTERNS = [
+        # XMPP: inicio de sesión SASL; PLAIN lleva usuario y contraseña en
+        # base64, y las respuestas de otros métodos llevan datos derivados
+        (re.compile(r'(<auth\b[^>]*urn:ietf:params:xml:ns:xmpp-sasl[^>]*>)'
+                    r'[^<]+(</auth>)'), r'\1%s\2'),
+        (re.compile(r'(<response\b[^>]*urn:ietf:params:xml:ns:xmpp-sasl'
+                    r'[^>]*>)[^<]+(</response>)'), r'\1%s\2'),
+        # XMPP: registro de cuenta o cambio de contraseña (XEP-0077)
+        (re.compile(r'(<password\b[^>]*>)[^<]*(</password>)', re.I),
+         r'\1%s\2'),
+        # MSN: contraseña y tokens de seguridad en las peticiones SOAP
+        (re.compile(r'(<wsse:Password>).*?(</wsse:Password>)', re.S),
+         r'\1%s\2'),
+        (re.compile(r'(<wsse:BinarySecurityToken\b[^>]*>).*?'
+                    r'(</wsse:BinarySecurityToken>)', re.S), r'\1%s\2'),
+        # MSN: boletos de sesión (t=...&p=...) en comandos y cabeceras
+        (re.compile(r'(\bt=)[^&\s"\'<]+(&p=)[^\s"\'<]*'), r'\1%s\2%s'),
+    ]
+
+    def filter(self, record):
+        try:
+            message = record.getMessage()
+        except Exception:
+            return True
+        cleaned = message
+        for regex, replacement in self.PATTERNS:
+            cleaned = regex.sub(
+                replacement.replace('%s', self.HIDDEN), cleaned)
+        if cleaned != message:
+            record.msg = cleaned
+            record.args = None
+        return True
+
+
+_hide_secrets = HideSecrets()
+
 _console_handler = None
 
 def init(debuglevel=0):
@@ -92,6 +134,7 @@ def init(debuglevel=0):
             '[%(asctime)s P2P %(name)s] %(message)s', '%H:%M:%S'))
         p2p_handler.setLevel(logging.DEBUG)
         p2p_handler.addFilter(lambda record: record.levelno < logging.WARNING)
+        p2p_handler.addFilter(_hide_secrets)
         for name in ('papyon.msnp2p', 'papyon.p2p', 'msnp2p:transport'):
             logging.getLogger(name).addHandler(p2p_handler)
 
@@ -102,7 +145,10 @@ def init(debuglevel=0):
     console_handler.setFormatter(formatter)
 
     console_handler.setLevel(levels[min(debuglevel, 2)])
+    console_handler.addFilter(_hide_secrets)
     root.addHandler(console_handler)
 
-    root.addHandler(QueueHandler.get())
+    queue_handler = QueueHandler.get()
+    queue_handler.addFilter(_hide_secrets)
+    root.addHandler(queue_handler)
     root.setLevel(logging.DEBUG)
