@@ -147,8 +147,9 @@ class UserPanel(gtk.VBox):
         self.search.show()
         if self.userpanel_button:
             self.userpanel_button.show()
-        if self.session.config.b_show_mail_inbox:
-            self.mail.show()
+        # el botón de correo contaba los correos de Hotmail; ni Escargot ni
+        # XMPP tienen eso, así que ya no se muestra
+        self.mail.hide()
         self.toolbar.show()
 
     def show_all(self):
@@ -227,7 +228,7 @@ class UserPanel(gtk.VBox):
 
     def _on_show_mail_inbox_changed(self, value):
         '''callback called when config.b_show_mail_inbox changes'''
-        self.mail.set_visible(value)
+        self.mail.hide()  # ya no hay buzón que contar
 
     def set_mail_count(self, count):
         self.mail.set_label("(%d)" % count)

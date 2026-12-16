@@ -646,8 +646,6 @@ class MainWindow(BaseTable):
         self.append_markup('<b>'+_('User panel:')+'</b>')
         self.append_check(_('Show user panel'),
             'session.config.b_show_userpanel')
-        self.append_check(_('Show unread mail count'),
-            'session.config.b_show_mail_inbox')
         self.append_markup('<b>'+_('Contact list:')+'</b>')
         avatar_size = self.append_range(_('Contact list avatar size'),
             'session.config.i_avatar_size', 18, 64, marks=[32, 48])
