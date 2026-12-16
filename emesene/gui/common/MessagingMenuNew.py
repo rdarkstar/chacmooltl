@@ -54,6 +54,8 @@ class MessagingMenuNew(gui.BaseTray):
         """
         This is fired when a new message arrives to a user.
         """
+        if getattr(msgobj, 'history', False):
+            return  # historial de una sala: no cuenta como no leído
         contact = self.handler.session.contacts.safe_get(account)
 
         conv_manager = self.handler.session.get_conversation_manager(cid, [account])

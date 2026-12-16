@@ -104,7 +104,9 @@ class ConversationManager(object):
             conversation = self.new_conversation(cid, [account])
 
         if conversation is not None:
-            self.set_message_waiting(conversation, True)
+            # el historial de una sala no marca la pestaña como pendiente
+            if not getattr(message, 'history', False):
+                self.set_message_waiting(conversation, True)
             conversation.on_receive_message(message, account, cedict)
         else:
             log.error('No conversation found. Available cids are:')

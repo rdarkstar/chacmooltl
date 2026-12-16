@@ -519,7 +519,9 @@ class Conversation(object):
             self.input_message(message, contact,
                                received_custom_emoticons, user_emcache.path)
 
-            self.play_type()
+            # mensajes de historial (al entrar a una sala) van sin sonido
+            if not getattr(message, 'history', False):
+                self.play_type()
 
         elif message.type == e3.Message.TYPE_NUDGE:
             message.body = _('%s just sent you a nudge!') % (MarkupParser.escape(contact.display_name),)

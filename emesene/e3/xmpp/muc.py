@@ -9,6 +9,7 @@
 # (at your option) any later version.
 
 import logging
+from datetime import datetime, timezone
 
 import e3
 
@@ -169,13 +170,35 @@ class MucManager(object):
         # así funciona también en salas semianónimas.
         # Los mensajes viejos que manda el servidor al entrar (historial)
         # llevan <delay>; esos sí se muestran aunque sean nuestros.
-        is_history = msg.xml.find('{urn:xmpp:delay}delay') is not None
+        stamp = self._delay_stamp(msg)
+        is_history = stamp is not None
         if nick == self.rooms.get(room) and not is_history:
             return
         cid = self._open_conversation(room)
-        msgobj = e3.Message(e3.Message.TYPE_MESSAGE, body, str(nick))
+        msgobj = e3.Message(e3.Message.TYPE_MESSAGE, body, str(nick),
+                            timestamp=stamp)
+        # history=True: se muestra en la ventana, pero sin sonido, aviso
+        # emergente ni contador de no leídos (no es un mensaje nuevo)
+        msgobj.history = is_history
         msgobj.style.size = self.session.config.i_font_size
         self.session.conv_message(cid, str(nick), msgobj)
+
+    @staticmethod
+    def _delay_stamp(msg):
+        '''hora original (UTC, sin zona) de un mensaje de historial, o None
+        si el mensaje es nuevo. La interfaz espera ese formato para mostrar
+        la hora en que se escribió y no la hora en que llegó.'''
+        delay = msg.xml.find('{urn:xmpp:delay}delay')
+        if delay is None:
+            return None
+        try:
+            stamp = msg['delay']['stamp']
+            if stamp.tzinfo is not None:
+                stamp = stamp.astimezone(timezone.utc).replace(tzinfo=None)
+            return stamp
+        except Exception:
+            # el mensaje es de historial aunque no se pueda leer su hora
+            return datetime.utcnow()
 
     def on_groupchat_error(self, msg):
         try:
