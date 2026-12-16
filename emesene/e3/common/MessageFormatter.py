@@ -22,6 +22,21 @@ import xml.sax.saxutils
 
 import e3
 
+def short_time(timestamp, now=None):
+    '''hora del mensaje; si no es de hoy, con día y mes antes de la hora
+    ("15 dic 13:53:12"), para distinguir el historial de días anteriores.
+    El mes sale en el idioma del sistema.'''
+    local = time.localtime(timestamp)
+    today = time.localtime(now if now is not None else time.time())
+    clock = time.strftime('%X', local)
+    if (local.tm_year, local.tm_yday) == (today.tm_year, today.tm_yday):
+        return clock
+    day = '%d %s' % (local.tm_mday, time.strftime('%b', local))
+    if local.tm_year != today.tm_year:
+        day = '%s %d' % (day, local.tm_year)
+    return '%s %s' % (day, clock)
+
+
 class MessageFormatter(object):
     '''a class that holds the state of a conversation and
     format the messages according to the state and the
@@ -108,7 +123,7 @@ class MessageFormatter(object):
             template = self.offline_incoming
 
         formated_time = time.strftime('%c', time.gmtime(timestamp))
-        formated_short_time = time.strftime('%X', time.localtime(timestamp))
+        formated_short_time = short_time(timestamp)
 
         template = template.replace('%ALIAS%',
             escape(msg.alias))

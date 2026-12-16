@@ -33,6 +33,12 @@ RECENT_ROOMS_MAX = 10
 # segundos de espera por cada consulta de descubrimiento
 DISCO_TIMEOUT = 15
 
+# mensajes que se piden cada vez al archivo de la sala
+OLDER_MESSAGES = 20
+
+# versiones de XEP-0313 que puede anunciar una sala
+MAM_FEATURES = ('urn:xmpp:mam:2', 'urn:xmpp:mam:1', 'urn:xmpp:mam:0')
+
 # <show> de XMPP (slixmpp lo da como tipo de presencia) -> estado de emesene
 SHOW_TO_STATUS = {
     'available': e3.status.ONLINE,
@@ -63,6 +69,7 @@ class MucManager(object):
         self.occupants = {}   # sala -> {apodo: {'jid', 'role', 'message'}}
         self._registered_rooms = set()
         self._rejoining = set()  # salas a las que volvemos sin abrir ventana
+        self._archive_support = {}  # sala -> True si guarda historial
 
     # ------------------------------------------------------------------
     # utilidades
@@ -340,6 +347,66 @@ class MucManager(object):
 
     # ------------------------------------------------------------------
     # acciones
+
+    # ------------------------------------------------------------------
+    # mensajes anteriores del archivo de la sala (XEP-0313 en la sala)
+
+    def load_older(self, room, before):
+        '''pide los OLDER_MESSAGES mensajes anteriores a before (datetime
+        UTC sin zona; None = ahora) y avisa con muc_older_messages'''
+        self.worker.loop.create_task(self._load_older(room, before))
+
+    async def _room_has_archive(self, room):
+        if room not in self._archive_support:
+            try:
+                iq = await self.worker.client['xep_0030'].get_info(
+                    jid=room, timeout=DISCO_TIMEOUT)
+                features = iq['disco_info']['features']
+                self._archive_support[room] = any(
+                    feature in features for feature in MAM_FEATURES)
+            except Exception:
+                self._archive_support[room] = False
+        return self._archive_support[room]
+
+    async def _load_older(self, room, before):
+        room = self._room_of(room)
+        result = {'messages': [], 'complete': False, 'error': ''}
+        try:
+            if not await self._room_has_archive(room):
+                result['error'] = 'no-archive'
+                result['complete'] = True
+            else:
+                end = before.replace(tzinfo=timezone.utc) if before else None
+                raw = []
+                async for item in self.worker.client['xep_0313'].iterate(
+                        jid=room, end=end, reverse=True,
+                        rsm={'max': OLDER_MESSAGES}, total=OLDER_MESSAGES):
+                    raw.append(item)
+                raw.reverse()  # del más viejo al más nuevo
+                result['complete'] = len(raw) < OLDER_MESSAGES
+                my_nick = self.rooms.get(room)
+                for item in raw:
+                    forwarded = item['mam_result']['forwarded']
+                    inner = forwarded['stanza']
+                    body = inner['body']
+                    nick = self._nick_of(inner['from'])
+                    if not body or not nick:
+                        continue
+                    stamp = forwarded['delay']['stamp']
+                    if stamp is not None and stamp.tzinfo is not None:
+                        stamp = stamp.astimezone(timezone.utc).replace(
+                            tzinfo=None)
+                    result['messages'].append({
+                        'id': item['mam_result']['id'],
+                        'nick': str(nick),
+                        'body': body,
+                        'stamp': stamp,
+                        'own': nick == my_nick,
+                    })
+        except Exception as ex:
+            log.debug('older messages of %s failed: %s', room, ex)
+            result['error'] = str(ex) or ex.__class__.__name__
+        self.session.muc_older_messages(room, result)
 
     # ------------------------------------------------------------------
     # descubrimiento de salas (XEP-0030), como el "Lista de salas" de Pidgin

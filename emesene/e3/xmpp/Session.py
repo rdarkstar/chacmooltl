@@ -132,6 +132,11 @@ class Session(e3.Session):
         # False: la abrimos nosotros, va al frente
         self.conv_first_action(cid, [account], False)
 
+    def muc_load_older(self, room, before):
+        '''pide al archivo de la sala los mensajes anteriores a before
+        (datetime UTC sin zona); llegan con el evento muc_older_messages'''
+        self.add_action(e3.Action.ACTION_MUC_LOAD_OLDER, (room, before))
+
     def request_conversation_history(self, account, cid):
         '''la interfaz creó la ventana de una conversación: pedir al
         servidor sus últimos mensajes (si los guarda)'''

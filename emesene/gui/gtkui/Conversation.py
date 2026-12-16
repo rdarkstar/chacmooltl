@@ -133,7 +133,19 @@ class Conversation(gtk.VBox, gui.Conversation):
 
         frame_input.add(input_box)
 
-        self.panel.pack1(self.output, True, False)
+        # salas: barra para pedir mensajes más antiguos al servidor
+        self.older_bar = None
+        if self._is_muc_room and hasattr(self.session, 'muc_load_older'):
+            self.keep_transcript = True
+            self.older_bar = self._build_older_bar()
+            output_box = gtk.VBox()
+            output_box.pack_start(self.older_bar, False, False)
+            output_box.pack_start(self.output, True, True)
+            self.session.signals.muc_older_messages.subscribe(
+                self._on_muc_older_messages)
+            self.panel.pack1(output_box, True, False)
+        else:
+            self.panel.pack1(self.output, True, False)
         self.panel.pack2(frame_input, False, False)
 
         if not check_gtk3():
@@ -323,8 +335,95 @@ class Conversation(gtk.VBox, gui.Conversation):
         self.hbox.reorder_child(self.panel, value)
         self.hbox.reorder_child(self.info, not value)
 
+    # ------------------------------------------------------------------
+    # mensajes más antiguos de la sala
+
+    def _build_older_bar(self):
+        '''botón "Cargar mensajes anteriores" y una etiqueta de estado'''
+        bar = gtk.HBox(spacing=6)
+        self.older_button = gtk.Button(_('Load older messages'))
+        self.older_button.set_relief(gtk.RELIEF_NONE)
+        self.older_button.set_property('can-focus', False)
+        self.older_button.connect('clicked', self._on_load_older_clicked)
+        self.older_label = gtk.Label('')
+        self.older_label.set_alignment(0.0, 0.5)
+        bar.pack_start(self.older_button, False, False)
+        bar.pack_start(self.older_label, True, True)
+        bar.show_all()
+        return bar
+
+    def _on_load_older_clicked(self, button):
+        self.older_button.set_sensitive(False)
+        self.older_label.set_text(_('Loading...'))
+        self.session.muc_load_older(self.members[0],
+                                    self.transcript_oldest_time())
+
+    @staticmethod
+    def _older_key(body, stamp):
+        if stamp is not None:
+            stamp = stamp.replace(microsecond=0)
+        return (body, stamp)
+
+    def _on_muc_older_messages(self, room, result):
+        '''llegaron mensajes del archivo de la sala (del más viejo al
+        más nuevo)'''
+        if self.older_bar is None or \
+           str(room).lower() != str(self.members[0]).lower():
+            return
+
+        shown = set(self._older_key(body, stamp)
+                    for body, stamp in ((key[1], key[2])
+                                        for key in self.transcript_keys()))
+        entries = []
+        for item in result.get('messages', []):
+            key = self._older_key(item['body'], item['stamp'])
+            if key in shown:
+                continue
+            shown.add(key)
+            message = e3.Message(e3.Message.TYPE_MESSAGE, item['body'],
+                                 item['nick'], timestamp=item['stamp'])
+            message.history = True
+            message.style.size = self.session.config.i_font_size
+            if item['own']:
+                entries.append(('out', message, None, None, None))
+            else:
+                message.style.color = \
+                    self.readable_received_color(message.style.color)
+                contact = self.session.contacts.safe_get(item['nick'])
+                cepath = self.caches.get_emoticon_cache(item['nick']).path
+                entries.append(('in', message, contact, None, cepath))
+
+        if entries:
+            self.prepend_messages(entries)
+            # que se vea el principio de lo recién cargado
+            glib.timeout_add(150, self._scroll_output_to_start)
+
+        error = result.get('error', '')
+        if error == 'no-archive':
+            self.older_label.set_text(
+                _('This room does not keep messages on the server'))
+            self.older_button.hide()
+        elif error:
+            self.older_label.set_text(
+                _('Could not load older messages: %s') % error)
+            self.older_button.set_sensitive(True)
+        elif result.get('complete'):
+            self.older_label.set_text(_('There are no older messages'))
+            self.older_button.set_sensitive(False)
+        else:
+            self.older_label.set_text('')
+            self.older_button.set_sensitive(True)
+
+    def _scroll_output_to_start(self):
+        adjustment = self.output.get_vadjustment()
+        adjustment.set_value(adjustment.get_lower())
+        return False
+
     def on_close(self):
         '''called when the conversation is closed'''
+        if self.older_bar is not None:
+            self.session.signals.muc_older_messages.unsubscribe(
+                self._on_muc_older_messages)
         if self.occupant_list is not None:
             self.occupant_list.unsubscribe()
         self.unsubscribe_signals()

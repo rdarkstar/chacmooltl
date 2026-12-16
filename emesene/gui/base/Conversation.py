@@ -19,6 +19,7 @@ nothing more'''
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
+import datetime
 import extension
 import e3
 import gui
@@ -64,6 +65,12 @@ class Conversation(object):
         self._style = None
 
         self.conv_status = ConversationStatus.ConversationStatus(self.session.config)
+
+        # memoria de lo mostrado, para poder redibujar la conversación con
+        # mensajes más antiguos arriba (salas). Se activa con keep_transcript.
+        self.keep_transcript = False
+        self._transcript = []
+        self._replaying = False
 
         # the base class should override this attributes
         self.info = None
@@ -455,6 +462,11 @@ class Conversation(object):
 
     def output_message(self, message, cedict):
         '''display current outgoing message into OutputText'''
+        if self.keep_transcript and not self._replaying:
+            if message.timestamp is None:
+                # que al redibujar conserve la hora en que se mostró
+                message.timestamp = datetime.datetime.utcnow()
+            self._transcript.append(('out', message, None, cedict, None))
 
         msg = self.conv_status.pre_process_message(self.session.contacts.me,
             message, False, cedict, self.emcache.path, message.timestamp,
@@ -486,6 +498,11 @@ class Conversation(object):
 
     def input_message(self, message, contact, cedict, cepath):
         '''display current ingoing message into OutputText'''
+        if self.keep_transcript and not self._replaying:
+            if message.timestamp is None:
+                # que al redibujar conserve la hora en que se mostró
+                message.timestamp = datetime.datetime.utcnow()
+            self._transcript.append(('in', message, contact, cedict, cepath))
 
         msg = self.conv_status.pre_process_message(contact,
                 message, True, cedict, cepath,
@@ -660,6 +677,44 @@ class Conversation(object):
 
             self.output.information(msg)
             self.conv_status.post_process_message(msg)
+
+    # ------------------------------------------------------------------
+    # mensajes más antiguos (la salida solo sabe agregar al final, así que
+    # se redibuja todo con los antiguos primero)
+
+    def transcript_oldest_time(self):
+        '''hora (UTC sin zona) del mensaje más antiguo mostrado, o None'''
+        stamps = [entry[1].timestamp for entry in self._transcript
+                  if entry[1].timestamp is not None]
+        return min(stamps) if stamps else None
+
+    def transcript_keys(self):
+        '''(quién, texto, hora) de lo mostrado, para no repetir mensajes'''
+        keys = set()
+        for kind, message, contact, _cedict, _cepath in self._transcript:
+            who = 'me' if kind == 'out' else message.account
+            keys.add((who, message.body, message.timestamp))
+        return keys
+
+    def prepend_messages(self, entries):
+        '''redibuja la conversación con entries (mismo formato que la
+        memoria: (tipo, mensaje, contacto, cedict, cepath)) antes de lo que
+        ya se mostraba'''
+        if not entries:
+            return
+        self._transcript = list(entries) + self._transcript
+        self._replaying = True
+        try:
+            self.output.clear()
+            self.conv_status = ConversationStatus.ConversationStatus(
+                self.session.config)
+            for kind, message, contact, cedict, cepath in self._transcript:
+                if kind == 'out':
+                    self.output_message(message, cedict)
+                else:
+                    self.input_message(message, contact, cedict, cepath)
+        finally:
+            self._replaying = False
 
     def readable_received_color(self, color):
         '''devuelve el color con que se muestra un mensaje recibido.

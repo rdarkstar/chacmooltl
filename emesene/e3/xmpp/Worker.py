@@ -725,6 +725,10 @@ class Worker(e3.Worker):
         self.conversations[account] = cid
         self.rconversations[cid] = [account]
 
+    def _handle_action_muc_load_older(self, room, before):
+        '''handle Action.ACTION_MUC_LOAD_OLDER'''
+        self.muc.load_older(room, before)
+
     def _handle_action_conversation_history(self, account, cid):
         '''handle Action.ACTION_CONVERSATION_HISTORY'''
         if self.history is not None:
