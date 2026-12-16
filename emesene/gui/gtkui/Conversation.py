@@ -69,13 +69,16 @@ class Conversation(gtk.VBox, gui.Conversation):
         if BelowConversation is not None:
             self.below_conversation = BelowConversation(self, session)
 
-        # Detectar si es una sala MUC (grupo)
+        # ¿Es una sala MUC (o un privado desde una sala)? Se le pregunta a
+        # la sesión, que sabe a qué salas nos unimos. Los protocolos sin
+        # salas (MSN) no tienen is_muc_conversation y quedan en False.
         is_muc = False
-        if self.members:
-            first = self.members[0]
-            if ('@conference.' in first or '@muc.' in first or
-                    '@conf.' in first):
-                is_muc = True
+        is_muc_conversation = getattr(session, 'is_muc_conversation', None)
+        if self.members and is_muc_conversation is not None:
+            try:
+                is_muc = bool(is_muc_conversation(self.members[0]))
+            except Exception:
+                is_muc = False
         self._is_muc = is_muc
 
         # En grupos el header se crea igual, pero sin interacción. No se

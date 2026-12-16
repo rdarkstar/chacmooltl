@@ -684,9 +684,6 @@ class Controller(object):
         notificationcls = extension.get_default('notification')
         self.notification = notificationcls(self.session)
         self.soundPlayer = extension.get_and_instantiate('sound', self.session)
-                # PRUEBA TEMPORAL: unirse a una sala MUC al abrir
-        #if hasattr(self.session, 'join_room'):
-        #    self.session.join_room('latinos@conf.jabberes.org', 'nick')
 
     def on_new_conversation(self, cid, members, other_started=True):
         '''callback called when the other user does an action that justify

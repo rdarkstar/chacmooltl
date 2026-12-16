@@ -88,6 +88,14 @@ class Session(e3.Session):
     # ------------------------------------------------------------------
     # chat de grupo (MUC)
 
+    def is_muc_conversation(self, account):
+        '''True si account es una sala a la que nos unimos, o alguien
+        dentro de ella (privado sala@servidor/apodo). La interfaz lo usa
+        para saber cómo dibujar la ventana, sin adivinar por el dominio.'''
+        worker = getattr(self, '_Session__worker', None)
+        muc = getattr(worker, 'muc', None)
+        return muc is not None and muc.is_room(account)
+
     def join_room(self, room, nick):
         '''join a MUC room with the given nick'''
         self.add_action(e3.Action.ACTION_JOIN_ROOM, (room, nick))

@@ -234,6 +234,8 @@ class Worker(e3.Worker):
         account = presence['from'].bare
         if account == self.session.account.account:
             return
+        if self._is_muc(presence['from']):
+            return  # presencias de una sala: las atiende muc.py
 
         stat = STATUS_MAP_REVERSE.get(presence['type'], e3.status.ONLINE)
         message = presence['status'] or ''
@@ -284,6 +286,8 @@ class Worker(e3.Worker):
 
     def _on_vcard_avatar(self, presence):
         '''a contact announced a vCard avatar (XEP-0153)'''
+        if self._is_muc(presence['from']):
+            return  # participantes de una sala: no son contactos
         self.loop.create_task(self._fetch_vcard_avatar(presence['from'].bare))
 
     async def _fetch_vcard_avatar(self, account):
@@ -316,6 +320,18 @@ class Worker(e3.Worker):
             return
         self._store_avatar(account, data)
 
+    def _is_muc(self, jid):
+        '''True si jid es una sala a la que nos unimos, o alguien en ella'''
+        return self.muc is not None and self.muc.is_room(jid)
+
+    def _sender_account(self, jid):
+        '''cuenta con la que se identifica a quien manda un mensaje 1 a 1.
+        Un privado desde una sala llega de sala@servidor/apodo: se usa la
+        dirección completa para que no caiga en la ventana de la sala.'''
+        if self._is_muc(jid) and jid.resource:
+            return str(jid)
+        return jid.bare
+
     def _get_cid(self, account):
         '''return the conversation id for account, opening one if needed'''
         if account in self.conversations:
@@ -334,7 +350,7 @@ class Worker(e3.Worker):
         if not body:
             return  # solo estado de escritura, lo atiende _on_composing
 
-        account = message['from'].bare
+        account = self._sender_account(message['from'])
         cid, new = self._get_cid(account)
         if new:
             self.session.conv_first_action(cid, [account])
@@ -347,7 +363,7 @@ class Worker(e3.Worker):
 
     def _on_composing(self, message):
         ''' handle user typing event '''
-        account = message['from'].bare
+        account = self._sender_account(message['from'])
         if account in self.conversations:
             self.session.user_typing(self.conversations[account], account)
 
@@ -449,11 +465,7 @@ class Worker(e3.Worker):
         '''
         self._quitting = True
         if self.muc is not None:
-            for room in list(self.muc.room_cids):
-                try:
-                    self.muc.leave_room(room)
-                except Exception:
-                    pass
+            self.muc.leave_all()
         if self.client is not None:
             self.client.disconnect()
         e3.base.Worker._handle_action_quit(self)
@@ -463,11 +475,7 @@ class Worker(e3.Worker):
         '''
         self._quitting = True
         if self.muc is not None:
-            for room in list(self.muc.room_cids):
-                try:
-                    self.muc.leave_room(room)
-                except Exception:
-                    pass
+            self.muc.leave_all()
         if self.client is not None:
             self.client.disconnect()
 
@@ -596,45 +604,20 @@ class Worker(e3.Worker):
                                 e3.Message.TYPE_NUDGE):
             return  # Do NOT process other message types
 
-        log.debug('_handle_action_send_message: cid=%r room_cids=%r rconversations=%r',
-                  cid,
-                  self.muc.room_cids if self.muc else None,
-                  list(self.rconversations.keys()))
-
-        # ¿Es una conversación de grupo (MUC)?
-        if self.muc is not None:
-            # 1) Coincidencia exacta por cid
-            for room, room_cid in self.muc.room_cids.items():
-                if room_cid == cid:
-                    if message.type == e3.Message.TYPE_MESSAGE:
-                        self.muc.send_group_message(room, message.body)
-                    return
-            # 2) Coincidencia por proximidad de cid (float)
-            for room, room_cid in self.muc.room_cids.items():
-                try:
-                    if abs(float(room_cid) - float(cid)) < 1e-4:
-                        if message.type == e3.Message.TYPE_MESSAGE:
-                            self.muc.send_group_message(room, message.body)
-                        return
-                except (TypeError, ValueError):
-                    pass
-            # 3) Coincidencia por miembro: si rconversations[cid] contiene
-            #    un member que parece una sala MUC (conference/muc), es grupo
-            members = self.rconversations.get(cid, ())
-            for member in members:
-                if member in self.muc.room_cids:
-                    if message.type == e3.Message.TYPE_MESSAGE:
-                        self.muc.send_group_message(member, message.body)
-                    return
-                # Heurística: si el member parece una sala MUC
-                if ('@conference.' in member or '@muc.' in member or
-                        '@conf.' in member):
-                    if message.type == e3.Message.TYPE_MESSAGE:
-                        self.muc.send_group_message(member, message.body)
-                    return
-
-        # Si no es grupo, es 1 a 1 (código original)
         recipients = self.rconversations.get(cid, ())
+
+        # ¿Es la ventana de una sala? Las salas se registran en
+        # rconversations igual que los chats 1 a 1 (con la dirección de la
+        # sala), así que basta con preguntarle a muc.py.
+        if self.muc is not None and any(
+                self.muc.is_room_bare(r) for r in recipients):
+            if message.type == e3.Message.TYPE_MESSAGE:
+                for room in recipients:
+                    self.muc.send_group_message(room, message.body)
+            # en salas no se mandan "está escribiendo" ni zumbidos
+            return
+
+        # Si no es sala, es 1 a 1 (código original)
         for recipient in recipients:
             if message.type == e3.Message.TYPE_TYPING:
                 msg = self.client.make_message(recipient, mtype='chat')
