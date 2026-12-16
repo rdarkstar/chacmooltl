@@ -105,7 +105,8 @@ class ConversationManager(object):
 
         if conversation is not None:
             # el historial de una sala no marca la pestaña como pendiente
-            if not getattr(message, 'history', False):
+            if not (getattr(message, 'history', False) or
+                    getattr(message, 'own', False)):
                 self.set_message_waiting(conversation, True)
             conversation.on_receive_message(message, account, cedict)
         else:
@@ -270,6 +271,14 @@ class ConversationManager(object):
         # Update and show the conversation
         conversation.update_data()
         conversation.show() # puts widget visible
+
+        # ventana nueva: traer sus últimos mensajes del servidor, si el
+        # protocolo puede (XMPP). Al reconectar no se pasa por aquí, así que
+        # no se repite el historial de las ventanas ya abiertas.
+        request_history = getattr(self.session,
+                                  'request_conversation_history', None)
+        if request_history is not None and members and len(members) == 1:
+            request_history(members[0], cid)
 
         log.debug('Returning a new conversation')
         return conversation

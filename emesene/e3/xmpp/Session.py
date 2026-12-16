@@ -132,6 +132,12 @@ class Session(e3.Session):
         # False: la abrimos nosotros, va al frente
         self.conv_first_action(cid, [account], False)
 
+    def request_conversation_history(self, account, cid):
+        '''la interfaz creó la ventana de una conversación: pedir al
+        servidor sus últimos mensajes (si los guarda)'''
+        self.add_action(e3.Action.ACTION_CONVERSATION_HISTORY,
+                        (account, cid))
+
     def discover_muc_rooms(self, server):
         '''busca las salas de un servidor XMPP; el resultado llega con el
         evento muc_rooms_discovered(servidor, resultado)'''

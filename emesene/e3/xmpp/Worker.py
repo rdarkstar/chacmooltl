@@ -39,6 +39,7 @@ import slixmpp
 import e3
 
 from .muc import MucManager  # para manejar chats de grupo XMPP (XEP-0045)
+from .history import HistoryManager  # copias e historial (XEP-0280/0313)
 
 import Info
 
@@ -89,6 +90,7 @@ class Worker(e3.Worker):
         self._logged_in = False
         self._quitting = False
         self.muc = None  # se crea al hacer login (necesita self.client)
+        self.history = None  # copias e historial, también al hacer login
         # modo invisible: activo, cómo se logró ('xep0186' o 'unavailable')
         # y si el servidor tiene XEP-0186 (None = aún no se sabe)
         self._invisible = False
@@ -299,6 +301,7 @@ class Worker(e3.Worker):
                 self._add_contact_to_group(contact, group)
 
         self._send_my_presence()
+        self.loop.create_task(self.history.enable_carbons())
         self._logged_in = True
         self.session.login_succeed()
         self.session.contact_list_ready()
@@ -448,14 +451,13 @@ class Worker(e3.Worker):
         if self._is_muc(message['from']) and message['from'].resource:
             # privado desde una sala: que la ventana muestre el apodo
             self.muc.ensure_occupant_contact(account)
-        cid, new = self._get_cid(account)
-        if new:
-            self.session.conv_first_action(cid, [account])
+        cid = self.history.open_conversation(account)
 
         msgobj = e3.Message(e3.Message.TYPE_MESSAGE, body, account)
         # override font size!
         msgobj.style.size = self.session.config.i_font_size
-        self.session.conv_message(cid, account, msgobj)
+        # si la ventana es nueva, se muestra después de su historial
+        self.history.deliver_incoming(cid, account, msgobj, message)
         e3.Logger.log_message(self.session, None, msgobj, False)
 
     def _on_composing(self, message):
@@ -540,6 +542,8 @@ class Worker(e3.Worker):
         client.register_plugin('xep_0199', {'keepalive': True,
                                             'interval': 60})  # ping
         client.register_plugin('xep_0045')  # Multi-User Chat (grupos)
+        client.register_plugin('xep_0280')  # copias entre dispositivos
+        client.register_plugin('xep_0313')  # historial en el servidor
         client.register_plugin('xep_0186')  # modo invisible, si el servidor
 
         client.add_event_handler('session_start', self._on_session_start)
@@ -564,6 +568,13 @@ class Worker(e3.Worker):
                                  self.muc.on_groupchat_message)
         client.add_event_handler('groupchat_error',
                                  self.muc.on_groupchat_error)
+
+        # copias entre dispositivos (XEP-0280) e historial (XEP-0313)
+        self.history = HistoryManager(self)
+        client.add_event_handler('carbon_received',
+                                 self.history.on_carbon_received)
+        client.add_event_handler('carbon_sent',
+                                 self.history.on_carbon_sent)
 
         self.session.login_started()
 
@@ -713,6 +724,11 @@ class Worker(e3.Worker):
         '''
         self.conversations[account] = cid
         self.rconversations[cid] = [account]
+
+    def _handle_action_conversation_history(self, account, cid):
+        '''handle Action.ACTION_CONVERSATION_HISTORY'''
+        if self.history is not None:
+            self.history.request_history(account, cid)
 
     def _handle_action_close_conversation(self, cid):
         '''handle Action.ACTION_CLOSE_CONVERSATION

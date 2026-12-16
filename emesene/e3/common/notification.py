@@ -135,7 +135,7 @@ class Notification():
         """
         This is called when a new message arrives to a user.
         """
-        if getattr(msgobj, 'history', False):
+        if getattr(msgobj, 'history', False) or getattr(msgobj, 'own', False):
             return  # historial de una sala: no es un mensaje nuevo
         conversation = self.session.get_conversation(cid, [account])
         contact = self.session.contacts.get(account)

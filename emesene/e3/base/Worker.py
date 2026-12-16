@@ -102,7 +102,7 @@ ACTIONS = (\
  'disconnect other endpoints', 'disconnect endpoint',
  'set endpoint name',
  'join room', 'leave room', 'send group message', 'change room nick',
- 'muc occupant info', 'muc discover rooms')
+ 'muc occupant info', 'muc discover rooms', 'conversation history')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -187,6 +187,8 @@ class Worker(threading.Thread):
             self._handle_action_muc_occupant_info
         dah[Action.ACTION_MUC_DISCOVER_ROOMS] = \
             self._handle_action_muc_discover_rooms
+        dah[Action.ACTION_CONVERSATION_HISTORY] = \
+            self._handle_action_conversation_history
 
         self.action_handlers = dah
 
@@ -465,4 +467,8 @@ class Worker(threading.Thread):
 
     def _handle_action_muc_discover_rooms(self, server):
         '''handle Action.ACTION_MUC_DISCOVER_ROOMS'''
+        pass
+
+    def _handle_action_conversation_history(self, account, cid):
+        '''handle Action.ACTION_CONVERSATION_HISTORY'''
         pass

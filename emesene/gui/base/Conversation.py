@@ -497,6 +497,12 @@ class Conversation(object):
 
     def on_receive_message(self, message, account, received_custom_emoticons):
         '''method called when a message arrives to the conversation'''
+        # mensaje nuestro (escrito en otro dispositivo, o del historial del
+        # servidor): va de nuestro lado, sin sonido ni aviso
+        if getattr(message, 'own', False):
+            self.output_message(message, None)
+            return
+
         for callback in self.session.cb_gui_recv_message.sorted():
             callback(message)
 

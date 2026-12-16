@@ -36,7 +36,7 @@ class NumerableTrayIcon(gui.BaseTray):
         """
         This is fired when a new message arrives to a user.
         """
-        if getattr(msgobj, 'history', False):
+        if getattr(msgobj, 'history', False) or getattr(msgobj, 'own', False):
             return  # historial de una sala: no cuenta como no leído
         conv_manager = self.handler.session.get_conversation_manager(cid, [account])
         if not conv_manager:
