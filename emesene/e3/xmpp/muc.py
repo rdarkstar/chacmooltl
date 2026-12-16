@@ -24,6 +24,9 @@ HISTORY_MESSAGES = 20
 # grupo de la lista de contactos donde aparecen las salas
 ROOMS_GROUP = 'Rooms'
 
+# cuántas salas recientes recordar para el diálogo de unirse
+RECENT_ROOMS_MAX = 10
+
 
 class MucManager(object):
     '''Salas XMPP (MUC) sin tocar las conversaciones 1 a 1.
@@ -104,6 +107,18 @@ class MucManager(object):
             self._set_room_status(room, e3.status.ONLINE)
         return contact
 
+    def _remember_room(self, room, nick):
+        '''guarda la sala y el apodo con que entramos al principio de la
+        lista de recientes (configuración de la cuenta). Solo se llama con
+        la entrada ya confirmada por el servidor, así no se guardan
+        direcciones mal escritas.'''
+        config = self.session.config
+        recent = [item for item in (config.l_muc_recent_rooms or [])
+                  if isinstance(item, (list, tuple)) and len(item) == 2
+                  and item[0] != room]
+        recent.insert(0, [room, nick])
+        config.l_muc_recent_rooms = recent[:RECENT_ROOMS_MAX]
+
     def _set_room_status(self, room, new_status):
         '''conectada mientras estamos dentro de la sala, desconectada al
         salir; la lista de contactos se actualiza con el aviso'''
@@ -159,6 +174,7 @@ class MucManager(object):
             # el servidor confirma que entramos (y con qué apodo, que
             # puede no ser el que pedimos): abrir la ventana de la sala
             self.rooms[room] = nick
+            self._remember_room(room, nick)
             self._ensure_room_contact(room)
             # nos unimos nosotros: la ventana se abre al frente
             self._open_conversation(room, user_started=True)
@@ -184,6 +200,8 @@ class MucManager(object):
         # con el código 110
         if (presence['type'] != 'unavailable' and
                 STATUS_SELF_PRESENCE in presence['muc']['status_codes']):
+            if self.rooms.get(room) != nick:
+                self._remember_room(room, nick)
             self.rooms[room] = nick
 
     def on_groupchat_message(self, msg):

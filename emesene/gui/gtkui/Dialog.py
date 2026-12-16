@@ -524,6 +524,76 @@ class Dialog(object):
         window.show_all()
 
     @classmethod
+    def join_room(cls, recent_rooms, default_nick, response_cb,
+                  title=_("Join group chat")):
+        '''diálogo para unirse a una sala MUC. recent_rooms es una lista
+        de (sala, apodo), la más reciente primero: se ofrecen en la lista
+        desplegable y al elegir una se llena su último apodo. También se
+        puede escribir una sala nueva. response_cb recibe
+        (stock.ACCEPT, sala, apodo), (stock.CANCEL, ...) o (stock.CLOSE,)'''
+        window = cls.new_window(title, response_cb)
+        last_nick = dict((room, nick) for room, nick in reversed(recent_rooms))
+
+        room_label = gtk.Label(_("Room"))
+        room_label_align = gtk.Alignment(0.0, 0.5)
+        room_label_align.add(room_label)
+        model = gtk.ListStore(str)
+        for room, _nick in recent_rooms:
+            model.append([room])
+        combo = gtk.ComboBoxEntry(model, 0)
+        room_entry = combo.get_children()[0]
+        room_entry.set_placeholder_text(_("room@conference.server"))
+
+        nick_label = gtk.Label(_("Nickname"))
+        nick_label_align = gtk.Alignment(0.0, 0.5)
+        nick_label_align.add(nick_label)
+        nick_entry = gtk.Entry()
+
+        if recent_rooms:
+            combo.set_active(0)
+            nick_entry.set_text(recent_rooms[0][1])
+        else:
+            nick_entry.set_text(default_nick or '')
+
+        def on_room_changed(widget):
+            # sala conocida (elegida o escrita): poner su último apodo
+            nick = last_nick.get(room_entry.get_text().strip())
+            if nick:
+                nick_entry.set_text(nick)
+        combo.connect('changed', on_room_changed)
+
+        table = gtk.Table(2, 2)
+        table.attach(room_label_align, 0, 1, 0, 1)
+        table.attach(combo, 1, 2, 0, 1)
+        table.attach(nick_label_align, 0, 1, 1, 2)
+        table.attach(nick_entry, 1, 2, 1, 2)
+        table.set_row_spacings(2)
+        table.set_col_spacings(8)
+        window.hbox.pack_start(table, True, True)
+
+        def on_response(widget, window, response_cb, response):
+            room = room_entry.get_text().strip()
+            nick = nick_entry.get_text().strip()
+            window.destroy()
+            if response_cb:
+                response_cb(response, room, nick)
+
+        cls.add_button(window, gtk.STOCK_CANCEL, stock.CANCEL, response_cb,
+            on_response)
+        cls.add_button(window, gtk.STOCK_OK, stock.ACCEPT, response_cb,
+            on_response)
+        # Enter en cualquiera de los dos campos equivale a Aceptar
+        room_entry.connect('activate', on_response, window, response_cb,
+            stock.ACCEPT)
+        nick_entry.connect('activate', on_response, window, response_cb,
+            stock.ACCEPT)
+
+        window.set_default_size(380, -1)
+        window.show_all()
+        room_entry.grab_focus()
+        return window
+
+    @classmethod
     def add_group(cls, response_cb, title=_("Add group")):
         '''show a dialog asking for a group name, the response callback
         receives the response (stock.ADD, stock.CANCEL, stock.CLOSE)

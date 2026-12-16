@@ -91,27 +91,56 @@ class ActionsHandler(object):
 
     def on_join_room_selected(self):
         '''called when "Join group chat..." is selected in the menu'''
-        def on_room_entered(response, room):
+        default_nick = self.session.contacts.me.nick or 'user'
+
+        def join(room, nick):
+            room = (room or '').strip()
+            if not room:
+                return
+            nick = (nick or '').strip() or default_nick
+            self.session.join_room(room, nick)
+
+        # salas recientes guardadas al unirse: [[sala, apodo], ...]
+        recent = []
+        for item in self.session.config.l_muc_recent_rooms or []:
+            try:
+                room, nick = item
+            except (TypeError, ValueError):
+                continue
+            recent.append((room, nick))
+
+        # interfaz con diálogo propio (GTK): sala con lista de recientes
+        # y apodo en una sola ventana
+        if hasattr(self.dialog, 'join_room'):
+            def on_join_response(response, room='', nick=''):
+                if response == gui.stock.ACCEPT:
+                    join(room, nick)
+            self.dialog.join_room(recent, default_nick, on_join_response)
+            return
+
+        # otras interfaces: dos cuadros de texto, con la última sala y su
+        # apodo ya escritos
+        last_room, last_nick = recent[0] if recent else ('', default_nick)
+
+        def on_room_entered(response, room=''):
             if response != gui.stock.ACCEPT:
                 return
             room = (room or '').strip()
             if not room:
                 return
-            def on_nick_entered(response, nick):
-                if response != gui.stock.ACCEPT:
-                    return
-                nick = (nick or '').strip()
-                if not nick:
-                    nick = self.session.contacts.me.nick or 'user'
-                self.session.join_room(room, nick)
+            nick_default = dict(recent).get(room, last_nick)
+
+            def on_nick_entered(response, nick=''):
+                if response == gui.stock.ACCEPT:
+                    join(room, nick)
             w = self.dialog.entry_window(
-                _('Nickname in the room'), '', on_nick_entered,
+                _('Nickname in the room'), nick_default, on_nick_entered,
                 _('Join group chat'))
             if w is not None:
                 w.show_all()
         w = self.dialog.entry_window(
             _('Room address (e.g. room@conference.server)'),
-            '', on_room_entered, _('Join group chat'))
+            last_room, on_room_entered, _('Join group chat'))
         if w is not None:
             w.show_all()
 
