@@ -426,7 +426,9 @@ class OutputText(gui.base.OutputText, TextBox):
             text = self.formatter.format_information(msg.message)
         else:
             msg.alias = Plus.msnplus_strip(msg.alias)
-            msg.display_name = Plus.msnplus_strip(msg.display_name)
+            if isinstance(msg.display_name, list):
+                msg.display_name = msg.display_name[0] if msg.display_name else ''
+                msg.display_name = Plus.msnplus_strip(str(msg.display_name))
             text = self.formatter.format(msg)
         TextBox.append(self, text, scroll)
 

@@ -35,6 +35,9 @@ import slixmpp
 
 import e3
 
+from .muc import MucManager  # para manejar chats de grupo XMPP (XEP-0045)
+
+
 log = logging.getLogger('xmpp.Worker')
 
 # estado de emesene -> <show> de XMPP (None = disponible sin <show>)
@@ -78,6 +81,7 @@ class Worker(e3.Worker):
         self.my_avatars = None
         self._logged_in = False
         self._quitting = False
+        self.muc = None  # se crea al hacer login (necesita self.client)
 
     # ------------------------------------------------------------------
     # bucle principal
@@ -401,6 +405,7 @@ class Worker(e3.Worker):
         client.register_plugin('xep_0085')  # "está escribiendo"
         client.register_plugin('xep_0199', {'keepalive': True,
                                             'interval': 60})  # ping
+        client.register_plugin('xep_0045')  # Multi-User Chat (grupos)
 
         client.add_event_handler('session_start', self._on_session_start)
         client.add_event_handler('changed_status', self._on_presence)
@@ -415,6 +420,15 @@ class Worker(e3.Worker):
         client.add_event_handler('connection_failed',
                                  self._on_connection_failed)
         client.add_event_handler('disconnected', self._on_disconnected)
+
+        # MUC: crear el manager ANTES de registrar sus handlers.
+        # Los handlers especificos por sala (muc::room::got_online, etc.)
+        # los registra MucManager.join_room() al unirse a cada sala.
+        self.muc = MucManager(self)
+        client.add_event_handler('groupchat_message',
+                                 self.muc.on_groupchat_message)
+        client.add_event_handler('groupchat_error',
+                                 self.muc.on_groupchat_error)
 
         self.session.login_started()
 
@@ -434,6 +448,12 @@ class Worker(e3.Worker):
         '''handle Action.ACTION_QUIT
         '''
         self._quitting = True
+        if self.muc is not None:
+            for room in list(self.muc.room_cids):
+                try:
+                    self.muc.leave_room(room)
+                except Exception:
+                    pass
         if self.client is not None:
             self.client.disconnect()
         e3.base.Worker._handle_action_quit(self)
@@ -442,6 +462,12 @@ class Worker(e3.Worker):
         '''handle Action.ACTION_LOGOUT
         '''
         self._quitting = True
+        if self.muc is not None:
+            for room in list(self.muc.room_cids):
+                try:
+                    self.muc.leave_room(room)
+                except Exception:
+                    pass
         if self.client is not None:
             self.client.disconnect()
 
@@ -488,6 +514,27 @@ class Worker(e3.Worker):
             return
         self.session.contacts.me.nick = nick
         self.session.nick_change_succeed(nick)
+
+    # --- acciones de chat de grupo (MUC) ---
+
+    def _handle_action_join_room(self, room, nick):
+        '''handle Action.ACTION_JOIN_ROOM'''
+        self.muc.join_room(room, nick)
+
+    def _handle_action_leave_room(self, room):
+        '''handle Action.ACTION_LEAVE_ROOM'''
+        self.muc.leave_room(room)
+
+    def _handle_action_send_group_message(self, room, message):
+        '''handle Action.ACTION_SEND_GROUP_MESSAGE'''
+        if message is not None and message.type == e3.Message.TYPE_MESSAGE:
+            self.muc.send_group_message(room, message.body)
+
+    def _handle_action_change_room_nick(self, room, nick):
+        '''handle Action.ACTION_CHANGE_ROOM_NICK'''
+        self.muc.change_nick(room, nick)
+
+    # --- resto de acciones ---
 
     def _handle_action_set_picture(self, picture_name):
         '''handle Action.ACTION_SET_PICTURE
@@ -549,6 +596,44 @@ class Worker(e3.Worker):
                                 e3.Message.TYPE_NUDGE):
             return  # Do NOT process other message types
 
+        log.debug('_handle_action_send_message: cid=%r room_cids=%r rconversations=%r',
+                  cid,
+                  self.muc.room_cids if self.muc else None,
+                  list(self.rconversations.keys()))
+
+        # ¿Es una conversación de grupo (MUC)?
+        if self.muc is not None:
+            # 1) Coincidencia exacta por cid
+            for room, room_cid in self.muc.room_cids.items():
+                if room_cid == cid:
+                    if message.type == e3.Message.TYPE_MESSAGE:
+                        self.muc.send_group_message(room, message.body)
+                    return
+            # 2) Coincidencia por proximidad de cid (float)
+            for room, room_cid in self.muc.room_cids.items():
+                try:
+                    if abs(float(room_cid) - float(cid)) < 1e-4:
+                        if message.type == e3.Message.TYPE_MESSAGE:
+                            self.muc.send_group_message(room, message.body)
+                        return
+                except (TypeError, ValueError):
+                    pass
+            # 3) Coincidencia por miembro: si rconversations[cid] contiene
+            #    un member que parece una sala MUC (conference/muc), es grupo
+            members = self.rconversations.get(cid, ())
+            for member in members:
+                if member in self.muc.room_cids:
+                    if message.type == e3.Message.TYPE_MESSAGE:
+                        self.muc.send_group_message(member, message.body)
+                    return
+                # Heurística: si el member parece una sala MUC
+                if ('@conference.' in member or '@muc.' in member or
+                        '@conf.' in member):
+                    if message.type == e3.Message.TYPE_MESSAGE:
+                        self.muc.send_group_message(member, message.body)
+                    return
+
+        # Si no es grupo, es 1 a 1 (código original)
         recipients = self.rconversations.get(cid, ())
         for recipient in recipients:
             if message.type == e3.Message.TYPE_TYPING:

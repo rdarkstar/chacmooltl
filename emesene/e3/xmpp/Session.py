@@ -84,3 +84,24 @@ class Session(e3.Session):
         message = e3.Message(e3.Message.TYPE_MESSAGE,
             '%s requests your attention' % (account, ), account)
         self.add_action(e3.Action.ACTION_SEND_MESSAGE, (cid, message))
+
+    # ------------------------------------------------------------------
+    # chat de grupo (MUC)
+
+    def join_room(self, room, nick):
+        '''join a MUC room with the given nick'''
+        self.add_action(e3.Action.ACTION_JOIN_ROOM, (room, nick))
+
+    def leave_room(self, room):
+        '''leave a MUC room'''
+        self.add_action(e3.Action.ACTION_LEAVE_ROOM, (room, ))
+
+    def send_group_message(self, room, text, style=None):
+        '''send a message to a group room'''
+        account = self.account.account
+        message = e3.Message(e3.Message.TYPE_MESSAGE, text, account, style)
+        self.add_action(e3.Action.ACTION_SEND_GROUP_MESSAGE, (room, message))
+
+    def change_room_nick(self, room, nick):
+        '''change our nick in a group room'''
+        self.add_action(e3.Action.ACTION_CHANGE_ROOM_NICK, (room, nick))

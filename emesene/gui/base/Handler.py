@@ -82,9 +82,38 @@ class ActionsHandler(object):
 
     def __init__(self, session, contact_list):
         '''constructor'''
+        self.session = session
+        self.contact_list = contact_list
+        self.dialog = extension.get_default('dialog')
         self.contact_handler = ContactHandler(session, contact_list)
         self.group_handler = GroupHandler(session, contact_list)
         self.my_account_handler = MyAccountHandler(session)
+
+    def on_join_room_selected(self):
+        '''called when "Join group chat..." is selected in the menu'''
+        def on_room_entered(response, room):
+            if response != gui.stock.ACCEPT:
+                return
+            room = (room or '').strip()
+            if not room:
+                return
+            def on_nick_entered(response, nick):
+                if response != gui.stock.ACCEPT:
+                    return
+                nick = (nick or '').strip()
+                if not nick:
+                    nick = self.session.contacts.me.nick or 'user'
+                self.session.join_room(room, nick)
+            w = self.dialog.entry_window(
+                _('Nickname in the room'), '', on_nick_entered,
+                _('Join group chat'))
+            if w is not None:
+                w.show_all()
+        w = self.dialog.entry_window(
+            _('Room address (e.g. room@conference.server)'),
+            '', on_room_entered, _('Join group chat'))
+        if w is not None:
+            w.show_all()
 
 class OptionsHandler(object):
     '''this handler contains all the handlers needed to handle the options

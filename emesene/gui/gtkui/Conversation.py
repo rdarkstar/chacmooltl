@@ -69,7 +69,22 @@ class Conversation(gtk.VBox, gui.Conversation):
         if BelowConversation is not None:
             self.below_conversation = BelowConversation(self, session)
 
+        # Detectar si es una sala MUC (grupo)
+        is_muc = False
+        if self.members:
+            first = self.members[0]
+            if ('@conference.' in first or '@muc.' in first or
+                    '@conf.' in first):
+                is_muc = True
+        self._is_muc = is_muc
+
+        # En grupos el header se crea igual, pero sin interacción. No se
+        # destruye ningún widget: el resto del código sigue usándolos y
+        # tocar un widget ya destruido tumba el programa (segfault).
         self.header = Header(session, members)
+        if self.is_group_chat or self._is_muc:
+            self.header.set_sensitive(False)
+
         toolbar_handler = gui.base.ConversationToolbarHandler(self.session,
             gui.theme, self)
         self.toolbar = ConversationToolbar(toolbar_handler, self.session)
@@ -85,7 +100,14 @@ class Conversation(gtk.VBox, gui.Conversation):
                                self._send_typing_notification)
         self.output.set_size_request(-1, 25)
         self.input.set_size_request(-1, 25)
+
+        # El panel de avatares se crea siempre (otras partes del código
+        # usan self.info.his_avatar), pero en una sala MUC no se mete en
+        # la ventana: así no se ve ni se le puede dar clic derecho.
         self.info = ContactInfo(self.session, self.members)
+        if self.is_group_chat or self._is_muc:
+            self.info.set_sensitive(False)
+
         self.transfers_bar = TransfersBar(self.session)
         self.call_widget = CallWidget(self.session)
 
@@ -110,7 +132,9 @@ class Conversation(gtk.VBox, gui.Conversation):
         self.panel.connect('button-release-event', self.on_input_panel_resize)
 
         self.hbox = gtk.HBox()
-        if self.session.config.get_or_set('b_avatar_on_left', False):
+        if self._is_muc:
+            self.hbox.pack_start(self.panel, True, True)
+        elif self.session.config.get_or_set('b_avatar_on_left', False):
             self.hbox.pack_start(self.info, False)
             self.hbox.pack_start(self.panel, True, True)
         else:
@@ -145,17 +169,23 @@ class Conversation(gtk.VBox, gui.Conversation):
 
     def on_conversation_info_extension_changed(self, new_extension):
         if type(self.info) != new_extension:
-            self.hbox.remove(self.info)
+            if self.info.get_parent() is not None:
+                self.hbox.remove(self.info)
             self.info = None
 
             if new_extension:
                 self.info = new_extension(self.session, self.members)
+                if self.is_group_chat or self._is_muc:
+                    self.info.set_sensitive(False)
+                if self._is_muc:
+                    # en salas MUC el panel no se mete en la ventana
+                    return
                 if self.session.config.get_or_set('b_avatar_on_left', False):
                     self.hbox.pack_start(self.info, False)
                 else:
                     self.hbox.pack_end(self.info, False)
 
-            if self.session.config.b_show_info:
+            if self.info is not None and self.session.config.b_show_info:
                 self.info.show()
 
     def on_below_conversation_changed(self, newvalue):
@@ -220,11 +250,14 @@ class Conversation(gtk.VBox, gui.Conversation):
 
     def _on_show_info_changed(self, value):
         '''callback called when config.b_show_info changes'''
-        self.info.set_visible(value)
+        if not self._is_muc:
+            self.info.set_visible(value)
         self.toolbar.update_toggle_avatar_icon(value)
 
     def _on_show_avatar_onleft(self, value):
         '''callback called when config.b_avatar_on_left changes'''
+        if self._is_muc:
+            return
         self.hbox.reorder_child(self.panel, value)
         self.hbox.reorder_child(self.info, not value)
 
@@ -242,9 +275,10 @@ class Conversation(gtk.VBox, gui.Conversation):
         if self.session.config.b_show_header:
             self.header.show_all()
 
-        self.info.show_all()
-        if not self.session.config.b_show_info:
-            self.info.hide()
+        if not self._is_muc:
+            self.info.show_all()
+            if not self.session.config.b_show_info:
+                self.info.hide()
 
         self.hbox.show()
         self.panel.show_all()
@@ -285,7 +319,8 @@ class Conversation(gtk.VBox, gui.Conversation):
         self.tab_label.set_image(self.icon)
         self.tab_label.set_text(self.text)
 
-        if self.show_avatar_in_taskbar:
+        if (self.show_avatar_in_taskbar and self.info is not None and
+                not self._is_muc):
             self.update_window(self.text, self.info.his_avatar.filename,
                                self.tab_index)
         else:
@@ -311,7 +346,8 @@ class Conversation(gtk.VBox, gui.Conversation):
 
         is_visible -- boolean that says if the widget should be shown or hidden
         """
-        self.info.set_visible(is_visible)
+        if not self._is_muc:
+            self.info.set_visible(is_visible)
 
     def set_header_visible(self, is_visible):
         '''

@@ -97,7 +97,8 @@ ACTIONS = (\
  'p2p cancel'       , 'media send', # media send if got Wink and audio clips
  'send oim',
  'disconnect other endpoints', 'disconnect endpoint',
- 'set endpoint name')
+ 'set endpoint name',
+ 'join room', 'leave room', 'send group message', 'change room nick')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -171,6 +172,13 @@ class Worker(threading.Thread):
         dah[Action.ACTION_DISCONNECT_OTHER_ENDPOINTS] = self._handle_action_disconnect_other_endpoints
         dah[Action.ACTION_DISCONNECT_ENDPOINT] = self._handle_action_disconnect_endpoint
         dah[Action.ACTION_SET_ENDPOINT_NAME] = self._handle_action_set_endpoint_name
+        # group chat actions (XMPP MUC)
+        dah[Action.ACTION_JOIN_ROOM] = self._handle_action_join_room
+        dah[Action.ACTION_LEAVE_ROOM] = self._handle_action_leave_room
+        dah[Action.ACTION_SEND_GROUP_MESSAGE] = \
+            self._handle_action_send_group_message
+        dah[Action.ACTION_CHANGE_ROOM_NICK] = \
+            self._handle_action_change_room_nick
 
         self.action_handlers = dah
 
@@ -425,4 +433,20 @@ class Worker(threading.Thread):
         pass
 
     def _handle_action_set_endpoint_name(self, ep_name):
+        pass
+    # room handlers
+    def _handle_action_join_room(self, room, nick):
+        '''handle Action.ACTION_JOIN_ROOM'''
+        pass
+
+    def _handle_action_leave_room(self, room):
+        '''handle Action.ACTION_LEAVE_ROOM'''
+        pass
+
+    def _handle_action_send_group_message(self, room, message):
+        '''handle Action.ACTION_SEND_GROUP_MESSAGE'''
+        pass
+
+    def _handle_action_change_room_nick(self, room, nick):
+        '''handle Action.ACTION_CHANGE_ROOM_NICK'''
         pass

@@ -246,6 +246,15 @@ class ActionsMenu(gtk.Menu):
 
         self.append(myaccount)
 
+        # --- Unirse a sala (XMPP MUC) ---
+        self.append(gtk.SeparatorMenuItem())
+        join_room = gtk.ImageMenuItem(_('Join group chat...'))
+        join_room.set_image(gtk.image_new_from_stock(gtk.STOCK_ADD,
+            gtk.ICON_SIZE_MENU))
+        join_room.connect('activate',
+            lambda *args: handler.on_join_room_selected())
+        self.append(join_room)
+
 class OptionsMenu(gtk.Menu):
     """
     A widget that represents the Options popup menu located on the main menu
@@ -348,7 +357,7 @@ class HelpMenu(gtk.Menu):
         debug = gtk.MenuItem(_('Debug'))
         debug.connect('activate',
                 lambda *args: handler.on_debug_selected())
-                
+
         updatecheck = gtk.ImageMenuItem(_('Check for updates'))
         updatecheck.set_image(gtk.image_new_from_stock(gtk.STOCK_REFRESH,
             gtk.ICON_SIZE_MENU))
