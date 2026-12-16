@@ -7,9 +7,9 @@ Messenger para Linux. Se conecta al servidor [Escargot](https://escargot.chat),
 que mantiene viva la red de MSN, y a cualquier servidor XMPP (Jabber). Es un fork de
 [emesene](https://github.com/emesene/emesene), portado a **Python 3** y **GTK3**.
 
-> **Estado:** versión de desarrollo (3.0.1-dev). Ya funcionan el inicio de
-> sesión, la lista de contactos, los mensajes, los avatares y la configuración.
-> Puede haber errores.
+> **Estado:** versión 3.0.2. Funcionan el inicio de sesión, la lista de
+> contactos, los mensajes, los avatares, la configuración y las salas de chat
+> de XMPP. Puede haber errores.
 
 ## Requisitos (Ubuntu / Debian)
 
@@ -40,6 +40,11 @@ También puedes usar una cuenta **XMPP (Jabber)** de cualquier servidor, por
 ejemplo jabberes.org: elige el servicio *jabber* y escribe tu dirección
 completa (`usuario@servidor`). El programa encuentra solo el servidor.
 
+Con XMPP también puedes entrar a **salas de chat** desde el menú
+*Join group chat…*: escribe la dirección de la sala o búscala con
+*Discover rooms…*. La ventana de la sala muestra quién está; con doble clic
+en alguien abres un chat privado.
+
 ## Versión anterior
 
 La versión original en Python 2 (GTK2) se conserva en la etiqueta
@@ -55,8 +60,8 @@ the MSN network alive, and to any XMPP (Jabber) server. It is a fork of
 [emesene](https://github.com/emesene/emesene), ported to **Python 3** and
 **GTK3**.
 
-> **Status:** development version (3.0.1-dev). Login, contact list, messages,
-> avatars and settings work. Expect bugs.
+> **Status:** version 3.0.2. Login, contact list, messages, avatars, settings
+> and XMPP group chats work. Expect bugs.
 
 ### Requirements (Ubuntu / Debian)
 
@@ -85,6 +90,10 @@ service (selected by default) and enter your Escargot email and password.
 You can also use an **XMPP (Jabber)** account from any server, e.g.
 jabberes.org: choose the *jabber* service and enter your full address
 (`user@server`). The program finds the server on its own.
+
+With XMPP you can also join **group chats** from the *Join group chat…* menu:
+type the room address or find it with *Discover rooms…*. The room window
+shows who is there; double-click someone to open a private chat.
 
 ### Previous version
 
