@@ -525,12 +525,14 @@ class Dialog(object):
 
     @classmethod
     def join_room(cls, recent_rooms, default_nick, response_cb,
-                  title=_("Join group chat")):
+                  title=_("Join group chat"), discover_cb=None):
         '''diálogo para unirse a una sala MUC. recent_rooms es una lista
         de (sala, apodo), la más reciente primero: se ofrecen en la lista
         desplegable y al elegir una se llena su último apodo. También se
         puede escribir una sala nueva. response_cb recibe
-        (stock.ACCEPT, sala, apodo), (stock.CANCEL, ...) o (stock.CLOSE,)'''
+        (stock.ACCEPT, sala, apodo), (stock.CANCEL, ...) o (stock.CLOSE,).
+        Si se da discover_cb(ventana, poner_sala), aparece el botón para
+        descubrir salas; poner_sala(dirección) llena el campo de la sala.'''
         window = cls.new_window(title, response_cb)
         last_nick = dict((room, nick) for room, nick in reversed(recent_rooms))
 
@@ -562,9 +564,19 @@ class Dialog(object):
                 nick_entry.set_text(nick)
         combo.connect('changed', on_room_changed)
 
-        table = gtk.Table(2, 2)
+        table = gtk.Table(2, 3)
         table.attach(room_label_align, 0, 1, 0, 1)
         table.attach(combo, 1, 2, 0, 1)
+        if discover_cb is not None:
+            def set_room(room):
+                room_entry.set_text(room)
+                on_room_changed(None)
+                window.present()
+                nick_entry.grab_focus()
+            discover = gtk.Button.new_with_label(_("Discover rooms..."))
+            discover.connect('clicked',
+                             lambda *a: discover_cb(window, set_room))
+            table.attach(discover, 2, 3, 0, 1)
         table.attach(nick_label_align, 0, 1, 1, 2)
         table.attach(nick_entry, 1, 2, 1, 2)
         table.set_row_spacings(2)
@@ -588,10 +600,20 @@ class Dialog(object):
         nick_entry.connect('activate', on_response, window, response_cb,
             stock.ACCEPT)
 
-        window.set_default_size(380, -1)
+        window.set_default_size(520, -1)
         window.show_all()
         room_entry.grab_focus()
         return window
+
+    @classmethod
+    def discover_rooms(cls, session, default_server, on_room_chosen,
+                       parent=None):
+        '''ventana para descubrir las salas de un servidor XMPP'''
+        from .MucRoomBrowser import MucRoomBrowser
+        browser = MucRoomBrowser(session, default_server, on_room_chosen,
+                                 parent)
+        browser.start()
+        return browser
 
     @classmethod
     def add_group(cls, response_cb, title=_("Add group")):

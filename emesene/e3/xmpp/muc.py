@@ -8,8 +8,11 @@
 # the Free Software Foundation; either version 3 of the License, or
 # (at your option) any later version.
 
+import asyncio
 import logging
 from datetime import datetime, timezone
+
+from slixmpp.exceptions import IqError, IqTimeout
 
 import e3
 
@@ -26,6 +29,9 @@ ROOMS_GROUP = 'Rooms'
 
 # cuántas salas recientes recordar para el diálogo de unirse
 RECENT_ROOMS_MAX = 10
+
+# segundos de espera por cada consulta de descubrimiento
+DISCO_TIMEOUT = 15
 
 # <show> de XMPP (slixmpp lo da como tipo de presencia) -> estado de emesene
 SHOW_TO_STATUS = {
@@ -331,6 +337,78 @@ class MucManager(object):
 
     # ------------------------------------------------------------------
     # acciones
+
+    # ------------------------------------------------------------------
+    # descubrimiento de salas (XEP-0030), como el "Lista de salas" de Pidgin
+
+    def discover_rooms(self, server):
+        '''busca las salas de un servidor y avisa a la interfaz con el
+        evento muc_rooms_discovered(servidor, resultado)'''
+        self.worker.loop.create_task(self._discover_rooms(server))
+
+    async def _discover_rooms(self, server):
+        server = (server or '').strip()
+        result = {'services': [], 'rooms': [], 'error': ''}
+        try:
+            services = await self._find_muc_services(server)
+            result['services'] = services
+            if not services:
+                result['error'] = _('No group chat service found on %s') % \
+                    server
+            for service in services:
+                result['rooms'].extend(await self._list_rooms(service))
+        except Exception as ex:
+            result['error'] = self._describe_error(ex, server)
+        # orden alfabético sin contar signos iniciales (¡Latinos -> latinos)
+        result['rooms'].sort(key=lambda room: (room['name'] or room['jid'])
+                             .lstrip('¡¿!?"\'#.- ').casefold())
+        self.session.muc_rooms_discovered(server, result)
+
+    async def _is_muc_service(self, jid):
+        try:
+            iq = await self.worker.client['xep_0030'].get_info(
+                jid=jid, timeout=DISCO_TIMEOUT)
+        except Exception:
+            return False
+        return any(identity[0] == 'conference' and identity[1] == 'text'
+                   for identity in iq['disco_info']['identities'])
+
+    async def _find_muc_services(self, server):
+        '''si server ya es un servicio de salas (conf.servidor), es ese;
+        si es un dominio normal (servidor.org), se buscan sus servicios
+        de salas entre los que anuncia'''
+        if await self._is_muc_service(server):
+            return [server]
+        # el error de esta consulta sí se reporta (servidor inexistente,
+        # sin respuesta...)
+        iq = await self.worker.client['xep_0030'].get_items(
+            jid=server, timeout=DISCO_TIMEOUT)
+        candidates = [str(item[0]) for item in iq['disco_items']['items']]
+        checks = await asyncio.gather(
+            *[self._is_muc_service(jid) for jid in candidates])
+        return [jid for jid, is_muc in zip(candidates, checks) if is_muc]
+
+    async def _list_rooms(self, service):
+        try:
+            iq = await self.worker.client['xep_0030'].get_items(
+                jid=service, timeout=DISCO_TIMEOUT)
+        except Exception as ex:
+            log.debug('room list of %s failed: %s', service, ex)
+            return []
+        return [{'jid': str(jid), 'name': name or '', 'service': service}
+                for jid, _node, name in iq['disco_items']['items']]
+
+    @staticmethod
+    def _describe_error(ex, server):
+        if isinstance(ex, IqTimeout):
+            return _('%s did not answer') % server
+        if isinstance(ex, IqError):
+            condition = ex.iq['error']['condition']
+            if condition in ('remote-server-not-found',
+                             'remote-server-timeout'):
+                return _('Server %s not found') % server
+            return _('%s answered with an error: %s') % (server, condition)
+        return str(ex) or ex.__class__.__name__
 
     def join_room(self, room, nick):
         room = self._room_of(room)

@@ -130,6 +130,11 @@ class Session(e3.Session):
         # False: la abrimos nosotros, va al frente
         self.conv_first_action(cid, [account], False)
 
+    def discover_muc_rooms(self, server):
+        '''busca las salas de un servidor XMPP; el resultado llega con el
+        evento muc_rooms_discovered(servidor, resultado)'''
+        self.add_action(e3.Action.ACTION_MUC_DISCOVER_ROOMS, (server, ))
+
     def join_room(self, room, nick):
         '''join a MUC room with the given nick'''
         self.add_action(e3.Action.ACTION_JOIN_ROOM, (room, nick))

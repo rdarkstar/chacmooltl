@@ -586,6 +586,10 @@ class Worker(e3.Worker):
         '''handle Action.ACTION_MUC_OCCUPANT_INFO'''
         self.muc.request_occupant_info(room, nick)
 
+    def _handle_action_muc_discover_rooms(self, server):
+        '''handle Action.ACTION_MUC_DISCOVER_ROOMS'''
+        self.muc.discover_rooms(server)
+
     # --- resto de acciones ---
 
     def _handle_action_set_picture(self, picture_name):

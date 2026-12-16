@@ -118,7 +118,20 @@ class ActionsHandler(object):
             def on_join_response(response, room='', nick=''):
                 if response == gui.stock.ACCEPT:
                     join(room, nick)
-            self.dialog.join_room(recent, default_nick, on_join_response)
+
+            # botón para descubrir salas, si la cuenta y la interfaz pueden
+            discover_cb = None
+            if (hasattr(self.session, 'discover_muc_rooms') and
+                    hasattr(self.dialog, 'discover_rooms')):
+                account = self.session.account.account
+                server = account.split('@', 1)[1] if '@' in account else ''
+
+                def discover_cb(parent, set_room):
+                    self.dialog.discover_rooms(self.session, server,
+                                               set_room, parent)
+
+            self.dialog.join_room(recent, default_nick, on_join_response,
+                                  discover_cb=discover_cb)
             return
 
         # otras interfaces: dos cuadros de texto, con la última sala y su
