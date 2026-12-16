@@ -170,6 +170,50 @@ class Conversation(gtk.VBox, gui.Conversation):
         self.subscribe_signals()
         self.tab_index = -1  # used to select an existing conversation
 
+    @staticmethod
+    def _luminance(color):
+        '''brillo aproximado de un color e3, de 0 (negro) a 1 (blanco).
+        Algunos diálogos guardan los componentes en 16 bits (0-65535).'''
+        parts = [color.red, color.green, color.blue]
+        if max(parts) > 255:
+            parts = [p / 257.0 for p in parts]
+        red, green, blue = parts
+        return (0.299 * red + 0.587 * green + 0.114 * blue) / 255.0
+
+    def _theme_text_color(self):
+        '''color de texto del tema GTK actual (como color e3), o None si
+        no se puede leer'''
+        try:
+            from gi.repository import Gtk
+            rgba = self.output.get_style_context().get_color(
+                Gtk.StateFlags.NORMAL)
+            return e3.base.Color(int(round(rgba.red * 255)),
+                                 int(round(rgba.green * 255)),
+                                 int(round(rgba.blue * 255)))
+        except Exception:
+            return None
+
+    def readable_received_color(self, color):
+        '''Si el color de un mensaje recibido casi no se distingue del
+        fondo (negro en un tema oscuro, blanco o muy claro en un tema
+        claro), se usa el color de texto del tema. Un color que sí se lee
+        (verde, azul, rojo...) se respeta.'''
+        theme = self._theme_text_color()
+        if theme is None:
+            return color
+        if color is None:
+            return theme
+        try:
+            brightness = self._luminance(color)
+        except Exception:
+            return color
+        dark_theme = self._luminance(theme) > 0.5  # texto claro = fondo oscuro
+        if dark_theme and brightness < 0.35:
+            return theme
+        if not dark_theme and brightness > 0.75:
+            return theme
+        return color
+
     def on_conversation_info_extension_changed(self, new_extension):
         if type(self.info) != new_extension:
             if self.info.get_parent() is not None:

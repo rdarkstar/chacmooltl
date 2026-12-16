@@ -508,6 +508,11 @@ class Conversation(object):
             if self.session.config.b_override_text_color:
                 message.style.color = \
                 e3.base.Color.from_hex(self.session.config.override_text_color)
+            elif message.style is not None:
+                # que el texto recibido se lea con el tema del sistema
+                # (p. ej. negro sobre un tema oscuro)
+                message.style.color = \
+                    self.readable_received_color(message.style.color)
 
             user_emcache = self.caches.get_emoticon_cache(account)
 
@@ -649,6 +654,12 @@ class Conversation(object):
 
             self.output.information(msg)
             self.conv_status.post_process_message(msg)
+
+    def readable_received_color(self, color):
+        '''devuelve el color con que se muestra un mensaje recibido.
+        Cada interfaz (GTK, Qt) puede ajustarlo al tema; por defecto se
+        respeta el color que trae el mensaje.'''
+        return color
 
     def on_group_started(self):
         '''called when a group conversation starts'''
