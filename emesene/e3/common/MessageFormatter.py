@@ -26,15 +26,21 @@ def short_time(timestamp, now=None):
     '''hora del mensaje; si no es de hoy, con día y mes antes de la hora
     ("15 dic 13:53:12"), para distinguir el historial de días anteriores.
     El mes sale en el idioma del sistema.'''
+    return day_prefix(timestamp, now) + \
+        time.strftime('%X', time.localtime(timestamp))
+
+
+def day_prefix(timestamp, now=None):
+    '''"" si el mensaje es de hoy; si no, día y mes seguidos de un espacio
+    ("15 dic "), y el año si es de otro año ("15 dic 2025 ")'''
     local = time.localtime(timestamp)
     today = time.localtime(now if now is not None else time.time())
-    clock = time.strftime('%X', local)
     if (local.tm_year, local.tm_yday) == (today.tm_year, today.tm_yday):
-        return clock
+        return ''
     day = '%d %s' % (local.tm_mday, time.strftime('%b', local))
     if local.tm_year != today.tm_year:
         day = '%s %d' % (day, local.tm_year)
-    return '%s %s' % (day, clock)
+    return day + ' '
 
 
 class MessageFormatter(object):

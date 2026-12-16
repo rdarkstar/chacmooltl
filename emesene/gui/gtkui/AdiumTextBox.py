@@ -16,164 +16,233 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import gtk
-import gobject
-import logging
-log = logging.getLogger('gtkui.AdiumTextBox')
+'''Visor de conversación con temas de mensajes de Adium (burbujas, avatares,
+etc.), dibujado con WebKit2GTK.
 
-#check for webkit gi package
-from gui.gtkui import check_gtk3
-try:
-    if check_gtk3():
-        import gi.pygtkcompat
-        gi.pygtkcompat.enable_webkit(version='3.0')
-except ValueError:
-    raise ImportError
+Necesita el paquete gir1.2-webkit2-4.1 (o 4.0). Si no está instalado este
+módulo lanza ImportError y el programa usa el visor de texto normal.
+'''
 
-import webkit
 import base64
+import logging
 import xml.sax.saxutils
 
-import e3
+import gi
+try:
+    gi.require_version('WebKit2', '4.1')
+except ValueError:
+    try:
+        gi.require_version('WebKit2', '4.0')
+    except ValueError as ex:
+        raise ImportError('WebKit2 not available: %s' % ex)
+
+try:
+    from gi.repository import WebKit2, Gio
+except Exception as ex:
+    raise ImportError('WebKit2 not available: %s' % ex)
+
+import gtk
+import gobject
+
 import gui
 from gui.base import Plus
 from . import utils
-import queue
 
-class OutputView(webkit.WebView):
-    '''a class that represents the output widget of a conversation
-    '''
+log = logging.getLogger('gtkui.AdiumTextBox')
+
+# enlaces internos del programa (búsquedas, etc.)
+SEARCH_SCHEME = 'search://'
+
+
+def _pt_to_px(points):
+    '''WebKit mide la letra en píxeles CSS; la configuración en puntos'''
+    try:
+        return max(8, int(round(float(points) * 4.0 / 3.0)))
+    except (TypeError, ValueError):
+        return 13
+
+
+class OutputView(WebKit2.WebView):
+    '''la página web donde el tema Adium dibuja la conversación'''
     __gsignals__ = {
             "search_request": (gobject.SIGNAL_RUN_FIRST,
                 gobject.TYPE_NONE,
                 (gobject.TYPE_PYOBJECT,))
             }
 
-    def __init__(self, theme, handler):
-        webkit.WebView.__init__(self)
-        settings = self.get_settings()
-        settings.set_property('default-font-size', 8)
-
-        self.handler = handler
+    def __init__(self, theme, handler, config):
+        WebKit2.WebView.__init__(self)
         self.theme = theme
+        self.handler = handler
+        self.config = config
+
+        settings = self.get_settings()
+        settings.set_property('enable-javascript', True)
+        # el tema, los avatares y los emoticones son archivos locales
+        settings.set_property('allow-file-access-from-file-urls', True)
+        settings.set_property('allow-universal-access-from-file-urls', True)
+        settings.set_property('enable-developer-extras', False)
+        settings.set_property('enable-write-console-messages-to-stdout',
+                              False)
+        settings.set_property('default-font-size',
+                              _pt_to_px(config.get_or_set('i_font_size', 10)))
+        try:
+            # no adelantar conexiones a los enlaces de los mensajes
+            settings.set_property('enable-dns-prefetching', False)
+        except Exception:
+            pass
+        try:
+            # sin aceleración 3D: más estable en equipos modestos o
+            # máquinas virtuales, y una conversación no la necesita
+            settings.set_hardware_acceleration_policy(
+                WebKit2.HardwareAccelerationPolicy.NEVER)
+        except Exception:
+            pass
+
+        self.ready = False   # la página terminó de cargar
+        self.pending = []    # guiones a correr cuando termine de cargar
+        self.base_uri = None
+        self._html_log = []  # lo agregado, para la propiedad text
+        self._menu_actions = []
+
+        self.connect('load-changed', self._on_load_changed)
+        self.connect('decide-policy', self._on_decide_policy)
+        self.connect('context-menu', self._on_context_menu)
+
+    # ------------------------------------------------------------------
+    # carga de la página y ejecución de guiones
+
+    def _on_load_changed(self, view, event):
+        if event != WebKit2.LoadEvent.FINISHED:
+            return
         self.ready = True
-        self.load_ready = True
-        self.pending = queue.Queue()
-        self.connect('load-finished', self._loading_finished_cb)
-        self.connect('populate-popup', self.on_populate_popup)
-        self.connect('navigation-requested', self.on_navigation_requested)
-        self.connect('download-requested', self.on_download_requested)
-        self.connect('console-message', self._error_cb)
+        pending, self.pending = self.pending, []
+        for script in pending:
+            self._run(script)
 
-    def _loading_finished_cb(self, *args):
-        '''callback called when the content finished loading
-        '''
-        self.load_ready = True
-        while not self.pending.empty() and self.load_ready:
-            function, args = self.pending.get(False)
-            function(*args)
-        self.ready = self.load_ready
-
-    def delayed_call(self, function, *args):
-        '''call a function or add it to the pending queue'''
-        if not self.ready:
-            self.pending.put((function, args))
+    def _run(self, script):
+        if hasattr(self, 'evaluate_javascript'):
+            self.evaluate_javascript(script, -1, None, None, None,
+                                     None, None)
         else:
-            function(*args)
+            self.run_javascript(script, None, None, None)
 
-    def _load_string(self, *args):
-        '''call load_string or add it to the pending queue'''
-        self.ready = False
-        self.load_ready = False
-        gobject.idle_add(self.load_string, *args)
-
-    def _error_cb(self, view, message, line, source_id):
-        '''called when a message is sent to the console'''
-        message = "Webkit message: %s %s %s" % (message, line, source_id)
-        log.debug(message)
+    def run_script(self, script):
+        '''corre script en la página; si aún carga, al terminar'''
+        if self.ready:
+            self._run(script)
+        else:
+            self.pending.append(script)
 
     def clear(self, source="", target="", target_display="",
-            source_img="", target_img=""):
-        '''clear the content'''
-        body = self.theme.get_body(source, target, target_display, source_img,
-                target_img)
-        self.delayed_call(self._load_string, body,
-                "text/html", "utf-8", utils.path_to_url(self.theme.path))
+              source_img="", target_img=""):
+        '''vuelve a cargar la página vacía del tema'''
+        body = self.theme.get_body(source, target, target_display,
+                                   source_img, target_img)
+        self.base_uri = utils.path_to_url(self.theme.resources_path) + '/'
+        self.ready = False
+        self.pending = []
+        self._html_log = []
+        self.load_html(body, self.base_uri)
 
     def add_message(self, msg, scroll=True):
-        '''add a message to the conversation. append the message directly
-        if the renderer finished loading, append it to
-        pending if still loading'''
+        '''agrega un mensaje (gui.Message ya formateado)'''
         function = self.theme.format(msg, scroll)
-        self.delayed_call(gobject.idle_add, self.execute_script, function)
+        self._html_log.append(function)
+        self.run_script(function)
 
-    def _set_text(self, text):
-        '''set the text on the widget'''
-        self.delayed_call(self._load_string, text, "text/html", "utf-8", "")
+    def scroll_to_start(self):
+        # los temas juntan mensajes 25 ms antes de dibujarlos
+        self.run_script('setTimeout(function () { window.scrollTo(0, 0); },'
+                        ' 300);')
 
     def _get_text(self):
-        '''return the text of the widget'''
-        self.execute_script('oldtitle=document.title;document.title=document.documentElement.innerHTML;')
-        html = self.get_main_frame().get_title()
-        self.execute_script('document.title=oldtitle;')
-        return html
+        '''guiones de los mensajes mostrados (WebKit2 no deja leer la
+        página de forma inmediata)'''
+        return '\n'.join(self._html_log)
 
-    text = property(fget=_get_text, fset=_set_text)
+    text = property(fget=_get_text)
 
-    def on_populate_popup(self, view, menu):
-        '''disables the right-click menu by removing the MenuItems'''
-        children = menu.get_children()
-        for i, child in enumerate(children):
-            # Ditry hack. The first 3 buttons of the non-image menu
-            # are insensitive
-            if len(children) == 4:
-                if i == 1 and child.get_property('sensitive'):
-                    child.set_use_stock(False)
-                    child.set_property("label", _("Save"))
-                else:
-                    menu.remove(child)
-                    child.destroy()
+    def search_text(self, text, prev=False):
+        options = WebKit2.FindOptions.CASE_INSENSITIVE | \
+            WebKit2.FindOptions.WRAP_AROUND
+        if prev:
+            options |= WebKit2.FindOptions.BACKWARDS
+        self.get_find_controller().search(text, options, 1000)
 
-        select_all_item = gtk.MenuItem(_("Select All"))
-        select_all_item.connect('activate', lambda *args: self.select_all())
-        menu.append(select_all_item)
+    # ------------------------------------------------------------------
+    # enlaces: se abren en el navegador, nunca dentro de la conversación
 
+    def _on_decide_policy(self, view, decision, decision_type):
+        if decision_type == WebKit2.PolicyDecisionType.RESPONSE:
+            return False
+
+        try:
+            action = decision.get_navigation_action()
+            uri = action.get_request().get_uri() or ''
+            user_click = action.get_navigation_type() == \
+                WebKit2.NavigationType.LINK_CLICKED
+        except Exception:
+            return False
+
+        internal = uri.startswith('about:') or \
+            (self.base_uri is not None and uri.startswith(self.base_uri))
+        if decision_type == WebKit2.PolicyDecisionType.NAVIGATION_ACTION \
+                and internal and not user_click:
+            return False  # la carga de la página del tema
+
+        decision.ignore()
+        if uri.startswith(SEARCH_SCHEME):
+            self.emit('search_request', uri)
+        elif uri and not uri.startswith('file:'):
+            log.info('link clicked: %s', uri)
+            gui.base.Desktop.open(uri)
+        return True
+
+    # ------------------------------------------------------------------
+    # menú del botón derecho: copiar, seleccionar todo y limpiar
+
+    KEEP_ACTIONS = ('COPY', 'COPY_LINK_TO_CLIPBOARD',
+                    'COPY_IMAGE_TO_CLIPBOARD', 'COPY_IMAGE_URL_TO_CLIPBOARD')
+
+    def _on_context_menu(self, view, menu, event, hit_test):
+        keep = set(getattr(WebKit2.ContextMenuAction, name)
+                   for name in self.KEEP_ACTIONS
+                   if hasattr(WebKit2.ContextMenuAction, name))
+        for item in list(menu.get_items()):
+            if item.get_stock_action() not in keep:
+                menu.remove(item)
+
+        self._menu_actions = []
+
+        def add(label, callback):
+            action = Gio.SimpleAction.new('chacmool-%d' %
+                                          len(self._menu_actions), None)
+            action.connect('activate', lambda *args: callback())
+            self._menu_actions.append(action)
+            menu.append(WebKit2.ContextMenuItem.new_from_gaction(
+                action, label, None))
+
+        if menu.get_n_items():
+            menu.append(WebKit2.ContextMenuItem.new_separator())
+        add(_('Select All'), lambda: self.execute_editing_command(
+            WebKit2.EDITING_COMMAND_SELECT_ALL))
         if self.handler is not None:
-            clear_item = gtk.MenuItem(_("Clear"))
-            clear_item.connect('activate',  lambda *args: self.handler.on_clean_selected())
-            menu.append(clear_item)
-
-        menu.show_all()
-
-    def on_download_requested(self, webview, download):
-        if self.handler is not None:
-            uri = download.get_uri().split("?")[0]
-            self.handler.add_emoticon_selected(uri)
+            add(_('Clear'), self.handler.on_clean_selected)
         return False
 
-    def on_navigation_requested(self, widget, WebKitWebFrame, WebKitNetworkRequest):
-        '''callback called when a link is clicked'''
-        href = WebKitNetworkRequest.get_uri()
 
-        if href.startswith("search://"):
-            self.emit("search_request", href)
-            return True
-
-        if not href.startswith("file://"):
-            log.info("link clicked: " + href)
-            gui.base.Desktop.open(href)
-            return True
-
-        return False
-
-
-class OutputText(gui.base.OutputText, gtk.ScrolledWindow):
-    '''a text box inside a scroll that provides methods to get and set the
-    text in the widget'''
+class OutputText(gui.base.OutputText, gtk.Frame):
+    '''conversación dibujada con un tema de Adium'''
     NAME = 'Adium Output'
-    DESCRIPTION = _('A widget to display conversation messages using adium style')
+    DESCRIPTION = _('A widget to display conversation messages using '
+                    'adium style')
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+
+    # el tema trae sus propios colores de fondo: el color de los mensajes
+    # recibidos no se ajusta al tema de GTK
+    OWN_COLORS = True
 
     __gsignals__ = {
             "search_request": (gobject.SIGNAL_RUN_FIRST,
@@ -182,15 +251,11 @@ class OutputText(gui.base.OutputText, gtk.ScrolledWindow):
             }
 
     def __init__(self, config, handler):
-        '''constructor'''
-        gtk.ScrolledWindow.__init__(self)
+        gtk.Frame.__init__(self)
         gui.base.OutputText.__init__(self, config)
-
-        self.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
         self.set_shadow_type(gtk.SHADOW_IN)
-        self.loaded = False
 
-        self.view = OutputView(gui.theme.conv_theme, handler)
+        self.view = OutputView(gui.theme.conv_theme, handler, config)
         self.view.connect('search_request', self._search_request_cb)
         self.clear()
         self.view.show()
@@ -200,13 +265,15 @@ class OutputText(gui.base.OutputText, gtk.ScrolledWindow):
         self.emit("search_request", link)
 
     def search_text(self, text, prev=False):
-        ''' initiate a text search '''
-        self.view.search_text(text, False, not prev, True)
+        self.view.search_text(text, prev)
+
+    def scroll_to_start(self):
+        self.view.scroll_to_start()
 
     def clear(self, source="", target="", target_display="",
-            source_img="", target_img=""):
-        '''clear the content'''
-        self.view.clear(source, target, target_display, source_img, target_img)
+              source_img="", target_img=""):
+        self.view.clear(source, target, target_display, source_img,
+                        target_img)
         gui.base.OutputText.clear(self)
 
     def add_message(self, msg, scroll):
@@ -215,9 +282,13 @@ class OutputText(gui.base.OutputText, gtk.ScrolledWindow):
         self.view.add_message(msg, self.config.b_allow_auto_scroll)
 
     def update_p2p(self, account, _type, *what):
-        ''' new p2p data has been received (custom emoticons) '''
+        '''new p2p data has been received (custom emoticons)'''
         if _type == 'emoticon':
             _creator, _friendly, path = what
-            _id = base64.b64encode((_creator+xml.sax.saxutils.unescape(_friendly)).encode('utf-8')).decode('ascii') #see gui/base/MarkupParser.py
-            mystr = "var now=new Date();var x=document.images;for(var i=0;i<x.length;i++){if(x[i].name=='%s'){x[i].src='%s?'+now.getTime();}}" % (_id, path)
-            self.view.execute_script(mystr)
+            # ver gui/base/MarkupParser.py
+            _id = base64.b64encode((_creator + xml.sax.saxutils.unescape(
+                _friendly)).encode('utf-8')).decode('ascii')
+            script = ("var now=new Date();var x=document.images;"
+                      "for(var i=0;i<x.length;i++){if(x[i].name=='%s')"
+                      "{x[i].src='%s?'+now.getTime();}}" % (_id, path))
+            self.view.run_script(script)

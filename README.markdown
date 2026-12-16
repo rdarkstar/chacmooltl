@@ -19,6 +19,10 @@ sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
     gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
 ```
 
+Opcional, para ver las conversaciones con temas de Adium (burbujas,
+avatares): `sudo apt install gir1.2-webkit2-4.1` y luego activarlo en
+Preferencias → Temas → Tema de Adium.
+
 ## Descargar y abrir
 
 ```bash
@@ -70,6 +74,10 @@ sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
     python3-pycryptodome python3-requests python3-slixmpp \
     gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
 ```
+
+Optional, to show conversations with Adium message styles (bubbles,
+avatars): `sudo apt install gir1.2-webkit2-4.1`, then enable it in
+Preferences → Themes → Adium theme.
 
 ### Download and run
 

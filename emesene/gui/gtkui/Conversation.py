@@ -225,6 +225,9 @@ class Conversation(gtk.VBox, gui.Conversation):
         fondo (negro en un tema oscuro, blanco o muy claro en un tema
         claro), se usa el color de texto del tema. Un color que sí se lee
         (verde, azul, rojo...) se respeta.'''
+        if getattr(self.output, 'OWN_COLORS', False):
+            # el tema (Adium) pone su propio fondo
+            return color
         theme = self._theme_text_color()
         if theme is None:
             return color
@@ -415,8 +418,7 @@ class Conversation(gtk.VBox, gui.Conversation):
             self.older_button.set_sensitive(True)
 
     def _scroll_output_to_start(self):
-        adjustment = self.output.get_vadjustment()
-        adjustment.set_value(adjustment.get_lower())
+        self.output.scroll_to_start()
         return False
 
     def on_close(self):

@@ -968,6 +968,48 @@ class Theme(BaseTable):
         hbox.pack_start(self.adium_variant_combo, False)
         adium_tab.pack_start(hbox, False)
 
+        # usar el tema de Adium en las ventanas de conversación (WebKit2)
+        self.adium_use_check = gtk.CheckButton(
+            _('Use the Adium theme in conversation windows'))
+        self.adium_use_check.set_active(self._adium_output_in_use())
+        self.adium_use_check.connect('toggled', self._on_adium_use_toggled)
+        adium_tab.pack_start(self.adium_use_check, False)
+        if gui.gtkui.ADIUM_AVAILABLE:
+            note = _('Applies to conversation windows opened from now on.')
+        else:
+            self.adium_use_check.set_sensitive(False)
+            note = _('Requires WebKit2GTK. On Debian or Ubuntu install it '
+                     'with: sudo apt install gir1.2-webkit2-4.1')
+        note_label = gtk.Label(note)
+        note_label.set_alignment(0.0, 0.5)
+        note_label.set_line_wrap(True)
+        note_label.set_selectable(True)
+        adium_tab.pack_start(note_label, False)
+        self.adium_use_check.show()
+        note_label.show()
+
+    @staticmethod
+    def _adium_output_class():
+        if not gui.gtkui.ADIUM_AVAILABLE:
+            return None
+        from . import AdiumTextBox
+        return AdiumTextBox.OutputText
+
+    def _adium_output_in_use(self):
+        adium = self._adium_output_class()
+        return adium is not None and \
+            extension.get_default('conversation output') is adium
+
+    def _on_adium_use_toggled(self, check):
+        from . import TextBox
+        adium = self._adium_output_class()
+        cls = adium if (check.get_active() and adium) else TextBox.OutputText
+        identifier = extension._get_class_name(cls)
+        extension.set_default_by_id('conversation output', identifier)
+        if self.session.config.d_extensions is None:
+            self.session.config.d_extensions = {}
+        self.session.config.d_extensions['conversation output'] = identifier
+
     def on_update(self):
         self.tabs.on_update()
 

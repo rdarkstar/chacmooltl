@@ -212,11 +212,17 @@
 		}
 
 		//Auto-scroll to bottom.  Use nearBottom to determine if a scrollToBottom is desired.
+		// los navegadores actuales desplazan el documento, no el body
+		function scroller() {
+			return document.scrollingElement || document.documentElement;
+		}
 		function nearBottom() {
-			return ( document.body.scrollTop >= ( document.body.offsetHeight - ( window.innerHeight * 1.2 ) ) );
+			var s = scroller();
+			return ( s.scrollTop >= ( s.scrollHeight - ( window.innerHeight * 1.2 ) ) );
 		}
 		function scrollToBottom() {
-			document.body.scrollTop = document.body.offsetHeight;
+			var s = scroller();
+			s.scrollTop = s.scrollHeight;
 		}
 
 		//Dynamically exchange the active stylesheet
@@ -319,7 +325,7 @@
 		.actionMessageBody:before { content:"*"; }
 		.actionMessageBody:after { content:"*"; }
 		* { word-wrap:break-word; text-rendering: optimizelegibility; }
-		img.scaledToFitImage { height: auto; max-width: 100%%; }
+		img.scaledToFitImage { height: auto; max-width: 100%; }
 	</style>
 
 	<!-- This style is shared by all variants. !-->

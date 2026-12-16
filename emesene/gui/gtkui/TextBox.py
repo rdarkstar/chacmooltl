@@ -121,6 +121,11 @@ class TextBox(gtk.ScrolledWindow):
             del self._buffer.widgets[anchor]
         widget.show()
 
+    def scroll_to_start(self):
+        '''scroll to the beginning of the content'''
+        adjustment = self.get_vadjustment()
+        adjustment.set_value(adjustment.get_lower())
+
     def scroll_to_end(self):
         '''scroll to the end of the content'''
         end_iter = self._buffer.get_end_iter()

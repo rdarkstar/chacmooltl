@@ -24,6 +24,7 @@ import datetime
 import xml.sax.saxutils
 import e3
 from e3.common.MetaData import MetaData
+from e3.common.MessageFormatter import short_time, day_prefix
 
 from . import parsers
 from . import MarkupParser
@@ -227,22 +228,23 @@ class AdiumTheme(MetaData):
 
         template = template.replace('%message%', escape_no_xml(msg.message))
 
-        template = re.sub("%time{(.*?)}%", replace_time, template)
-
+        # hora en que se escribió el mensaje (no la hora actual); con día
+        # y mes si no es de hoy, igual que en el visor de texto
         if msg.timestamp is None:
-            template = template.replace('%time%',
-                escape(time.strftime("%H:%M")))
+            stamp = time.time()
         else:
-            def utc_to_local(t):
-                secs = calendar.timegm(t)
-                return time.localtime(secs)
-            l_time = utc_to_local(msg.timestamp.timetuple()) #time.struct_time
-            d_time = datetime.datetime.fromtimestamp(time.mktime(l_time))
-            template = template.replace('%time%',
-                escape(d_time.strftime('%x %X')))
+            stamp = calendar.timegm(msg.timestamp.timetuple())
 
-        template = template.replace('%shortTime%',
-            escape(time.strftime("%H:%M")))
+        def replace_time(match):
+            fmt = match.groups()[0]
+            result = time.strftime(fmt, time.localtime(stamp))
+            if result == fmt:
+                return escape(short_time(stamp))
+            return escape(day_prefix(stamp) + result)
+
+        template = re.sub("%time{(.*?)}%", replace_time, template)
+        template = template.replace('%time%', escape(short_time(stamp)))
+        template = template.replace('%shortTime%', escape(short_time(stamp)))
         template = template.replace('%service%', escape(msg.service))
         template = template.replace('%messageClasses%', escape(msg.classes))
         template = template.replace('%status%', escape(msg.status))
@@ -387,5 +389,9 @@ def replace_time(match):
 
 def style_message(msgtext, style):
     '''add html markupt to msgtext to format the style of the message'''
-    message = '<span style="display: inline; white-space: pre-wrap; %s">%s</span>' % (style.to_css(), msgtext)
+    css = style.to_css()
+    # el negro es el color por omisión de los mensajes, no una elección: se
+    # deja que el tema ponga el suyo (si no, no se lee en temas oscuros)
+    css = re.sub(r'color: #000000; ', '', css, flags=re.IGNORECASE)
+    message = '<span style="display: inline; white-space: pre-wrap; %s">%s</span>' % (css, msgtext)
     return message
