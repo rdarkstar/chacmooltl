@@ -28,7 +28,10 @@ import hashlib
 import io
 import logging
 import os
+import platform
 import queue
+import random
+import string
 import time
 
 import slixmpp
@@ -37,8 +40,12 @@ import e3
 
 from .muc import MucManager  # para manejar chats de grupo XMPP (XEP-0045)
 
+import Info
 
 log = logging.getLogger('xmpp.Worker')
+
+# página del programa, usada como identificador en la firma de capacidades
+CLIENT_URL = 'https://github.com/rdarkstar/ChacMool'
 
 # estado de emesene -> <show> de XMPP (None = disponible sin <show>)
 STATUS_MAP = {
@@ -124,6 +131,19 @@ class Worker(e3.Worker):
 
     # ------------------------------------------------------------------
     # utilidades
+
+    def _resource(self):
+        '''recurso XMPP: "Chac Mool Messenger.xxxx". El sufijo se elige al
+        azar una vez y se guarda en la configuración de la cuenta, así es
+        el mismo en cada conexión pero distinto en cada equipo (dos
+        conexiones con el mismo recurso se desconectarían entre sí).'''
+        config = self.session.config
+        suffix = config.xmpp_resource_suffix
+        if not suffix:
+            alphabet = string.ascii_lowercase + string.digits
+            suffix = ''.join(random.choice(alphabet) for _ in range(4))
+            config.xmpp_resource_suffix = suffix
+        return '%s.%s' % (Info.EMESENE_NAME, suffix)
 
     def _contact(self, account):
         '''return the e3 contact for account, creating it if needed'''
@@ -408,7 +428,10 @@ class Worker(e3.Worker):
         self.session.contacts.me.status = status_
         self.my_avatars = self.session.caches.get_avatar_cache(account)
 
-        client = slixmpp.ClientXMPP(account, password)
+        # recurso con el nombre del programa, como hacen otros clientes
+        # ("Conversations.XXXX"): sin él, el servidor inventa un número
+        client = slixmpp.ClientXMPP('%s/%s' % (account, self._resource()),
+                                    password)
         client.loop = self.loop
         client.use_ipv6 = self.use_ipv6
         self.client = client
@@ -422,6 +445,15 @@ class Worker(e3.Worker):
                 client.proxy_config['password'] = self.proxy.passwd
 
         client.register_plugin('xep_0030')  # Service Discovery
+        # cómo nos ven los demás clientes: nombre y versión del programa
+        # (XEP-0092) y "firma" de capacidades (XEP-0115)
+        client.register_plugin('xep_0115', {'caps_node': CLIENT_URL})
+        client.register_plugin('xep_0092', {
+            'software_name': Info.EMESENE_NAME,
+            'version': Info.EMESENE_VERSION,
+            'os': platform.system()})
+        client['xep_0030'].add_identity(category='client', itype='pc',
+                                        name=Info.EMESENE_NAME)
         client.register_plugin('xep_0054')  # vcard-temp
         client.register_plugin('xep_0153')  # avatares por vCard
         client.register_plugin('xep_0060')  # PubSub
