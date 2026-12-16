@@ -494,6 +494,15 @@ class Worker(e3.Worker):
     def _handle_action_login(self, account, password, status_, host, port):
         '''handle Action.ACTION_LOGIN
         '''
+        # La interfaz carga la configuración de la cuenta hasta dibujar la
+        # ventana principal, después de conectar. Aquí se necesita antes:
+        # el sufijo del recurso, el último mensaje personal y el último
+        # apodo. Cargarla dos veces no cambia nada.
+        try:
+            self.session.load_config()
+        except Exception as ex:
+            log.warning('could not load the account config: %s', ex)
+
         self.session.contacts.me.status = status_
         self.my_avatars = self.session.caches.get_avatar_cache(account)
 
