@@ -184,6 +184,10 @@ class UserPanel(gtk.VBox):
         else:
             self.message.text = '♫ ' + self.session.contacts.me.media
 
+    def on_nick_change_succeed(self, nick, *args):
+        '''el apodo cambió (por ejemplo, llegó el del vCard al conectar)'''
+        self.nick.text = self.session.contacts.me.display_name
+
     def on_media_change_succeed(self, message):
         '''callback called when the message has been changed successfully'''
         if not message is None:
@@ -232,6 +236,9 @@ class UserPanel(gtk.VBox):
         '''subscribe all signals'''
         self.session.signals.message_change_succeed.subscribe(
             self.on_message_change_succeed)
+        # el apodo puede llegar del servidor después de dibujar el panel
+        self.session.signals.nick_change_succeed.subscribe(
+            self.on_nick_change_succeed)
         self.session.signals.media_change_succeed.subscribe(
             self.on_media_change_succeed)
         if self.session.session_has_service(e3.Session.SERVICE_STATUS):
@@ -255,6 +262,8 @@ class UserPanel(gtk.VBox):
         '''unsubscribe all signals'''
         self.session.signals.message_change_succeed.unsubscribe(
             self.on_message_change_succeed)
+        self.session.signals.nick_change_succeed.unsubscribe(
+            self.on_nick_change_succeed)
         self.session.signals.media_change_succeed.unsubscribe(
             self.on_media_change_succeed)
         if self.session.session_has_service(e3.Session.SERVICE_STATUS):

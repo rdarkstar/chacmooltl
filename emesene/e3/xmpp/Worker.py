@@ -268,8 +268,17 @@ class Worker(e3.Worker):
 
         me = self.session.contacts.me
         my_account = self.session.account.account
+        config = self.session.config
+        # último apodo y mensaje guardados en esta computadora. XMPP no
+        # guarda el mensaje personal en el servidor (viaja con la presencia
+        # y se pierde al desconectarse); el apodo sí está en el vCard y, si
+        # lo hay, lo reemplaza más abajo.
         if not me.nick:
-            me.nick = my_account.split('@')[0]
+            me.nick = config.xmpp_last_nick or my_account.split('@')[0]
+            self.session.nick_change_succeed(me.nick)
+        if not me.message and config.xmpp_last_message:
+            me.message = config.xmpp_last_message
+            self.session.message_change_succeed(me.message)
 
         roster = self.client.client_roster
         for jid in roster.keys():
@@ -309,6 +318,7 @@ class Worker(e3.Worker):
             nick = str(nick).strip() if nick else ''
             if nick:
                 me.nick = nick
+                config.xmpp_last_nick = nick
                 self.session.nick_change_succeed(nick)
         except Exception as ex:
             log.debug('no own vcard: %s', ex)
@@ -592,6 +602,8 @@ class Worker(e3.Worker):
         '''handle Action.ACTION_SET_MESSAGE
         '''
         self.session.contacts.me.message = message
+        # XMPP no lo guarda en el servidor: recordarlo para la próxima vez
+        self.session.config.xmpp_last_message = message
         self._send_my_presence()
         e3.base.Worker._handle_action_set_message(self, message)
 
@@ -613,12 +625,13 @@ class Worker(e3.Worker):
         except Exception:
             vcard = xep_0054.make_vcard()
         vcard['NICKNAME'] = nick
+        # se guarda también en esta computadora, por si el servidor no
+        # acepta el vCard o no lo devuelve al volver a conectar
+        self.session.config.xmpp_last_nick = nick
         try:
             await xep_0054.publish_vcard(vcard)
         except Exception as ex:
-            log.warning('could not publish nick: %s', ex)
-            self.session.nick_change_failed(nick)
-            return
+            log.warning('could not publish nick in the vCard: %s', ex)
         self.session.contacts.me.nick = nick
         self.session.nick_change_succeed(nick)
 
