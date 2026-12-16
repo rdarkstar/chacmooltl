@@ -31,9 +31,6 @@ NOTE: Packagers might want to set recommended packages as hard dependencies
  * gir1.2-appindicator3 (optional, recommended)
  * gir1.2-notify-0.7 (optional, recommended)
 
-=== Qt4 UI ===
- * python-qt4 >= 4.6
-
 === Indicators ===
  * indicator-status-provider-emesene (optional, recommended)
  * python-indicate (optional, recommended)

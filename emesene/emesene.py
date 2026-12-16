@@ -109,11 +109,6 @@ except ImportError as exc:
     print('Errors occurred while importing xmpp backend: %s' % str(exc))
 
 try:
-    from gui import qt4ui
-except ImportError as exc:
-    log.error('Cannot import qtui: %s' % str(exc))
-
-try:
     from e3 import papylib
 except ImportError as exc:
     papylib = None
@@ -527,8 +522,7 @@ class Controller(object):
 
     def _sync_emesene1(self):
         syn = extension.get_default('synch tool')
-        # Check if a synch tool is present. Synch tool is only in the gtk gui.
-        # Remove the following 'if' when it will be in the qt4 gui too.
+        # Check if a synch tool is present
         if syn:
             user = self.session.account.account
             current_service = self.session.config.service
