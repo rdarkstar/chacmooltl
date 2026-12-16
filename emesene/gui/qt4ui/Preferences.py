@@ -65,7 +65,7 @@ class Preferences(QtGui.QWidget):
         if 'msn' in self._session.SERVICES: # only when session is papylib.	
             self.msn_papylib = MSNPapylib(session)
             LIST.append({'stock_id' : 'network-disconnect',
-                         'text' : u'Live Messenger'})
+                         'text' : u'Escargot Messenger'})
 
 
         self.facebook = None
@@ -1055,7 +1055,7 @@ class MSNPapylib(BaseTable):
                         'picture just click on this button, sign in with \n'
                         'your account and load a picture in your Live Profile.'
                         '\nThen restart emesene and have fun.'))
-        self.add_button(tr('Open Live Profile'), 0, 3, 
+        self.add_button(tr('Open escargot.chat website'), 0, 3, 
                         self._on_live_profile_clicked, 0, 0)
 
     def _on_keepalive_toggled(self, checked):

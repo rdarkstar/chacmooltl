@@ -233,23 +233,23 @@ class Preferences(gtk.Window):
         msn_in_list = False
         fb_in_list = False
         for pair in self.LIST:
-            msn_in_list = msn_in_list or pair['text'] == _('Live Messenger')
+            msn_in_list = msn_in_list or pair['text'] == _('Escargot Messenger')
             fb_in_list = fb_in_list or pair['text'] == _('Facebook')
 
         if 'msn' in self.session.SERVICES:
         # only when session is papylib.
             if not msn_in_list:
                 self.LIST.append({'stock_id' : gtk.STOCK_NETWORK,
-                                 'text' : _('Live Messenger')})
+                                 'text' : _('Escargot Messenger')})
                 self.listStore.append([self.render_icon(gtk.STOCK_NETWORK,
                                       gtk.ICON_SIZE_LARGE_TOOLBAR),
-                                      _('Live Messenger')])
+                                      _('Escargot Messenger')])
             self.msn_papylib = MSNPapylib(self.session)
             self.msn_papylib_page = self.msn_papylib
             self.page_dict.append(self.msn_papylib_page)
         elif msn_in_list:
             self.LIST.remove({'stock_id' : gtk.STOCK_NETWORK,
-                         'text' : _('Live Messenger')})
+                         'text' : _('Escargot Messenger')})
             self.__refresh_list()
 
         if 'facebook' in self.session.SERVICES and self.session._is_facebook:
@@ -1344,10 +1344,9 @@ class MSNPapylib(BaseTable):
                                       's_papylib_endpoint_name')
         vbox.pack_start(s_entry, False, False)
 
-        l_text = gtk.Label(_('If you have problems with your nickname/message/picture '
-                        'just click on this button, sign in with your account '
-                        'and load a picture in your Live Profile. '
-                        'Then restart emesene and have fun.'))
+        l_text = gtk.Label(_('If you have problems with your nickname, '
+                        'message or picture, open the Escargot website and '
+                        'sign in with your account. Then restart Chac Mool.'))
         l_text.set_line_wrap(True)
 
         vbox.pack_start(l_text, False, False)
@@ -1355,7 +1354,7 @@ class MSNPapylib(BaseTable):
         hbox = gtk.HBox(False, 0)
         align2 = gtk.Alignment(0.5, 0.5, 1, 1)
         hbox.pack_start(align2, True, False)
-        button = gtk.Button(_('Open Live Profile'))
+        button = gtk.Button(_('Open escargot.chat website'))
         button.connect('clicked', self._on_live_profile_clicked)
         align2.add(button)
 

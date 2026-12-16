@@ -26,7 +26,8 @@ import papyon.gnet.errors
 import logging
 log = logging.getLogger('papylib.Events')
 
-PROFILE_URL = "http://profile.live.com/details/Edit/Pic"
+# sitio de Escargot (el perfil de Windows Live ya no existe)
+PROFILE_URL = "https://escargot.chat/"
 
 class ClientEvents(papyon.event.ClientEventInterface):
     def on_client_state_changed(self, state):
