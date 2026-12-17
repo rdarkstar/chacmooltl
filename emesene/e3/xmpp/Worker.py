@@ -305,6 +305,8 @@ class Worker(e3.Worker):
         self._logged_in = True
         self.session.login_succeed()
         self.session.contact_list_ready()
+        # salas que el usuario conserva en la lista de contactos
+        self.muc.load_kept_rooms()
 
         # nuestra propia imagen publicada en el vCard, si hay
         try:
@@ -724,6 +726,10 @@ class Worker(e3.Worker):
         '''
         self.conversations[account] = cid
         self.rconversations[cid] = [account]
+
+    def _handle_action_muc_keep_room(self, room, keep):
+        '''handle Action.ACTION_MUC_KEEP_ROOM'''
+        self.muc.set_kept(room, keep)
 
     def _handle_action_muc_request_avatar(self, room, nick):
         '''handle Action.ACTION_MUC_REQUEST_AVATAR'''

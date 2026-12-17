@@ -132,6 +132,33 @@ class Session(e3.Session):
         # False: la abrimos nosotros, va al frente
         self.conv_first_action(cid, [account], False)
 
+    # salas en la lista de contactos
+
+    def is_muc_listed_room(self, account):
+        '''True si account es una sala que está en la lista de contactos
+        (conservada o en la que estamos)'''
+        muc = self._muc()
+        return muc is not None and muc.is_listed(account)
+
+    def is_muc_room_kept(self, room):
+        muc = self._muc()
+        return muc is not None and muc.is_kept(room)
+
+    def is_muc_room_joined(self, room):
+        muc = self._muc()
+        return muc is not None and muc.is_room_bare(room)
+
+    def keep_muc_room(self, room, keep=True):
+        '''conserva (o deja de conservar) la sala en la lista de contactos'''
+        self.add_action(e3.Action.ACTION_MUC_KEEP_ROOM, (room, keep))
+
+    def join_listed_room(self, room):
+        '''entra a una sala de la lista con el apodo que le corresponde'''
+        muc = self._muc()
+        if muc is None:
+            return
+        self.join_room(room, muc.nick_for(room))
+
     def muc_request_avatar(self, room, nick):
         '''pide la foto de un participante; llega con el evento
         muc_occupant_avatar(sala, apodo, ruta)'''

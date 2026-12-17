@@ -104,7 +104,7 @@ ACTIONS = (\
  'set endpoint name',
  'join room', 'leave room', 'send group message', 'change room nick',
  'muc occupant info', 'muc discover rooms', 'conversation history',
- 'muc load older', 'muc request avatar')
+ 'muc load older', 'muc request avatar', 'muc keep room')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -195,6 +195,8 @@ class Worker(threading.Thread):
             self._handle_action_muc_load_older
         dah[Action.ACTION_MUC_REQUEST_AVATAR] = \
             self._handle_action_muc_request_avatar
+        dah[Action.ACTION_MUC_KEEP_ROOM] = \
+            self._handle_action_muc_keep_room
 
         self.action_handlers = dah
 
@@ -485,4 +487,8 @@ class Worker(threading.Thread):
 
     def _handle_action_muc_request_avatar(self, room, nick):
         '''handle Action.ACTION_MUC_REQUEST_AVATAR'''
+        pass
+
+    def _handle_action_muc_keep_room(self, room, keep):
+        '''handle Action.ACTION_MUC_KEEP_ROOM'''
         pass

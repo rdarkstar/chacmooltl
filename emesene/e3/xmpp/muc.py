@@ -78,6 +78,7 @@ class MucManager(object):
         self._registered_rooms = set()
         self._rejoining = set()  # salas a las que volvemos sin abrir ventana
         self._archive_support = {}  # sala -> True si guarda historial
+        self._listed = set()  # salas que están en la lista de contactos
         # avatares de participantes: (sala, apodo) -> (huella, ruta o None)
         self._avatars = {}
         self._avatar_tasks = set()
@@ -109,7 +110,7 @@ class MucManager(object):
     def my_nick(self, room):
         return self.rooms.get(room)
 
-    def _ensure_room_contact(self, room):
+    def _ensure_room_contact(self, room, status=e3.status.ONLINE):
         '''Crea el contacto de la sala (grupo "Rooms", avatar de grupo) y
         le avisa a la lista de contactos para que aparezca de inmediato,
         sin tener que cambiar la vista. Mientras estemos dentro de la
@@ -127,20 +128,98 @@ class MucManager(object):
             contact = e3.Contact(room, room, room)
             contact.nick = room
             contact.blocked = False
-            contact.groups = [ROOMS_GROUP]
-            contact.status = e3.status.ONLINE
             try:
                 import gui
                 contact.picture = gui.theme.image_theme.group_chat
             except Exception:
                 contact.picture = ''
             contacts[room] = contact
+        if room not in self._listed:
+            # (otra vez) en la lista de contactos
+            self._listed.add(room)
+            contact.groups = [ROOMS_GROUP]
+            contact.status = status
             if room not in session.groups[ROOMS_GROUP].contacts:
                 session.groups[ROOMS_GROUP].contacts.append(room)
             session.group_add_contact_succeed(ROOMS_GROUP, room)
         else:
-            self._set_room_status(room, e3.status.ONLINE)
+            self._set_room_status(room, status)
         return contact
+
+    def _remove_room_contact(self, room):
+        '''quita la sala de la lista de contactos'''
+        if room not in self._listed:
+            return
+        self._listed.discard(room)
+        group = self.session.groups.get(ROOMS_GROUP)
+        if group is not None and room in group.contacts:
+            group.contacts.remove(room)
+        self.session.contact_remove_succeed(room)
+        # la interfaz busca el contacto al procesar el aviso: se olvida
+        # un poco después (si no volvió a la lista mientras tanto)
+        try:
+            self.worker.loop.call_later(10, self._forget_room_contact, room)
+        except Exception:
+            pass
+
+    def _forget_room_contact(self, room):
+        if room not in self._listed:
+            self.session.contacts.contacts.pop(room, None)
+
+    # ------------------------------------------------------------------
+    # salas que se conservan en la lista de contactos (configuración de
+    # la cuenta: [[sala, apodo], ...])
+
+    def _kept(self):
+        return [[str(item[0]), str(item[1])]
+                for item in (self.session.config.l_muc_kept_rooms or [])
+                if isinstance(item, (list, tuple)) and len(item) == 2]
+
+    def is_kept(self, room):
+        room = self._room_of(room)
+        return any(item[0] == room for item in self._kept())
+
+    def is_listed(self, room):
+        '''True si la sala está en la lista de contactos'''
+        return str(room) in self._listed
+
+    def nick_for(self, room):
+        '''apodo con que se entraría a la sala: el actual, el guardado al
+        conservarla, el de las recientes o el nuestro'''
+        room = self._room_of(room)
+        if room in self.rooms:
+            return self.rooms[room]
+        for item in self._kept():
+            if item[0] == room:
+                return item[1]
+        for item in self.session.config.l_muc_recent_rooms or []:
+            if isinstance(item, (list, tuple)) and len(item) == 2 and \
+                    item[0] == room:
+                return str(item[1])
+        nick = self.session.contacts.me.nick
+        if isinstance(nick, (list, tuple)):
+            nick = nick[0] if nick else ''
+        return str(nick or self.session.account.account.split('@')[0])
+
+    def load_kept_rooms(self):
+        '''al iniciar sesión: las salas conservadas aparecen en la lista
+        (desconectadas hasta entrar)'''
+        for room, _nick in self._kept():
+            self._ensure_room_contact(room, e3.status.OFFLINE)
+
+    def set_kept(self, room, keep):
+        room = self._room_of(room)
+        kept = [item for item in self._kept() if item[0] != room]
+        if keep:
+            kept.append([room, self.nick_for(room)])
+            self.session.config.l_muc_kept_rooms = kept
+            self._ensure_room_contact(
+                room, e3.status.ONLINE if room in self.rooms
+                else e3.status.OFFLINE)
+        else:
+            self.session.config.l_muc_kept_rooms = kept
+            if room not in self.rooms:
+                self._remove_room_contact(room)
 
     def _remember_room(self, room, nick):
         '''guarda la sala y el apodo con que entramos al principio de la
@@ -621,6 +700,8 @@ class MucManager(object):
         self.occupants.pop(room, None)
         self.session.muc_occupants_changed(room, {})
         self._set_room_status(room, e3.status.OFFLINE)
+        if not self.is_kept(room):
+            self._remove_room_contact(room)
         if nick:
             try:
                 self.worker.client.plugin['xep_0045'].leave_muc(room, nick)

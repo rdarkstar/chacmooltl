@@ -124,6 +124,11 @@ class ContactMenu(gtk.Menu):
 
         self.set_unblocked()
 
+        # todo lo que se agregue de aquí hasta el final del constructor es
+        # para contactos; en una sala se esconde (ver set_contact)
+        self._contact_items = []
+        self.append = self._append_contact_item
+
         if self.session.session_has_service(e3.Session.SERVICE_CONTACT_MANAGING):
             self.append(add)
         if self.session.session_has_service(e3.Session.SERVICE_CONTACT_BLOCK):
@@ -145,6 +150,62 @@ class ContactMenu(gtk.Menu):
         copy_menu.append(nick_to_clipboard)
         copy_menu.append(message_to_clipboard)
         copy_menu.append(account_to_clipboard)
+        del self.append
+
+        # opciones de las salas XMPP de la lista de contactos
+        self.room_join = gtk.ImageMenuItem(_('Join room'))
+        self.room_join.set_image(gtk.image_new_from_stock(gtk.STOCK_CONNECT,
+            gtk.ICON_SIZE_MENU))
+        self.room_join.connect('activate', lambda *args: self._on_room_join())
+        self.room_keep = gtk.ImageMenuItem(_('Keep in contact list'))
+        self.room_keep.set_image(gtk.image_new_from_stock(gtk.STOCK_ADD,
+            gtk.ICON_SIZE_MENU))
+        self.room_keep.connect('activate',
+            lambda *args: self._on_room_keep(True))
+        self.room_unkeep = gtk.ImageMenuItem(_('Remove from contact list'))
+        self.room_unkeep.set_image(gtk.image_new_from_stock(gtk.STOCK_REMOVE,
+            gtk.ICON_SIZE_MENU))
+        self.room_unkeep.connect('activate',
+            lambda *args: self._on_room_keep(False))
+        self.room_copy = gtk.ImageMenuItem(_('Copy room address'))
+        self.room_copy.set_image(gtk.image_new_from_stock(gtk.STOCK_COPY,
+            gtk.ICON_SIZE_MENU))
+        self.room_copy.connect('activate',
+            lambda *args: self.on_copy_account_to_clipboard())
+        self._room_items = [self.room_join, self.room_keep, self.room_unkeep,
+                            self.room_copy]
+        for item in self._room_items:
+            gtk.Menu.append(self, item)
+        self._room = None
+
+    def _append_contact_item(self, item):
+        self._contact_items.append(item)
+        gtk.Menu.append(self, item)
+
+    def set_contact(self, contact):
+        '''muestra las opciones de contacto o las de sala, según contact'''
+        is_room = bool(contact is not None and
+                       hasattr(self.session, 'is_muc_listed_room') and
+                       self.session.is_muc_listed_room(contact.account))
+        self._room = contact.account if is_room else None
+        for item in self._contact_items:
+            item.set_visible(not is_room)
+        for item in self._room_items:
+            item.set_visible(is_room)
+        if is_room:
+            kept = self.session.is_muc_room_kept(contact.account)
+            self.room_keep.set_visible(not kept)
+            self.room_unkeep.set_visible(kept)
+            self.room_join.set_visible(
+                not self.session.is_muc_room_joined(contact.account))
+
+    def _on_room_join(self):
+        if self._room:
+            self.session.join_listed_room(self._room)
+
+    def _on_room_keep(self, keep):
+        if self._room:
+            self.session.keep_muc_room(self._room, keep)
 
     def on_copy_account_to_clipboard(self):
         contact = self.handler.contact_list.get_contact_selected()

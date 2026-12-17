@@ -238,6 +238,13 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
 
     def _on_contact_selected(self, contact):
         '''callback for the contact-selected signal'''
+        # sala de la lista en la que no estamos: entrar (la ventana se
+        # abre sola al confirmar el servidor)
+        if hasattr(self.session, 'is_muc_listed_room') and \
+                self.session.is_muc_listed_room(contact.account) and \
+                not self.session.is_muc_room_joined(contact.account):
+            self.session.join_listed_room(contact.account)
+            return
         self.on_new_conversation_requested(contact.account)
 
     def _on_group_selected(self, group):
@@ -246,6 +253,8 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
 
     def _on_contact_menu_selected(self, contact):
         '''callback for the contact-menu-selected signal'''
+        if hasattr(self.contact_menu, 'set_contact'):
+            self.contact_menu.set_contact(contact)
         if contact.blocked:
             self.contact_menu.set_blocked()
         else:
