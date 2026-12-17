@@ -156,6 +156,7 @@ class Conversation(gtk.VBox, gui.Conversation):
         # avatares de quienes escriben en la sala (si el visor los muestra)
         self._avatar_dir = None
         self._avatar_files = {}
+        self._avatar_serial = 0
         self._room_avatars = bool(
             self._is_muc_room and
             getattr(self.output, 'SHOWS_AVATARS', False) and
@@ -410,13 +411,17 @@ class Conversation(gtk.VBox, gui.Conversation):
                 message.style.color = \
                     self.readable_received_color(message.style.color)
                 contact = self.session.contacts.safe_get(item['nick'])
+                if self._room_avatars:
+                    contact = copy.copy(contact)
+                    contact.picture = self._avatar_file(item['nick'])
                 cepath = self.caches.get_emoticon_cache(item['nick']).path
                 entries.append(('in', message, contact, None, cepath))
 
         if entries:
             self.prepend_messages(entries)
-            # que se vea el principio de lo recién cargado
-            glib.timeout_add(150, self._scroll_output_to_start)
+            if hasattr(self.output, 'scroll_to_boundary'):
+                # visor de texto: volver a lo que se estaba leyendo
+                glib.timeout_add(150, self.output.scroll_to_boundary)
 
         error = result.get('error', '')
         if error == 'no-archive':
@@ -431,7 +436,12 @@ class Conversation(gtk.VBox, gui.Conversation):
             self.older_label.set_text(_('There are no older messages'))
             self.older_button.set_sensitive(False)
         else:
-            self.older_label.set_text('')
+            if entries:
+                self.older_label.set_text(
+                    _('%d older messages loaded; scroll up to read them') %
+                    len(entries))
+            else:
+                self.older_label.set_text('')
             self.older_button.set_sensitive(True)
 
     # ------------------------------------------------------------------
@@ -467,15 +477,23 @@ class Conversation(gtk.VBox, gui.Conversation):
     def _on_muc_occupant_avatar(self, room, nick, source):
         if str(room).lower() != str(self.members[0]).lower():
             return
-        path = self._avatar_files.get(nick)
-        if path is None:
+        old_path = self._avatar_files.get(nick)
+        if old_path is None:
             return
+        # cada foto va en un archivo con nombre nuevo: WebKit guarda en
+        # memoria las imágenes por su dirección, y si se reutilizara el
+        # nombre, al insertar mensajes volvería a salir el avatar genérico
+        self._avatar_serial += 1
+        name = '%s-%d' % (hashlib.sha1(nick.encode('utf-8')).hexdigest(),
+                          self._avatar_serial)
+        path = os.path.join(self._avatar_dir, name)
         try:
             shutil.copyfile(source, path)
         except (OSError, IOError) as ex:
             log.debug('could not update avatar of %s: %s', nick, ex)
             return
-        self.output.refresh_image(path)
+        self._avatar_files[nick] = path
+        self.output.refresh_image(old_path, path)
 
     def _scroll_output_to_start(self):
         self.output.scroll_to_start()

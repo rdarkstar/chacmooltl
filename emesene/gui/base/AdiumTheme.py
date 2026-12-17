@@ -179,6 +179,18 @@ class AdiumTheme(MetaData):
 
         return "appendNextMessageNoScroll('" + html + "')"
 
+    def format_html(self, msg):
+        '''[html, es_primero] del mensaje, para insertarlo desde Python con
+        JSON (sin el escape de comillas para guiones de format)'''
+        if msg.incoming:
+            html = self._format_incoming(msg)
+        else:
+            html = self._format_outgoing(msg)
+        first = bool(msg.first or msg.type == "status")
+        # escape() duplica las diagonales invertidas para las cadenas de
+        # JavaScript de format(); aquí el texto va como JSON
+        return [html.replace('\\\\', '\\'), first]
+
     def format(self, msg, scroll):
         '''return the formatted message'''
         if msg.incoming:

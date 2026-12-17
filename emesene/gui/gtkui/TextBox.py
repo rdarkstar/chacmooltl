@@ -121,6 +121,21 @@ class TextBox(gtk.ScrolledWindow):
             del self._buffer.widgets[anchor]
         widget.show()
 
+    def mark_boundary(self):
+        '''recuerda la posición actual del final (donde empiezan los
+        mensajes que ya estaban antes de cargar los anteriores)'''
+        buf = self._buffer
+        if getattr(self, '_boundary', None) is not None:
+            buf.delete_mark(self._boundary)
+        self._boundary = buf.create_mark(None, buf.get_end_iter(), True)
+
+    def scroll_to_boundary(self):
+        '''deja a la vista los mensajes que ya se estaban leyendo'''
+        if getattr(self, '_boundary', None) is not None:
+            self._textbox.scroll_to_mark(self._boundary, 0.0, True,
+                                         0.0, 0.0)
+        return False
+
     def scroll_to_start(self):
         '''scroll to the beginning of the content'''
         adjustment = self.get_vadjustment()

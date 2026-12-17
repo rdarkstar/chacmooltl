@@ -697,18 +697,45 @@ class Conversation(object):
         return keys
 
     def prepend_messages(self, entries):
-        '''redibuja la conversación con entries (mismo formato que la
-        memoria: (tipo, mensaje, contacto, cedict, cepath)) antes de lo que
-        ya se mostraba'''
+        '''pone entries (mismo formato que la memoria: (tipo, mensaje,
+        contacto, cedict, cepath)) antes de lo que ya se mostraba'''
         if not entries:
             return
         self._transcript = list(entries) + self._transcript
+
+        if hasattr(self.output, 'prepend_messages'):
+            # el visor sabe insertar arriba sin redibujar todo (Adium):
+            # se formatean aparte y la vista se queda donde estaba
+            status = ConversationStatus.ConversationStatus(
+                self.session.config)
+            msgs = []
+            for kind, message, contact, cedict, cepath in entries:
+                if kind == 'out':
+                    msg = status.pre_process_message(
+                        self.session.contacts.me, message, False, cedict,
+                        self.emcache.path, message.timestamp, message.type,
+                        self.cstyle)
+                else:
+                    msg = status.pre_process_message(
+                        contact, message, True, cedict, cepath,
+                        message.timestamp, message.type, message.style)
+                status.post_process_message(msg)
+                msgs.append(msg)
+            self.output.prepend_messages(msgs)
+            return
+
+        # visor de texto: solo sabe agregar al final, así que se redibuja
+        # todo y se marca dónde empezaba lo que ya estaba
         self._replaying = True
         try:
             self.output.clear()
             self.conv_status = ConversationStatus.ConversationStatus(
                 self.session.config)
-            for kind, message, contact, cedict, cepath in self._transcript:
+            for index, (kind, message, contact, cedict, cepath) in \
+                    enumerate(self._transcript):
+                if index == len(entries) and \
+                        hasattr(self.output, 'mark_boundary'):
+                    self.output.mark_boundary()
                 if kind == 'out':
                     self.output_message(message, cedict)
                 else:

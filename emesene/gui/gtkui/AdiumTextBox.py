@@ -51,6 +51,36 @@ from . import utils
 
 log = logging.getLogger('gtkui.AdiumTextBox')
 
+# inserta [[html, primero], ...] al principio de #Chat. Los mensajes
+# seguidos de una misma persona van dentro del <div id="insert"> del
+# anterior (así funcionan los temas de Adium); al final no debe quedar
+# ningún #insert del lote, o los mensajes nuevos irían a parar arriba.
+PREPEND_SCRIPT = '''(function (items) {
+  var chat = document.getElementById('Chat');
+  if (!chat) { return; }
+  var s = document.scrollingElement || document.documentElement;
+  var oldHeight = s.scrollHeight, oldTop = s.scrollTop;
+  var box = document.createElement('div');
+  var range = document.createRange();
+  range.selectNode(chat);
+  items.forEach(function (item) {
+    var frag = range.createContextualFragment(item[0]);
+    var insert = box.querySelector('#insert');
+    if (!item[1] && insert) {
+      insert.parentNode.replaceChild(frag, insert);
+    } else {
+      if (insert) { insert.parentNode.removeChild(insert); }
+      box.appendChild(frag);
+    }
+  });
+  var last = box.querySelector('#insert');
+  if (last) { last.parentNode.removeChild(last); }
+  var first = chat.firstChild;
+  while (box.firstChild) { chat.insertBefore(box.firstChild, first); }
+  if (typeof alignChat === 'function') { alignChat(false); }
+  s.scrollTop = oldTop + (s.scrollHeight - oldHeight);
+})(%s);'''
+
 # enlaces internos del programa (búsquedas, etc.)
 SEARCH_SCHEME = 'search://'
 
@@ -274,15 +304,27 @@ class OutputText(gui.base.OutputText, gtk.Frame):
     def scroll_to_start(self):
         self.view.scroll_to_start()
 
-    def refresh_image(self, path):
-        '''vuelve a cargar las imágenes que apuntan al archivo path (se
-        reemplazó su contenido, p. ej. llegó la foto de un participante)'''
-        url = json.dumps(utils.path_to_url(path))
+    def prepend_messages(self, msgs):
+        '''inserta mensajes (gui.Message ya preparados, del más viejo al más
+        nuevo) arriba de la conversación, sin recargar la página y sin mover
+        lo que se estaba viendo'''
+        items = []
+        for msg in msgs:
+            if msg.type == "status":
+                msg.message = Plus.msnplus_strip(msg.message)
+            items.append(self.view.theme.format_html(msg))
+        self.view.run_script(PREPEND_SCRIPT % json.dumps(items))
+
+    def refresh_image(self, old_path, new_path):
+        '''cambia a new_path las imágenes que muestran old_path (p. ej.
+        llegó la foto de un participante)'''
         self.view.run_script(
-            "(function (u) { var imgs = document.images;"
+            "(function (oldUrl, newUrl) { var imgs = document.images;"
             " for (var i = 0; i < imgs.length; i++) {"
-            "  if (imgs[i].src.split('?')[0] === u) {"
-            "   imgs[i].src = u + '?' + Date.now(); } } })(%s);" % url)
+            "  if (imgs[i].src.split('?')[0] === oldUrl) {"
+            "   imgs[i].src = newUrl; } } })(%s, %s);" % (
+                json.dumps(utils.path_to_url(old_path)),
+                json.dumps(utils.path_to_url(new_path))))
 
     def clear(self, source="", target="", target_display="",
               source_img="", target_img=""):
