@@ -974,6 +974,16 @@ class Theme(BaseTable):
         self.adium_use_check.set_active(self._adium_output_in_use())
         self.adium_use_check.connect('toggled', self._on_adium_use_toggled)
         adium_tab.pack_start(self.adium_use_check, False)
+        self.session.config.get_or_set('b_adium_hw_acceleration', True)
+        self.adium_accel_check = self.create_check(
+            _('Use hardware acceleration (smoother scrolling)'),
+            'session.config.b_adium_hw_acceleration')
+        self.adium_accel_check.set_tooltip_text(
+            _('Turn it off if conversations look wrong or blank on this '
+              'computer.'))
+        self.adium_accel_check.set_sensitive(gui.gtkui.ADIUM_AVAILABLE)
+        adium_tab.pack_start(self.adium_accel_check, False)
+        self.adium_accel_check.show()
         if gui.gtkui.ADIUM_AVAILABLE:
             note = _('Applies to conversation windows opened from now on.')
         else:

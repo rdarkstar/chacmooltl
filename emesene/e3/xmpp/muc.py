@@ -9,6 +9,9 @@
 # (at your option) any later version.
 
 import asyncio
+import hashlib
+import io
+import os
 import logging
 from datetime import datetime, timezone
 
@@ -32,6 +35,11 @@ RECENT_ROOMS_MAX = 10
 
 # segundos de espera por cada consulta de descubrimiento
 DISCO_TIMEOUT = 15
+
+# avatares de participantes: caché compartida, pedidos a la vez y espera
+AVATAR_CACHE = 'muc-avatars'
+AVATAR_PARALLEL = 3
+AVATAR_TIMEOUT = 15
 
 # mensajes que se piden cada vez al archivo de la sala
 OLDER_MESSAGES = 20
@@ -70,6 +78,10 @@ class MucManager(object):
         self._registered_rooms = set()
         self._rejoining = set()  # salas a las que volvemos sin abrir ventana
         self._archive_support = {}  # sala -> True si guarda historial
+        # avatares de participantes: (sala, apodo) -> (huella, ruta o None)
+        self._avatars = {}
+        self._avatar_tasks = set()
+        self._avatar_limit = None  # asyncio.Semaphore, se crea en el bucle
 
     # ------------------------------------------------------------------
     # utilidades
@@ -197,7 +209,11 @@ class MucManager(object):
             'affiliation': presence['muc']['affiliation'] or '',
             'status': SHOW_TO_STATUS.get(presence['type'], e3.status.ONLINE),
             'message': presence['status'] or '',
+            # huella de la foto (XEP-0153): None si no la anuncia,
+            # '' si anuncia que no tiene foto
+            'photo': self._photo_hash(presence),
         }
+        self._check_avatar_change(room, nick)
         # cambio de apodo propio: el servidor manda la presencia nueva
         # con el código 110
         if STATUS_SELF_PRESENCE in presence['muc']['status_codes']:
@@ -347,6 +363,84 @@ class MucManager(object):
 
     # ------------------------------------------------------------------
     # acciones
+
+    # ------------------------------------------------------------------
+    # avatares de los participantes (solo de quienes escriben: la ventana
+    # los pide al mostrar un mensaje). Se guardan en disco por su huella,
+    # así la misma foto no se descarga dos veces.
+
+    @staticmethod
+    def _photo_hash(presence):
+        node = presence.xml.find('{vcard-temp:x:update}x')
+        if node is None:
+            return None
+        photo = node.find('{vcard-temp:x:update}photo')
+        if photo is None:
+            return None
+        return (photo.text or '').strip().lower()
+
+    def _avatar_cache(self):
+        return self.session.caches.get_avatar_cache(AVATAR_CACHE)
+
+    def _check_avatar_change(self, room, nick):
+        '''si cambió la foto de alguien cuyo avatar ya se mostró, se
+        vuelve a pedir'''
+        known = self._avatars.get((room, nick))
+        if known is None:
+            return
+        photo = self.occupants.get(room, {}).get(nick, {}).get('photo')
+        if photo is not None and photo != known[0]:
+            del self._avatars[(room, nick)]
+            self.request_avatar(room, nick)
+
+    def request_avatar(self, room, nick):
+        '''avisa con muc_occupant_avatar(sala, apodo, ruta) cuando se
+        tenga la foto del participante'''
+        room = self._room_of(room)
+        key = (room, nick)
+        known = self._avatars.get(key)
+        if known is not None:
+            if known[1]:
+                self.session.muc_occupant_avatar(room, nick, known[1])
+            return
+        if key in self._avatar_tasks:
+            return
+        self._avatar_tasks.add(key)
+        self.worker.loop.create_task(self._fetch_avatar(room, nick))
+
+    async def _fetch_avatar(self, room, nick):
+        key = (room, nick)
+        photo = self.occupants.get(room, {}).get(nick, {}).get('photo')
+        path = None
+        try:
+            cache = self._avatar_cache()
+            if photo:
+                if photo in cache:
+                    path = os.path.join(cache.path, photo)
+            if path is None and photo != '':
+                if self._avatar_limit is None:
+                    self._avatar_limit = asyncio.Semaphore(AVATAR_PARALLEL)
+                async with self._avatar_limit:
+                    vcard = await self.worker.client['xep_0054'].get_vcard(
+                        '%s/%s' % (room, nick), timeout=AVATAR_TIMEOUT)
+                data = vcard['vcard_temp']['PHOTO']['BINVAL']
+                if data:
+                    data = bytes(data)
+                    digest = hashlib.sha1(data).hexdigest()
+                    if digest not in cache:
+                        result = cache.insert_raw(io.BytesIO(data))
+                        if result:
+                            digest = result[1]
+                    path = os.path.join(cache.path, digest)
+                    photo = photo or digest
+        except Exception as ex:
+            # sin vCard, cliente que no responde, o ya salió de la sala
+            log.debug('no avatar for %s/%s: %s', room, nick, ex)
+        finally:
+            self._avatar_tasks.discard(key)
+        self._avatars[key] = (photo, path)
+        if path:
+            self.session.muc_occupant_avatar(room, nick, path)
 
     # ------------------------------------------------------------------
     # mensajes anteriores del archivo de la sala (XEP-0313 en la sala)

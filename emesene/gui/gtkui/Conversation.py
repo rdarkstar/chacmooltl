@@ -18,6 +18,10 @@
 
 import os
 import re
+import copy
+import hashlib
+import shutil
+import tempfile
 import gtk
 import glib
 import urllib.request, urllib.parse, urllib.error
@@ -27,6 +31,8 @@ from . import utils
 import gui
 from gui.gtkui import check_gtk3
 import extension
+import logging
+log = logging.getLogger("gtkui.Conversation")
 import e3
 
 
@@ -146,6 +152,17 @@ class Conversation(gtk.VBox, gui.Conversation):
             self.panel.pack1(output_box, True, False)
         else:
             self.panel.pack1(self.output, True, False)
+
+        # avatares de quienes escriben en la sala (si el visor los muestra)
+        self._avatar_dir = None
+        self._avatar_files = {}
+        self._room_avatars = bool(
+            self._is_muc_room and
+            getattr(self.output, 'SHOWS_AVATARS', False) and
+            hasattr(self.session, 'muc_request_avatar'))
+        if self._room_avatars:
+            self.session.signals.muc_occupant_avatar.subscribe(
+                self._on_muc_occupant_avatar)
         self.panel.pack2(frame_input, False, False)
 
         if not check_gtk3():
@@ -417,12 +434,60 @@ class Conversation(gtk.VBox, gui.Conversation):
             self.older_label.set_text('')
             self.older_button.set_sensitive(True)
 
+    # ------------------------------------------------------------------
+    # avatares de los participantes de la sala
+
+    def input_message(self, message, contact, cedict, cepath):
+        if self._room_avatars and message.account:
+            contact = copy.copy(contact)
+            contact.picture = self._avatar_file(message.account)
+        gui.Conversation.input_message(self, message, contact,
+                                            cedict, cepath)
+
+    def _avatar_file(self, nick):
+        '''archivo que muestra la foto de nick en esta ventana: empieza
+        con el avatar genérico y se reemplaza cuando llega la foto'''
+        path = self._avatar_files.get(nick)
+        if path is not None:
+            return path
+        if self._avatar_dir is None:
+            self._avatar_dir = tempfile.mkdtemp(prefix='chacmool-muc-')
+        name = hashlib.sha1(nick.encode('utf-8')).hexdigest()
+        path = os.path.join(self._avatar_dir, name)
+        try:
+            shutil.copyfile(os.path.abspath(gui.theme.image_theme.user),
+                            path)
+        except (OSError, IOError) as ex:
+            log.debug('could not create avatar file: %s', ex)
+            return None
+        self._avatar_files[nick] = path
+        self.session.muc_request_avatar(self.members[0], nick)
+        return path
+
+    def _on_muc_occupant_avatar(self, room, nick, source):
+        if str(room).lower() != str(self.members[0]).lower():
+            return
+        path = self._avatar_files.get(nick)
+        if path is None:
+            return
+        try:
+            shutil.copyfile(source, path)
+        except (OSError, IOError) as ex:
+            log.debug('could not update avatar of %s: %s', nick, ex)
+            return
+        self.output.refresh_image(path)
+
     def _scroll_output_to_start(self):
         self.output.scroll_to_start()
         return False
 
     def on_close(self):
         '''called when the conversation is closed'''
+        if self._room_avatars:
+            self.session.signals.muc_occupant_avatar.unsubscribe(
+                self._on_muc_occupant_avatar)
+        if self._avatar_dir is not None:
+            shutil.rmtree(self._avatar_dir, ignore_errors=True)
         if self.older_bar is not None:
             self.session.signals.muc_older_messages.unsubscribe(
                 self._on_muc_older_messages)

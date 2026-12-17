@@ -648,6 +648,7 @@ class Controller(object):
         self.session.config.get_or_set('b_show_mail_inbox', False)
         self.session.config.get_or_set('b_show_emoticons', True)
         self.session.config.get_or_set('b_conversation_bubbles', True)
+        self.session.config.get_or_set('b_adium_hw_acceleration', True)
         self.session.config.get_or_set('b_show_header', True)
         self.session.config.get_or_set('b_show_info', True)
         self.session.config.get_or_set('b_show_toolbar', True)

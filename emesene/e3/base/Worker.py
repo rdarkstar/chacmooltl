@@ -76,7 +76,8 @@ EVENTS = (\
  'endpoint updated',
  # chat de grupo (XMPP MUC)
  'muc occupants changed', 'muc occupant info',
- 'muc rooms discovered', 'muc older messages')
+ 'muc rooms discovered', 'muc older messages',
+ 'muc occupant avatar')
 
 ACTIONS = (\
  'login'            , 'logout'           ,
@@ -103,7 +104,7 @@ ACTIONS = (\
  'set endpoint name',
  'join room', 'leave room', 'send group message', 'change room nick',
  'muc occupant info', 'muc discover rooms', 'conversation history',
- 'muc load older')
+ 'muc load older', 'muc request avatar')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -192,6 +193,8 @@ class Worker(threading.Thread):
             self._handle_action_conversation_history
         dah[Action.ACTION_MUC_LOAD_OLDER] = \
             self._handle_action_muc_load_older
+        dah[Action.ACTION_MUC_REQUEST_AVATAR] = \
+            self._handle_action_muc_request_avatar
 
         self.action_handlers = dah
 
@@ -478,4 +481,8 @@ class Worker(threading.Thread):
 
     def _handle_action_muc_load_older(self, room, before):
         '''handle Action.ACTION_MUC_LOAD_OLDER'''
+        pass
+
+    def _handle_action_muc_request_avatar(self, room, nick):
+        '''handle Action.ACTION_MUC_REQUEST_AVATAR'''
         pass

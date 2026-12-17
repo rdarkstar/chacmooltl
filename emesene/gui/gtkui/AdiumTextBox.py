@@ -24,6 +24,7 @@ módulo lanza ImportError y el programa usa el visor de texto normal.
 '''
 
 import base64
+import json
 import logging
 import xml.sax.saxutils
 
@@ -91,13 +92,14 @@ class OutputView(WebKit2.WebView):
             settings.set_property('enable-dns-prefetching', False)
         except Exception:
             pass
-        try:
-            # sin aceleración 3D: más estable en equipos modestos o
-            # máquinas virtuales, y una conversación no la necesita
-            settings.set_hardware_acceleration_policy(
-                WebKit2.HardwareAccelerationPolicy.NEVER)
-        except Exception:
-            pass
+        if not config.get_or_set('b_adium_hw_acceleration', True):
+            # sin aceleración: para equipos o máquinas virtuales donde la
+            # tarjeta gráfica da problemas (se dibuja con el procesador)
+            try:
+                settings.set_hardware_acceleration_policy(
+                    WebKit2.HardwareAccelerationPolicy.NEVER)
+            except Exception:
+                pass
 
         self.ready = False   # la página terminó de cargar
         self.pending = []    # guiones a correr cuando termine de cargar
@@ -243,6 +245,8 @@ class OutputText(gui.base.OutputText, gtk.Frame):
     # el tema trae sus propios colores de fondo: el color de los mensajes
     # recibidos no se ajusta al tema de GTK
     OWN_COLORS = True
+    # muestra la foto de quien escribe junto a cada mensaje
+    SHOWS_AVATARS = True
 
     __gsignals__ = {
             "search_request": (gobject.SIGNAL_RUN_FIRST,
@@ -269,6 +273,16 @@ class OutputText(gui.base.OutputText, gtk.Frame):
 
     def scroll_to_start(self):
         self.view.scroll_to_start()
+
+    def refresh_image(self, path):
+        '''vuelve a cargar las imágenes que apuntan al archivo path (se
+        reemplazó su contenido, p. ej. llegó la foto de un participante)'''
+        url = json.dumps(utils.path_to_url(path))
+        self.view.run_script(
+            "(function (u) { var imgs = document.images;"
+            " for (var i = 0; i < imgs.length; i++) {"
+            "  if (imgs[i].src.split('?')[0] === u) {"
+            "   imgs[i].src = u + '?' + Date.now(); } } })(%s);" % url)
 
     def clear(self, source="", target="", target_display="",
               source_img="", target_img=""):

@@ -132,6 +132,11 @@ class Session(e3.Session):
         # False: la abrimos nosotros, va al frente
         self.conv_first_action(cid, [account], False)
 
+    def muc_request_avatar(self, room, nick):
+        '''pide la foto de un participante; llega con el evento
+        muc_occupant_avatar(sala, apodo, ruta)'''
+        self.add_action(e3.Action.ACTION_MUC_REQUEST_AVATAR, (room, nick))
+
     def muc_load_older(self, room, before):
         '''pide al archivo de la sala los mensajes anteriores a before
         (datetime UTC sin zona); llegan con el evento muc_older_messages'''
