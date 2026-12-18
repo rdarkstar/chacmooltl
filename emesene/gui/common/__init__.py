@@ -26,7 +26,9 @@ def import_and_register(category_name, cls):
         else:
             extension.register(category_name, eval(cls+'.'+cls))
         return imported_cls
-    except ImportError:
+    except (ImportError, ValueError):
+        # ValueError: gi.require_version() cuando falta la biblioteca (p. ej.
+        # libnotify en Windows); esa implementación simplemente no se usa
         return None
 
 #FIXME: gi init the debugger and spam the console if a package isn't found

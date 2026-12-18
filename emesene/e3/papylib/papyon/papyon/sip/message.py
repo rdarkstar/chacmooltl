@@ -78,7 +78,7 @@ class SIPMessage(object):
 
     def normalize_name(self, name):
         name = name.lower()
-        if len(name) is 1:
+        if len(name) == 1:
             for int, compact in COMPACT_HEADERS.items():
                 if name == compact:
                     return int
@@ -327,7 +327,7 @@ class SIPMessageParser(gobject.GObject):
         return line
 
     def consume_chars(self, count):
-        if count is 0:
+        if count == 0:
             ret = ""
         elif count >= len(self._buffer):
             ret = self._buffer
@@ -351,7 +351,7 @@ class SIPContact(object):
 
     @staticmethod
     def build(line):
-        contact_spec = "(\"(?P<name>[^\"]*)\")? *\<(?P<uri>[^>]*)\>(;tag=(?P<tag>[^;>]*))?(?P<params>;[^;>]*)*"
+        contact_spec = "(\"(?P<name>[^\"]*)\")? *\\<(?P<uri>[^>]*)\\>(;tag=(?P<tag>[^;>]*))?(?P<params>;[^;>]*)*"
         m = re.match(contact_spec, line)
         if not m:
             return None
@@ -430,7 +430,7 @@ class SIPVia(object):
 
     @staticmethod
     def build(line):
-        via_spec = "SIP/2.0/(?P<protocol>[a-zA-Z]*) (?P<ip>[0-9\.]*):(?P<port>[0-9]*)(;branch=(?P<branch>[^;>]*))?"
+        via_spec = "SIP/2.0/(?P<protocol>[a-zA-Z]*) (?P<ip>[0-9\\.]*):(?P<port>[0-9]*)(;branch=(?P<branch>[^;>]*))?"
         m = re.match(via_spec, line)
         if not m:
             return None

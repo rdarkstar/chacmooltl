@@ -25,8 +25,12 @@ def is_gi():
 
 if is_gi():
     import gi
-    gi.require_version('Gst', '1.0')
-    from gi.repository import Gst
+    try:
+        gi.require_version('Gst', '1.0')
+        from gi.repository import Gst
+    except (ValueError, ImportError) as ex:
+        # sin GStreamer (p. ej. Windows): Sounds usa otro reproductor
+        raise ImportError('GStreamer not available: %s' % ex)
 
     class GstPlayer(object):
         def __init__(self):

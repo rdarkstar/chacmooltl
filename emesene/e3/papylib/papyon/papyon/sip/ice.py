@@ -41,7 +41,7 @@ class ICECandidateEncoder(MediaCandidateEncoder):
             draft = 6
 
         if local_candidates:
-            if draft is 19:
+            if draft == 19:
                 desc.add_attribute("ice-ufrag", local_candidates[0].username)
                 desc.add_attribute("ice-pwd", local_candidates[0].password)
             for candidate in local_candidates:
@@ -49,7 +49,7 @@ class ICECandidateEncoder(MediaCandidateEncoder):
                 desc.add_attribute("candidate", attribute)
 
         if remote_candidates:
-            if draft is 6:
+            if draft == 6:
                 remote_candidates = remote_candidates[0:1]
             list = [ICECandidateBuilder.build_remote_id(draft, candidate) \
                     for candidate in remote_candidates]
@@ -112,11 +112,11 @@ class ICECandidateBuilder(object):
 
     @staticmethod
     def build_candidate(draft, cand):
-        if draft is 6:
+        if draft == 6:
             priority = float(cand.priority) / 1000
             return "%s %i %s %s %.3f %s %i" % (cand.username, cand.component_id,
                 cand.password, cand.transport, priority, cand.ip, cand.port)
-        elif draft is 19:
+        elif draft == 19:
             ext = []
             for (name, attr) in REL_EXT:
                 if getattr(cand, attr):
@@ -126,9 +126,9 @@ class ICECandidateBuilder(object):
 
     @staticmethod
     def build_remote_id(draft, cand):
-        if draft is 6:
+        if draft == 6:
             return cand.username
-        elif draft is 19:
+        elif draft == 19:
             return "%i %s %i" % (cand.component_id, cand.ip, cand.port)
 
 
@@ -139,7 +139,7 @@ class ICECandidateParser(object):
     def parse_candidate(draft, cand, line):
         parts = line.split()
 
-        if draft is 19:
+        if draft == 19:
             (cand.foundation, cand.component_id, cand.transport,
                 cand.priority, cand.ip, cand.port) = parts[0:6]
             for i in range(6, len(parts), 2):
@@ -147,14 +147,14 @@ class ICECandidateParser(object):
                 for (name, attr) in REL_EXT:
                     if key == name:
                         setattr(cand, attr, val)
-        elif draft is 6:
+        elif draft == 6:
             (cand.username, cand.component_id, cand.password, cand.transport,
                 cand.priority, cand.ip, cand.port) = parts[0:7]
             cand.foundation = cand.username[0:32]
 
-        if draft is 19:
+        if draft == 19:
             cand.priority = int(cand.priority)
-        if draft is 6:
+        if draft == 6:
             cand.username = fix_b64_padding(cand.username)
             cand.password = fix_b64_padding(cand.password)
             cand.priority = int(float(cand.priority) * 1000)

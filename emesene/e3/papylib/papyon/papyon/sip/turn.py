@@ -185,7 +185,7 @@ class TURNClient(gobject.GObject, Timer):
 
         msg = str(msg)
         padding = 64 - (len(msg) % 64)
-        if padding is 64:
+        if padding == 64:
             padding = 0
         msg += "\x00" * padding
 

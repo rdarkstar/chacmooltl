@@ -41,14 +41,14 @@ dic_inv = {
     '&lt;'      :'<'
 }
 
-URL_REGEX_STR = '(http[s]?://|www\.)(?:[a-zA-Z]|[0-9]|[$\-_@\.&+]|[!*\"\'\(\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\{\}\|\[\]\\\^~])+'
+URL_REGEX_STR = '(http[s]?://|www\\.)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
 URL_REGEX = re.compile(URL_REGEX_STR)
-SEARCH_REGEX_STR = '(search://)(?:[a-zA-Z]|[0-9]|[$\-_@\.&+]|[!*\"\'\(\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\{\}\|\[\]\\\^~])+'
+SEARCH_REGEX_STR = '(search://)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
 SEARCH_REGEX = re.compile(SEARCH_REGEX_STR)
-IMAGE_TAG = re.compile('(<img[^>]+>|&(?:#\d{1,3}|[\d\w]+);)')
+IMAGE_TAG = re.compile('(<img[^>]+>|&(?:#\\d{1,3}|[\\d\\w]+);)')
 TAG_REGEX = re.compile("(.*?)<span([^>]*)>", re.IGNORECASE | re.DOTALL)
 CLOSE_TAG_REGEX = re.compile("(.*?)</span>", re.IGNORECASE | re.DOTALL)
-HTML_CODE_REGEX = re.compile("&\w+;", re.IGNORECASE | re.DOTALL)
+HTML_CODE_REGEX = re.compile("&\\w+;", re.IGNORECASE | re.DOTALL)
 
 def replace_markup(markup):
     '''replace the tags defined in gui.base.ContactList'''

@@ -110,7 +110,7 @@ class SIPRegistration(gobject.GObject):
             self.emit("unregistered")
         elif self._state != "REGISTERING":
             return # strange !?
-        elif response.status is 200:
+        elif response.status == 200:
             self._state = "REGISTERED"
             self.emit("registered")
             timeout = int(response.get_header("Expires", 30))

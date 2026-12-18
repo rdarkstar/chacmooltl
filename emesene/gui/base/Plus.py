@@ -58,11 +58,11 @@ COLOR_NAME_DICT = {
 COLOR_TAGS = ('a', 'c', '$')
 
 open_tag_re = re.compile(
-    '''(.*?)\[(/?)(\w+)(\=(\#?[0-9a-f]+|\w+))?\]()()''',
+    '''(.*?)\\[(/?)(\\w+)(\\=(\\#?[0-9a-f]+|\\w+))?\\]()()''',
     re.IGNORECASE | re.DOTALL)
 
 open_tag_old_re = re.compile(
-    '(.*?)\xb7()([\$#&\'@])()((\#?[0-9a-f]{6}|\d{1,2})?),?((\#?[0-9a-f]{6}|\d{1,2})?)',
+    '(.*?)\xb7()([\\$#&\'@])()((\\#?[0-9a-f]{6}|\\d{1,2})?),?((\\#?[0-9a-f]{6}|\\d{1,2})?)',
     re.IGNORECASE | re.DOTALL)
 
 close_tag_old_re = re.compile(
@@ -71,16 +71,16 @@ close_tag_old_re = re.compile(
 
 
 #TODO: I think the other 'InGradient' regexes from the old parser have to be used too
-special_character_re = re.compile('(&[a-zA-Z]+\d{0,3};|\%.)')
+special_character_re = re.compile('(&[a-zA-Z]+\\d{0,3};|\\%.)')
 
 # regex used to remove plus markup
 # one symbol for each msnplus tag
 msnplus_tags_re = re.compile(
-    '\[(/?)(\w{1})(\=(\#?[0-9a-f]+|\w+))?\]',
+    '\\[(/?)(\\w{1})(\\=(\\#?[0-9a-f]+|\\w+))?\\]',
     re.IGNORECASE | re.DOTALL)
 
 msnplus_tags_old_re = re.compile(
-    '\xb7()([\$#&\'@0])()((\#?[0-9a-f]{6}|\d{1,2})?),?((\#?[0-9a-f]{6}|\d{1,2})?)',
+    '\xb7()([\\$#&\'@0])()((\\#?[0-9a-f]{6}|\\d{1,2})?),?((\\#?[0-9a-f]{6}|\\d{1,2})?)',
     re.IGNORECASE | re.DOTALL)
 
 hex_tag_re = re.compile('([0-9a-f]{3}|[0-9a-f]{6})$', re.IGNORECASE)

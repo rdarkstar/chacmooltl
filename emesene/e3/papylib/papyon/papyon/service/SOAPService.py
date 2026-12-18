@@ -51,9 +51,9 @@ def url_split(url, default_scheme='http'):
     return protocol, host, port, resource
 
 def compress_xml(xml_string):
-    space_regex = [(re.compile('>\s+<'), '><'),
-        (re.compile('>\s+'), '>'),
-        (re.compile('\s+<'), '<')]
+    space_regex = [(re.compile('>\\s+<'), '><'),
+        (re.compile('>\\s+'), '>'),
+        (re.compile('\\s+<'), '<')]
 
     for regex, replacement in space_regex:
         xml_string = regex.sub(replacement, xml_string)
