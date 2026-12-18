@@ -35,13 +35,9 @@ class TinyButton(Gtk.Button):
         self.set_relief(Gtk.ReliefStyle.NONE)
 
         prov = Gtk.CssProvider()
-        prov.load_from_data("* {\n"
-		  "-GtkButton-default-border : 0;\n"
-		  "-GtkButton-default-outside-border : 0;\n"
-		  "-GtkButton-inner-border: 0;\n"
-		  "-GtkWidget-focus-line-width : 0;\n"
-		  "-GtkWidget-focus-padding : 0;\n"
-		  "padding: 0;\n"
-		"}");
+        # las propiedades -GtkButton-default-border, -inner-border,
+        # -GtkWidget-focus-line-width, etc. ya no tienen efecto en GTK 3.20+
+        # y solo producen avisos; basta con quitar el relleno
+        prov.load_from_data("* { padding: 0; }")
         ctx = self.get_style_context()
         ctx.add_provider(prov, 600) #GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
