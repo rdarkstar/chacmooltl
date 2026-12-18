@@ -703,6 +703,28 @@ class Conversation(gtk.VBox, gui.Conversation):
         self.input.append(glib.markup_escape_text(emote))
         self.input_grab_focus()
 
+    def on_gif_button(self):
+        '''abre el buscador de GIF; el elegido se manda como enlace'''
+        from e3.common import gifsearch
+        from .GifPicker import GifPicker
+        provider = gifsearch.get_provider(self.session.config)
+        if provider is None:
+            extension.get_default('dialog').error(
+                _('GIF search is disabled or has no API key. You can set '
+                  'it up in Preferences, General.'))
+            return
+        picker = getattr(self, '_gif_picker', None)
+        if picker is not None and not picker._closed:
+            picker.present()
+            return
+        self._gif_picker = GifPicker(provider, self._on_gif_chosen,
+                                     self.get_toplevel())
+
+    def _on_gif_chosen(self, item):
+        self._gif_picker = None
+        self._on_send_message(item.url)
+        self.input_grab_focus()
+
     def on_filetransfer_invitation(self, transfer, cid):
         ''' called when a new file transfer is issued '''
         if transfer.contact.account == self.members[0]:

@@ -579,6 +579,10 @@ class ConversationToolbarHandler(object):
         self.dialog.select_emote(self.session, \
                                  self.theme, self.conversation.on_emote)
 
+    def on_gif_selected(self):
+        '''called when the GIF button is selected'''
+        self.conversation.on_gif_button()
+
     def on_notify_attention_selected(self):
         '''called when the nudge button is selected'''
         self.conversation.on_notify_attention()

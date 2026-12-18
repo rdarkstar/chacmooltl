@@ -264,6 +264,22 @@ class OutputView(WebKit2.WebView):
         return False
 
 
+# GIF o imagen recibida como enlace: se muestra debajo del enlace. Al
+# terminar de cargar baja la vista si se estaba viendo el final.
+MEDIA_HTML = ('<br><img class="chacmool-media" src="%s" alt="" '
+              'style="max-width: 300px; max-height: 300px; '
+              'border-radius: 6px; margin-top: 3px;" '
+              'onload="var s = scroller(); if (s.scrollHeight - s.scrollTop '
+              '- window.innerHeight < this.height + 150) scrollToBottom();">')
+
+
+def _add_media_html(msg):
+    url = getattr(msg, 'media_url', None)
+    if url and not getattr(msg, '_media_html', False):
+        msg.message += MEDIA_HTML % xml.sax.saxutils.escape(url, {'"': '&quot;'})
+        msg._media_html = True
+
+
 class OutputText(gui.base.OutputText, gtk.Frame):
     '''conversación dibujada con un tema de Adium'''
     NAME = 'Adium Output'
@@ -312,6 +328,7 @@ class OutputText(gui.base.OutputText, gtk.Frame):
         for msg in msgs:
             if msg.type == "status":
                 msg.message = Plus.msnplus_strip(msg.message)
+            _add_media_html(msg)
             items.append(self.view.theme.format_html(msg))
         self.view.run_script(PREPEND_SCRIPT % json.dumps(items))
 
@@ -335,6 +352,7 @@ class OutputText(gui.base.OutputText, gtk.Frame):
     def add_message(self, msg, scroll):
         if msg.type == "status":
             msg.message = Plus.msnplus_strip(msg.message)
+        _add_media_html(msg)
         self.view.add_message(msg, self.config.b_allow_auto_scroll)
 
     def update_p2p(self, account, _type, *what):

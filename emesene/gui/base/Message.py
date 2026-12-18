@@ -49,6 +49,9 @@ class Message(object):
         self.timestamp      = timestamp
         self.type           = msgtype
         self.style          = msgstyle
+        # dirección de un GIF o imagen para mostrarlo dentro de la
+        # conversación (la pone ConversationStatus si está activado)
+        self.media_url      = None
 
     @classmethod
     def from_contact(cls, contact, message, first, incomming, 

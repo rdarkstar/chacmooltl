@@ -72,6 +72,21 @@ POLL_INTERVAL = 0.05
 AUTO_HOST = 'xmpp'
 
 
+def add_oob(msg, body):
+    '''si el mensaje es solo el enlace a un GIF o imagen, lo marca como
+    adjunto (XEP-0066) para que otros clientes lo muestren como imagen'''
+    if message_is_media(body):
+        try:
+            msg['oob']['url'] = body.strip()
+        except Exception as ex:
+            log.debug('OOB: %s', ex)
+
+
+def message_is_media(body):
+    from e3.common.gifsearch import is_media_url
+    return is_media_url(body)
+
+
 class Worker(e3.Worker):
     '''xmpp's Worker thread'''
 
@@ -546,6 +561,7 @@ class Worker(e3.Worker):
         client.register_plugin('xep_0045')  # Multi-User Chat (grupos)
         client.register_plugin('xep_0280')  # copias entre dispositivos
         client.register_plugin('xep_0313')  # historial en el servidor
+        client.register_plugin('xep_0066')  # adjuntos por enlace (GIF)
         client.register_plugin('xep_0186')  # modo invisible, si el servidor
 
         client.add_event_handler('session_start', self._on_session_start)
@@ -785,6 +801,7 @@ class Worker(e3.Worker):
                 msg = self.client.make_message(recipient, message.body,
                                                mtype='chat')
                 msg['chat_state'] = 'active'
+                add_oob(msg, message.body)
             msg.send()
 
         if message.type != e3.Message.TYPE_TYPING:

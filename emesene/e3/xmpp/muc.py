@@ -715,8 +715,11 @@ class MucManager(object):
     def send_group_message(self, room, body):
         if not body:
             return
-        self.worker.client.send_message(
+        msg = self.worker.client.make_message(
             mto=self._room_of(room), mbody=body, mtype='groupchat')
+        from .Worker import add_oob
+        add_oob(msg, body)
+        msg.send()
 
     def change_nick(self, room, new_nick):
         # XEP-0045: el apodo se cambia mandando presencia a sala/apodo_nuevo

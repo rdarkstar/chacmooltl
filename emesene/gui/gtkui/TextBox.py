@@ -17,6 +17,7 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import gtk
+import glib
 import gobject
 import os
 
@@ -426,6 +427,21 @@ BUBBLE_PAD = 6      # separación del borde de la ventana
 BUBBLE_INDENT = 6   # aire entre el borde de la burbuja y el texto
 
 
+MEDIA_MAX = 300     # tamaño máximo de GIF e imágenes en la conversación
+
+
+def _fit(pixbuf, size):
+    '''reduce pixbuf para que quepa en size x size'''
+    width, height = pixbuf.get_width(), pixbuf.get_height()
+    if width <= size and height <= size:
+        return pixbuf
+    scale = min(float(size) / width, float(size) / height)
+    from gi.repository import GdkPixbuf
+    return pixbuf.scale_simple(max(1, int(width * scale)),
+                               max(1, int(height * scale)),
+                               GdkPixbuf.InterpType.BILINEAR)
+
+
 def _mix(color_a, color_b, amount):
     '''color entre a y b (amount=0 → a, 1 → b)'''
     from gi.repository import Gdk
@@ -448,6 +464,7 @@ class OutputText(gui.base.OutputText, TextBox):
         gui.base.OutputText.__init__(self, config)
         self.formatter = MessageFormatter()
         self._last_bubble = None
+        self._generation = 0
         self.set_shadow_type(gtk.SHADOW_IN)
         self._textbox.set_editable(False)
         self._textbox.set_cursor_visible(False)
@@ -469,7 +486,10 @@ class OutputText(gui.base.OutputText, TextBox):
 
         if bubble is None:
             self._last_bubble = None
-            TextBox.append(self, text, scroll)
+            TextBox.append(self, text, False)
+            self._append_media(msg)
+            if scroll:
+                self.scroll_to_end()
             return
 
         self._ensure_bubble_tags()
@@ -483,6 +503,7 @@ class OutputText(gui.base.OutputText, TextBox):
                                          BUBBLE_GAP)
         start = buf.create_mark(None, buf.get_end_iter(), True)
         TextBox.append(self, text, False)
+        self._append_media(msg)
         buf.apply_tag_by_name(bubble, buf.get_iter_at_mark(start),
                               buf.get_end_iter())
         buf.delete_mark(start)
@@ -490,8 +511,52 @@ class OutputText(gui.base.OutputText, TextBox):
         if scroll:
             self.scroll_to_end()
 
+    def _append_media(self, msg):
+        '''si el mensaje es un GIF o imagen, deja su lugar debajo del enlace
+        y la muestra cuando termine de descargarse'''
+        url = getattr(msg, 'media_url', None)
+        if not url:
+            return
+        from .GifPicker import load_media_async
+        buf = self._buffer
+        # TextBox.append termina con salto de línea: la imagen irá en su
+        # propia línea, dentro de la misma burbuja. Se marca el lugar y se
+        # inserta ya descargada (el TextView no recoloca bien sus widgets
+        # si uno cambia de tamaño después de insertado)
+        mark = buf.create_mark(None, buf.get_end_iter(), True)
+        buf.insert(buf.get_end_iter(), '\n')
+        generation = self._generation
+
+        def loaded(animation):
+            if generation != self._generation or mark.get_deleted():
+                return
+            if animation is None:
+                buf.delete_mark(mark)
+                return
+            at_end = self._is_at_end()
+            image = gtk.Image()
+            image.set_tooltip_text(url)
+            if animation.is_static_image():
+                image.set_from_pixbuf(
+                    _fit(animation.get_static_image(), MEDIA_MAX))
+            else:
+                image.set_from_animation(animation)
+            anchor = buf.create_child_anchor(buf.get_iter_at_mark(mark))
+            buf.delete_mark(mark)
+            self.add_widget_at_anchor(anchor, image)
+            if at_end:
+                glib.idle_add(self.scroll_to_end)
+
+        load_media_async(url, loaded)
+
+    def _is_at_end(self):
+        adj = self.get_vadjustment()
+        return adj.get_value() + adj.get_page_size() >= \
+            adj.get_upper() - 40
+
     def clear(self, *args, **kwargs):
         '''clear the content'''
+        self._generation += 1
         self._last_bubble = None
         TextBox.clear(self)
         gui.base.OutputText.clear(self)

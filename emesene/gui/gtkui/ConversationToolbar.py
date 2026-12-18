@@ -105,6 +105,7 @@ class ConversationToolbar(gtk.Toolbar):
         self.clean.set_sensitive(is_sensitive)
         self.color.set_sensitive(is_sensitive)
         self.emotes.set_sensitive(is_sensitive)
+        self.gif.set_sensitive(is_sensitive)
         self.invite.set_sensitive(is_sensitive)
         self.invite_av_call.set_sensitive(is_sensitive)
         self.invite_video_call.set_sensitive(is_sensitive)
@@ -183,6 +184,17 @@ class ConversationToolbar(gtk.Toolbar):
         self.emotes.connect('clicked',
             lambda *args: self.handler.on_emotes_selected())
 
+        # GIF animados (los "winks" de ahora), buscados en KLIPY u otro
+        # servicio configurado en Preferencias
+        gif_label = gtk.Label()
+        gif_label.set_markup('<b>GIF</b>')
+        self.gif = gtk.ToolButton()
+        self.gif.set_icon_widget(gif_label)
+        self.gif.set_label(_('Send a GIF'))
+        self.gif.set_tooltip_text(_('Send a GIF'))
+        self.gif.connect('clicked',
+            lambda *args: self.handler.on_gif_selected())
+
         self.nudge = gtk.ToolButton()
         self.nudge.set_icon_widget(theme_tool_nudge)
         self.nudge.set_label(_('Request attention'))
@@ -243,6 +255,7 @@ class ConversationToolbar(gtk.Toolbar):
         self.add(gtk.SeparatorToolItem())
 
         self.add(self.emotes)
+        self.add(self.gif)
         self.add(self.nudge)
 
         if self.handler.session_service_supported(e3.Session.SERVICE_CONTACT_INVITE):

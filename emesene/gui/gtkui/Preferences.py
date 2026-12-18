@@ -1276,6 +1276,8 @@ class GeneralTab(BaseTable):
         history_box.pack_start(self._history_button, False, False)
         history_box.pack_start(self._history_label, True, True)
         self.append_row(history_box, None)
+
+        self._add_gif_settings()
         # las filas fijas de abajo contaban con que esta sección ocupaba 2
         extra = self.current_row - 2
 
@@ -1396,6 +1398,68 @@ class GeneralTab(BaseTable):
     def get_spell_langs(self):
         return sorted(set(list_dicts()))
 
+
+    def _add_gif_settings(self):
+        '''sección GIF: mostrar imágenes recibidas y servicio de búsqueda'''
+        from e3.common import gifsearch
+        config = self.session.config
+        config.get_or_set('b_show_media_inline', True)
+
+        self.append_markup('<b>' + _('GIFs') + '</b>')
+        self.append_check(
+            _('Show GIFs and images sent as links inside the conversation'),
+            'session.config.b_show_media_inline')
+
+        services = [(gifsearch.KlipyProvider.ID, 'KLIPY'),
+                    (gifsearch.GiphyProvider.ID,
+                     _('GIPHY (needs your own API key)')),
+                    ('off', _('Disabled'))]
+        combo = gtk.ComboBoxText()
+        current = gifsearch.provider_id(config)
+        for index, (pid, name) in enumerate(services):
+            combo.append_text(name)
+            if pid == current:
+                combo.set_active(index)
+        if combo.get_active() < 0:
+            combo.set_active(0)
+
+        key = gtk.Entry()
+        key.set_width_chars(28)
+        updating = []
+
+        def show_key():
+            pid = services[combo.get_active()][0]
+            updating.append(True)
+            key.set_text(gifsearch.own_key(config, pid))
+            updating.pop()
+            key.set_sensitive(pid != 'off')
+            if gifsearch.DEFAULT_KEYS.get(pid):
+                key.set_placeholder_text(
+                    _('Leave empty to use the included key'))
+            else:
+                key.set_placeholder_text(_('Your API key'))
+
+        def on_service(widget):
+            config.s_gif_provider = services[widget.get_active()][0]
+            show_key()
+
+        def on_key(widget):
+            pid = services[combo.get_active()][0]
+            if not updating and pid != 'off':
+                gifsearch.set_own_key(config, pid, widget.get_text())
+
+        show_key()
+        combo.connect('changed', on_service)
+        key.connect('changed', on_key)
+
+        service_label = gtk.Label(_('Search GIFs with:'))
+        key_label = gtk.Label(_('API key:'))
+        box = gtk.HBox(spacing=6)
+        box.pack_start(service_label, False, False)
+        box.pack_start(combo, False, False)
+        box.pack_start(key_label, False, False)
+        box.pack_start(key, True, True)
+        self.append_row(box, None)
 
     def _on_delete_history(self, button):
         '''borra todas las conversaciones guardadas de esta cuenta'''

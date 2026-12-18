@@ -39,6 +39,12 @@ class ConversationStatus(object):
                                        incomming, tstamp, 
                                        mtype = mtype, mstyle=cstyle)
 
+        if message.body and self.config.get_or_set('b_show_media_inline',
+                                                   True):
+            from e3.common.gifsearch import is_media_url
+            if is_media_url(message.body):
+                msg.media_url = message.body.strip()
+
         msg.message = MarkupParser.escape(msg.message)
         if self.config.b_show_emoticons:
             msg.message = MarkupParser.replace_emotes( msg.message,
