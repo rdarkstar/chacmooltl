@@ -143,6 +143,22 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   mismos paquetes que lista el workflow y, desde la raíz del repositorio
   en la terminal UCRT64, correr bash packaging/windows/build_portable.sh.
 
+* Microsoft Store (MSIX)
+
+  El mismo workflow arma, a partir de la carpeta portable, un paquete
+  MSIX con packaging/windows/build_msix.ps1 (manifiesto y logotipos en
+  packaging/windows/msix/). Queda en el artefacto "...-tienda":
+
+  - ChacMool-<versión>-tienda.msix: sin firmar; se sube a Partner Center
+    (la Tienda lo firma).
+  - ChacMool-<versión>-prueba.msix y ChacMool-prueba.cer: copia firmada
+    con un certificado de prueba para instalarla a mano (ver PRUEBA.txt).
+
+  Identity Name/Publisher/PublisherDisplayName del manifiesto son los de
+  Partner Center (Identidad del producto); no cambiarlos. La versión del
+  paquete sale de EMESENE_VERSION (X.Y.Z.0) y cada envío a la Tienda debe
+  tener una versión mayor que el anterior.
+
 
 * Colaboradores
 

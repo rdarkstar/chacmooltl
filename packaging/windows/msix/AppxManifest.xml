@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifiesto del paquete MSIX para la Microsoft Store.
+  build_msix.ps1 reemplaza @VERSION@ (X.Y.Z.0, tomado de emesene/Info.py).
+  Identity/Name, Publisher y PublisherDisplayName son los que asignó
+  Partner Center (Administración de productos > Identidad del producto);
+  si no coinciden, la Tienda rechaza el paquete.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity
+    Name="rdarkstar.ChacMoolMessenger"
+    Publisher="CN=6767DE42-E595-47AE-9583-6FED3C3845B1"
+    Version="@VERSION@"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Chac Mool Messenger</DisplayName>
+    <PublisherDisplayName>rdarkstar</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>MSN Messenger-style instant messaging client for Escargot and XMPP</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="es-MX" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="ChacMool"
+      Executable="Chac Mool.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Chac Mool Messenger"
+        Description="MSN Messenger-style instant messaging client for Escargot and XMPP"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png"
+          ShortName="Chac Mool" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

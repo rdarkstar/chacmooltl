@@ -69,6 +69,22 @@ jobs:
           name: ${{ steps.name.outputs.name }}
           path: dist/${{ steps.name.outputs.name }}/
 
+      - name: Paquete MSIX para la Microsoft Store
+        shell: pwsh
+        run: |
+          $name = '${{ steps.name.outputs.name }}'
+          $version = $name -replace '^ChacMool-', '' -replace '-windows$', ''
+          ./packaging/windows/build_msix.ps1 -Source "dist/$name" -Version $version
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.name.outputs.name }}-tienda
+          path: |
+            dist/*-tienda.msix
+            dist/*-prueba.msix
+            dist/ChacMool-prueba.cer
+            dist/PRUEBA.txt
+
       - name: Adjuntar al lanzamiento
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash

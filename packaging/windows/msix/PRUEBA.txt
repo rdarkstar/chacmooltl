@@ -1,0 +1,37 @@
+Chac Mool Messenger - paquete de prueba para la Microsoft Store
+================================================================
+
+ChacMool-<versión>-tienda.msix
+    Este es el que se sube a Partner Center (Paquetes). Va sin firmar:
+    la Tienda lo firma. No se puede instalar con doble clic.
+
+ChacMool-<versión>-prueba.msix + ChacMool-prueba.cer
+    El mismo paquete firmado con un certificado de prueba, para
+    instalarlo a mano y revisar que todo funcione antes de enviarlo.
+    Úsalo en una máquina virtual o equipo de pruebas.
+
+Instalar la copia de prueba
+---------------------------
+1. Abre PowerShell como administrador en esta carpeta y ejecuta:
+
+     Import-Certificate -FilePath .\ChacMool-prueba.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+
+   (o: doble clic en el .cer > Instalar certificado > Equipo local >
+   "Colocar todos los certificados en el siguiente almacén" >
+   Personas de confianza)
+
+2. Doble clic en ChacMool-<versión>-prueba.msix > Instalar.
+   (o: Add-AppxPackage .\ChacMool-<versión>-prueba.msix)
+
+3. Abre "Chac Mool Messenger" desde el menú Inicio.
+
+Cada construcción crea un certificado de prueba nuevo: repite el paso 1
+con el .cer que venga junto al .msix que vayas a instalar.
+
+Quitarla: Configuración > Aplicaciones > Chac Mool Messenger >
+Desinstalar, y borra el certificado "Chac Mool (prueba)" del almacén
+Personas de confianza (certlm.msc).
+
+Nota: con el Control inteligente de aplicaciones encendido, la copia de
+prueba se bloquea porque su certificado no es de confianza para Windows.
+Eso solo se puede comprobar con la versión que instale la Tienda.

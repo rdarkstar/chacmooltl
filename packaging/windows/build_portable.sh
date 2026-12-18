@@ -161,7 +161,9 @@ tar -C "$ROOT" --exclude='__pycache__' --exclude='*.pyc' --exclude='./emesene/te
 cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown,PRIVACY.md,CODE_SIGNING_POLICY.md} "$OUT/"
 
 # precompilar Python: arranque más rápido (sin escribir en la carpeta)
-"$PREFIX/bin/python.exe" -m compileall -q -j 0 "$OUT/emesene" \
+# (checked-hash: válidos aunque cambie la fecha de los archivos, p. ej. al
+# instalar el paquete MSIX de la Tienda, donde la carpeta es de solo lectura)
+"$PREFIX/bin/python.exe" -m compileall -q -j 0 --invalidation-mode checked-hash "$OUT/emesene" \
     "$OUT/lib/python$PYVER" >/dev/null 2>&1 || true
 
 # ---------------------------------------------------------------------------
