@@ -138,8 +138,8 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
 * Archivos heredados de emesene 2
 
-  setup.py (rama de Windows con py2exe), setupgtk3.py, installergtk3.py,
-  emesene-installer-MUI.nsi, emesene-portable-MUI.nsi, windows/ y osx/
+  setup.py (rama de Windows con py2exe), emesene-installer-MUI.nsi,
+  emesene-portable-MUI.nsi, windows/ y osx/
   son de la época de Python 2 y no funcionan con el código actual. Se
   conservan como referencia hasta que exista el empaquetado nuevo
   (versión portable para Windows con GitHub Actions y paquetes para
