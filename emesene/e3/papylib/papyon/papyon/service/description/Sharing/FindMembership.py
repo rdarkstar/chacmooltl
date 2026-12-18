@@ -20,6 +20,9 @@
 from .common import *
 
 import xml.sax.saxutils as xml
+import logging
+
+logger = logging.getLogger('papyon.service.sharing')
 
 def transport_headers():
     """Returns a dictionary, containing transport (http) headers
@@ -60,12 +63,30 @@ def soap_body(services_types, deltas_only, last_change):
             </lastChange>
         </FindMembership>""" % {'services' : services, 'delta_only' : deltas_only, 'last_change': last_change}
 
+def _service_type(service):
+    return (service.findtext("./ab:Info/ab:Handle/ab:Type") or "").strip()
+
+
 def process_response(soap_response):
-    # FIXME: don't pick the 1st service only, we need to extract them all
+    """Devuelve ({rol: [miembros]}, last_change) del servicio Messenger.
+
+    El servidor puede mandar varios servicios (Messenger, Invitation,
+    SocialNetwork...) en cualquier orden; las listas Allow, Block, Reverse
+    y Pending son las del servicio Messenger. Antes solo se leía el primer
+    servicio, y si no era Messenger no se veía ninguna lista."""
     result = {'Allow':{}, 'Block':{}, 'Reverse':{}, 'Pending':{}}
-    service = soap_response.body.find("./ab:FindMembershipResponse/"
-                                      "ab:FindMembershipResult/ab:Services/"
-                                      "ab:Service")
+    services = soap_response.body.findall("./ab:FindMembershipResponse/"
+                                          "ab:FindMembershipResult/ab:Services/"
+                                          "ab:Service")
+    service = None
+    for candidate in services:
+        if _service_type(candidate).lower() == "messenger":
+            service = candidate
+            break
+    if service is None and services:
+        service = services[0]
+
+    counts = {}
     if service is not None:
         memberships = service.find("./ab:Memberships")
         if memberships is not None:
@@ -75,7 +96,13 @@ def process_response(soap_response):
                 if role is None or len(members) == 0:
                     continue
                 result[role.text] = members
+                counts[role.text] = len(members)
         last_change = service.findtext("./ab:LastChange")
     else:
         last_change = None
+
+    logger.info("FindMembership: servicios=%s, usado=%s, miembros por lista=%s",
+                [_service_type(s) or "?" for s in services],
+                _service_type(service) if service is not None else None,
+                counts)
     return (result, last_change)
