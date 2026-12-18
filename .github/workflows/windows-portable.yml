@@ -44,6 +44,16 @@ jobs:
             mingw-w64-ucrt-x86_64-ntldd
             mingw-w64-ucrt-x86_64-gcc
 
+      - name: La etiqueta coincide con la versión del programa
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          appver=$(python3 -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("emesene/Info.py").read()).group(1))')
+          if [ "v$appver" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con EMESENE_VERSION=$appver en emesene/Info.py"
+            exit 1
+          fi
+
       - name: slixmpp (sin aiodns, que habría que compilar)
         run: python -m pip install --break-system-packages --no-deps slixmpp==1.8.5
 
@@ -67,5 +77,6 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME}"
           gh release view "$tag" >/dev/null 2>&1 || \
-            gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" --generate-notes
+            gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" \
+              --notes-file packaging/windows/release-notes.md --generate-notes
           gh release upload "$tag" dist/*.zip --clobber

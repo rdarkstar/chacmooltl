@@ -158,7 +158,7 @@ fi
 echo "== Chac Mool"
 tar -C "$ROOT" --exclude='__pycache__' --exclude='*.pyc' --exclude='./emesene/test' \
     -cf - ./emesene | tar -C "$OUT" -xf -
-cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown} "$OUT/"
+cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown,PRIVACY.md,CODE_SIGNING_POLICY.md} "$OUT/"
 
 # precompilar Python: arranque más rápido (sin escribir en la carpeta)
 "$PREFIX/bin/python.exe" -m compileall -q -j 0 "$OUT/emesene" \
@@ -169,11 +169,16 @@ cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown} "$OUT/"
 
 echo "== lanzador"
 here="$ROOT/packaging/windows"
-windres "$here/launcher.rc" -O coff -o "$ROOT/dist/launcher.res" \
+# la versión del .exe (Propiedades > Detalles) sale de emesene/Info.py
+vercomma="$(echo "$APPVER" | sed 's/[^0-9.].*//; s/\./,/g'),0,0,0"
+vercomma="$(echo "$vercomma" | cut -d, -f1-4)"
+sed -e "s/@VERSION@/$APPVER/g" -e "s/@VERSION_COMMA@/$vercomma/g" \
+    "$here/launcher.rc" > "$ROOT/dist/launcher.rc"
+windres "$ROOT/dist/launcher.rc" -O coff -o "$ROOT/dist/launcher.res" \
     --include-dir "$here"
 gcc -O2 -municode -mwindows "$here/launcher.c" "$ROOT/dist/launcher.res" \
     -o "$OUT/Chac Mool.exe"
-rm -f "$ROOT/dist/launcher.res"
+rm -f "$ROOT/dist/launcher.res" "$ROOT/dist/launcher.rc"
 
 cp "$here/consola.bat" "$OUT/Chac Mool (consola).bat"
 cp "$here/LEEME.txt" "$OUT/LEEME.txt"

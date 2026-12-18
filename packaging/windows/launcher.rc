@@ -1,9 +1,11 @@
 // Icon and version information for the Windows launcher
+// @VERSION@ and @VERSION_COMMA@ are filled in by build_portable.sh
+// from EMESENE_VERSION in emesene/Info.py
 1 ICON "chacmool.ico"
 
 1 VERSIONINFO
-FILEVERSION 3,0,2,0
-PRODUCTVERSION 3,0,2,0
+FILEVERSION @VERSION_COMMA@
+PRODUCTVERSION @VERSION_COMMA@
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
@@ -12,6 +14,8 @@ BEGIN
       VALUE "CompanyName", "Chac Mool Messenger"
       VALUE "FileDescription", "Chac Mool Messenger"
       VALUE "ProductName", "Chac Mool Messenger"
+      VALUE "ProductVersion", "@VERSION@"
+      VALUE "FileVersion", "@VERSION@"
       VALUE "OriginalFilename", "Chac Mool.exe"
       VALUE "LegalCopyright", "GNU GPL v3"
     END

@@ -3,13 +3,25 @@
 *[English below](#english)*
 
 Chac Mool Messenger es un cliente de mensajería instantánea al estilo de MSN
-Messenger para Linux. Se conecta al servidor [Escargot](https://escargot.chat),
+Messenger para Linux y Windows. Se conecta al servidor [Escargot](https://escargot.chat),
 que mantiene viva la red de MSN, y a cualquier servidor XMPP (Jabber). Es un fork de
 [emesene](https://github.com/emesene/emesene), portado a **Python 3** y **GTK3**.
 
-> **Estado:** versión 3.0.2. Funcionan el inicio de sesión, la lista de
-> contactos, los mensajes, los avatares, la configuración y las salas de chat
-> de XMPP. Puede haber errores.
+> **Estado:** versión 3.0.3. Funcionan el inicio de sesión, la lista de
+> contactos, los mensajes, los avatares, la configuración, las salas de chat
+> de XMPP, el historial de conversaciones y el envío de GIF. Puede haber
+> errores.
+
+## Descargar para Windows
+
+Descarga `ChacMool-<versión>-windows.zip` de la
+[página de lanzamientos](https://github.com/rdarkstar/ChacMool/releases/latest),
+descomprímelo donde quieras y abre `Chac Mool.exe`. No necesita instalarse.
+
+Firma de código gratuita proporcionada por [SignPath.io](https://about.signpath.io/),
+certificado de [SignPath Foundation](https://signpath.org/). Ver la
+[política de firma de código](CODE_SIGNING_POLICY.md) y la
+[política de privacidad](PRIVACY.md).
 
 ## Requisitos (Ubuntu / Debian)
 
@@ -23,7 +35,7 @@ Opcional, para ver las conversaciones con temas de Adium (burbujas,
 avatares): `sudo apt install gir1.2-webkit2-4.1` y luego activarlo en
 Preferencias → Temas → Tema de Adium.
 
-## Descargar y abrir
+## Linux: descargar y abrir
 
 ```bash
 git clone https://github.com/rdarkstar/ChacMool.git
@@ -59,13 +71,24 @@ La versión original en Python 2 (GTK2) se conserva en la etiqueta
 ## English
 
 Chac Mool Messenger is an MSN Messenger–style instant messaging client for
-Linux. It connects to the [Escargot](https://escargot.chat) server, which keeps
+Linux and Windows. It connects to the [Escargot](https://escargot.chat) server, which keeps
 the MSN network alive, and to any XMPP (Jabber) server. It is a fork of
 [emesene](https://github.com/emesene/emesene), ported to **Python 3** and
 **GTK3**.
 
-> **Status:** version 3.0.2. Login, contact list, messages, avatars, settings
-> and XMPP group chats work. Expect bugs.
+> **Status:** version 3.0.3. Login, contact list, messages, avatars, settings,
+> XMPP group chats, conversation history and GIFs work. Expect bugs.
+
+### Download for Windows
+
+Download `ChacMool-<version>-windows.zip` from the
+[Releases page](https://github.com/rdarkstar/ChacMool/releases/latest), unzip
+it anywhere and open `Chac Mool.exe`. No installation needed.
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/),
+certificate by [SignPath Foundation](https://signpath.org/). See the
+[code signing policy](CODE_SIGNING_POLICY.md) and the
+[privacy policy](PRIVACY.md).
 
 ### Requirements (Ubuntu / Debian)
 
@@ -79,7 +102,7 @@ Optional, to show conversations with Adium message styles (bubbles,
 avatars): `sudo apt install gir1.2-webkit2-4.1`, then enable it in
 Preferences → Themes → Adium theme.
 
-### Download and run
+### Linux: download and run
 
 ```bash
 git clone https://github.com/rdarkstar/ChacMool.git
@@ -116,6 +139,9 @@ c10ud, pepeleproso, sbte, marianoguerra & rdarkstar, y todos los
 colaboradores de emesene (ver `emesene/CONTRIBUTORS`).
 
 Licencia / License: GNU GPL v3 o posterior / or later.
+
+[Política de privacidad / Privacy policy](PRIVACY.md) ·
+[Política de firma de código / Code signing policy](CODE_SIGNING_POLICY.md)
 
 ## Bibliotecas incluidas / Embedded libraries
 
