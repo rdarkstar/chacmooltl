@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 #    This file is part of emesene.
@@ -17,52 +17,83 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
+"""Genera CONTRIBUTORS (raíz del repositorio y emesene/CONTRIBUTORS, que es
+el que lee "Acerca de") con los autores de los commits, de más a menos
+commits.
+
+Uso, desde cualquier carpeta del repositorio:
+
+    python3 codestats.py
+
+Si una persona aparece repetida con otro nombre o correo, agregar la
+equivalencia en .mailmap (formato estándar de git) y volver a correrlo.
+"""
+
+import os
 import subprocess
 
+# autores que no deben aparecer en la lista (nombre exacto, como en git)
+EXCLUDE = ()
+
+SEPARATOR = "\x1f"
+
+
 class Contributor(object):
-    def __init__(self, name, mail):
-        self.name = name
-        self.mail = mail
-        self.commits = 1
+    def __init__(self):
+        self.names = {}   # nombre -> commits
+        self.mails = {}   # correo -> commits
+        self.commits = 0
+
+    def add(self, name, mail):
+        self.names[name] = self.names.get(name, 0) + 1
+        self.mails[mail] = self.mails.get(mail, 0) + 1
+        self.commits += 1
 
     def __str__(self):
-        return "%s %s %s" % (self.name, self.mail, self.commits)
+        # el nombre y el correo que más ha usado
+        name = max(self.names, key=self.names.get)
+        mail = max(self.mails, key=self.mails.get)
+        return "%s %s" % (name, mail)
 
-CONTRIB_NAMES = {}
-CONTRIB_MAILS = {}
-CONTRIBS = []
-CONTRIB_STRING = ''
-split_char = "*"
 
-p = subprocess.Popen(["git log --all --format='%aN" + split_char + "<%aE>'"], 
-                     stdout = subprocess.PIPE, shell = True)
-out = p.communicate()[0]
-#print out
-lines = out.split("\n")
-for line in lines:
-    try:
-        name, mail = line.split(split_char)
-        if name in CONTRIB_NAMES:
-            CONTRIB_NAMES[name].commits += 1
+def main():
+    root = subprocess.run(["git", "rev-parse", "--show-toplevel"],
+                          capture_output=True, text=True, check=True,
+                          cwd=os.path.dirname(os.path.abspath(__file__))
+                          ).stdout.strip()
+
+    # %aN y %aE ya aplican .mailmap
+    out = subprocess.run(
+        ["git", "log", "--all", "--format=%aN" + SEPARATOR + "<%aE>"],
+        capture_output=True, text=True, check=True, cwd=root).stdout
+
+    by_name = {}
+    by_mail = {}
+    contributors = []
+    for line in out.splitlines():
+        if SEPARATOR not in line:
             continue
-        if mail in CONTRIB_MAILS:
-            CONTRIB_MAILS[mail].commits += 1
+        name, mail = line.split(SEPARATOR, 1)
+        if name in EXCLUDE:
             continue
-        c = Contributor(name, mail)
-        CONTRIB_NAMES[name] = c
-        CONTRIB_MAILS[mail] = c
-        CONTRIBS.append(c)
-    except ValueError:
-        pass
+        contributor = by_name.get(name) or by_mail.get(mail)
+        if contributor is None:
+            contributor = Contributor()
+            contributors.append(contributor)
+        by_name.setdefault(name, contributor)
+        by_mail.setdefault(mail, contributor)
+        contributor.add(name, mail)
 
-c_sorted = sorted(CONTRIBS, key=lambda contributor: contributor.commits, reverse=True)
-for c_sort in c_sorted:
-    CONTRIB_STRING += '%s %s\n' % (c_sort.name, c_sort.mail)
-    #print c_sort
+    contributors.sort(key=lambda contributor: contributor.commits,
+                      reverse=True)
+    text = "".join("%s\n" % contributor for contributor in contributors)
 
-f = open("CONTRIBUTORS", "w")
-f.write(CONTRIB_STRING)
-f.close()
-f = open("emesene/CONTRIBUTORS", "w")
-f.write(CONTRIB_STRING)
-f.close()
+    for path in ("CONTRIBUTORS", os.path.join("emesene", "CONTRIBUTORS")):
+        with open(os.path.join(root, path), "w", encoding="utf-8") as f:
+            f.write(text)
+    print("%d colaboradores escritos en CONTRIBUTORS y emesene/CONTRIBUTORS"
+          % len(contributors))
+
+
+if __name__ == "__main__":
+    main()
