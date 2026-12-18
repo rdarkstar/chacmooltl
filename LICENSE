@@ -1,27 +1,37 @@
-emesene is free software; you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation; either version 3 of the License, or
+Chac Mool Messenger is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License as published
+by the Free Software Foundation; either version 3 of the License, or
 (at your option) any later version.
 
-emesene is distributed in the hope that it will be useful,
+Chac Mool Messenger is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Chac Mool Messenger (file COPYING). If not, see
+<https://www.gnu.org/licenses/>.
+
+Chac Mool Messenger is based on emesene
+(https://github.com/emesene/emesene), released under the same license.
+Copyright of the original code belongs to the emesene authors (see
+CONTRIBUTORS); new code belongs to its respective authors.
 
 --------------------------------------------------------------------------------
 Licenses of Bundled Third Party Code
 --------------------------------------------------------------------------------
 
-Default sounds (sound_theme/default/*)
+Default sounds (emesene/themes/sounds/default.AdiumSoundset/*)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Default sounds are taken from Pidgin under the GNU GPL v2 (or any later version)
 
 Translations (po/*) 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Translations are released under the same license as emesene (GNU GPL v3)
-and the copyright owners are their respective translators.
+Translations are released under the same license as Chac Mool Messenger
+(GNU GPL v3) and the copyright owners are their respective translators.
 
-papyon - a python library for accessing the MSN instant messaging service.
+papyon (emesene/e3/papylib/papyon) - a python library for accessing the
+MSN instant messaging service.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -33,7 +43,8 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
-OrderedDict - A port of the Python 2.7+ OrderedDict to Python 2.6
+OrderedDict (emesene/e3/common/OrderedDict.py) - A port of the Python 2.7+
+OrderedDict to Python 2.6
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Copyright (c) 2009 Raymond Hettinger
