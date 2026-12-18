@@ -67,8 +67,8 @@ class Conversation(object):
         self.conv_status = ConversationStatus.ConversationStatus(self.session.config)
 
         # memoria de lo mostrado, para poder redibujar la conversación con
-        # mensajes más antiguos arriba (salas). Se activa con keep_transcript.
-        self.keep_transcript = False
+        # mensajes más antiguos arriba (salas, historial local al abrir).
+        self.keep_transcript = True
         self._transcript = []
         self._replaying = False
 

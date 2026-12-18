@@ -116,6 +116,9 @@ class Session(object):
         self.logger = Logger.LoggerProcess(self.config_dir.get_path('log'))
         self.logger.start()
         self.config.get_or_set('b_log_enabled', True)
+        # mensajes del historial local que se muestran al abrir una
+        # conversación (protocolos sin historial en el servidor)
+        self.config.get_or_set('i_local_history', 20)
 
         self.caches = e3.cache.CacheManager(self.config_dir.base_dir)
 

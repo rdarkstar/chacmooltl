@@ -754,6 +754,33 @@ class Logger(object):
 
         return self._fetch_sorted()
 
+    def delete_chats(self, account=None):
+        '''borra los mensajes guardados: todos, o solo los enviados a o
+        recibidos de account. Devuelve cuántos se borraron. Después compacta
+        la base para que lo borrado no quede en el archivo.'''
+        ids = [self.events[name] for name in ('message', 'message-error')
+               if name in self.events]
+        if not ids:
+            return 0
+        marks = ','.join('?' * len(ids))
+        if account is None:
+            self.execute('DELETE FROM fact_event WHERE id_event IN (%s)'
+                         % marks, ids)
+        else:
+            if account not in self.accounts:
+                return 0
+            id_account = self.accounts[account].id_account
+            self.execute('DELETE FROM fact_event WHERE id_event IN (%s) '
+                         'AND (id_src_acc=? OR id_dest_acc=?)' % marks,
+                         ids + [id_account, id_account])
+        deleted = self.cursor.rowcount
+        self.connection.commit()
+        try:
+            self.connection.execute('VACUUM')
+        except Exception as ex:
+            log.warning('could not compact the log database: %s', ex)
+        return deleted
+
     def add_groups(self, groups):
         '''add all groups to the database'''
         existing = set(self.groups.keys())
@@ -894,6 +921,7 @@ class LoggerProcess(threading.Thread):
         self.actions['get_chats'] = self.logger.get_chats
         self.actions['get_chats_between'] = self.logger.get_chats_between
         self.actions['get_chats_by_keyword'] = self.logger.get_chats_by_keyword
+        self.actions['delete_chats'] = self.logger.delete_chats
         self.actions['add_groups'] = self.logger.add_groups
         self.actions['add_contacts'] = self.logger.add_contacts
         self.actions['add_contact_by_group'] = self.logger.add_contact_by_group
@@ -994,6 +1022,11 @@ class LoggerProcess(threading.Thread):
         '''return the last # sent from src to dest , where # is the limit value
         '''
         self.input.put(('get_sent_messages', (src, dest, limit, callback)))
+
+    def delete_chats(self, account, callback):
+        '''borra los mensajes guardados (todos si account es None); callback
+        recibe cuántos se borraron'''
+        self.input.put(('delete_chats', (account, callback)))
 
     def get_chats(self, src, dest, limit, callback):
         '''return the last # sent from src to dest or from dest to src ,

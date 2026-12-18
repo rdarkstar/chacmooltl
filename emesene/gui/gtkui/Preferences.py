@@ -17,6 +17,7 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import gtk
+import glib
 
 import e3.common
 import gui
@@ -1243,9 +1244,40 @@ class GeneralTab(BaseTable):
         self.set_border_width(5)
         self.session = session
 
-        self.append_markup('<b>'+_('Logger')+'</b>')
-        self.append_check(_('Enable logger'),
+        self.append_markup('<b>'+_('Conversation history')+'</b>')
+        self.append_check(_('Save conversation history on this computer'),
                           'session.config.b_log_enabled')
+        # cuántos mensajes guardados se muestran al abrir (0 = ninguno)
+        history_count = gtk.SpinButton()
+        history_count.set_range(0, 200)
+        history_count.set_increments(5, 20)
+        history_count.set_digits(0)
+        history_count.set_value(
+            self.session.config.get_or_set('i_local_history', 20))
+
+        def on_count_changed(spin):
+            self.session.config.i_local_history = int(spin.get_value())
+
+        history_count.connect('value-changed', on_count_changed)
+        count_label = gtk.Label(
+            _('Saved messages to show when opening a conversation'))
+        count_label.set_alignment(0.0, 0.5)
+        count_box = gtk.HBox(spacing=6)
+        count_box.pack_start(count_label, False, False)
+        count_box.pack_start(history_count, False, False)
+        self.append_row(count_box, None)
+        self._history_count = history_count
+        self._history_button = gtk.Button(
+            _('Delete all saved conversations...'))
+        self._history_button.connect('clicked', self._on_delete_history)
+        self._history_label = gtk.Label('')
+        self._history_label.set_alignment(0.0, 0.5)
+        history_box = gtk.HBox(spacing=6)
+        history_box.pack_start(self._history_button, False, False)
+        history_box.pack_start(self._history_label, True, True)
+        self.append_row(history_box, None)
+        # las filas fijas de abajo contaban con que esta sección ocupaba 2
+        extra = self.current_row - 2
 
         # language settings
         self.append_markup('<b>'+_('Language')+'</b>')
@@ -1255,7 +1287,7 @@ class GeneralTab(BaseTable):
         self.session.config.subscribe(self._on_language_changed,
                                       'language_config')
 
-        self.add_text(_("Select language:"), 0, 3,  True)
+        self.add_text(_("Select language:"), 0, 3 + extra, True)
 
         default = 0
         index = 1
@@ -1291,7 +1323,7 @@ class GeneralTab(BaseTable):
         self.language_combo.connect('changed', self.on_language_combo_changed,
                                     'session.config.language_config')
 
-        self.attach(self.language_combo, 2, 3, 3, 4, gtk.FILL, 0)
+        self.attach(self.language_combo, 2, 3, 3 + extra, 4 + extra, gtk.FILL, 0)
 
         #language option
         self.session.config.get_or_set("spell_lang", "en")
@@ -1303,7 +1335,7 @@ class GeneralTab(BaseTable):
             'session.config.b_enable_spell_check')
 
         self.append_row(cb_check_spelling)
-        self.attach(self.lang_menu, 2, 3, 4, 5, gtk.FILL, 0)
+        self.attach(self.lang_menu, 2, 3, 4 + extra, 5 + extra, gtk.FILL, 0)
 
         self.session.config.subscribe(self._on_spell_change,
             'b_enable_spell_check')
@@ -1314,7 +1346,7 @@ class GeneralTab(BaseTable):
         self.append_markup('<b>'+_('File transfers')+'</b>')
         self.append_check(_('Sort received files by sender'),
                           'session.config.b_download_folder_per_account')
-        self.add_text(_('Save files to:'), 0, 7, True)
+        self.add_text(_('Save files to:'), 0, 7 + extra, True)
 
         def on_path_selected(f_chooser):
             ''' updates the download dir config value '''
@@ -1333,7 +1365,7 @@ class GeneralTab(BaseTable):
             #setting on path_chooser didn't work
             fc_button.set_action (gtk.FILE_CHOOSER_ACTION_SELECT_FOLDER)
         fc_button.connect('selection-changed', on_path_selected)
-        self.attach(fc_button, 2, 3, 7, 8, gtk.EXPAND|gtk.FILL, 0)
+        self.attach(fc_button, 2, 3, 7 + extra, 8 + extra, gtk.EXPAND|gtk.FILL, 0)
 
         # mail settings
         self.append_markup('<b>'+_('Mail')+'</b>')
@@ -1363,6 +1395,32 @@ class GeneralTab(BaseTable):
 
     def get_spell_langs(self):
         return sorted(set(list_dicts()))
+
+
+    def _on_delete_history(self, button):
+        '''borra todas las conversaciones guardadas de esta cuenta'''
+        dialog = gtk.MessageDialog(self.get_toplevel(), 0,
+            gtk.MESSAGE_WARNING, gtk.BUTTONS_YES_NO,
+            _('Delete all conversations saved on this computer for this '
+              'account?'))
+        dialog.format_secondary_text(
+            _('This cannot be undone. Status and nick changes are kept.'))
+        answer = dialog.run()
+        dialog.destroy()
+        if answer != gtk.RESPONSE_YES:
+            return
+        button.set_sensitive(False)
+        self._history_label.set_text(_('Deleting...'))
+
+        def done(count):
+            def show():
+                button.set_sensitive(True)
+                self._history_label.set_text(
+                    _('%d saved messages deleted') % (count or 0))
+                return False
+            glib.idle_add(show)
+
+        self.session.logger.delete_chats(None, done)
 
 class MSNPapylib(BaseTable):
     """ This panel contains some msn-papylib specific settings """

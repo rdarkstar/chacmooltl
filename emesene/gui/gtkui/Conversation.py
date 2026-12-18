@@ -18,6 +18,7 @@
 
 import os
 import re
+import datetime
 import copy
 import hashlib
 import shutil
@@ -384,6 +385,75 @@ class Conversation(gtk.VBox, gui.Conversation):
         if stamp is not None:
             stamp = stamp.replace(microsecond=0)
         return (body, stamp)
+
+    # ------------------------------------------------------------------
+    # historial local: al abrir una conversación con alguien, mostrar los
+    # últimos mensajes guardados en este equipo (para protocolos que no
+    # guardan las conversaciones en el servidor, como Escargot)
+
+    def load_local_history(self, limit):
+        '''pide al historial local los últimos limit mensajes con el
+        contacto; se ponen arriba de lo que ya se esté mostrando'''
+        logger = getattr(self.session, 'logger', None)
+        if logger is None or not self.members or limit <= 0:
+            return
+        account = self.members[0]
+        me = self.session.contacts.me.account
+
+        def ready(rows):
+            # llega desde el hilo del historial
+            glib.idle_add(self._show_local_history, account, me, rows or [])
+
+        logger.get_chats(me, account, int(limit), ready)
+
+    def _show_local_history(self, account, me, rows):
+        if not self.members or self.members[0] != account:
+            return False
+
+        # lo que ya está en la ventana (p. ej. el mensaje que la abrió, que
+        # también quedó guardado) no se repite
+        shown = [(message.body, message.timestamp)
+                 for _kind, message, _c, _ce, _cp in self._transcript]
+
+        def already_shown(body, stamp):
+            for other_body, other_stamp in shown:
+                if other_body == body and other_stamp is not None and \
+                        abs((other_stamp - stamp).total_seconds()) <= 5:
+                    return True
+            return False
+
+        entries = []
+        for _status, stamp, body, _nick, sender in rows:
+            if not body:
+                continue
+            when = datetime.datetime.utcfromtimestamp(stamp)
+            if already_shown(body, when):
+                continue
+            message = e3.Message(e3.Message.TYPE_MESSAGE, body, sender,
+                                 timestamp=when)
+            message.history = True
+            message.style.size = self.session.config.i_font_size
+            if sender == me:
+                entries.append(('out', message, None, None, None))
+            else:
+                message.style.color = \
+                    self.readable_received_color(message.style.color)
+                contact = self.session.contacts.safe_get(sender)
+                cepath = self.caches.get_emoticon_cache(sender).path
+                entries.append(('in', message, contact, None, cepath))
+
+        if entries:
+            self.prepend_messages(entries)
+            if hasattr(self.output, 'scroll_to_end'):
+                glib.timeout_add(150, self._scroll_output_to_end)
+        return False
+
+    def _scroll_output_to_end(self):
+        try:
+            self.output.scroll_to_end()
+        except Exception:
+            pass
+        return False
 
     def _on_muc_older_messages(self, room, result):
         '''llegaron mensajes del archivo de la sala (del más viejo al

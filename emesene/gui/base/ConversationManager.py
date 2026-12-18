@@ -279,6 +279,14 @@ class ConversationManager(object):
                                   'request_conversation_history', None)
         if request_history is not None and members and len(members) == 1:
             request_history(members[0], cid)
+        elif members and len(members) == 1 and \
+                self.session.config.get_or_set('b_log_enabled', True):
+            # sin historial en el servidor (p. ej. Escargot): el guardado
+            # en este equipo
+            load_local = getattr(conversation, 'load_local_history', None)
+            limit = self.session.config.get_or_set('i_local_history', 20)
+            if load_local is not None and limit:
+                load_local(int(limit))
 
         log.debug('Returning a new conversation')
         return conversation

@@ -150,6 +150,16 @@ class ContactMenu(gtk.Menu):
         copy_menu.append(nick_to_clipboard)
         copy_menu.append(message_to_clipboard)
         copy_menu.append(account_to_clipboard)
+
+        # borrar lo guardado en este equipo de las conversaciones con él
+        if getattr(self.session, 'logger', None) is not None:
+            delete_history = gtk.ImageMenuItem(
+                _('Delete saved conversations'))
+            delete_history.set_image(gtk.image_new_from_stock(
+                gtk.STOCK_CLEAR, gtk.ICON_SIZE_MENU))
+            delete_history.connect('activate',
+                lambda *args: self._on_delete_history())
+            self.append(delete_history)
         del self.append
 
         # opciones de las salas XMPP de la lista de contactos
@@ -198,6 +208,23 @@ class ContactMenu(gtk.Menu):
             self.room_unkeep.set_visible(kept)
             self.room_join.set_visible(
                 not self.session.is_muc_room_joined(contact.account))
+
+    def _on_delete_history(self):
+        '''borra lo guardado en este equipo de las conversaciones con el
+        contacto seleccionado'''
+        contact = self.handler.contact_list.get_contact_selected()
+        if contact is None:
+            return
+        name = contact.display_name or contact.account
+        dialog = gtk.MessageDialog(None, 0, gtk.MESSAGE_WARNING,
+            gtk.BUTTONS_YES_NO,
+            _('Delete the conversations with %s saved on this computer?')
+            % name)
+        dialog.format_secondary_text(_('This cannot be undone.'))
+        answer = dialog.run()
+        dialog.destroy()
+        if answer == gtk.RESPONSE_YES:
+            self.session.logger.delete_chats(contact.account, None)
 
     def _on_room_join(self):
         if self._room:
