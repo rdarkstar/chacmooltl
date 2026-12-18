@@ -35,6 +35,7 @@ jobs:
             mingw-w64-ucrt-x86_64-python-gobject
             mingw-w64-ucrt-x86_64-python-cairo
             mingw-w64-ucrt-x86_64-python-requests
+            mingw-w64-ucrt-x86_64-ca-certificates
             mingw-w64-ucrt-x86_64-python-pycryptodome
             mingw-w64-ucrt-x86_64-python-pyasn1
             mingw-w64-ucrt-x86_64-python-pyasn1-modules

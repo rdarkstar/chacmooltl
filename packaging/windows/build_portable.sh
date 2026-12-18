@@ -79,7 +79,22 @@ done
 
 # certificados (conexiones TLS de XMPP y Escargot) y fontconfig
 mkdir -p "$OUT/etc/ssl/certs"
-cp "$PREFIX/etc/ssl/certs/ca-bundle.crt" "$OUT/etc/ssl/certs/"
+cert=""
+certifi="$(python -c 'import certifi; print(certifi.where())' 2>/dev/null || true)"
+[ -n "$certifi" ] && certifi="$(cygpath -u "$certifi")"
+for candidate in "$PREFIX/etc/ssl/certs/ca-bundle.crt" "$PREFIX/etc/ssl/cert.pem" \
+                 "/usr/ssl/certs/ca-bundle.crt" "$certifi"; do
+    if [ -n "$candidate" ] && [ -f "$candidate" ]; then
+        cert="$candidate"
+        break
+    fi
+done
+if [ -z "$cert" ]; then
+    echo "ERROR: no se encontró ningún archivo de certificados" >&2
+    exit 1
+fi
+echo "   certificados: $cert"
+cp "$cert" "$OUT/etc/ssl/certs/ca-bundle.crt"
 [ -d "$PREFIX/etc/fonts" ] && cp -r "$PREFIX/etc/fonts" "$OUT/etc/"
 
 mkdir -p "$OUT/etc/gtk-3.0"
@@ -100,7 +115,7 @@ seeds=("$PREFIX/bin/python.exe" "$PREFIX/bin/pythonw.exe")
 while IFS= read -r -d '' f; do seeds+=("$f"); done < <(
     find "$OUT/lib" \( -name '*.pyd' -o -name '*.dll' \) -print0)
 for typelib in "$OUT"/lib/girepository-1.0/*.typelib; do
-    for dll in $(strings "$typelib" | grep -oiE '[A-Za-z0-9_.+-]+\.dll' | sort -u); do
+    for dll in $(grep -aoiE '[A-Za-z0-9_.+-]+\.dll' "$typelib" | sort -u || true); do
         [ -f "$PREFIX/bin/$dll" ] && seeds+=("$PREFIX/bin/$dll")
     done
 done
@@ -119,7 +134,7 @@ ntldd -R "${seeds[@]}" 2>/dev/null \
         case "$lower" in
             "$prefix_win"\\*) cp -n "$(cygpath -u "$path")" "$OUT/bin/" ;;
         esac
-      done
+      done || true
 # las DLL que se pidieron directamente también
 for s in "${seeds[@]}"; do
     case "$s" in "$PREFIX/bin/"*.dll) cp -n "$s" "$OUT/bin/" ;; esac
