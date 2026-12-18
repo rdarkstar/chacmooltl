@@ -1,29 +1,146 @@
-* How to create/update a pot (translation template) file:
-xgettext emesene/*.py emesene/e3/base/*.py emesene/e3/common/*.py emesene/e3/papylib/*.py emesene/gui/base/*.py emesene/gui/gtkui/*.py emesene/gui/common/*.py -o emesene.pot
+Chac Mool Messenger - notas para desarrolladores
+==============================================
 
-The translations are located at: https://translations.launchpad.net/emesene/trunk
+Chac Mool Messenger es un fork de emesene 2 portado a Python 3 y GTK3.
+Conecta a Escargot (MSN) con papylib/papyon y a XMPP con slixmpp.
+Las instrucciones para usuarios (dependencias, descarga) están en
+README.markdown; aquí va lo necesario para trabajar en el código.
 
-* How to easily upload a file to sf.net (deprecated):
-Assuming you have the proper rights on sf.net, just type (example) 
-scp emesene1.6.3-install.exe c10ud,emesene@frs.sourceforge.net:/home/frs/project/e/em/emesene/emesene-1.6.3/
-otherwise try with the web ui.
 
-* How to check which people contributed (git commits) ordered by number of commits:
-Currently we are adding to the about box people with commits >= 50 
-until someone provides better metrics or different reasons or we can load
-CONTRIBUTORS at runtime (we must find a way to get it packaged)
-git log --all --format='%aN <%aE>' | sort | uniq -c -i -d | sort -n -r
-or in emesene/ just run the python script (that will update CONTRIBUTORS):
-python codestats.py
+* Ejecutar desde el código fuente
 
-* How to tag a release with git:
-See http://learn.github.com/p/tagging.html - tl;dr:
-git tag -s v2.xx.y -m 'emesene 2.xx.y'
-git push --tags
-You will automagically have a https://github.com/emesene/emesene/{tar,zip}ball/v2.xx.y link pointing to the {tar,zip} archive with the tagged code
+    cd emesene
+    python3 -X faulthandler ./emesene -v
 
-* How to change release versions in emesene:
-Look in emesene/Info.py
+  Opciones útiles:
+    -v, --verbose     registro en la terminal (información)
+    -vv               registro de depuración completo (incluye el
+                      tráfico XMPP)
+    -s, --single      una sola instancia
+    -m, --minimized   empezar minimizado
+    --version         muestra la versión y sale
 
-* How to handle people in CONTRIBUTORS that show twice or more with different addresses:
-Just add them to the .mailmap file following the standard
+  -X faulthandler hace que Python imprima dónde se trabó si GTK truena
+  (segmentation fault).
+
+  Variable de entorno EMESENE_DEBUG_P2P=1: registro detallado solo de
+  transferencias P2P de Escargot (avatares, emoticones, archivos).
+
+  El registro oculta contraseñas y tokens de inicio de sesión (filtro en
+  debugger.py), pero con -vv conviene revisarlo antes de compartirlo.
+
+
+* Dependencias para desarrollar (Debian / Ubuntu)
+
+    sudo apt install python3 python3-gi python3-gi-cairo python3-cairo \
+        python3-dbus python3-pycryptodome python3-requests \
+        gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
+    pip install slixmpp==1.8.5   (o el paquete python3-slixmpp de la
+                                  distribución, si es la 1.8)
+
+  Opcional: gir1.2-webkit2-4.1 para el visor de conversación con temas
+  de Adium (Preferencias > Temas > Tema de Adium). Sin WebKit2 el
+  programa usa el visor de texto y todo lo demás funciona igual.
+
+
+* Estructura del código (dentro de emesene/)
+
+    emesene.py         arranque, sesión y configuración por omisión
+    Info.py            nombre, versión, licencia y créditos
+    debugger.py        registro (logging) y filtro de secretos
+    extension.py       sistema de extensiones: varias implementaciones
+                       por categoría ("conversation output", etc.); la
+                       elección se guarda en d_extensions de la config.
+    e3/                protocolos (backends)
+      base/            Worker, Session, Event/Action: la interfaz común.
+                       Para agregar una acción o evento nuevo: listas
+                       EVENTS / ACTIONS en e3/base/Worker.py, un stub en
+                       el diccionario dah, y la implementación en el
+                       Worker del protocolo.
+      xmpp/            XMPP con slixmpp: Worker.py, Session.py,
+                       muc.py (salas), history.py (copias XEP-0280 e
+                       historial XEP-0313)
+      papylib/         Escargot (MSN) con papyon
+      cache/           caché de avatares y emoticones
+      common/          utilidades (MessageFormatter: formato y hora)
+    gui/
+      base/            lógica de interfaz independiente del toolkit
+                       (Conversation, Handler, temas de Adium)
+      gtkui/           interfaz GTK3 (ventanas, diálogos, visores
+                       TextBox.py y AdiumTextBox.py)
+    pygicompat.py      capa de compatibilidad gtk/gobject sobre
+                       PyGObject (permite el código heredado de PyGTK)
+    plugins/           complementos
+    themes/            imágenes, emoticones, sonidos y temas de Adium
+    po/                traducciones compiladas (.mo)
+
+
+* Traducciones
+
+  En el repositorio solo están los archivos compilados
+  emesene/po/<idioma>/LC_MESSAGES/emesene.mo (las fuentes .po estaban en
+  Launchpad, que ya no se usa). Para editar una traducción:
+
+    cd emesene/po/es/LC_MESSAGES
+    msgunfmt emesene.mo -o emesene.po      (sacar el .po)
+    ... editar emesene.po (a mano o con Poedit) ...
+    msgfmt emesene.po -o emesene.mo        (volver a compilar)
+
+  msgunfmt y msgfmt vienen en el paquete gettext. No subas el .po si no
+  hace falta; el programa solo usa el .mo.
+
+  Para regenerar la plantilla emesene.pot (en la raíz del repositorio)
+  con todos los textos del código:
+
+    find emesene -name '*.py' -not -path '*/test/*' | \
+        xgettext --language=Python --from-code=UTF-8 --keyword=_ \
+                 -f - -o emesene.pot
+
+  Los textos del código se escriben en inglés dentro de _("...") y la
+  traducción al español va en el .mo.
+
+
+* Aplicar parches
+
+  Los cambios que llegan como archivo .patch (generados con
+  git format-patch) se aplican conservando autor y mensaje:
+
+    git am ~/Descargas/nombre.patch
+    git push
+
+  Si git am se queda a medias (existe .git/rebase-apply), cancelar con
+  git am --abort y revisar.
+
+
+* Versión y lanzamientos
+
+  La versión está en emesene/Info.py (EMESENE_VERSION). Para publicar
+  una versión:
+
+    1. Cambiar EMESENE_VERSION en emesene/Info.py y hacer commit.
+    2. Etiquetar y subir la etiqueta:
+         git tag -a v3.0.2 -m 'Chac Mool Messenger 3.0.2'
+         git push --tags
+    3. En GitHub, Releases > Draft a new release, elegir la etiqueta y
+       describir los cambios. GitHub agrega solo los .zip y .tar.gz del
+       código.
+
+
+* Colaboradores
+
+  Lista de autores ordenada por número de commits:
+
+    git shortlog -sne --all
+
+  Si alguien aparece repetido con otro correo, agregar la equivalencia
+  al archivo .mailmap (formato estándar de git).
+
+
+* Archivos heredados de emesene 2
+
+  setup.py (rama de Windows con py2exe), setupgtk3.py, installergtk3.py,
+  emesene-installer-MUI.nsi, emesene-portable-MUI.nsi, windows/ y osx/
+  son de la época de Python 2 y no funcionan con el código actual. Se
+  conservan como referencia hasta que exista el empaquetado nuevo
+  (versión portable para Windows con GitHub Actions y paquetes para
+  Linux).
