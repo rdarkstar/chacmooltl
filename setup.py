@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-try:
-    from setuptools import setup, find_packages
-except ImportError:
-    import ez_setup
-    ez_setup.use_setuptools()
-    from setuptools import setup, find_packages
+# setuptools: en Debian/Ubuntu, paquete python3-setuptools
+from setuptools import setup, find_packages
 
 import os
 import sys
