@@ -1,0 +1,23 @@
+// Ícono y datos de versión del lanzador de Windows
+1 ICON "chacmool.ico"
+
+1 VERSIONINFO
+FILEVERSION 3,0,2,0
+PRODUCTVERSION 3,0,2,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Chac Mool Messenger"
+      VALUE "FileDescription", "Chac Mool Messenger"
+      VALUE "ProductName", "Chac Mool Messenger"
+      VALUE "OriginalFilename", "Chac Mool.exe"
+      VALUE "LegalCopyright", "GNU GPL v3"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

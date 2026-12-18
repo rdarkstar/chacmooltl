@@ -1,0 +1,31 @@
+Chac Mool Messenger - versión portable para Windows
+====================================================
+
+No necesita instalarse: descomprime la carpeta donde quieras (por
+ejemplo en Documentos o en una memoria USB) y abre "Chac Mool.exe".
+
+Archivos:
+  Chac Mool.exe              abre el programa.
+  Chac Mool (consola).bat    lo abre con una ventana de consola donde se
+                             ve el registro; úsalo si algo falla y copia
+                             lo que aparezca al reportar el problema.
+
+Tus cuentas, configuración e historial se guardan en
+%APPDATA%\emesene (fuera de esta carpeta), así que puedes reemplazar la
+carpeta por una versión nueva sin perderlos.
+
+Si Windows muestra "Windows protegió su PC" (SmartScreen), elige
+"Más información" y luego "Ejecutar de todas formas". Si tienes activado
+el Control inteligente de aplicaciones de Windows 11, puede bloquear
+partes del programa porque todavía no está firmado digitalmente.
+
+Diferencias con la versión de Linux:
+  - No hay temas de Adium (WebKit2 no existe para Windows); se usa el
+    visor de texto con burbujas de color.
+  - Sin notificaciones emergentes de libnotify.
+
+Código fuente, avisos de problemas y novedades:
+  https://github.com/rdarkstar/ChacMool
+
+Chac Mool Messenger es software libre (GNU GPL versión 3 o posterior,
+ver COPYING y LICENSE). Está basado en emesene.

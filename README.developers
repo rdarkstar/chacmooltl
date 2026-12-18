@@ -126,6 +126,24 @@ README.markdown; aquí va lo necesario para trabajar en el código.
        código.
 
 
+* Versión portable de Windows
+
+  Se arma en GitHub Actions (.github/workflows/windows-portable.yml) con
+  MSYS2 UCRT64: instala Python, GTK3 y los paquetes, y
+  packaging/windows/build_portable.sh copia todo a una carpeta con su
+  lanzador (Chac Mool.exe, compilado de packaging/windows/launcher.c) y la
+  comprime.
+
+  - A mano: en GitHub, pestaña Actions > "Windows portable" > Run
+    workflow. Al terminar, el .zip se descarga desde la sección
+    Artifacts de esa ejecución.
+  - Al subir una etiqueta v* se adjunta además al lanzamiento.
+
+  Para probar el script en un Windows propio: instalar en MSYS2 los
+  mismos paquetes que lista el workflow y, desde la raíz del repositorio
+  en la terminal UCRT64, correr bash packaging/windows/build_portable.sh.
+
+
 * Colaboradores
 
   Lista de autores ordenada por número de commits:

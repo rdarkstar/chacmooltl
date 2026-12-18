@@ -1,0 +1,70 @@
+# Arma la versión portable de Windows (.zip) en los servidores de GitHub.
+#
+# - A mano: pestaña Actions > "Windows portable" > Run workflow. El .zip
+#   queda como artefacto de esa ejecución (se descarga desde su página).
+# - Al subir una etiqueta v* (git tag -a v3.0.2 ... && git push --tags):
+#   además se adjunta el .zip al lanzamiento (Release) de esa etiqueta.
+
+name: Windows portable
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            zip
+            mingw-w64-ucrt-x86_64-gtk3
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-cairo
+            mingw-w64-ucrt-x86_64-python-requests
+            mingw-w64-ucrt-x86_64-python-pycryptodome
+            mingw-w64-ucrt-x86_64-python-pyasn1
+            mingw-w64-ucrt-x86_64-python-pyasn1-modules
+            mingw-w64-ucrt-x86_64-python-pip
+            mingw-w64-ucrt-x86_64-librsvg
+            mingw-w64-ucrt-x86_64-ntldd
+            mingw-w64-ucrt-x86_64-gcc
+
+      - name: slixmpp (sin aiodns, que habría que compilar)
+        run: python -m pip install --break-system-packages --no-deps slixmpp==1.8.5
+
+      - name: Armar la carpeta portable
+        run: bash packaging/windows/build_portable.sh
+
+      - name: Nombre del paquete
+        id: name
+        run: echo "name=$(basename dist/*.zip .zip)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: dist/${{ steps.name.outputs.name }}/
+
+      - name: Adjuntar al lanzamiento
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" --generate-notes
+          gh release upload "$tag" dist/*.zip --clobber
