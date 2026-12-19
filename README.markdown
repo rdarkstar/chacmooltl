@@ -23,7 +23,20 @@ certificado de [SignPath Foundation](https://signpath.org/). Ver la
 [política de firma de código](CODE_SIGNING_POLICY.md) y la
 [política de privacidad](PRIVACY.md).
 
-## Requisitos (Ubuntu / Debian)
+## Instalar en Linux (Debian, Ubuntu, Mint, Raspberry Pi OS)
+
+Descarga `chacmool_<versión>_all.deb` de la
+[página de lanzamientos](https://github.com/rdarkstar/ChacMool/releases/latest)
+e instálalo (apt instala también lo que falte):
+
+```bash
+sudo apt install ./chacmool_*_all.deb
+```
+
+Queda en el menú de aplicaciones como **Chac Mool Messenger**, o se abre
+con el comando `chacmool`. Para quitarlo: `sudo apt remove chacmool`.
+
+## Desde el código: requisitos (Ubuntu / Debian)
 
 ```bash
 sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
@@ -35,7 +48,7 @@ Opcional, para ver las conversaciones con temas de Adium (burbujas,
 avatares): `sudo apt install gir1.2-webkit2-4.1` y luego activarlo en
 Preferencias → Temas → Tema de Adium.
 
-## Linux: descargar y abrir
+## Desde el código: descargar y abrir
 
 ```bash
 git clone https://github.com/rdarkstar/ChacMool.git
@@ -90,7 +103,20 @@ certificate by [SignPath Foundation](https://signpath.org/). See the
 [code signing policy](CODE_SIGNING_POLICY.md) and the
 [privacy policy](PRIVACY.md).
 
-### Requirements (Ubuntu / Debian)
+### Install on Linux (Debian, Ubuntu, Mint, Raspberry Pi OS)
+
+Download `chacmool_<version>_all.deb` from the
+[Releases page](https://github.com/rdarkstar/ChacMool/releases/latest) and
+install it (apt also installs whatever is missing):
+
+```bash
+sudo apt install ./chacmool_*_all.deb
+```
+
+It appears in the applications menu as **Chac Mool Messenger**, or run
+`chacmool`. To remove it: `sudo apt remove chacmool`.
+
+### From source: requirements (Ubuntu / Debian)
 
 ```bash
 sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
@@ -102,7 +128,7 @@ Optional, to show conversations with Adium message styles (bubbles,
 avatars): `sudo apt install gir1.2-webkit2-4.1`, then enable it in
 Preferences → Themes → Adium theme.
 
-### Linux: download and run
+### From source: download and run
 
 ```bash
 git clone https://github.com/rdarkstar/ChacMool.git
@@ -147,3 +173,4 @@ Licencia / License: GNU GPL v3 o posterior / or later.
 
 * [papyon](https://github.com/emesene/papyon) (MSN, portada a Python 3 / ported to Python 3)
 * [pygtkcompat](https://gitlab.gnome.org/GNOME/pygobject) (copia local / local copy, LGPL)
+* [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (solo en el paquete .deb y el de Windows / only in the .deb and Windows packages, MIT)

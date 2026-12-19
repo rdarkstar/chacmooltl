@@ -72,6 +72,14 @@ import extension
 
 if not 'USE_GTK2' in os.environ:
     try:
+        # nombre del programa antes de que arranque GTK: de ahí sale la
+        # clase de las ventanas (WM_CLASS), que los paneles y docks usan
+        # para asociarlas con chacmool.desktop
+        from gi.repository import GLib
+        GLib.set_prgname('chacmool')
+    except Exception:
+        pass
+    try:
         import pygicompat
     except ImportError:
         print("error: pygi compat not found")

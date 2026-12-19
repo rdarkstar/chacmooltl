@@ -1,0 +1,7 @@
+#!/bin/sh
+# Lanzador de Chac Mool Messenger (paquete .deb).
+# El programa vive en /usr/share/chacmool; vendor/ trae la versión de
+# slixmpp con la que se probó, que se usa antes que la del sistema.
+APPDIR=/usr/share/chacmool
+export PYTHONPATH="$APPDIR/vendor${PYTHONPATH:+:$PYTHONPATH}"
+exec /usr/bin/python3 "$APPDIR/emesene.py" "$@"

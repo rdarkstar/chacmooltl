@@ -92,7 +92,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${GITHUB_REF_NAME}"
+          # el de Linux (.deb) puede haberlo creado ya, o estar creándolo
           gh release view "$tag" >/dev/null 2>&1 || \
             gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" \
-              --notes-file packaging/windows/release-notes.md --generate-notes
+              --notes-file packaging/windows/release-notes.md --generate-notes || true
+          gh release view "$tag" >/dev/null
           gh release upload "$tag" dist/*.zip --clobber

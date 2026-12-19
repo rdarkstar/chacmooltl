@@ -59,9 +59,19 @@ class UnityLauncher(NumerableTrayIcon):
     def __init__ (self, handler=None):
         '''constructor'''
         NumerableTrayIcon.__init__(self, handler)
-        self.launcher = UnityDBusController("application://emesene.desktop")
+        # contador de mensajes en el ícono del dock (Ubuntu Dock, Plank,
+        # KDE...); el .desktop instalado por el paquete es chacmool.desktop
+        try:
+            self.launcher = UnityDBusController(
+                "application://chacmool.desktop")
+        except Exception as ex:
+            # sin bus de sesión de D-Bus: el programa sigue sin contador
+            log.info('Unity launcher disabled: %s', ex)
+            self.launcher = None
 
     def count_changed(self, count):
+        if self.launcher is None:
+            return
         show_count = (count != 0)
         self.launcher.set_property("count-visible", show_count)
         self.launcher.set_property("urgent", show_count)

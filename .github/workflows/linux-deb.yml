@@ -1,0 +1,67 @@
+# Arma el paquete .deb para Linux (Debian, Ubuntu, Mint, Raspberry Pi OS...).
+#
+# - A mano: pestaña Actions > "Linux .deb" > Run workflow. El .deb queda
+#   como artefacto; si ya existe el lanzamiento de esa versión (por ejemplo
+#   v3.0.4), además se le adjunta.
+# - Al subir una etiqueta v*: se adjunta al lanzamiento de esa etiqueta
+#   (lo crea si el workflow de Windows aún no lo creó).
+
+name: Linux .deb
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Versión del programa
+        id: ver
+        run: |
+          appver=$(python3 -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("emesene/Info.py").read()).group(1))')
+          echo "appver=$appver" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "v$appver" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con EMESENE_VERSION=$appver en emesene/Info.py"
+            exit 1
+          fi
+
+      - name: Armar el .deb
+        run: bash packaging/linux/build_deb.sh
+
+      - name: Revisar el paquete
+        run: |
+          dpkg-deb --info dist/*.deb
+          dpkg-deb --contents dist/*.deb | grep -E 'usr/bin/chacmool|chacmool.desktop|vendor/slixmpp/__init__.py'
+
+      - name: Nombre del paquete
+        id: name
+        run: echo "name=$(basename dist/*.deb .deb)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: dist/*.deb
+
+      - name: Adjuntar al lanzamiento
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.ver.outputs.appver }}"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            # el de Windows puede estar creándolo al mismo tiempo
+            gh release view "$tag" >/dev/null 2>&1 || \
+              gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" \
+                --notes-file packaging/windows/release-notes.md --generate-notes || true
+            gh release view "$tag" >/dev/null
+          elif ! gh release view "$tag" >/dev/null 2>&1; then
+            echo "No hay lanzamiento $tag: el .deb queda solo como artefacto."
+            exit 0
+          fi
+          gh release upload "$tag" dist/*.deb --clobber

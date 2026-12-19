@@ -143,6 +143,26 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   mismos paquetes que lista el workflow y, desde la raíz del repositorio
   en la terminal UCRT64, correr bash packaging/windows/build_portable.sh.
 
+* Paquete .deb (Linux)
+
+  packaging/linux/build_deb.sh arma dist/chacmool_<versión>_all.deb:
+  el programa en /usr/share/chacmool, el comando /usr/bin/chacmool, la
+  entrada del menú (chacmool.desktop) y los íconos. Es "all": el mismo
+  archivo sirve en amd64, arm64 (Raspberry Pi), etc.
+
+  - Lleva su propia copia de slixmpp 1.8.5 (usr/share/chacmool/vendor),
+    porque cada distribución trae otra versión y las nuevas cambiaron
+    cosas por dentro. El lanzador la pone antes en PYTHONPATH.
+  - Usa /usr/bin/python3 (el de la distribución, que es el que tiene
+    python3-gi), no el primero del PATH.
+  - Dependencias en packaging/linux/control.in.
+
+  Para armarlo en tu equipo: bash packaging/linux/build_deb.sh (necesita
+  dpkg-deb y pip para bajar slixmpp). En GitHub Actions lo arma el
+  workflow "Linux .deb": a mano (Run workflow) queda como artefacto y, si
+  ya existe el lanzamiento de esa versión, se le adjunta; con una
+  etiqueta v* se adjunta al lanzamiento.
+
 * Microsoft Store (MSIX)
 
   El mismo workflow arma, a partir de la carpeta portable, un paquete
