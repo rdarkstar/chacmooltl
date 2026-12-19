@@ -22,7 +22,7 @@ try:
     # Change the process name.
     import ctypes
     libc = ctypes.CDLL('libc.so.6')
-    libc.prctl(15, b'emesene', 0, 0)
+    libc.prctl(15, b'chacmool', 0, 0)
 except:
     pass
 

@@ -22,6 +22,26 @@ import os
 import sys
 import importlib
 
+# nombre del proceso: "chacmool" en el Monitor del sistema, top, pkill...
+if sys.platform.startswith('linux'):
+    try:
+        import ctypes
+        ctypes.CDLL('libc.so.6').prctl(15, b'chacmool', 0, 0)
+    except Exception:
+        pass
+
+# diagnóstico: si el programa se congela, "pkill -USR2 chacmool" escribe en
+# la terminal en qué parte del código está detenido cada hilo
+try:
+    import faulthandler
+    import signal as _signal
+    faulthandler.enable()
+    if hasattr(_signal, 'SIGUSR2'):
+        # (SIGUSR1 no: WebKit lo usa internamente)
+        faulthandler.register(_signal.SIGUSR2, all_threads=True)
+except Exception:
+    pass
+
 # Python versions before 3.0 do not use UTF-8 encoding
 # by default. To ensure that Unicode is handled properly
 # we will set the default encoding ourselves to UTF-8.
