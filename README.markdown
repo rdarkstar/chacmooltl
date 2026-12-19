@@ -7,7 +7,7 @@ Messenger para Linux y Windows. Se conecta al servidor [Escargot](https://escarg
 que mantiene viva la red de MSN, y a cualquier servidor XMPP (Jabber). Es un fork de
 [emesene](https://github.com/emesene/emesene), portado a **Python 3** y **GTK3**.
 
-> **Estado:** versión 3.0.3. Funcionan el inicio de sesión, la lista de
+> **Estado:** versión 3.0.4. Funcionan el inicio de sesión, la lista de
 > contactos, los mensajes, los avatares, la configuración, las salas de chat
 > de XMPP, el historial de conversaciones y el envío de GIF. Puede haber
 > errores.
@@ -76,7 +76,7 @@ the MSN network alive, and to any XMPP (Jabber) server. It is a fork of
 [emesene](https://github.com/emesene/emesene), ported to **Python 3** and
 **GTK3**.
 
-> **Status:** version 3.0.3. Login, contact list, messages, avatars, settings,
+> **Status:** version 3.0.4. Login, contact list, messages, avatars, settings,
 > XMPP group chats, conversation history and GIFs work. Expect bugs.
 
 ### Download for Windows
