@@ -23,6 +23,7 @@ import sys
 
 import e3
 import gui
+from gui.base.LoginBase import service_label
 from . import utils
 import extension
 from . import StatusButton
@@ -143,7 +144,8 @@ class LoginBaseUI(gtk.Alignment):
         hbox_password.pack_start(self.txt_password)
         hbox_password.pack_start(self.btn_status, False)
 
-        session_combo_store = gtk.ListStore(gtk.gdk.Pixbuf, str)
+        # ícono, identificador del servicio, nombre que se muestra
+        session_combo_store = gtk.ListStore(gtk.gdk.Pixbuf, str, str)
         crp = gtk.CellRendererPixbuf()
         crt = gtk.CellRendererText()
         crp.set_property("xalign", 0)
@@ -155,7 +157,7 @@ class LoginBaseUI(gtk.Alignment):
         self.session_combo.pack_start(crp)
         self.session_combo.pack_start(crt)
         self.session_combo.add_attribute(crp, "pixbuf", 0)
-        self.session_combo.add_attribute(crt, "text", 1)
+        self.session_combo.add_attribute(crt, "text", 2)
 
         self.b_preferences = gtk.Button()
         self.b_preferences.set_tooltip_text(_('Preferences'))
@@ -347,7 +349,8 @@ class Login(LoginBaseUI, gui.LoginBase):
             image = utils.safe_gtk_pixbuf_load(s_name)
         else:
             image = None
-        self.session_combo.get_model().append([image, service_name])
+        self.session_combo.get_model().append(
+            [image, service_name, service_label(service_name)])
 
     def new_combo_session(self):
         '''populate service combo with avariable services'''

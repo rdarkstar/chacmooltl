@@ -38,6 +38,9 @@ class Session(e3.Session):
     # (escargot.chat). Se puede cambiar en la ventana de inicio de sesión.
     SERVICES = {
         "msn": {
+            # nombre que se muestra; "msn" sigue siendo el identificador
+            # interno (las cuentas guardadas lo usan)
+            "label": "Escargot (MSNP)",
             "host": "ds.escargot.nina.chat",
             "port": "1863"
         }

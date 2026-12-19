@@ -27,6 +27,15 @@ import gui
 import logging
 log = logging.getLogger('gui.base.Conversation')
 
+def service_label(service):
+    '''nombre de un servicio para mostrar ("msn" -> "Escargot (MSNP)")'''
+    for ext in extension.get_extensions('session').values():
+        data = getattr(ext, 'SERVICES', {}).get(service)
+        if data is not None:
+            return data.get('label', service)
+    return service
+
+
 class LoginBase(object):
     '''a widget that contains all the components inside'''
 

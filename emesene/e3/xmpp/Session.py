@@ -41,6 +41,7 @@ class Session(e3.Session):
     # nombre a la carpeta de datos de la cuenta (xmpp/usuario@dominio).
     SERVICES = {
         "jabber": {
+            "label": "XMPP (Jabber)",
             "host": "xmpp",
             "port": "5222"
         },

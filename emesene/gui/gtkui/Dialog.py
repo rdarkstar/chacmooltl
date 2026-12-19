@@ -865,7 +865,8 @@ class Dialog(object):
         session_image = gtk.Image()
         session_image.set_from_pixbuf(session_pixbuf)
 
-        session_label = gtk.Label(service)
+        from gui.base.LoginBase import service_label
+        session_label = gtk.Label(service_label(service))
 
         t_proxy_host = gtk.Entry()
         t_proxy_port = gtk.Entry()
