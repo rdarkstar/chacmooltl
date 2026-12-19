@@ -1511,7 +1511,7 @@ class EmotesWindow(gtk.Window):
         def button_and_coords(shortcut, path):
             self.shortcut_list.append(shortcut)
             column = count % columns
-            row = count / columns
+            row = count // columns
             button = gtk.Button()
             button.set_image(self._get_emo_image(path, (20, 20)))
             button.set_tooltip_text(shortcut)
@@ -1542,51 +1542,19 @@ class EmotesWindow(gtk.Window):
 
     def _on_add_custom_emote_selected(self, button):
         ''' called when the user wants to add a custom emoticon '''
+        emcache = self.emcache
+
         def _on_ce_choosed(response, path, shortcut, size):
             '''method called when the ce is selected'''
             if response != stock.ACCEPT:
                 return
-            if size == CEChooser.SMALL:
-                size = 16
-            else:
-                size = 50
-
-            image = gtk.gdk.PixbufAnimation.new_from_file(path)
-            static = image.get_static_image()
-            width = static.get_width()
-            height = static.get_height()
-            if width <= size and height <= size:
-                #don't resize if less than size
-                resized_path = path
-            else:
-                if width > height:
-                    ratio = float(size)/width
-                else:
-                    ratio = float(size)/height
-                width = int(width*ratio)
-                height = int(height*ratio)
-
-                fd, resized_path = tempfile.mkstemp()
-                os.close(fd)
-
-                if image.is_static_image():
-                    #if static, resize using gtk
-                    image = static.scale_simple(width, height,
-                                                gtk.gdk.INTERP_NEAREST)
-
-                    if gtk.gdk.pixbuf_get_file_info(path)[0]['name'] == 'jpeg':
-                        format = 'jpeg'
-                    else:
-                        format = 'png'
-                    image.save(resized_path, format)
-                else:
-                    #resize animated images using imagemagick
-                    if not self.emcache.resize_with_imagemagick(path,
-                                                                resized_path,
-                                                                width, height):
-                        resized_path = path
-
-            self.emcache.insert((shortcut, resized_path))
+            max_size = 16 if size == CEChooser.SMALL else 50
+            try:
+                add_custom_emoticon(emcache, path, shortcut, max_size)
+            except Exception as ex:
+                log.warning('could not add custom emoticon %s: %s', path, ex)
+                Dialog.error(_("Could not add the emoticon: the file is "
+                               "not a valid image"))
 
         CEChooser(os.path.expanduser("~"), _on_ce_choosed, self.shortcut_list).show()
 
@@ -1643,6 +1611,45 @@ class EmotesWindow(gtk.Window):
         cedict = self.emcache.parse()
         #TODO: confirmation? or not?
         self.emcache.remove(cedict[shortcut])
+
+def add_custom_emoticon(emcache, path, shortcut, max_size):
+    '''guarda la imagen path (PNG, GIF, JPEG, BMP...) como emoticono
+    personalizado con ese atajo. Si es más grande que max_size se reduce:
+    las imágenes fijas se guardan como PNG; los GIF animados se reducen
+    con ImageMagick si está instalado (si no, se guardan tal cual).
+    Lanza una excepción si el archivo no es una imagen.'''
+    image = gtk.gdk.PixbufAnimation.new_from_file(path)
+    static = image.get_static_image()
+    width = static.get_width()
+    height = static.get_height()
+
+    if width <= max_size and height <= max_size:
+        return emcache.insert((shortcut, path))
+
+    ratio = float(max_size) / max(width, height)
+    width = max(1, int(width * ratio))
+    height = max(1, int(height * ratio))
+
+    animated = not image.is_static_image()
+    fd, resized_path = tempfile.mkstemp(suffix='.gif' if animated else '.png')
+    os.close(fd)
+    try:
+        if not animated:
+            resized = static.scale_simple(width, height,
+                                          gtk.gdk.INTERP_BILINEAR)
+            resized.savev(resized_path, 'png', [], [])
+            source = resized_path
+        elif emcache.resize_with_imagemagick(path, resized_path,
+                                             width, height):
+            source = resized_path
+        else:
+            source = path
+        return emcache.insert((shortcut, source))
+    finally:
+        try:
+            os.remove(resized_path)
+        except OSError:
+            pass
 
 class InviteWindow(gtk.Window):
     """

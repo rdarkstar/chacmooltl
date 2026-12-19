@@ -134,20 +134,22 @@ class Cache(object, metaclass=abc.ABCMeta):
         handle.close()
 
     def resize_with_imagemagick(self, image_path, new_path, new_width, new_height):
-        convert_installed = False
-        for path in os.environ["PATH"].split(os.pathsep):
-            exe = os.path.join(path, "convert")
-            if os.path.exists(exe) and os.access(exe, os.X_OK):
-                convert_installed = True
-        if convert_installed:
-            command = "convert -resize '%sx%s>' '%s' '%s'" % (new_width,
-                                                              new_height,
-                                                              image_path,
-                                                              new_path)
-            value = subprocess.call(command, shell=True)
-            if value != 0:
-                log.debug("Error while resizing image: %s" % value)
-            return value == 0
-        else:
+        '''reduce una imagen (también GIF animados) con ImageMagick, si está
+        instalado (comando "magick" de la versión 7 o "convert").
+        Devuelve True si lo logró.'''
+        import shutil
+        exe = shutil.which('magick') or shutil.which('convert')
+        if exe is None:
             log.warning("Can't resize animated gifs, install ImageMagick")
             return False
+        # sin shell: el nombre del archivo va como argumento aparte
+        command = [exe, image_path, '-coalesce',
+                   '-resize', '%sx%s>' % (new_width, new_height), new_path]
+        try:
+            value = subprocess.call(command)
+        except OSError as ex:
+            log.debug("Error while resizing image: %s" % ex)
+            return False
+        if value != 0:
+            log.debug("Error while resizing image: %s" % value)
+        return value == 0
