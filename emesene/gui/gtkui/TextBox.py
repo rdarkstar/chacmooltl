@@ -109,7 +109,7 @@ class TextBox(gtk.ScrolledWindow):
 
     def add_image_at_anchor(self, anchor, path, tip):
         ''' Reads path as image and adds the image in anchor '''
-        pixbuf = gtk.gdk.PixbufAnimation(path)
+        pixbuf = gtk.gdk.PixbufAnimation.new_from_file(path)
         widget = gtk.Image()
         widget.set_from_animation(pixbuf)
         widget.set_tooltip_text(tip)

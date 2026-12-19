@@ -1346,7 +1346,8 @@ class CEChooser(ImageChooser):
         self.response_cb = response_cb
 
         label = gtk.Label(_("Shortcut"))
-        self.shortcut = gtk.Entry(7)
+        self.shortcut = gtk.Entry()
+        self.shortcut.set_max_length(7)
         self.combo = gtk.combo_box_new_text()
 
         self.combo.append_text(CEChooser.SMALL)
@@ -1550,7 +1551,7 @@ class EmotesWindow(gtk.Window):
             else:
                 size = 50
 
-            image = gtk.gdk.PixbufAnimation(path)
+            image = gtk.gdk.PixbufAnimation.new_from_file(path)
             static = image.get_static_image()
             width = static.get_width()
             height = static.get_height()

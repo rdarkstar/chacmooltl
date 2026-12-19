@@ -98,9 +98,9 @@ class Avatar(gtk.Widget, AvatarManager):
                 self.filename = gui.theme.image_theme.user
 
         try:
-            animation = gtk.gdk.PixbufAnimation(self.filename)
+            animation = gtk.gdk.PixbufAnimation.new_from_file(self.filename)
         except gobject.GError:
-            animation = gtk.gdk.PixbufAnimation(gui.theme.image_theme.user)
+            animation = gtk.gdk.PixbufAnimation.new_from_file(gui.theme.image_theme.user)
 
         if animation.is_static_image() or self.blocked:
             static_image = animation.get_static_image()

@@ -207,7 +207,7 @@ class AvatarChooser(gtk.Window):
             '''method called when an image is selected'''
             if response == gui.stock.ACCEPT:
                 self.config.avatar_chooser_folder = os.path.dirname(path)
-                animation = gtk.gdk.PixbufAnimation(path)
+                animation = gtk.gdk.PixbufAnimation.new_from_file(path)
                 self._on_image_area_selector(path, animation.is_static_image())
 
         if self.config.avatar_chooser_folder is None:

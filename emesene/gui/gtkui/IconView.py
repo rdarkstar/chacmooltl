@@ -139,7 +139,7 @@ class IconView(gtk.HBox):
             try:
                 if os.path.exists(path):
                     self.on_drag_data_accepted(path,
-                        gtk.gdk.PixbufAnimation(path).is_static_image())
+                        gtk.gdk.PixbufAnimation.new_from_file(path).is_static_image())
             except TypeError as error:
                 if self.on_drag_data_accepted is None:
                     print(_("Could not add picture:\n %s") % \
@@ -153,7 +153,7 @@ class IconView(gtk.HBox):
             if os.path.exists(path) and os.access(path, os.R_OK)\
                     and not self.is_in_view(path):
                 try:
-                    animation = gtk.gdk.PixbufAnimation(path)
+                    animation = gtk.gdk.PixbufAnimation.new_from_file(path)
                     if animation.is_static_image():
                         pixbuf = gtk.gdk.pixbuf_new_from_file(path)
                     else:

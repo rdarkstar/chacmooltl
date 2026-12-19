@@ -35,7 +35,7 @@ class PictureHandler (base.PictureHandler):
         if not source_filename:
             return
 
-        self._pixbuf = gtk.gdk.PixbufAnimation(source_filename)
+        self._pixbuf = gtk.gdk.PixbufAnimation.new_from_file(source_filename)
         if self._pixbuf.is_static_image():
             self._pixbuf = gtk.gdk.pixbuf_new_from_file(source_filename)
             self._is_animated = False

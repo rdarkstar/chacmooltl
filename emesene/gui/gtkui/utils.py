@@ -188,7 +188,7 @@ def simple_animation_scale(path, width, height):
             pixloader.close()
             ret = pixloader.get_animation()
         except gobject.GError:
-            ret = gtk.gdk.PixbufAnimation(path)
+            ret = gtk.gdk.PixbufAnimation.new_from_file(path)
         f.close()
         return ret
     else:
