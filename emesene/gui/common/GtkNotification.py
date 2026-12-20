@@ -174,7 +174,14 @@ def _load_avatar(picture_path):
         return None
     path = picture_path
     if path.startswith('file://'):
-        path = GLib.filename_from_uri(path)[0]
+        # el programa arma "file://" + ruta: en Windows queda
+        # "file://C:/...", que no es una URI válida; se quita el prefijo
+        path = path[len('file://'):]
+        if not os.path.exists(path):
+            try:
+                path = GLib.filename_from_uri(picture_path)[0]
+            except Exception:
+                return None
     if not os.path.exists(path):
         return None
     try:
@@ -261,7 +268,12 @@ class Toast(Gtk.Window):
         body.set_margin_end(12)
         body.set_margin_top(10)
         body.set_margin_bottom(12)
-        self.avatar = _load_avatar(picture_path)
+        try:
+            self.avatar = _load_avatar(picture_path)
+        except Exception as ex:
+            # sin avatar, pero la ventana se muestra igual
+            log.debug('avatar not loaded: %s', ex)
+            self.avatar = None
         if self.avatar is not None:
             area = Gtk.DrawingArea()
             area.set_size_request(AVATAR, AVATAR)
