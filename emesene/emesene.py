@@ -394,6 +394,12 @@ class Controller(object):
                 log.exception("Error saving extensions config")
             self.session.save_config()
 
+        # detener los complementos: se vuelven a iniciar con la próxima sesión
+        try:
+            get_pluginmanager().stop_all()
+        except Exception:
+            log.exception("Error stopping plugins")
+
         # close all dialogs that are open
         extension.get_default('dialog').close_all()
 

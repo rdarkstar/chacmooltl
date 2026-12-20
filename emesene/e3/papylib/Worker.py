@@ -738,9 +738,8 @@ class Worker(e3.base.Worker, papyon.Client):
         account = contact.account
         old_media = contact.media
 
-        contact.media = ' - '.join(papycontact.current_media) \
-                            if papycontact.current_media and \
-                            papycontact.current_media != ('', '') else ''
+        contact.media = ' - '.join(part for part in
+                                   (papycontact.current_media or ()) if part)
 
         if contact.media != '':
             contact.media = '♫ ' + contact.media
@@ -894,20 +893,12 @@ class Worker(e3.base.Worker, papyon.Client):
         self.session.message_change_succeed(message)
 
     def _on_profile_current_media_changed(self):
-        """Called when the current media changes."""
-        if(self.profile.current_media is not None):
-            message = "♫ " + self.profile.current_media[0] + " - " + self.profile.current_media[1]
-        else:
-            message = self.profile.personal_message
-        # set the message in emesene
-        self.session.contacts.me.message = message
-        # log the change
-        contact = self.session.contacts.me
-        account = Logger.Account(contact.cid, None,
-            contact.account, contact.status, contact.nick, contact.message,
-            contact.picture)
+        """Called when the current media changes (the server echoes it).
 
-        self.session.log('message change', contact.status, message, account)
+        The song is kept in contacts.me.media; the personal message stays
+        as it is, so it comes back by itself when the music stops."""
+        message = self.profile.personal_message
+        self.session.contacts.me.message = message
         self.session.message_change_succeed(message)
 
     def _on_profile_msn_object_changed(self):

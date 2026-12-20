@@ -223,6 +223,18 @@ class PluginManager(object):
         self._plugins[name].stop()
         return True
 
+    def stop_all(self):
+        '''Stop every active plugin (the session is closing). They stay in
+        the list of active plugins, so they start again on the next login
+        with the new session.'''
+        for name, plugin in list(self._plugins.items()):
+            if plugin.is_active():
+                log.info('stopping plugin "%s"' % name)
+                try:
+                    plugin.stop()
+                except Exception as reason:
+                    log.warning('error stopping "%s": %s' % (name, reason))
+
     def plugin_config(self, name, session):
         '''Config a plugin.
         @param name The name of the plugin. See plugin_base.PluginBase.name.

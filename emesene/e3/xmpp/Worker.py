@@ -364,6 +364,9 @@ class Worker(e3.Worker):
             contact.account, contact.status, contact.nick, contact.message,
             contact.picture)
 
+        if stat == e3.status.OFFLINE and contact.media:
+            self._set_contact_media(account, '')
+
         if old_status != stat:
             self.session.contact_attr_changed(account, 'status', old_status)
             self.session.log('status change', stat, str(stat), log_account)
@@ -433,6 +436,28 @@ class Worker(e3.Worker):
             log.debug('no PEP avatar for %s: %s', account, ex)
             return
         self._store_avatar(account, data)
+
+    def _on_user_tune(self, msg):
+        '''a contact started (or stopped) listening to a song (XEP-0118)'''
+        account = msg['from'].bare
+        if account == self.session.account.account or self._is_muc(msg['from']):
+            return
+        try:
+            tune = msg['pubsub_event']['items']['item']['tune']
+            parts = (tune['artist'], tune['title'])
+        except Exception:
+            parts = ()
+        self._set_contact_media(account,
+                                ' - '.join(p.strip() for p in parts if p and p.strip()))
+
+    def _set_contact_media(self, account, media):
+        contact = self._contact(account)
+        media = '♫ ' + media if media else ''
+        old_media = contact.media
+        if old_media == media:
+            return
+        contact.media = media
+        self.session.contact_attr_changed(account, 'media', old_media)
 
     def _is_muc(self, jid):
         '''True si jid es una sala a la que nos unimos, o alguien en ella'''
@@ -562,6 +587,7 @@ class Worker(e3.Worker):
         client.register_plugin('xep_0280')  # copias entre dispositivos
         client.register_plugin('xep_0313')  # historial en el servidor
         client.register_plugin('xep_0066')  # adjuntos por enlace (GIF)
+        client.register_plugin('xep_0118')  # canción que suena (♫)
         client.register_plugin('xep_0186')  # modo invisible, si el servidor
 
         client.add_event_handler('session_start', self._on_session_start)
@@ -573,6 +599,7 @@ class Worker(e3.Worker):
         client.add_event_handler('vcard_avatar_update', self._on_vcard_avatar)
         client.add_event_handler('avatar_metadata_publish',
                                  self._on_avatar_metadata)
+        client.add_event_handler('user_tune_publish', self._on_user_tune)
         client.add_event_handler('failed_all_auth', self._on_failed_auth)
         client.add_event_handler('connection_failed',
                                  self._on_connection_failed)
@@ -649,6 +676,19 @@ class Worker(e3.Worker):
         '''handle Action.ACTION_SET_MEDIA
         '''
         e3.base.Worker._handle_action_set_media(self, message)
+        self.loop.create_task(self._publish_tune(message))
+
+    async def _publish_tune(self, message):
+        '''publicar la canción como User Tune (XEP-0118), o quitarla'''
+        tune = self.client['xep_0118']
+        try:
+            if message:
+                await tune.publish_tune(artist=message[0] or None,
+                                        title=message[1] or None)
+            else:
+                await tune.stop()
+        except Exception as ex:
+            log.debug('could not publish the tune: %s', ex)
 
     def _handle_action_set_nick(self, nick):
         '''handle Action.ACTION_SET_NICK: guardar el apodo en nuestro vCard

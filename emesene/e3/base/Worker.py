@@ -355,16 +355,18 @@ class Worker(threading.Thread):
         '''
         contact = self.session.contacts.me
         if message is not None:
-            self.session.media_change_succeed(message[0] + " - " + message[1])
-            self.session.contacts.me.media = message[0] + " - " + message[1]
+            text = ' - '.join(part for part in message if part)
+            self.session.contacts.me.media = text
+            self.session.media_change_succeed(text)
         else:
+            text = ''
             self.session.contacts.me.media = None
             self.session.media_change_succeed(None)
 
         # log the change
         account = Logger.Account.from_contact(contact)
 
-        self.session.log('media change', contact.status, message,
+        self.session.log('media change', contact.status, text,
             account)
 
     def _handle_action_new_conversation(self, account, cid):

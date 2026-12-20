@@ -190,9 +190,11 @@ class UserPanel(gtk.VBox):
         self.nick.text = self.session.contacts.me.display_name
 
     def on_media_change_succeed(self, message):
-        '''callback called when the message has been changed successfully'''
-        if not message is None:
-            self.message.text = message
+        '''the song changed: show it, or the personal message again'''
+        if message:
+            self.message.text = '♫ ' + message
+        else:
+            self.message.text = self.session.contacts.me.message or ''
 
     def on_contact_list_ready(self):
         '''callback called when the contact list is ready to be used'''

@@ -172,9 +172,14 @@ class NotificationProtocol(BaseProtocol, Timer):
             @type personal_message: string"""
         cm = ''
         if current_media is not None:
-            cm = '\\0Music\\01\\0{0} - {1}\\0%s\\0%s\\0\\0' % \
-                (xml_utils.escape(current_media[0]),
-                 xml_utils.escape(current_media[1]))
+            # sin artista (o sin título) no se manda el " - " suelto
+            parts = [p for p in current_media if p]
+            if len(parts) == 2:
+                cm = '\\0Music\\01\\0{0} - {1}\\0%s\\0%s\\0\\0' % \
+                    (xml_utils.escape(parts[0]), xml_utils.escape(parts[1]))
+            elif parts:
+                cm = '\\0Music\\01\\0{0}\\0%s\\0\\0' % \
+                    xml_utils.escape(parts[0])
 
         if signature_sound is not None:
             signature_sound = xml_utils.escape(signature_sound)
@@ -561,6 +566,9 @@ class NotificationProtocol(BaseProtocol, Timer):
         cm = None
         if len(cm_parts) >= 6 and cm_parts[1] == 'Music' and cm_parts[2] == '1':
             cm = (cm_parts[4], cm_parts[5])
+        elif len(cm_parts) >= 5 and cm_parts[1] == 'Music' and \
+                cm_parts[2] == '1' and cm_parts[4]:
+            cm = (cm_parts[4], '')
 
         eps = tree.findall("./EndpointData")
         end_points = {}
