@@ -1,327 +1,480 @@
 # -*- coding: utf-8 -*-
 
-#    This file is part of emesene.
+#    This file is part of Chac Mool Messenger (based on emesene).
 #
-#    emesene is free software; you can redistribute it and/or modify
-#    it under the terms of the GNU General Public License as published by
-#    the Free Software Foundation; either version 3 of the License, or
+#    Chac Mool Messenger is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License as published
+#    by the Free Software Foundation; either version 3 of the License, or
 #    (at your option) any later version.
 #
-#    emesene is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU General Public License for more details.
-#
-#    You should have received a copy of the GNU General Public License
-#    along with emesene; if not, write to the Free Software
-#    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+#    See the file COPYING for details.
 
-from gui.base import MarkupParser
+'''Ventanas emergentes de Chac Mool, al estilo de las del MSN Messenger.
+
+Funcionan igual en Windows y en Linux (no dependen de las notificaciones
+del sistema):
+
+- aparecen en la esquina inferior o superior derecha, dentro del área de
+  trabajo (sin tapar la barra de tareas ni los paneles);
+- entran deslizándose y salen desvaneciéndose;
+- si llegan varias se apilan (hasta MAX_VISIBLE; las demás esperan);
+- si el mismo contacto escribe otra vez, se agrega a su ventana;
+- con el ratón encima no se cierran; al hacer clic se abre la conversación.
+
+Configuración (la pone configure() con la de la cuenta):
+  s_popup_position   'bottom-right' (por omisión) o 'top-right'
+  i_popup_seconds    segundos que se muestran (por omisión 7)
+'''
+
+import os
+import logging
+
+import cairo
+from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, Pango
+
 from gui.base import Plus
 
-import glib
-import gtk
-import pango
-import os
-import extension
-
-import logging
 log = logging.getLogger('gui.common.GtkNotification')
 
 NAME = 'GtkNotification'
-DESCRIPTION = 'emesene\'s notification system\'s gtk ui'
-AUTHOR = 'arielj'
+DESCRIPTION = 'Chac Mool pop-up notifications (MSN Messenger style)'
+AUTHOR = 'arielj, Chac Mool Messenger'
 WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 
+WIDTH = 300
+AVATAR = 52
+MARGIN = 12          # separación del borde de la pantalla
+GAP = 8              # separación entre ventanas apiladas
+RADIUS = 10
+MAX_VISIBLE = 4
+MAX_LINES = 4        # renglones de texto que se conservan al agregar
+SLIDE = 36           # píxeles que recorre al entrar
+ANIM_MS = 220
+FADE_MS = 260
 
-# This code is used only on Windows to get the location on the taskbar
-if os.name == "nt":
-    import ctypes
-    from ctypes.wintypes import RECT
-    user = ctypes.windll.user32
+# colores (fijos para que se lean igual con cualquier tema)
+HEADER_TOP = (0.83, 0.95, 0.90)      # jade claro
+HEADER_BOTTOM = (0.68, 0.88, 0.79)
+BODY_TOP = (1.00, 0.985, 0.965)       # crema
+BODY_BOTTOM = (1.00, 0.925, 0.875)    # durazno claro
+BORDER = (0.84, 0.58, 0.45)
+HEADER_TEXT = '#2f6f5a'
+TITLE_TEXT = '#4a2c1f'
+BODY_TEXT = '#5b4034'
+HEADER_H = 26
 
-    # Find the window handler of the taskbar
-    className = ctypes.c_wchar_p('Shell_TrayWnd')
-    window = user.FindWindowExW(None, None, className, None)
-    rect = RECT()
-    user.GetWindowRect(window, ctypes.byref(rect))
+_config = None
+_visible = []        # ventanas en pantalla, en orden de llegada
+_queue = []          # (title, text, picture, callback) esperando lugar
 
-    left = rect.left
-    top = rect.top
-    taskHeight = rect.bottom - top
-    taskWidth = rect.right - left
-    horizontal = taskHeight > taskWidth
-    
-    # Set values
-    taskbarSide = "bottom"  # default windows xp values
-    taskbarSize = 30 # default windows xp values
-    if left == 0:
-        if top == 0:
-            if horizontal:
-                taskbarSide = "top"
-                taskbarSize = taskHeight
-            else:
-                taskbarSide = "left"
-                taskbatSize = taskWidth
-        else:
-            taskbarSide = "bottom"
-            taskbarSize = taskHeight
-    else:
-        taskbarSide = "right"
-        taskbatSize = taskWidth
 
-# Below, another method to get taskbar size and side
-# I need to test both methods under Windows Vista and Windows 7
-'''
-    import ctypes
-    from ctypes.wintypes import RECT, DWORD
-    user = ctypes.windll.user32
-    MONITORINFOF_PRIMARY = 1
-    HMONITOR = 1
+def configure(config):
+    '''usa la configuración de la cuenta (posición y duración)'''
+    global _config
+    _config = config
 
-    class MONITORINFO(ctypes.Structure):
-       _fields_ = [
-            ('cbSize', DWORD),
-            ('rcMonitor', RECT),
-            ('rcWork', RECT),
-            ('dwFlags', DWORD)
-            ]
 
-    taskbarSide = "bottom"
-    taskbarSize = 30
-    info = MONITORINFO()
-    info.cbSize = ctypes.sizeof(info)
-    info.dwFlags =  MONITORINFOF_PRIMARY
-    user.GetMonitorInfoW(HMONITOR, ctypes.byref(info))
-    if info.rcMonitor.bottom != info.rcWork.bottom:
-        taskbarSize = info.rcMonitor.bottom - info.rcWork.bottom
-    if info.rcMonitor.top != info.rcWork.top:
-        taskbarSide = "top"
-        taskbarSize = info.rcWork.top - info.rcMonitor.top
-    if info.rcMonitor.left != info.rcWork.left:
-        taskbarSide = "left"
-        taskbarSize = info.rcWork.left - info.rcMonitor.left
-    if info.rcMonitor.right != info.rcWork.right:
-        taskbarSide = "right"
-        taskbarSize = info.rcMonitor.right - info.rcWork.right
-'''
+def _position():
+    if _config is not None:
+        value = _config.get_or_set('s_popup_position', 'bottom-right')
+        if value in ('bottom-right', 'top-right'):
+            return value
+    return 'bottom-right'
 
-queue = list()
-actual_notification = None
+
+def _seconds():
+    if _config is not None:
+        try:
+            return max(2, int(_config.get_or_set('i_popup_seconds', 7)))
+        except (TypeError, ValueError):
+            pass
+    return 7
+
 
 def GtkNotification(title, text, picture_path=None, const=None,
                     callback=None, tooltip=None):
-    global actual_notification
-    global queue
-
-    # TODO: we can have an option to use a queue or show notifications
-    # like the oldNotification plugin of emesene1.6 (WLM-like)
-
-    if (const=='message-im'):
-        #In this case title is contact nick
+    '''muestra una ventana emergente (misma firma que los demás sistemas
+    de notificación del programa)'''
+    title = title or ''
+    if const == 'message-im':
         title = Plus.msnplus_strip(title)
+    text = Plus.msnplus_strip(text or '')
 
-    if actual_notification is None:
-        actual_notification = Notification(title, text, picture_path, callback,
-                                           tooltip)
-        actual_notification.show()
-    else:
-        # Append text to the actual notification
-        if actual_notification._title == title:
-            actual_notification.append_text(text)
+    # el mismo contacto otra vez: se agrega a su ventana
+    for toast in _visible:
+        if toast.title == title and not toast.closing:
+            toast.append_text(text)
+            return
+    for item in _queue:
+        if item[0] == title:
+            item[1] = _join(item[1], text)
+            return
+
+    if len(_visible) >= MAX_VISIBLE:
+        _queue.append([title, text, picture_path, callback])
+        return
+    Toast(title, text, picture_path, callback).appear()
+
+
+def _join(old, new):
+    lines = (old + '\n' + new).strip('\n').split('\n')
+    return '\n'.join(lines[-MAX_LINES:])
+
+
+def _workarea():
+    '''rectángulo útil de la pantalla principal (x, y, ancho, alto)'''
+    display = Gdk.Display.get_default()
+    try:
+        monitor = display.get_primary_monitor() or display.get_monitor(0)
+        area = monitor.get_workarea()
+        return area.x, area.y, area.width, area.height
+    except Exception:
+        screen = Gdk.Screen.get_default()
+        return 0, 0, screen.get_width(), screen.get_height()
+
+
+def _is_wayland():
+    display = Gdk.Display.get_default()
+    return display is not None and 'Wayland' in type(display).__name__
+
+
+def _relayout(animate=True):
+    '''recoloca las ventanas visibles, apiladas desde la esquina'''
+    x0, y0, width, height = _workarea()
+    bottom = _position() == 'bottom-right'
+    offset = 0
+    for toast in _visible:
+        w, h = toast.get_size()
+        x = x0 + width - w - MARGIN
+        if bottom:
+            y = y0 + height - MARGIN - offset - h
         else:
-            found = False
-            auxqueue = list()
-            for _title, _text, _picture_path, _callback, _tooltip in queue:
-                if _title == title:
-                    _text = _text + "\n" + text
-                    found = True
-                auxqueue.append([_title,_text,_picture_path, _callback,
-                                 _tooltip])
+            y = y0 + MARGIN + offset
+        toast.target = (x, y)
+        if animate and toast.shown:
+            toast.glide_to(x, y)
+        offset += h + GAP
 
-            if found:
-                # append text to another notification
-                del queue
-                queue = auxqueue
-            else:
-                # or queue a new notification
-                queue.append([title, text, picture_path, callback, tooltip])
 
-class Notification(gtk.Window):
-    def __init__(self, title, text, picture_path, callback, tooltip):
+def _rounded(cr, x, y, w, h, r):
+    cr.new_sub_path()
+    cr.arc(x + w - r, y + r, r, -1.5708, 0)
+    cr.arc(x + w - r, y + h - r, r, 0, 1.5708)
+    cr.arc(x + r, y + h - r, r, 1.5708, 3.1416)
+    cr.arc(x + r, y + r, r, 3.1416, 4.7124)
+    cr.close_path()
 
-        gtk.Window.__init__(self, type=gtk.WINDOW_POPUP)
 
-        # constants
-        #FIXME: on windows and gtk3 background overrides doesn't seem to work
-        # and we get white text on white windows.
-        if hasattr(self, 'window') and os.name == "nt":
-            self.FColor = "black"
-        else:
-            self.FColor = "white"
-        max_width = 300
+def _load_avatar(picture_path):
+    if not picture_path:
+        return None
+    path = picture_path
+    if path.startswith('file://'):
+        path = GLib.filename_from_uri(path)[0]
+    if not os.path.exists(path):
+        return None
+    try:
+        return GdkPixbuf.Pixbuf.new_from_file_at_scale(path, AVATAR, AVATAR,
+                                                       True)
+    except Exception as ex:
+        log.debug('could not load %s: %s', path, ex)
+        return None
+
+
+class Toast(Gtk.Window):
+    '''una ventana emergente'''
+
+    def __init__(self, title, text, picture_path, callback):
+        wayland = _is_wayland()
+        Gtk.Window.__init__(
+            self, type=Gtk.WindowType.TOPLEVEL if wayland
+            else Gtk.WindowType.POPUP)
+        if wayland:
+            # en Wayland las ventanas emergentes necesitan padre; ésta se
+            # muestra como notificación normal (la ubica el compositor)
+            self.set_decorated(False)
+            self.set_type_hint(Gdk.WindowTypeHint.NOTIFICATION)
+            self.set_skip_taskbar_hint(True)
+            self.set_skip_pager_hint(True)
+            self.set_keep_above(True)
+            self.set_accept_focus(False)
+
+        self.title = title
+        self.text = text
         self.callback = callback
+        self.closing = False
+        self.shown = False
+        self.target = (0, 0)
+        self._timer = None
+        self._anim = None
+        self._hover = False
 
-        # window attributes
-        self.set_border_width(10)
-
-        # labels
-        self._title = title #nick
-        markup1 = '<span foreground="%s" weight="ultrabold">%s</span>'
-        titleLabel = gtk.Label(markup1 % (self.FColor, \
-                               MarkupParser.escape(self._title)))
-        titleLabel.set_use_markup(True)
-        titleLabel.set_justify(gtk.JUSTIFY_CENTER)
-        titleLabel.set_ellipsize(pango.ELLIPSIZE_END)
-
-        self.text = text #status, message, etc...
-        self.markup2 = '<span foreground="%s">%s</span>'
-        self.messageLabel = gtk.Label(self.markup2 % (self.FColor,
-                                      MarkupParser.escape(self.text)))
-        self.messageLabel.set_use_markup(True)
-        self.messageLabel.set_justify(gtk.JUSTIFY_CENTER)
-        self.messageLabel.set_ellipsize(pango.ELLIPSIZE_END)
-
-        Avatar = extension.get_default('avatar')
-
-        # image
-        avatarImage = Avatar(cell_dimension=48)
-        if picture_path:
-            picture_path = picture_path[7:]
-        avatarImage.set_from_file(picture_path)
-
-        # boxes
-        hbox = gtk.HBox() # main box
-        self.messageVbox = gtk.VBox() # title + message
-        lbox = gtk.HBox() # avatar + title/message
-        lbox.set_spacing(10)
-
-        lboxEventBox = gtk.EventBox() # detects mouse events
-        lboxEventBox.set_visible_window(False)
-        lboxEventBox.set_events(gtk.gdk.BUTTON_PRESS_MASK)
-        lboxEventBox.connect("button_press_event", self.onClick)
-        lboxEventBox.add(lbox)
-        self.connect("button_press_event", self.onClick)
-
-        if tooltip is not None:
-            lboxEventBox.set_tooltip_text(tooltip)
-
-        # pack everything
-        self.messageVbox.pack_start(titleLabel, False, False)
-        self.messageVbox.pack_start(self.messageLabel, True, True)
-        lbox.pack_start(avatarImage, False, False)
-        lbox.pack_start(self.messageVbox, True, True)
-        hbox.pack_start(lboxEventBox, True, True)
-
-        self.add(hbox)
-
-        # change background color
+        screen = self.get_screen()
+        visual = screen.get_rgba_visual()
+        self.composited = visual is not None and screen.is_composited()
+        if self.composited:
+            self.set_visual(visual)
         self.set_app_paintable(True)
+        self.set_default_size(WIDTH, -1)
+        self.set_size_request(WIDTH, -1)
+        self.connect('draw', self._on_draw)
+
+        self.add_events(Gdk.EventMask.BUTTON_RELEASE_MASK |
+                        Gdk.EventMask.ENTER_NOTIFY_MASK |
+                        Gdk.EventMask.LEAVE_NOTIFY_MASK)
+        self.connect('button-release-event', self._on_click)
+        self.connect('enter-notify-event', self._on_enter)
+        self.connect('leave-notify-event', self._on_leave)
+
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.add(outer)
+
+        # encabezado: nombre del programa y botón cerrar
+        header = Gtk.Box(spacing=6)
+        header.set_size_request(-1, HEADER_H)
+        header.set_margin_start(10)
+        header.set_margin_end(4)
+        app = Gtk.Label()
+        app.set_markup('<span size="small" weight="bold" foreground="%s">'
+                       'Chac Mool Messenger</span>' % HEADER_TEXT)
+        app.set_xalign(0.0)
+        close = Gtk.Button()
+        close.set_relief(Gtk.ReliefStyle.NONE)
+        close.set_can_focus(False)
+        close_label = Gtk.Label()
+        close_label.set_markup('<span foreground="%s" weight="bold">×</span>'
+                               % HEADER_TEXT)
+        close.add(close_label)
+        close.set_tooltip_text(_('Close'))
+        close.connect('clicked', lambda *a: self.dismiss())
+        header.pack_start(app, True, True, 0)
+        header.pack_end(close, False, False, 0)
+        outer.pack_start(header, False, False, 0)
+
+        # cuerpo: avatar y texto
+        body = Gtk.Box(spacing=10)
+        body.set_margin_start(12)
+        body.set_margin_end(12)
+        body.set_margin_top(10)
+        body.set_margin_bottom(12)
+        self.avatar = _load_avatar(picture_path)
+        if self.avatar is not None:
+            area = Gtk.DrawingArea()
+            area.set_size_request(AVATAR, AVATAR)
+            area.set_valign(Gtk.Align.START)
+            area.connect('draw', self._on_draw_avatar)
+            body.pack_start(area, False, False, 0)
+
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+        self.title_label = Gtk.Label()
+        self.title_label.set_markup(
+            '<span weight="bold" foreground="%s">%s</span>'
+            % (TITLE_TEXT, GLib.markup_escape_text(title)))
+        self.title_label.set_xalign(0.0)
+        self.title_label.set_ellipsize(Pango.EllipsizeMode.END)
+        self.text_label = Gtk.Label()
+        self.text_label.set_xalign(0.0)
+        self.text_label.set_yalign(0.0)
+        self.text_label.set_line_wrap(True)
+        self.text_label.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        self.text_label.set_max_width_chars(30)
+        self.text_label.set_lines(MAX_LINES)
+        self.text_label.set_ellipsize(Pango.EllipsizeMode.END)
+        self._set_text()
+        texts.pack_start(self.title_label, False, False, 0)
+        texts.pack_start(self.text_label, False, False, 0)
+        body.pack_start(texts, True, True, 0)
+        outer.pack_start(body, False, False, 0)
+
+        outer.show_all()
+
+    # ------------------------------------------------------------------
+    # dibujo
+
+    def _on_draw(self, widget, cr):
+        width = self.get_allocated_width()
+        height = self.get_allocated_height()
+        radius = RADIUS if self.composited else 0
+
+        if self.composited:
+            cr.set_operator(cairo.OPERATOR_SOURCE)
+            cr.set_source_rgba(0, 0, 0, 0)
+            cr.paint()
+            cr.set_operator(cairo.OPERATOR_OVER)
+
+        # cuerpo
+        _rounded(cr, 0.5, 0.5, width - 1, height - 1, radius)
+        gradient = cairo.LinearGradient(0, 0, 0, height)
+        gradient.add_color_stop_rgb(0, *BODY_TOP)
+        gradient.add_color_stop_rgb(1, *BODY_BOTTOM)
+        cr.set_source(gradient)
+        cr.fill_preserve()
+        cr.save()
+        cr.clip()
+        # encabezado
+        header = cairo.LinearGradient(0, 0, 0, HEADER_H)
+        header.add_color_stop_rgb(0, *HEADER_TOP)
+        header.add_color_stop_rgb(1, *HEADER_BOTTOM)
+        cr.rectangle(0, 0, width, HEADER_H)
+        cr.set_source(header)
+        cr.fill()
+        cr.set_source_rgba(1, 1, 1, 0.55)
+        cr.rectangle(0, 0, width, 1)
+        cr.fill()
+        cr.restore()
+        # borde
+        _rounded(cr, 0.5, 0.5, width - 1, height - 1, radius)
+        cr.set_source_rgb(*BORDER)
+        cr.set_line_width(1.2)
+        cr.stroke()
+        return False
+
+    def _on_draw_avatar(self, widget, cr):
+        pixbuf = self.avatar
+        x = (AVATAR - pixbuf.get_width()) / 2.0
+        y = (AVATAR - pixbuf.get_height()) / 2.0
+        _rounded(cr, 0.5, 0.5, AVATAR - 1, AVATAR - 1, 7)
+        cr.set_source_rgb(1, 1, 1)
+        cr.fill_preserve()
+        cr.save()
+        cr.clip()
+        Gdk.cairo_set_source_pixbuf(cr, pixbuf, x, y)
+        cr.paint()
+        cr.restore()
+        _rounded(cr, 0.5, 0.5, AVATAR - 1, AVATAR - 1, 7)
+        cr.set_source_rgb(*BORDER)
+        cr.set_line_width(1)
+        cr.stroke()
+        return False
+
+    def _set_text(self):
+        self.text_label.set_markup('<span foreground="%s">%s</span>' % (
+            BODY_TEXT, GLib.markup_escape_text(self.text)))
+        self.text_label.set_visible(bool(self.text))
+
+    # ------------------------------------------------------------------
+    # aparecer / desaparecer
+
+    def appear(self):
+        _visible.append(self)
         self.realize()
-        if hasattr(self, 'window'):
-            BColor = gtk.gdk.Color(0, 0, 0)
-            self.window.set_background(BColor)
-        else:
-            ABColor = gtk.gdk.RGBA(0,0,0,0)
-            state = self.get_state_flags()
-            self.override_background_color(state, ABColor)
-
-        # A bit of transparency to be less intrusive
-        self.set_opacity(0.85)
-
-        self.timerId = None
-        self.set_default_size(max_width,-1)
-        self.connect("size-allocate", self.relocate)
-        self.show_all()
+        _relayout(animate=False)
+        x, y = self.target
+        start = y + SLIDE if _position() == 'bottom-right' else y - SLIDE
+        self.move(x, start)
+        if self.composited:
+            self.set_opacity(0.0)
+        self.show()
+        self.shown = True
+        self._animate((x, start), (x, y), 0.0, 1.0, ANIM_MS)
+        self._start_timer()
 
     def append_text(self, text):
-        '''
-        adds text at the end of the actual text
-        '''
-        self.text = self.text + "\n" + text
-        self.messageLabel.set_text(self.markup2 % (self.FColor,
-                                   MarkupParser.escape(self.text)))
-        self.messageLabel.set_use_markup(True)
-        self.messageLabel.show()
+        self.text = _join(self.text, text)
+        self._set_text()
+        self._start_timer()
+        GLib.idle_add(lambda: _relayout() and False)
 
-    def relocate(self, widget=None, allocation=None):
-        '''
-        move notification to it's place
-        '''
+    def glide_to(self, x, y):
+        self._animate(self.get_position(), (x, y), None, None, ANIM_MS)
 
-        width, height = self.get_size()
-        # TODO: need config files for extension!
-        gravity = gtk.gdk.GRAVITY_SOUTH_EAST
-        self.set_gravity(gravity)
+    def dismiss(self):
+        '''cerrar (con desvanecimiento si se puede)'''
+        if self.closing:
+            return
+        self.closing = True
+        self._stop_timer()
+        if self.composited:
+            self._animate(None, None, self.get_opacity(), 0.0, FADE_MS,
+                          self._destroyed)
+        else:
+            self._destroyed()
 
-        screen_w = gtk.gdk.screen_width()
-        screen_h = gtk.gdk.screen_height()
-        x = 0
-        y = 0
+    def _destroyed(self):
+        if self in _visible:
+            _visible.remove(self)
+        self._stop_anim()
+        self.destroy()
+        while _queue and len(_visible) < MAX_VISIBLE:
+            title, text, picture, callback = _queue.pop(0)
+            Toast(title, text, picture, callback).appear()
+        _relayout()
 
-        # move notification so taskbar won't hide it on Windows!
-        if gravity == gtk.gdk.GRAVITY_SOUTH_EAST:
-            x = screen_w - width - 20
-            y = screen_h - height - 10
-            if os.name == "nt":
-                if taskbarSide == "bottom":
-                    y = screen_h - height - taskbarSize - 10
-                elif taskbarSide == "right":
-                    x = screen_w - width - taskbarSize
-        elif gravity == gtk.gdk.GRAVITY_NORTH_EAST:
-            x = screen_w - width - 10
-            y = 10
-            if os.name == "nt":
-                if taskbarSide == "top":
-                    y = taskbarSize
-                elif taskbarSide == "right":
-                    x = screen_w - width - taskbarSize
-        elif gravity == gtk.gdk.GRAVITY_SOUTH_WEST:
-            x = 10
-            y = screen_h - height - 10
-            if os.name == "nt":
-                if taskbarSide == "bottom":
-                    y = screen_h - height - taskbarSize
-                elif taskbarSide == "left":
-                    x = taskbarSize
-        elif gravity == gtk.gdk.GRAVITY_NORTH_WEST:
-            x = 10
-            y = 10
-            if os.name == "nt":
-                if taskbarSide == "top":
-                    y = taskbarSize
-                elif taskbarSide == "left":
-                    x = taskbarSize
+    # ------------------------------------------------------------------
+    # animación (posición y/o opacidad, con salida suave)
 
-        self.move(x,y)
+    def _animate(self, pos_from, pos_to, op_from, op_to, duration,
+                 done=None):
+        self._stop_anim()
+        start = GLib.get_monotonic_time()
 
-    def onClick(self, widget, event):
-        '''
-        action to be done if user click's the notification
-        '''
-        if self.callback is not None:
-            self.callback()
-        self.close()
+        def step():
+            t = min(1.0, (GLib.get_monotonic_time() - start) /
+                    (duration * 1000.0))
+            ease = 1 - (1 - t) ** 3
+            if pos_from is not None:
+                x = pos_from[0] + (pos_to[0] - pos_from[0]) * ease
+                y = pos_from[1] + (pos_to[1] - pos_from[1]) * ease
+                self.move(int(round(x)), int(round(y)))
+            if op_from is not None and self.composited:
+                self.set_opacity(op_from + (op_to - op_from) * ease)
+            if t >= 1.0:
+                self._anim = None
+                if done is not None:
+                    done()
+                return False
+            return True
 
-    def show(self):
-        ''' show it and run the timeout'''
-        self.show_all()
-        self.timerId = glib.timeout_add_seconds(10, self.close)
+        self._anim = GLib.timeout_add(16, step)
+
+    def _stop_anim(self):
+        if self._anim is not None:
+            GLib.source_remove(self._anim)
+            self._anim = None
+
+    # ------------------------------------------------------------------
+    # tiempo, ratón y clic
+
+    def _start_timer(self):
+        self._stop_timer()
+        if not self._hover:
+            self._timer = GLib.timeout_add_seconds(_seconds(),
+                                                   self._on_timeout)
+
+    def _stop_timer(self):
+        if self._timer is not None:
+            GLib.source_remove(self._timer)
+            self._timer = None
+
+    def _on_timeout(self):
+        self._timer = None
+        self.dismiss()
+        return False
+
+    def _on_enter(self, widget, event):
+        self._hover = True
+        self._stop_timer()
+        return False
+
+    def _on_leave(self, widget, event):
+        # salir hacia un hijo (p. ej. el botón cerrar) no cuenta
+        if event.detail == Gdk.NotifyType.INFERIOR:
+            return False
+        self._hover = False
+        self._start_timer()
+        return False
+
+    def _on_click(self, widget, event):
+        if event.button != 1:
+            return False
+        callback = self.callback
+        self.dismiss()
+        if callback is not None:
+            try:
+                callback()
+            except Exception:
+                log.exception('notification callback failed')
         return True
 
-    def close(self, *args):
-        ''' hide the Notification and show the next one'''
-        global actual_notification
-        global queue
 
-        self.hide()
-        if self.timerId is not None:
-            glib.source_remove(self.timerId)
-        if len(queue) != 0:
-            title, text, picture_path, callback, tooltip = queue.pop(0)
-            actual_notification = Notification(title, text, picture_path,
-                                               callback, tooltip)
-            actual_notification.show()
-        else:
-            actual_notification = None
-        self.destroy()
+GtkNotification.configure = configure

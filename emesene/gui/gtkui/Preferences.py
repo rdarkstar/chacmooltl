@@ -20,6 +20,7 @@ import gtk
 import glib
 
 import e3.common
+import os
 import gui
 from gui.gtkui import check_gtk3
 import subprocess
@@ -938,12 +939,70 @@ class Notification(BaseTable):
             self.array.append(self.append_check(_('Notify when information of signed in location is changed'),
                 'session.config.b_notify_endpoint_updated'))
 
+        self._add_popup_settings()
+
         self._on_mute_notification_changed(self.session.config.b_mute_notification)
 
         self.session.config.subscribe(self._on_mute_notification_changed,
             'b_mute_notification')
 
         self.show_all()
+
+    def _add_popup_settings(self):
+        '''ventanas emergentes de Chac Mool (estilo MSN)'''
+        config = self.session.config
+        config.get_or_set('b_chacmool_popups', os.name == 'nt')
+        config.get_or_set('s_popup_position', 'bottom-right')
+        config.get_or_set('i_popup_seconds', 7)
+
+        self.append_markup('<b>'+_('Pop-up windows:')+'</b>')
+        self.array.append(self.append_check(
+            _('Use Chac Mool pop-ups (Messenger style) instead of the '
+              'system notifications'), 'session.config.b_chacmool_popups'))
+
+        positions = [('bottom-right', _('Bottom right')),
+                     ('top-right', _('Top right'))]
+        position = gtk.ComboBoxText()
+        for index, (key, label) in enumerate(positions):
+            position.append_text(label)
+            if key == config.s_popup_position:
+                position.set_active(index)
+        if position.get_active() < 0:
+            position.set_active(0)
+
+        def on_position(combo):
+            config.s_popup_position = positions[combo.get_active()][0]
+        position.connect('changed', on_position)
+
+        seconds = gtk.SpinButton()
+        seconds.set_range(2, 60)
+        seconds.set_increments(1, 5)
+        seconds.set_value(config.i_popup_seconds)
+
+        def on_seconds(spin):
+            config.i_popup_seconds = spin.get_value_as_int()
+        seconds.connect('value-changed', on_seconds)
+
+        test = gtk.Button(_('Try it'))
+        test.connect('clicked', self._on_test_popup)
+
+        row = gtk.HBox(spacing=6)
+        row.pack_start(gtk.Label(_('Position:')), False, False)
+        row.pack_start(position, False, False)
+        row.pack_start(gtk.Label(_('Seconds:')), False, False)
+        row.pack_start(seconds, False, False)
+        row.pack_end(test, False, False)
+        self.append_row(row)
+        self.array.extend([position, seconds, test])
+
+    def _on_test_popup(self, button):
+        '''muestra una ventana de ejemplo con la configuración actual'''
+        from gui.common import GtkNotification as popup
+        popup.configure(self.session.config)
+        logo = gui.theme.image_theme.logo
+        popup.GtkNotification(
+            'Chac Mool', _('This is how messages will look.'),
+            'file://' + logo if logo else None)
 
     def _on_mute_notification_changed(self, value):
         for i in self.array:

@@ -20,6 +20,7 @@ from e3 import Message, status
 import extension
 import gui
 import logging
+import os
 import time
 
 log = logging.getLogger('e3.common.notification')
@@ -39,7 +40,7 @@ class Notification():
         """
         self.session = session
 
-        self.notifier = extension.get_default('notificationGUI')
+        self.notifier = self._pick_notifier()
         self.picture_factory = extension.get_default('notificationImage')
         self.sound_player = extension.get_and_instantiate('sound', session)
 
@@ -64,20 +65,64 @@ class Notification():
                 self._on_endpoint_updated)
 
         extension.subscribe(self._on_notification_gui_changed, 'notificationGUI')
+        if self.session:
+            self.session.config.subscribe(self._on_popups_changed,
+                                          'b_chacmool_popups')
         extension.subscribe(self._on_notification_image_changed, 'notificationImage')
 
         self.notify_online = False
         self.last_online = None
 
+    def _pick_notifier(self):
+        '''las ventanas emergentes de Chac Mool (estilo MSN) si están
+        activadas en Preferencias; si no, el sistema de notificaciones
+        elegido en Extensiones'''
+        config = self.session.config if self.session else None
+        if config is not None and config.get_or_set(
+                'b_chacmool_popups', os.name == 'nt'):
+            exts = extension.get_extensions('notificationGUI') or {}
+            for ext in exts.values():
+                if getattr(ext, '__name__', '') == 'GtkNotification':
+                    configure = getattr(ext, 'configure', None)
+                    if configure is not None:
+                        configure(config)
+                    return ext
+        return extension.get_default('notificationGUI')
+
+    def _on_popups_changed(self, value):
+        self.notifier = self._pick_notifier()
+
     def _on_notification_gui_changed(self, new_extension):
-        if type(self.notifier) != new_extension:
-            self.notifier = extension.get_default('notificationGUI')
+        self.notifier = self._pick_notifier()
+
+    def _open_conversation_cb(self, account):
+        '''al hacer clic en la notificación: abre (o trae al frente) la
+        conversación con ese contacto'''
+        session = self.session
+
+        def open_conversation():
+            for convman in session.conversation_managers:
+                conversation = convman.has_similar_conversation(0.0, [account])
+                if conversation is not None:
+                    convman.present(conversation)
+                    return
+            if session.conversation_managers:
+                cid = time.time()
+                convman = session.conversation_managers[0]
+                conversation = convman.new_conversation(cid, [account])
+                session.new_conversation(account, cid)
+                convman.present(conversation)
+
+        return open_conversation
 
     def _on_notification_image_changed(self, new_extension):
         if type(self.picture_factory) != new_extension:
             self.picture_factory = extension.get_default('notificationImage')
 
     def remove_subscriptions(self):
+        if self.session:
+            self.session.config.unsubscribe(self._on_popups_changed,
+                                            'b_chacmool_popups')
         if self.session:
             self.session.signals.conv_message.unsubscribe(
                 self._on_message)
@@ -239,6 +284,10 @@ class Notification():
                 uri = self.picture_factory(uri, 'message-im')
 
             if text is not None:
-                self.notifier(title if title else '', text, uri, 'message-im', None, tooltip)
+                callback = None
+                if contact is not None and contact != 'logo' and \
+                        getattr(contact, 'account', None):
+                    callback = self._open_conversation_cb(contact.account)
+                self.notifier(title if title else '', text, uri, 'message-im', callback, tooltip)
         if sound is not None:
             self.sound_player.play(sound)
