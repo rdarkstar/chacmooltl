@@ -14,16 +14,14 @@ Tus cuentas, configuración e historial se guardan en
 %APPDATA%\emesene (fuera de esta carpeta), así que puedes reemplazar la
 carpeta por una versión nueva sin perderlos.
 
-Firma de código: firma gratuita proporcionada por SignPath.io,
-certificado de SignPath Foundation. Mientras la firma no esté activa,
-Windows puede mostrar "Windows protegió su PC" (SmartScreen): elige
-"Más información" y luego "Ejecutar de todas formas". Si tienes activado
-el Control inteligente de aplicaciones de Windows 11, puede bloquear
-partes del programa.
+Este paquete no está firmado digitalmente: Windows puede mostrar
+"Windows protegió su PC" (SmartScreen); elige "Más información" y luego
+"Ejecutar de todas formas". Si tienes activado el Control inteligente de
+aplicaciones de Windows 11, puede bloquear partes del programa.
 
 Privacidad: el programa no envía datos a nadie salvo a los servicios que
 tú usas (tu servidor de Escargot o XMPP y, si buscas GIF, KLIPY). Detalles
-en PRIVACY.md; la firma de código se explica en CODE_SIGNING_POLICY.md.
+en PRIVACY.md.
 
 Diferencias con la versión de Linux:
   - No hay temas de Adium (WebKit2 no existe para Windows); se usa el

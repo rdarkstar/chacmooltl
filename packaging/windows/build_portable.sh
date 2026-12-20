@@ -158,7 +158,7 @@ fi
 echo "== Chac Mool"
 tar -C "$ROOT" --exclude='__pycache__' --exclude='*.pyc' --exclude='./emesene/test' \
     -cf - ./emesene | tar -C "$OUT" -xf -
-cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown,PRIVACY.md,CODE_SIGNING_POLICY.md} "$OUT/"
+cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown,PRIVACY.md} "$OUT/"
 
 # precompilar Python: arranque más rápido (sin escribir en la carpeta)
 # (checked-hash: válidos aunque cambie la fecha de los archivos, p. ej. al

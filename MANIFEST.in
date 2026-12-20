@@ -1,6 +1,6 @@
 # Archivos que entran en el paquete de código fuente (python3 setup.py sdist)
 include COPYING LICENSE CONTRIBUTORS DEPENDS README.markdown README.developers
-include PRIVACY.md CODE_SIGNING_POLICY.md
+include PRIVACY.md
 recursive-include docs/man *
 recursive-include emesene *
 

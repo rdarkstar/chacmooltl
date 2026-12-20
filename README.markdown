@@ -18,9 +18,9 @@ Descarga `ChacMool-<versión>-windows.zip` de la
 [página de lanzamientos](https://github.com/rdarkstar/ChacMool/releases/latest),
 descomprímelo donde quieras y abre `Chac Mool.exe`. No necesita instalarse.
 
-Firma de código gratuita proporcionada por [SignPath.io](https://about.signpath.io/),
-certificado de [SignPath Foundation](https://signpath.org/). Ver la
-[política de firma de código](CODE_SIGNING_POLICY.md) y la
+El `.zip` no está firmado digitalmente, así que Windows puede mostrar
+"Windows protegió su PC" (SmartScreen): elige "Más información" y luego
+"Ejecutar de todas formas". Ver también la
 [política de privacidad](PRIVACY.md).
 
 ## Instalar en Linux (Debian, Ubuntu, Mint, Raspberry Pi OS)
@@ -98,10 +98,9 @@ Download `ChacMool-<version>-windows.zip` from the
 [Releases page](https://github.com/rdarkstar/ChacMool/releases/latest), unzip
 it anywhere and open `Chac Mool.exe`. No installation needed.
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/),
-certificate by [SignPath Foundation](https://signpath.org/). See the
-[code signing policy](CODE_SIGNING_POLICY.md) and the
-[privacy policy](PRIVACY.md).
+The `.zip` is not digitally signed, so Windows may show "Windows protected
+your PC" (SmartScreen): choose "More info" and then "Run anyway". See also
+the [privacy policy](PRIVACY.md).
 
 ### Install on Linux (Debian, Ubuntu, Mint, Raspberry Pi OS)
 
@@ -166,8 +165,7 @@ colaboradores de emesene (ver `emesene/CONTRIBUTORS`).
 
 Licencia / License: GNU GPL v3 o posterior / or later.
 
-[Política de privacidad / Privacy policy](PRIVACY.md) ·
-[Política de firma de código / Code signing policy](CODE_SIGNING_POLICY.md)
+[Política de privacidad / Privacy policy](PRIVACY.md)
 
 ## Bibliotecas incluidas / Embedded libraries
 
