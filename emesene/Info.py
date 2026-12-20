@@ -41,3 +41,15 @@ EMESENE_LICENSE = '''
     Chac Mool Messenger is based on emesene
     (https://github.com/emesene/emesene).
 '''
+
+
+def build_info():
+    '''de qué commit y cuándo se armó este paquete (archivo BUILD que
+    escriben los scripts de empaquetado); desde el código: "código fuente"'''
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'BUILD')
+    try:
+        with open(path, encoding='utf-8') as build:
+            return build.read().strip()
+    except OSError:
+        return 'source code'

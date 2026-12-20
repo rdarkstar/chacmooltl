@@ -29,6 +29,9 @@ mkdir -p "$PKG/DEBIAN" "$PKG/usr/bin" "$PKG/usr/share/chacmool/vendor" \
 
 echo "== programa"
 cp -a "$ROOT/emesene/." "$PKG/usr/share/chacmool/"
+# de qué commit sale este paquete (lo muestra el registro al iniciar)
+sha="${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo desconocido)}"
+echo "${sha:0:8} $(date -u '+%Y-%m-%d %H:%M UTC')" > "$PKG/usr/share/chacmool/BUILD"
 app="$PKG/usr/share/chacmool"
 rm -rf "$app/test" "$app/lintreport.sh" "$app/documentation.epydoc"
 find "$app" \( -name __pycache__ -o -name '*.pyc' -o -name '*.pyo' \

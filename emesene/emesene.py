@@ -254,6 +254,9 @@ class Controller(object):
         options = optionprovider.PluggableOptionParser.get_parsing()[0]
 
         debugger.init(debuglevel=options.debuglevel)
+        # versión y de qué commit sale este paquete (para saber qué se prueba)
+        logging.getLogger('emesene').info('%s %s, build %s',
+            Info.EMESENE_NAME, Info.EMESENE_VERSION, Info.build_info())
 
         if options.version:
             print("Current " + Info.EMESENE_NAME + " Version: " + Info.EMESENE_VERSION)
