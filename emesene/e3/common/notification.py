@@ -86,8 +86,12 @@ class Notification():
                     configure = getattr(ext, 'configure', None)
                     if configure is not None:
                         configure(config)
+                    log.info('notifications: Chac Mool pop-ups')
                     return ext
-        return extension.get_default('notificationGUI')
+            log.warning('notifications: Chac Mool pop-ups not available')
+        notifier = extension.get_default('notificationGUI')
+        log.info('notifications: %s', getattr(notifier, '__name__', notifier))
+        return notifier
 
     def _on_popups_changed(self, value):
         self.notifier = self._pick_notifier()
@@ -191,6 +195,9 @@ class Notification():
         check = (conversation is None or
                  self.session.config.b_notify_when_focussed or
                  not self._is_focused(conversation))
+        log.debug('message from %s: conversation=%s, notify=%s (enabled=%s)',
+                  account, conversation is not None, check,
+                  self.session.config.b_notify_receive_message)
 
         if self.session.config.b_notify_receive_message and check:
             if msgobj.type == Message.TYPE_NUDGE:
@@ -286,6 +293,7 @@ class Notification():
         """
         if self.session.config.b_mute_notification:
             #don't show notification if user disable all of them
+            log.debug('notification skipped: notifications muted')
             return
 
         only_when_available = self.session.config.b_notify_only_when_available

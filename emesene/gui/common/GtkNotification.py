@@ -113,7 +113,11 @@ def GtkNotification(title, text, picture_path=None, const=None,
     if len(_visible) >= MAX_VISIBLE:
         _queue.append([title, text, picture_path, callback])
         return
-    Toast(title, text, picture_path, callback).appear()
+    log.info('pop-up: %s', title)
+    try:
+        Toast(title, text, picture_path, callback).appear()
+    except Exception:
+        log.exception('could not show the pop-up')
 
 
 def _join(old, new):
@@ -366,8 +370,22 @@ class Toast(Gtk.Window):
             self.set_opacity(0.0)
         self.show()
         self.shown = True
+        log.info('pop-up at %s,%s size %sx%s (work area %s, composited %s)',
+                 x, y, self.get_size()[0], self.get_size()[1], _workarea(),
+                 self.composited)
         self._animate((x, start), (x, y), 0.0, 1.0, ANIM_MS)
         self._start_timer()
+        # por si el sistema no completa la animación: visible y en su lugar
+        GLib.timeout_add(ANIM_MS + 400, self._ensure_visible)
+
+    def _ensure_visible(self):
+        if not self.closing and self.get_mapped():
+            if self.composited and self.get_opacity() < 0.99:
+                log.info('pop-up: fade-in did not finish, forcing it')
+                self.set_opacity(1.0)
+            if self._anim is None:
+                self.move(*self.target)
+        return False
 
     def append_text(self, text):
         self.text = _join(self.text, text)

@@ -174,7 +174,12 @@ class DebugStore( gtk.ListStore, logging.Handler ):
         self.on_message_added(record)
 
     def on_message_added(self, message):
-        self.append([message.name, str(message.msg).strip(), message.levelno, str(message.created)])
+        # el texto ya con sus datos (antes salía "Loaded Plugin: %s")
+        try:
+            text = message.getMessage()
+        except Exception:
+            text = str(message.msg)
+        self.append([message.name, text.strip(), message.levelno, str(message.created)])
 
     def filter_caller( self, name, level ):
         '''
