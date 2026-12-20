@@ -1568,7 +1568,10 @@ class EmotesWindow(gtk.Window):
         if event.type == gtk.gdk.BUTTON_RELEASE and event.button == 3:
             emoticon_menu = gtk.Menu()
             emoticon_menu.connect('enter-notify-event', self.on_enter_notify_event)
-            short_name = gtk.MenuItem(label=shortcut)
+            # el atajo como título del menú (sin guion bajo como atajo de
+            # teclado: los atajos de emoticonos suelen llevar símbolos)
+            short_name = gtk.MenuItem.new_with_label(shortcut)
+            short_name.set_sensitive(False)
             short_edit = gtk.ImageMenuItem(_("Change shortcut"))
             short_edit.set_image(gtk.image_new_from_stock(
                 gtk.STOCK_EDIT, gtk.ICON_SIZE_MENU))
@@ -1608,9 +1611,18 @@ class EmotesWindow(gtk.Window):
     def _on_emote_shortcut_dele(self, widget, shortcut):
         '''delete a custom emoticon and its shortcut'''
         self.destroy()
-        cedict = self.emcache.parse()
-        #TODO: confirmation? or not?
-        self.emcache.remove(cedict[shortcut])
+        emcache = self.emcache
+
+        def _on_confirm(response, shortcut):
+            if response != stock.YES:
+                return
+            hash_ = emcache.parse().get(shortcut)
+            if hash_ is not None:
+                emcache.remove(hash_)
+
+        Dialog.yes_no(
+            _("Delete the custom emoticon %s?") % (shortcut, ),
+            _on_confirm, shortcut)
 
 def add_custom_emoticon(emcache, path, shortcut, max_size):
     '''guarda la imagen path (PNG, GIF, JPEG, BMP...) como emoticono

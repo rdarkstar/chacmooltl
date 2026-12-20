@@ -789,8 +789,36 @@ class ConversationWindow(BaseTable):
             'session.config.b_escape_hotkey')
         self.append_check(_('Allow auto scroll in conversation'),
             'session.config.b_allow_auto_scroll')
+        self.session.config.get_or_set('b_show_typing', True)
+        self.append_check(_('Show when the contact is typing'),
+            'session.config.b_show_typing')
+
+        # envío: botón Enviar y qué hace Enter
+        self.session.config.get_or_set('b_show_send_button', False)
+        self.session.config.get_or_set('b_send_with_enter', True)
+        self.append_markup('<b>'+_('Sending messages')+'</b>')
+        self.append_check(_('Show a Send button'),
+            'session.config.b_show_send_button')
+        self.cb_send_with_enter = self.create_check(
+            _('Also send with Enter (Shift+Enter: new line)'),
+            'session.config.b_send_with_enter')
+        self.cb_send_with_enter.set_tooltip_text(
+            _('If unchecked, Enter adds a new line and messages are sent '
+              'with the Send button or with Ctrl+Enter'))
+        indented = gtk.Alignment(0, 0.5, 0, 0)
+        indented.set_padding(0, 0, 24, 0)
+        indented.add(self.cb_send_with_enter)
+        self.append_row(indented)
+        self.session.config.subscribe(self._on_cb_show_send_button_changed,
+            'b_show_send_button')
+        self._on_cb_show_send_button_changed(
+            self.session.config.b_show_send_button)
 
         self.show_all()
+
+    def _on_cb_show_send_button_changed(self, value):
+        # sin botón, Enter siempre envía: la opción no aplica
+        self.cb_send_with_enter.set_sensitive(bool(value))
 
     def _on_cb_show_toolbar_changed(self, value):
         self.cb_small_toolbar.set_sensitive(value)
@@ -799,6 +827,8 @@ class ConversationWindow(BaseTable):
         return [_("Top"), _("Bottom"), _("Left"), _("Right")]
 
     def remove_subscriptions(self):
+        self.session.config.unsubscribe(self._on_cb_show_send_button_changed,
+            'b_show_send_button')
         self.session.config.unsubscribe(self._on_cb_show_toolbar_changed,
             'b_show_toolbar')
         self.session.config.unsubscribe(self._on_cb_override_text_color_toggled,

@@ -214,6 +214,10 @@ class InputView(gtk.TextView):
     def __init__(self):
         gobject.GObject.__init__(self)
         gtk.TextView.__init__(self)
+        # True: Enter envía y Mayús+Enter hace salto de línea.
+        # False: Enter hace salto de línea; se envía con el botón Enviar
+        # o con Ctrl+Enter.
+        self.enter_sends = True
         self.connect('key-press-event', self.on_key_press_event)
 
         if check_gtk3():
@@ -224,13 +228,18 @@ class InputView(gtk.TextView):
         self.drag_dest_set(0, targets, gtk.gdk.ACTION_DEFAULT)
 
     def on_key_press_event(self, widget, event):
-        if event.keyval in [gtk.keysyms.Return, gtk.keysyms.KP_Enter] and \
-            not event.state & gtk.gdk.SHIFT_MASK:
+        if event.keyval not in [gtk.keysyms.Return, gtk.keysyms.KP_Enter]:
+            return False
+        if self.enter_sends:
+            send = not event.state & gtk.gdk.SHIFT_MASK
+        else:
+            send = bool(event.state & gtk.gdk.CONTROL_MASK)
+        if not send:
+            return False  # salto de línea normal
 
-            if not check_im_context_filter_keypress(self, event):
-                self.emit('message-send')
-            return True
-        return False
+        if not check_im_context_filter_keypress(self, event):
+            self.emit('message-send')
+        return True
 
 class InputText(TextBox):
     '''a widget that is used to insert the messages to send'''
@@ -287,6 +296,15 @@ class InputText(TextBox):
         override grab_focus method
         """
         self._textbox.grab_focus()
+
+    def set_enter_sends(self, enter_sends):
+        '''True: Enter envía (Mayús+Enter, salto de línea). False: Enter
+        hace salto de línea y se envía con el botón o con Ctrl+Enter'''
+        self._textbox.enter_sends = enter_sends
+
+    def send(self):
+        '''envía lo escrito (botón Enviar)'''
+        self._on_message_send(self._textbox)
 
     def _on_key_press_event(self, widget, event):
         '''method called when a key is pressed on the input widget'''

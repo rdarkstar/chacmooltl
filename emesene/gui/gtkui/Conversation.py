@@ -136,7 +136,26 @@ class Conversation(gtk.VBox, gui.Conversation):
 
         input_box = gtk.VBox()
         input_box.pack_start(self.toolbar, False)
-        input_box.pack_start(self.input, True, True)
+        # campo de texto y, a la derecha, el botón Enviar (opcional)
+        input_row = gtk.HBox(spacing=4)
+        input_row.pack_start(self.input, True, True)
+        self.send_button = gtk.Button(_('Send'))
+        self.send_button.set_tooltip_text(_('Send the message'))
+        self.send_button.set_property('can-focus', False)
+        self.send_button.set_valign(gtk.Align.END)
+        self.send_button.set_margin_bottom(2)
+        self.send_button.set_margin_end(2)
+        self.send_button.set_no_show_all(True)
+        self.send_button.connect('clicked', self._on_send_button_clicked)
+        input_row.pack_start(self.send_button, False, False)
+        input_box.pack_start(input_row, True, True)
+        config = self.session.config
+        config.get_or_set('b_show_send_button', False)
+        config.get_or_set('b_send_with_enter', True)
+        config.get_or_set('b_show_typing', True)
+        config.subscribe(self._on_send_options_changed, 'b_show_send_button')
+        config.subscribe(self._on_send_options_changed, 'b_send_with_enter')
+        self._on_send_options_changed()
 
         frame_input.add(input_box)
 
@@ -150,9 +169,14 @@ class Conversation(gtk.VBox, gui.Conversation):
             output_box.pack_start(self.output, True, True)
             self.session.signals.muc_older_messages.subscribe(
                 self._on_muc_older_messages)
-            self.panel.pack1(output_box, True, False)
         else:
-            self.panel.pack1(self.output, True, False)
+            output_box = gtk.VBox()
+            output_box.pack_start(self.output, True, True)
+        # "Fulano está escribiendo...", debajo de los mensajes
+        self.typing_bar = self._build_typing_bar()
+        output_box.pack_start(self.typing_bar, False, False)
+        self.typing_bar_timeout = None
+        self.panel.pack1(output_box, True, False)
 
         # avatares de quienes escriben en la sala (si el visor los muestra)
         self._avatar_dir = None
@@ -518,6 +542,8 @@ class Conversation(gtk.VBox, gui.Conversation):
     # avatares de los participantes de la sala
 
     def input_message(self, message, contact, cedict, cepath):
+        # llegó su mensaje: ya no está escribiendo
+        self._hide_typing()
         if self._room_avatars and message.account:
             contact = copy.copy(contact)
             contact.picture = self._avatar_file(message.account)
@@ -581,6 +607,13 @@ class Conversation(gtk.VBox, gui.Conversation):
                 self._on_muc_older_messages)
         if self.occupant_list is not None:
             self.occupant_list.unsubscribe()
+        if self.typing_bar_timeout is not None:
+            glib.source_remove(self.typing_bar_timeout)
+            self.typing_bar_timeout = None
+        self.session.config.unsubscribe(self._on_send_options_changed,
+                                        'b_show_send_button')
+        self.session.config.unsubscribe(self._on_send_options_changed,
+                                        'b_send_with_enter')
         self.unsubscribe_signals()
         self.destroy()
         self.info.destroy()
@@ -697,6 +730,74 @@ class Conversation(gtk.VBox, gui.Conversation):
             if self.typing_timeout is not None:
                 glib.source_remove(self.typing_timeout)
             self.typing_timeout = glib.timeout_add_seconds(3, self.update_tab)
+            self._show_typing(account)
+
+    # ------------------------------------------------------------------
+    # botón Enviar
+
+    def _on_send_button_clicked(self, button):
+        self.input.send()
+        self.input.grab_focus()
+
+    def _on_send_options_changed(self, *args):
+        '''muestra u oculta el botón Enviar y decide qué hace Enter'''
+        config = self.session.config
+        show = bool(config.b_show_send_button)
+        self.send_button.set_visible(show)
+        # sin botón, Enter siempre envía (si no, no habría cómo enviar)
+        enter_sends = not show or config.b_send_with_enter is not False
+        if hasattr(self.input, 'set_enter_sends'):
+            self.input.set_enter_sends(enter_sends)
+
+    # ------------------------------------------------------------------
+    # "está escribiendo"
+
+    def _build_typing_bar(self):
+        box = gtk.HBox(spacing=4)
+        image = gtk.Image()
+        try:
+            image.set_from_pixbuf(utils.safe_gtk_pixbuf_load(
+                gui.theme.image_theme.typing, (16, 16)))
+        except Exception:
+            pass
+        self.typing_label = gtk.Label()
+        self.typing_label.set_alignment(0.0, 0.5)
+        self.typing_label.set_ellipsize(3)  # Pango.EllipsizeMode.END
+        box.pack_start(image, False, False)
+        box.pack_start(self.typing_label, True, True)
+        box.set_border_width(2)
+        box.show_all()
+        box.set_no_show_all(True)
+        box.hide()
+        return box
+
+    def _show_typing(self, account):
+        if not self.session.config.get_or_set('b_show_typing', True):
+            return
+        contact = self.session.contacts.get(account)
+        name = account
+        if contact is not None:
+            name = contact.alias or contact.display_name or account
+        try:
+            from gui.base import Plus
+            name = Plus.msnplus_strip(name)
+        except Exception:
+            pass
+        self.typing_label.set_markup('<i><small>%s</small></i>' %
+            glib.markup_escape_text(_('%s is typing...') % name))
+        self.typing_bar.show()
+        if self.typing_bar_timeout is not None:
+            glib.source_remove(self.typing_bar_timeout)
+        # si no vuelve a avisar en unos segundos, dejó de escribir
+        self.typing_bar_timeout = glib.timeout_add_seconds(
+            6, self._hide_typing)
+
+    def _hide_typing(self):
+        if self.typing_bar_timeout is not None:
+            glib.source_remove(self.typing_bar_timeout)
+            self.typing_bar_timeout = None
+        self.typing_bar.hide()
+        return False
 
     def on_emote(self, emote):
         '''called when an emoticon is selected'''
