@@ -186,9 +186,11 @@ class Notification():
         contact = self.session.contacts.get(account)
 
         text = None
-        check = False
-        if conversation:
-            check = conversation.message_waiting or self.session.config.b_notify_when_focussed
+        # avisar si la conversación aún no existe (primer mensaje: la
+        # ventana se crea después de este aviso) o si no está a la vista
+        check = (conversation is None or
+                 self.session.config.b_notify_when_focussed or
+                 not self._is_focused(conversation))
 
         if self.session.config.b_notify_receive_message and check:
             if msgobj.type == Message.TYPE_NUDGE:
@@ -198,6 +200,22 @@ class Notification():
                 text = msgobj.body
 
         self._notify(contact, msgobj.display_name, text, msgobj.account)
+
+    def _is_focused(self, conversation):
+        '''True si la ventana de esa conversación está activa y su pestaña
+        es la que se ve'''
+        for convman in self.session.conversation_managers:
+            if conversation not in list(convman.conversations.values()):
+                continue
+            try:
+                if not convman.is_active():
+                    return False
+                current = convman.get_current_page()
+                index = getattr(conversation, 'tab_index', current)
+                return current == index
+            except Exception:
+                return not conversation.message_waiting
+        return False
 
     def _on_contact_attr_changed(self, account, change_type, old_value,
             do_notify=True):
