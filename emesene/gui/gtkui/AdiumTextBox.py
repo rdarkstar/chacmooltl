@@ -280,6 +280,65 @@ def _add_media_html(msg):
         msg._media_html = True
 
 
+# vista previa de un enlace (p. ej. un video de YouTube): tarjeta con
+# miniatura, título y autor. Si el título aún no se conoce se rellena
+# después con PREVIEW_FILL.
+PREVIEW_HTML = (
+    '<br><a class="chacmool-preview" href="%(url)s" title="%(url)s" '
+    'style="display: inline-flex; align-items: center; max-width: 440px; '
+    'margin-top: 4px; text-decoration: none; color: inherit; '
+    'border: 1px solid rgba(128,128,128,0.35); border-radius: 8px; '
+    'overflow: hidden; background: rgba(128,128,128,0.08);">'
+    '%(image)s'
+    '<span style="display: flex; flex-direction: column; '
+    'padding: 6px 10px; min-width: 0;">'
+    '<b id="%(id)s-t" style="overflow: hidden; display: -webkit-box; '
+    '-webkit-line-clamp: 2; -webkit-box-orient: vertical;">%(title)s</b>'
+    '<span id="%(id)s-a" style="opacity: 0.7; font-size: 90%%;">'
+    '%(author)s</span>'
+    '<span style="opacity: 0.6; font-size: 85%%;">&#9654; %(site)s</span>'
+    '</span></a>')
+PREVIEW_IMAGE = (
+    '<img src="%s" alt="" style="width: 160px; height: 90px; '
+    'object-fit: cover; flex: none;" '
+    'onload="var s = scroller(); if (s.scrollHeight - s.scrollTop '
+    '- window.innerHeight < this.height + 150) scrollToBottom();" '
+    'onerror="this.remove()">')
+PREVIEW_FILL = (
+    "(function (id, title, author) {"
+    " var t = document.getElementById(id + '-t');"
+    " var a = document.getElementById(id + '-a');"
+    " if (t) { t.textContent = title; } if (a) { a.textContent = author; }"
+    "})(%s, %s, %s);")
+
+_preview_count = [0]
+
+
+def _add_preview_html(msg, show_thumbnail=True):
+    '''agrega la tarjeta al mensaje; devuelve (preview, id) si falta
+    pedir el título, o None'''
+    preview = getattr(msg, 'link_preview', None)
+    if preview is None or getattr(msg, '_preview_html', False):
+        return None
+    msg._preview_html = True
+    _preview_count[0] += 1
+    element_id = 'chacmool-preview-%d' % _preview_count[0]
+
+    def attr(text):
+        return xml.sax.saxutils.escape(text or '', {'"': '&quot;'})
+
+    image = ''
+    if preview.thumbnail and show_thumbnail:
+        image = PREVIEW_IMAGE % attr(preview.thumbnail)
+    msg.message += PREVIEW_HTML % {
+        'url': attr(preview.url), 'image': image, 'id': element_id,
+        'title': attr(preview.title), 'author': attr(preview.author),
+        'site': attr(preview.site)}
+    if preview.ready:
+        return None
+    return preview, element_id
+
+
 class OutputText(gui.base.OutputText, gtk.Frame):
     '''conversación dibujada con un tema de Adium'''
     NAME = 'Adium Output'
@@ -329,6 +388,7 @@ class OutputText(gui.base.OutputText, gtk.Frame):
             if msg.type == "status":
                 msg.message = Plus.msnplus_strip(msg.message)
             _add_media_html(msg)
+            self._fill_preview(_add_preview_html(msg, self._thumbnails()))
             items.append(self.view.theme.format_html(msg))
         self.view.run_script(PREPEND_SCRIPT % json.dumps(items))
 
@@ -353,7 +413,28 @@ class OutputText(gui.base.OutputText, gtk.Frame):
         if msg.type == "status":
             msg.message = Plus.msnplus_strip(msg.message)
         _add_media_html(msg)
+        pending = _add_preview_html(msg, self._thumbnails())
         self.view.add_message(msg, self.config.b_allow_auto_scroll)
+        self._fill_preview(pending)
+
+    def _thumbnails(self):
+        return self.config.get_or_set('b_link_preview_thumbnail', True)
+
+    def _fill_preview(self, pending):
+        '''pide título y autor y los pone en la tarjeta ya mostrada'''
+        if pending is None:
+            return
+        from gui.base import LinkPreview
+        preview, element_id = pending
+        view = self.view
+
+        def done(item):
+            if item.title or item.author:
+                view.run_script(PREVIEW_FILL % (json.dumps(element_id),
+                    json.dumps(item.title or ''),
+                    json.dumps(item.author or '')))
+
+        LinkPreview.details_async(preview, done)
 
     def update_p2p(self, account, _type, *what):
         '''new p2p data has been received (custom emoticons)'''

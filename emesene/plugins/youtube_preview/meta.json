@@ -1,0 +1,8 @@
+{
+    "name": "youtube_preview",
+    "description": "Vista previa de YouTube / YouTube preview: muestra miniatura, título y canal debajo de los enlaces de YouTube; al hacer clic se abre en el navegador. Linux y Windows.",
+    "configurable": true,
+    "version": "1.0",
+    "required emesene version": "3.0.4",
+    "authors": [["Chac Mool Messenger", "https://github.com/rdarkstar/ChacMool"]]
+}

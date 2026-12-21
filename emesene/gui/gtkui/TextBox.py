@@ -448,6 +448,68 @@ BUBBLE_INDENT = 6   # aire entre el borde de la burbuja y el texto
 MEDIA_MAX = 300     # tamaño máximo de GIF e imágenes en la conversación
 
 
+PREVIEW_W, PREVIEW_H = 160, 90     # miniatura de la vista previa
+PREVIEW_TEXT_W = 240               # ancho del título y el canal
+
+
+def _cover(pixbuf, width, height):
+    '''recorta y escala pixbuf para llenar width x height (como una
+    miniatura de video, sin franjas negras)'''
+    src_w, src_h = pixbuf.get_width(), pixbuf.get_height()
+    scale = max(width / float(src_w), height / float(src_h))
+    new_w = max(width, int(round(src_w * scale)))
+    new_h = max(height, int(round(src_h * scale)))
+    scaled = pixbuf.scale_simple(new_w, new_h, gtk.gdk.INTERP_BILINEAR)
+    return scaled.new_subpixbuf((new_w - width) // 2, (new_h - height) // 2,
+                                width, height)
+
+
+def _preview_card(preview, pixbuf):
+    '''botón con miniatura, título y autor; al hacer clic abre el enlace'''
+    from gi.repository import Gtk, Pango
+    import gui.base.Desktop
+
+    button = Gtk.Button()
+    button.set_relief(Gtk.ReliefStyle.NORMAL)
+    button.set_tooltip_text(preview.url)
+    button.connect('clicked', lambda _b: gui.base.Desktop.open(preview.url))
+
+    box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+    if pixbuf is not None:
+        box.pack_start(Gtk.Image.new_from_pixbuf(pixbuf), False, False, 0)
+
+    texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    texts.set_valign(Gtk.Align.CENTER)
+    # dentro del TextView las etiquetas no reciben ancho por sí solas
+    texts.set_size_request(PREVIEW_TEXT_W, -1)
+
+    def label(markup, dim=False):
+        widget = Gtk.Label()
+        widget.set_markup(markup)
+        widget.set_xalign(0)
+        widget.set_line_wrap(True)
+        widget.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        widget.set_max_width_chars(34)
+        widget.set_width_chars(20)
+        widget.set_lines(2)
+        widget.set_ellipsize(Pango.EllipsizeMode.END)
+        if dim:
+            widget.set_opacity(0.7)
+        texts.pack_start(widget, False, False, 0)
+
+    from xml.sax.saxutils import escape
+    if preview.title:
+        label('<b>%s</b>' % escape(preview.title))
+    if preview.author:
+        label('<small>%s</small>' % escape(preview.author), True)
+    label('<small>\u25b6 %s</small>' % escape(preview.site), True)
+    box.pack_start(texts, True, True, 0)
+
+    button.add(box)
+    button.show_all()
+    return button
+
+
 def _fit(pixbuf, size):
     '''reduce pixbuf para que quepa en size x size'''
     width, height = pixbuf.get_width(), pixbuf.get_height()
@@ -506,6 +568,7 @@ class OutputText(gui.base.OutputText, TextBox):
             self._last_bubble = None
             TextBox.append(self, text, False)
             self._append_media(msg)
+            self._append_preview(msg)
             if scroll:
                 self.scroll_to_end()
             return
@@ -522,6 +585,7 @@ class OutputText(gui.base.OutputText, TextBox):
         start = buf.create_mark(None, buf.get_end_iter(), True)
         TextBox.append(self, text, False)
         self._append_media(msg)
+        self._append_preview(msg)
         buf.apply_tag_by_name(bubble, buf.get_iter_at_mark(start),
                               buf.get_end_iter())
         buf.delete_mark(start)
@@ -566,6 +630,50 @@ class OutputText(gui.base.OutputText, TextBox):
                 glib.idle_add(self.scroll_to_end)
 
         load_media_async(url, loaded)
+
+    def _append_preview(self, msg):
+        '''tarjeta de vista previa (p. ej. un video de YouTube) debajo del
+        mensaje: se inserta cuando ya se tienen el título y la miniatura'''
+        preview = getattr(msg, 'link_preview', None)
+        if preview is None:
+            return
+        from gui.base import LinkPreview
+        from .GifPicker import load_media_async
+        buf = self._buffer
+        mark = buf.create_mark(None, buf.get_end_iter(), True)
+        buf.insert(buf.get_end_iter(), '\n')
+        generation = self._generation
+
+        def insert(pixbuf):
+            if generation != self._generation or mark.get_deleted():
+                return
+            if pixbuf is None and not preview.title:
+                buf.delete_mark(mark)
+                return
+            at_end = self._is_at_end()
+            card = _preview_card(preview, pixbuf)
+            anchor = buf.create_child_anchor(buf.get_iter_at_mark(mark))
+            buf.delete_mark(mark)
+            self.add_widget_at_anchor(anchor, card)
+            if at_end:
+                glib.idle_add(self.scroll_to_end)
+
+        def got_thumbnail(animation):
+            pixbuf = None
+            if animation is not None:
+                pixbuf = _cover(animation.get_static_image(),
+                                PREVIEW_W, PREVIEW_H)
+            insert(pixbuf)
+
+        def got_details(_preview):
+            if not preview.thumbnail or not show_thumbnail:
+                insert(None)
+            else:
+                load_media_async(preview.thumbnail, got_thumbnail)
+
+        show_thumbnail = self.config.get_or_set('b_link_preview_thumbnail',
+                                                True)
+        LinkPreview.details_async(preview, got_details)
 
     def _is_at_end(self):
         adj = self.get_vadjustment()

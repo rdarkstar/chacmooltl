@@ -52,6 +52,7 @@ class Message(object):
         # dirección de un GIF o imagen para mostrarlo dentro de la
         # conversación (la pone ConversationStatus si está activado)
         self.media_url      = None
+        self.link_preview   = None   # gui.base.LinkPreview.Preview
 
     @classmethod
     def from_contact(cls, contact, message, first, incomming, 

@@ -45,6 +45,10 @@ class ConversationStatus(object):
             if is_media_url(message.body):
                 msg.media_url = message.body.strip()
 
+        if message.body and msg.media_url is None:
+            from gui.base import LinkPreview
+            msg.link_preview = LinkPreview.find(message.body)
+
         msg.message = MarkupParser.escape(msg.message)
         if self.config.b_show_emoticons:
             msg.message = MarkupParser.replace_emotes( msg.message,
