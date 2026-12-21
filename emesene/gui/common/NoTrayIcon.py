@@ -22,8 +22,8 @@ class NoTrayIcon(gui.BaseTray):
     """
     A widget that implements a no tray icon option
     """
-    NAME = 'No Tray Icon'
-    DESCRIPTION = 'No tray icon at all'
+    NAME = _('No icon')
+    DESCRIPTION = _('Does not show any icon next to the clock.')
     AUTHOR = 'Sbte'
     WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 

@@ -22,17 +22,26 @@ import gui
 import Info
 from gui.gtkui import check_gtk3
 
-if check_gtk3():
-    try:
-        from gi.repository import AppIndicator3 as appindicator
-    except ImportError:
-        from gi.repository import AppIndicator as appindicator
-    appindicator.STATUS_ACTIVE = appindicator.IndicatorStatus.ACTIVE
-    appindicator.CATEGORY_APPLICATION_STATUS = appindicator.IndicatorCategory.APPLICATION_STATUS
-    appindicator.new_with_path = appindicator.Indicator.new_with_path
-else:
-    import appindicator
-    appindicator.new_with_path = appindicator.Indicator
+def _load_appindicator():
+    '''Ayatana AppIndicator (lo que traen hoy Ubuntu, Debian, Fedora...) o,
+    si no está, el AppIndicator3 viejo de Canonical'''
+    import gi
+    for namespace in ('AyatanaAppIndicator3', 'AppIndicator3'):
+        try:
+            gi.require_version(namespace, '0.1')
+            return getattr(__import__('gi.repository', fromlist=[namespace]),
+                           namespace)
+        except (ValueError, ImportError, AttributeError):
+            continue
+    raise ImportError('no AppIndicator library available')
+
+
+appindicator = _load_appindicator()
+appindicator.STATUS_ACTIVE = appindicator.IndicatorStatus.ACTIVE
+appindicator.STATUS_PASSIVE = appindicator.IndicatorStatus.PASSIVE
+appindicator.CATEGORY_APPLICATION_STATUS = \
+    appindicator.IndicatorCategory.APPLICATION_STATUS
+appindicator.new_with_path = appindicator.Indicator.new_with_path
 
 import logging
 log = logging.getLogger('gui.common.Indicator')
@@ -54,8 +63,10 @@ class Indicator(gui.BaseTray):
     """
     A widget that implements the tray icon of emesene for gtk
     """
-    NAME = 'Indicator'
-    DESCRIPTION = _('The Ayatana Indicator applet extension')
+    NAME = _('Modern tray icon')
+    DESCRIPTION = _('Modern tray icon (AppIndicator / StatusNotifier). The '
+                    'one that GNOME, KDE and Wayland show. Click it to open '
+                    'the menu.')
     AUTHOR = 'Riccardo (C10ud), Stefano(Cando)'
     WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 

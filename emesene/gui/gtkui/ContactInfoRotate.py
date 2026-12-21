@@ -25,8 +25,10 @@ from gui.gtkui import check_gtk3
 class ContactInfoRotate(gtk.VBox):
     '''a widget that contains the display pictures of the contacts and our
     own display picture'''
-    NAME = 'Contact info rotate'
-    DESCRIPTION = 'The panel to show contact display pictures'
+    NAME = _('Pictures (they take turns in group chats)')
+    DESCRIPTION = _('Side panel with the picture of the contact and yours. '
+                    'In group conversations it shows the picture of each '
+                    'participant in turn, every 5 seconds.')
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 

@@ -44,8 +44,10 @@ class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
     """
     A widget that implements the tray icon of emesene for gtk
     """
-    NAME = 'Tray Icon'
-    DESCRIPTION = 'The gtk tray icon'
+    NAME = _('Classic tray icon')
+    DESCRIPTION = _('GTK tray icon. Works on Windows and on Xfce, MATE and '
+                    'other X11 desktops; a click shows or hides the window. '
+                    'GNOME and Wayland do not show it.')
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 

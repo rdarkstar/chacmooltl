@@ -1062,7 +1062,14 @@ class LoggerProcess(threading.Thread):
         '''add all contacts, groups and relations to the database'''
         self.input.put(('add_contact_by_group', (contacts, groups, None)))
 
+def _date_text(timestamp):
+    '''fecha y hora locales (no UTC) en un formato que se entiende en
+    cualquier idioma'''
+    return time.strftime('%d/%m/%Y %H:%M:%S', time.localtime(timestamp))
+
+
 class ExporterCsv():
+    EXTENSION = 'csv'
     NAME = 'Exporter CSV'
     DESCRIPTION = 'export logs as csv'
     AUTHOR = 'marianoguerra'
@@ -1077,11 +1084,14 @@ class ExporterCsv():
         '''
 
         writer = csv.writer(handle)
+        writer.writerow(('date', 'nick', 'message', 'account', 'status',
+                         'timestamp'))
         for stat, timestamp, message, nick, account in results:
-            date_text = time.strftime('%c', time.gmtime(timestamp))
-            writer.writerow((date_text, nick, message, account, stat, timestamp))
+            writer.writerow((_date_text(timestamp), nick, message, account,
+                             stat, timestamp))
 
 class ExporterJSON():
+    EXTENSION = 'json'
     NAME = 'Exporter JSON'
     DESCRIPTION = 'export logs as json'
     AUTHOR = 'marianoguerra'
@@ -1106,9 +1116,10 @@ class ExporterJSON():
                 "timestamp": timestamp
             })
 
-        json.dump(convs, handle)
+        json.dump(convs, handle, ensure_ascii=False, indent=1)
 
 class ExporterHtml():
+    EXTENSION = 'html'
     NAME = 'Exporter Html'
     DESCRIPTION = 'export logs as html'
     AUTHOR = 'marianoguerra'
@@ -1167,7 +1178,8 @@ body{
         html = e3.common.html
 
         convs = html.Div(class_="conversations")
-        head = html.Head(html.Title("conversations"))
+        head = html.Head(html.Meta(charset="utf-8"),
+                         html.Title("conversations"))
 
         page = html.Html(head, html.Body(convs))
 
@@ -1179,7 +1191,7 @@ body{
 
         div = html.Div
         span = html.Span
-        date_text = time.strftime('[%c]', time.gmtime(timestamp))
+        date_text = '[%s]' % _date_text(timestamp)
         account_class = "account-" + str(hash(account))
 
         return div(
@@ -1234,6 +1246,7 @@ body{
         handle.write(str(page))
 
 class ExporterTxt():
+    EXTENSION = 'txt'
     NAME = 'Exporter Txt'
     DESCRIPTION = 'export logs as simple text'
     AUTHOR = 'emesene team'
@@ -1248,10 +1261,11 @@ class ExporterTxt():
         '''
 
         for stat, timestamp, message, nick, account in results:
-            date_text = time.strftime('[%c]', time.gmtime(timestamp))
-            handle.write("%s %s: %s\n" % (date_text, nick, message))
+            handle.write("[%s] %s: %s\n" % (_date_text(timestamp), nick,
+                                            message))
 
 class ExporterXml():
+    EXTENSION = 'xml'
     NAME = 'Exporter Xml'
     DESCRIPTION = 'export logs as xml data'
     AUTHOR = 'emesene team'
@@ -1275,8 +1289,7 @@ class ExporterXml():
         for stat, timestamp, message, nick, account in results:
 
             timestamp_tag = doc.createElement("timestamp")
-            date_text = time.strftime('[%c]', time.gmtime(timestamp))
-            timestamp_text = doc.createTextNode(date_text)
+            timestamp_text = doc.createTextNode(_date_text(timestamp))
             timestamp_tag.appendChild(timestamp_text)
 
             nick_tag = doc.createElement("nick")
@@ -1301,7 +1314,8 @@ class ExporterXml():
 
             conversation.appendChild(timestamp_tag)
 
-        handle.write(doc.toprettyxml(indent="  ",  encoding="UTF-8"))
+        handle.write(doc.toprettyxml(indent="  ",
+                                     encoding="UTF-8").decode("utf-8"))
 
 
 def log_message(session, members, message, sent, error=False, cid=None):

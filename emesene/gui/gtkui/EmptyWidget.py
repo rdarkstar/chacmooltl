@@ -20,8 +20,10 @@ import gtk
 
 class EmptyWidget(gtk.VBox):
     '''a widget to be used as a placeholder for empty extensions'''
-    NAME = 'Empty Widget'
-    DESCRIPTION = 'Empty placeholder'
+    NAME = _('Nothing (empty space)')
+    DESCRIPTION = _('Shows nothing in this place. Plugins can put things '
+                    'here, for example the history of contact status '
+                    'changes.')
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
 

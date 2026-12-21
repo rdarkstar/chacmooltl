@@ -43,7 +43,6 @@ def gtk_main(Controller):
     from . import CallWidget
     from . import ContactMenu
     from . import ContactList
-    from . import SyncTool
     from . import ContactInfoRotate
     from . import ContactInfoList
     from . import Conversation
@@ -66,11 +65,7 @@ def gtk_main(Controller):
     from . import MainMenu
     from . import MainWindow
 
-    try:
-        from . import InfoBar
-    except ImportError:
-        INFOBARERROR = True
-    from . import NiceBar
+    from . import InfoBar
 
     from . import Preferences
 
@@ -155,7 +150,6 @@ def setup():
     extension.category_register('window frame', Window.Window)
     extension.category_register('main window', MainWindow.MainWindow)
     extension.category_register('contact list', ContactList.ContactList)
-    extension.category_register('synch tool', SyncTool.SyncTool)
     if not check_gtk3():
         extension.category_register('avatar renderer', Renderers.AvatarRenderer)
         extension.category_register('nick renderer', Renderers.CellRendererPlus)
@@ -171,11 +165,7 @@ def setup():
 
     extension.category_register('debug window', DebugWindow.DebugWindow)
 
-    if not INFOBARERROR:
-        extension.category_register('nice bar', InfoBar.NiceBar)
-        extension.register('nice bar', NiceBar.NiceBar)
-    else:
-        extension.category_register('nice bar', NiceBar.NiceBar)
+    extension.category_register('nice bar', InfoBar.NiceBar)
 
     extension.category_register('main menu', MainMenu.MainMenu)
     extension.category_register('menu file', MainMenu.FileMenu)
@@ -196,9 +186,11 @@ def setup():
         ConversationManager.ConversationManager)
     extension.category_register('conversation', Conversation.Conversation)
     extension.category_register('conversation header', Header.Header)
+    # la lista de participantes es más útil en grupos que la rotación de
+    # fotos (en conversaciones de dos personas se ven igual)
     extension.category_register('conversation info',
-                                ContactInfoRotate.ContactInfoRotate)
-    extension.register('conversation info', ContactInfoList.ContactInfoList)
+                                ContactInfoList.ContactInfoList)
+    extension.register('conversation info', ContactInfoRotate.ContactInfoRotate)
     extension.category_register('conversation tab', TabWidget.TabWidget)
     extension.category_register('conversation input', TextBox.InputText)
     extension.category_register('conversation toolbar', \

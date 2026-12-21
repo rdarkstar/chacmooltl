@@ -625,13 +625,6 @@ class BaseTable(gtk.Table):
     def on_update(self):
         pass
 
-    def on_import_emesene1(self, button):
-        """called when the Import button is clicked"""
-        syn = extension.get_default('synch tool')
-        current_service = self.session.config.service
-        syn = syn(self.session, current_service)
-        syn.show(True)
-
 class MainWindow(BaseTable):
     """the panel to display/modify the config related to the gui
     """
@@ -661,6 +654,16 @@ class MainWindow(BaseTable):
                                   ContactList.GROUP_TPL, _('Group Format Help'),
                                   has_apply=True)
 
+        # antes era "nick renderer" en la pestaña Extensiones
+        plus = gtk.CheckButton(
+            _('Show MSN Plus colors and formatting in names'))
+        plus.set_tooltip_text(_('Codes like [b]bold[/b] or [c=4]color[/c] '
+                                'in nicknames. Turned off, the codes are '
+                                'removed and only the text is shown.'))
+        plus.set_active(self._msnplus_in_use())
+        plus.connect('toggled', self._on_msnplus_toggled)
+        self.append_row(plus, None)
+
         if sys.platform == 'darwin':
 
             def do_hideshow(widget):
@@ -686,6 +689,33 @@ class MainWindow(BaseTable):
 
 
         self.show_all()
+
+    @staticmethod
+    def _nick_renderers():
+        '''(con formato de MSN Plus, sin formato)'''
+        plus = no_plus = None
+        for ext in (extension.get_extensions('nick renderer') or {}).values():
+            if ext.__name__ == 'CellRendererPlus':
+                plus = ext
+            elif ext.__name__ == 'CellRendererNoPlus':
+                no_plus = ext
+        return plus, no_plus
+
+    def _msnplus_in_use(self):
+        plus, _no_plus = self._nick_renderers()
+        return plus is not None and \
+            extension.get_default('nick renderer') is plus
+
+    def _on_msnplus_toggled(self, check):
+        plus, no_plus = self._nick_renderers()
+        cls = plus if check.get_active() else no_plus
+        if cls is None:
+            return
+        identifier = extension._get_class_name(cls)
+        extension.set_default_by_id('nick renderer', identifier)
+        if self.session.config.d_extensions is None:
+            self.session.config.d_extensions = {}
+        self.session.config.d_extensions['nick renderer'] = identifier
 
 class ConversationWindow(BaseTable):
     """the panel to display/modify the config related to the gui
@@ -1060,7 +1090,8 @@ class Theme(BaseTable):
 
         # usar el tema de Adium en las ventanas de conversación (WebKit2)
         self.adium_use_check = gtk.CheckButton(
-            _('Use the Adium theme in conversation windows'))
+            _('Use the Adium theme in conversation windows (applies to '
+              'the conversations you open next)'))
         self.adium_use_check.set_active(self._adium_output_in_use())
         self.adium_use_check.connect('toggled', self._on_adium_use_toggled)
         adium_tab.pack_start(self.adium_use_check, False)
@@ -1170,6 +1201,28 @@ class Update(BaseTable):
     def on_update(self):
         self.tabs.on_update()
 
+# categorías que se eligen en otra parte de Preferencias (o que no tiene
+# caso elegir): no se muestran en la pestaña Extensiones
+HIDDEN_CATEGORIES = ('conversation output',   # Temas > Tema de Adium
+                     'history exporter',      # al guardar el historial
+                     'nick renderer',         # Ventana principal
+                     'notificationGUI',       # Notificaciones
+                     'notificationImage', 'nice bar', 'smiley label')
+
+
+def category_label(category):
+    '''nombre de una categoría para mostrar'''
+    labels = {
+        'below menu': _('Main window: below the menu'),
+        'below panel': _('Main window: below your picture and name'),
+        'below userlist': _('Main window: below the contact list'),
+        'below conversation': _('Conversation window: below the messages'),
+        'conversation info': _('Conversation window: pictures'),
+        'tray icon': _('Icon next to the clock'),
+    }
+    return labels.get(category, category)
+
+
 class Extension(BaseTable):
     """the panel to display/modify the config related to the extensions
     """
@@ -1189,6 +1242,7 @@ class Extension(BaseTable):
         self.extensions = gtk.combo_box_new_text()
         self.categories = gtk.combo_box_new_text()
         self.extension_list = []
+        self.category_ids = []
 
         self._add_info_widgets()
         self._add_categories_and_extensions_combos()
@@ -1216,18 +1270,17 @@ class Extension(BaseTable):
         self.website_info.connect('activate-link', on_activate_link)
         self.add_label(self.website_info, 1, 6, True)
 
-        self.add_text('', 0, 7, True)
-
-        self.add_button(_('Import from emesene1'), 0, 8,
-                self.on_import_emesene1, 0, 0)
+        hint = gtk.Label(_('Some parts of Chac Mool have more than one '
+                           'version; here you choose which one to use. '
+                           'Plugins can add more options.'))
+        hint.set_alignment(0.0, 0.5)
+        hint.set_line_wrap(True)
+        self.attach(hint, 0, 2, 7, 8, yoptions=0)
 
     def _add_categories_and_extensions_combos(self):
         """add the widgets to display the extensions"""
 
-        categories = extension.get_multiextension_categories()
-
-        for item in categories:
-            self.categories.append_text(item)
+        self._fill_categories()
 
         self.categories.connect('changed', self._on_category_changed)
         self.ext_id = self.extensions.connect('changed',
@@ -1236,13 +1289,28 @@ class Extension(BaseTable):
         self.attach(self.extensions, 1, 2, 1, 2, yoptions=0)
         self.categories.set_active(0)
 
+    def _fill_categories(self):
+        '''las categorías con más de una opción (sin las ocultas)'''
+        self.category_ids = [category for category in
+                             extension.get_multiextension_categories()
+                             if category not in HIDDEN_CATEGORIES]
+        self.category_ids.sort(key=category_label)
+        for category in self.category_ids:
+            self.categories.append_text(category_label(category))
+
+    def _current_category(self):
+        index = self.categories.get_active()
+        if index < 0 or index >= len(self.category_ids):
+            return None
+        return self.category_ids[index]
+
     def _on_category_changed(self, combo):
         """callback called when the category on the combo changes"""
         if self.extensions.handler_is_connected(self.ext_id):
             self.extensions.disconnect(self.ext_id)
         self.extensions.get_model().clear()
         self.extension_list = []
-        category = combo.get_active_text()
+        category = self._current_category()
         if category is None:
             return
         default = extension.get_default(category)
@@ -1266,7 +1334,7 @@ class Extension(BaseTable):
 
     def _on_extension_changed(self, combo):
         """callback called when the extension on the combo changes"""
-        category = self.categories.get_active_text()
+        category = self._current_category()
         extension_index = self.extensions.get_active()
 
         # when the model is cleared this event is emited
@@ -1301,26 +1369,9 @@ class Extension(BaseTable):
 
     def on_update(self):
         '''called when changed to this page'''
-        # empty categories combo
-        if not gui.gtkui.check_gtk3():
-            model = self.categories.get_model()
-            self.categories.set_model(None)
-            model.clear()
-        else:
-            self.categories.remove_all()
-
-        # fill it again with available categories
-        # this is done because a plugin may have changed them
-        categories = extension.get_multiextension_categories()
-
-        for item in categories:
-            if not gui.gtkui.check_gtk3():
-                model.append([item])
-            else:
-                self.categories.append_text(item)
-
-        if not gui.gtkui.check_gtk3():
-            self.categories.set_model(model)
+        # se vuelve a llenar porque un complemento pudo agregar opciones
+        self.categories.remove_all()
+        self._fill_categories()
         self.categories.set_active(0)
 
 class GeneralTab(BaseTable):

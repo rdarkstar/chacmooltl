@@ -560,15 +560,6 @@ class Controller(object):
         self._draw_tray_icon()
         self.tray_icon.set_main(self.session)
 
-    def _sync_emesene1(self):
-        syn = extension.get_default('synch tool')
-        # Check if a synch tool is present
-        if syn:
-            user = self.session.account.account
-            current_service = self.session.config.service
-            syn = syn(self.session, current_service)
-            syn.show()
-
     def _set_location(self, window, is_conv=False, single_window=False):
         '''get and set the location of the window'''
         if is_conv:
@@ -631,8 +622,6 @@ class Controller(object):
         self._setup_plugins()
 
         self._restore_session()
-
-        self._sync_emesene1()
 
         self.check_for_updates()
 

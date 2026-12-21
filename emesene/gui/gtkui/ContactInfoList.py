@@ -24,14 +24,17 @@ from . import utils
 from . import Tooltips
 
 import pango
+from gi.repository import GLib
 
 class ContactInfoList(gtk.VBox):
     '''A widget that contains the display picture of the contact in single chat.
        If multi chat, it shows more information about contacts.
        It also contains our own display picture.'''
 
-    NAME = 'Contact info list'
-    DESCRIPTION = 'A panel to show contacts info as a list'
+    NAME = _('Pictures and list of participants')
+    DESCRIPTION = _('Side panel with the picture of the contact and yours. '
+                    'In group conversations it shows the list of '
+                    'participants with their status.')
     AUTHOR = 'Ariel Juodziukynas (arielj)'
     WEBSITE = 'www.arieljuod.com.ar'
 
@@ -196,12 +199,16 @@ class ContactInfoList(gtk.VBox):
         for member in self.members:
             contact = self.session.contacts.safe_get(member)
             picture = contact.picture or gui.theme.image_theme.user
+            # el nick renderer espera marcado de Pango (& < > escapados, si
+            # no el nombre sale cortado); él mismo interpreta o quita los
+            # códigos de MSN Plus según la opción elegida
+            nick = contact.display_name or contact.nick or contact.account
             contact_data = (utils.safe_gtk_pixbuf_load(picture, (15, 15)),
-              contact, contact.nick, utils.safe_gtk_pixbuf_load(
+              contact, GLib.markup_escape_text(nick), utils.safe_gtk_pixbuf_load(
               gui.theme.image_theme.status_icons[contact.status], (15, 15)))
             self._model.append(contact_data)
             self._contact_list.set_model(self._model)
         self._contact_list.show_all()
-        self._first_alig.set(0.5, 0.0, 1.0, 2.0)
+        self._first_alig.set(0.5, 0.0, 1.0, 1.0)
         self.first = self._contact_list
         self.set_size_request(200, -1)

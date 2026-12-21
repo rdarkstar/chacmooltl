@@ -431,15 +431,66 @@ class ChatWidget(gtk.VBox):
             self.calendars.show()
 
     def _on_save_clicked(self, button):
-        '''called when the save button is clicked'''
-        def save_cb(response, filename=None):
-            '''called when the closes the save dialog'''
-            if filename is not None and response == gui.stock.SAVE:
-                self.save_chats(filename)
+        '''called when the save button is clicked: asks where and in which
+        format (the history exporters) to save the history'''
+        from gi.repository import Gtk
 
-        home = os.path.expanduser('~')
-        dialog = extension.get_default('dialog')
-        dialog.save_as(home, save_cb)
+        labels = {'ExporterTxt': _('Text'), 'ExporterHtml': _('Web page'),
+                  'ExporterCsv': _('Spreadsheet (CSV)'),
+                  'ExporterJSON': 'JSON', 'ExporterXml': 'XML'}
+        order = ['ExporterTxt', 'ExporterHtml', 'ExporterCsv', 'ExporterJSON',
+                 'ExporterXml']
+        exporters = list((extension.get_extensions('history exporter')
+                          or {}).values())
+        exporters.sort(key=lambda ext: order.index(ext.__name__)
+                       if ext.__name__ in order else len(order))
+
+        dialog = Gtk.FileChooserDialog(
+            title=_('Save conversation history'),
+            transient_for=self.get_toplevel(),
+            action=Gtk.FileChooserAction.SAVE)
+        dialog.add_button(_('Cancel'), Gtk.ResponseType.CANCEL)
+        dialog.add_button(_('Save'), Gtk.ResponseType.OK)
+        dialog.set_default_response(Gtk.ResponseType.OK)
+        dialog.set_do_overwrite_confirmation(True)
+        dialog.set_current_folder(os.path.expanduser('~'))
+
+        by_filter = {}
+        for exporter in exporters:
+            ext = getattr(exporter, 'EXTENSION', 'txt')
+            file_filter = Gtk.FileFilter()
+            file_filter.set_name('%s (.%s)' % (
+                labels.get(exporter.__name__,
+                           getattr(exporter, 'NAME', exporter.__name__)),
+                ext))
+            file_filter.add_pattern('*.' + ext)
+            dialog.add_filter(file_filter)
+            by_filter[file_filter] = exporter
+
+        base_name = _('history') + '-' + self.account.split('@')[0]
+
+        def current_exporter():
+            return by_filter.get(dialog.get_filter()) or exporters[0]
+
+        def on_filter_changed(*_args):
+            # cambia la extensión del nombre según el formato elegido
+            name = dialog.get_current_name() or base_name
+            name = os.path.splitext(name)[0] or base_name
+            dialog.set_current_name('%s.%s' % (
+                name, getattr(current_exporter(), 'EXTENSION', 'txt')))
+
+        dialog.connect('notify::filter', on_filter_changed)
+        dialog.set_current_name('%s.%s' % (
+            base_name, getattr(exporters[0], 'EXTENSION', 'txt')))
+
+        if dialog.run() == Gtk.ResponseType.OK and dialog.get_filename():
+            exporter = current_exporter()
+            path = dialog.get_filename()
+            ext = '.' + getattr(exporter, 'EXTENSION', 'txt')
+            if not path.lower().endswith(ext):
+                path += ext
+            self.save_chats(path, exporter)
+        dialog.destroy()
 
     def _on_refresh_clicked(self, button):
         '''called when the refresh button is clicked'''
@@ -492,18 +543,21 @@ class ChatWidget(gtk.VBox):
         self.session.logger.get_chats_between(self.account,
             self.session.account.account, from_t, to_t, limit, callback)
 
-    def save_chats(self, path):
+    def save_chats(self, path, exporter=None):
         '''request amount of messages between our account and the current
         account, save it to path'''
+        if exporter is None:
+            exporter = extension.get_default('history exporter')
+
         def _on_save_chats_ready(results):
             '''called when the chats requested are ready
             '''
             if not results:
                 return
-
-            exporter = extension.get_default('history exporter')
-
-            exporter.export(results, open(path, "w"))
+            # siempre UTF-8 (en Windows el predeterminado no admite emojis);
+            # newline='' para que CSV no meta líneas vacías
+            with open(path, 'w', encoding='utf-8', newline='') as handle:
+                exporter.export(results, handle)
 
         self.request_chats_between(self.max_lines.get_value(), _on_save_chats_ready)
 
