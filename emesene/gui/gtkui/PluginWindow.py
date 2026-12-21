@@ -35,11 +35,6 @@ class PluginMainVBox(DownloadList):
         self.no_button.set_property('no-show-all', True)
 
         self.buttonbox.pack_start(self.config_button, fill=False)
-
-        # todavía no hay catálogo de complementos para descargar
-        for widget in (self.refresh_button, self.source_combo):
-            widget.set_no_show_all(True)
-            widget.hide()
         self.on_cursor_changed(self.list_view)
 
     def show_update(self, installed_only=False):

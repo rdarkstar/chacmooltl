@@ -311,17 +311,16 @@ class PluginsCollection(Collection):
 
 class SupportedPluginsCollection(PluginsCollection):
     def __init__(self, dest_folder):
-        # los complementos de emesene eran para Python 2 y no funcionan:
-        # no hay catálogo de complementos por ahora (pon aquí el nombre del
-        # repositorio cuando exista uno de Chac Mool)
-        PluginsCollection.__init__(self, None, dest_folder)
+        PluginsCollection.__init__(self, 'emesene-supported-plugins',
+                                   dest_folder)
 
 extension.category_register('supported plugins collection',
                             SupportedPluginsCollection, single_instance=True)
 
 class CommunityPluginsCollection(PluginsCollection):
     def __init__(self, dest_folder):
-        PluginsCollection.__init__(self, None, dest_folder)
+        PluginsCollection.__init__(self, 'emesene-community-plugins',
+                                   dest_folder)
 
 extension.category_register('community plugins collection',
                             CommunityPluginsCollection, single_instance=True)
