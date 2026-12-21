@@ -330,6 +330,7 @@ class DownloadList(DownloadListBase):
 
         refresh_button = gtk.Button(stock=gtk.STOCK_REFRESH)
         refresh_button.connect('clicked', self.on_update, True)
+        self.refresh_button = refresh_button
 
         self.download_button = gtk.Button(_('Download'))
         self.download_button.set_image(gtk.image_new_from_stock(
@@ -356,6 +357,7 @@ class DownloadList(DownloadListBase):
         source_combo.add_attribute(cell, 'text', 0)
         source_combo.set_active(0)
         source_combo.connect('changed', self.on_change_source)
+        self.source_combo = source_combo
 
         self.buttonbox.pack_start(source_combo, fill=False)
         self.buttonbox.pack_start(refresh_button, fill=False)

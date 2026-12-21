@@ -30,13 +30,13 @@ except ImportError:
     import simplejson as json
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 log = logging.getLogger('e3.common.Collections')
 
 import extension
 import Info
 from . import MetaData
 from .Github import Github
-from .utils import AsyncAction
 
 class ExtensionDescriptor(object):
 
@@ -53,7 +53,7 @@ class Collection(object):
         self.dest_folder = dest_folder
         self.extensions_descs = {}
         self.theme = theme
-        self.github = Github("emesene")
+        self.github = Github()
         self._stop_requested = False
         self._tree = None
         self.progress = 0.0
@@ -83,7 +83,7 @@ class Collection(object):
                 pass
 
             try:
-                rq = self.github.get_raw(self.theme, element.files[path])
+                rq = self.github.get_raw(self.theme, path)
             except Exception as ex:
                 log.exception(str(ex))
                 self.remove(tmp_dir)
@@ -97,7 +97,11 @@ class Collection(object):
         path = self.get_path(type_, label)
         split_path = os.path.split(path)
         first_path = split_path[0] if split_path[1] else ''
-        self.move(os.path.join(tmp_dir, path), os.path.join(self.dest_folder, first_path))
+        target = os.path.join(self.dest_folder, first_path)
+        # si la carpeta no existe, move() pondría los archivos sueltos en ella
+        # en vez de la carpeta del tema
+        os.makedirs(target, exist_ok=True)
+        self.move(os.path.join(tmp_dir, path), target)
         self.remove(tmp_dir)
         self.progress = 0.0
 
@@ -140,12 +144,22 @@ class Collection(object):
         self._stop_requested = False
         self._tree = None
         self.progress = 0.0
+        self.extensions_descs = {}
 
-        AsyncAction(self.set_tree, self.github.fetch_tree, self.theme)
+        if not self.theme:
+            # sin catálogo (por ejemplo, complementos): nada que descargar
+            self._tree = {'tree': []}
+            return
 
-        while self._tree is None:
-            if self._stop_requested:
-                return
+        try:
+            self._tree = self.github.fetch_tree(self.theme)
+        except Exception as ex:
+            log.warning('could not get the list of %s: %s', self.theme, ex)
+            self._tree = {'tree': []}
+            return
+
+        if self._stop_requested:
+            return
 
         self.progress = 0.5
 
@@ -159,9 +173,6 @@ class Collection(object):
             (type_, name) = self.plugin_name_from_file(file_name)
 
             if type_ is None:
-                continue
-
-            if not self.check_version(type_, name):
                 continue
 
             try:
@@ -185,16 +196,29 @@ class Collection(object):
         return True
 
     def fetch_all_metadata(self, refresh=True):
+        '''download every meta.json (several at a time) and drop what this
+        version of the program can not use'''
         self._stop_requested = False
-        for type_, exts in self.extensions_descs.items():
-            try:
-                for name in exts.keys():
-                    if self._stop_requested:
-                        return
-                    self.fetch_metadata(type_, name, refresh)
-            except RuntimeError:
-                self._stop_requested = True
+        items = [(type_, name) for type_, exts in self.extensions_descs.items()
+                 for name in list(exts.keys())]
+        if not items:
+            return
+
+        def fetch(item):
+            if self._stop_requested:
                 return
+            self.fetch_metadata(item[0], item[1], refresh)
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for done, _result in enumerate(pool.map(fetch, items)):
+                self.progress = done / float(len(items))
+        self.progress = 0.0
+        if self._stop_requested:
+            return
+
+        for type_, name in items:
+            if not self.check_version(type_, name):
+                self.extensions_descs[type_].pop(name, None)
 
     def fetch_metadata(self, type_, name, refresh=False):
         '''fetch metadata if available'''
@@ -208,11 +232,15 @@ class Collection(object):
         for path in list(current_ext.files.keys()):
             if os.path.basename(path) == 'meta.json':
                 try:
-                    rq = self.github.get_raw(self.theme, current_ext.files[path])
+                    rq = self.github.get_raw(self.theme, path)
                 except Exception as ex:
                     log.exception(str(ex))
                     return None
-                current_ext.metadata = json.loads(rq)
+                try:
+                    current_ext.metadata = json.loads(rq.decode('utf-8-sig'))
+                except ValueError as ex:
+                    log.warning('bad meta.json in %s: %s', path, ex)
+                    current_ext.metadata = {}
                 return current_ext.metadata
 
         current_ext.metadata = {}
@@ -283,16 +311,17 @@ class PluginsCollection(Collection):
 
 class SupportedPluginsCollection(PluginsCollection):
     def __init__(self, dest_folder):
-        PluginsCollection.__init__(self, 'emesene-supported-plugins',
-                                   dest_folder)
+        # los complementos de emesene eran para Python 2 y no funcionan:
+        # no hay catálogo de complementos por ahora (pon aquí el nombre del
+        # repositorio cuando exista uno de Chac Mool)
+        PluginsCollection.__init__(self, None, dest_folder)
 
 extension.category_register('supported plugins collection',
                             SupportedPluginsCollection, single_instance=True)
 
 class CommunityPluginsCollection(PluginsCollection):
     def __init__(self, dest_folder):
-        PluginsCollection.__init__(self, 'emesene-community-plugins',
-                                   dest_folder)
+        PluginsCollection.__init__(self, None, dest_folder)
 
 extension.category_register('community plugins collection',
                             CommunityPluginsCollection, single_instance=True)

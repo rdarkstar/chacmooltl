@@ -19,37 +19,43 @@
 #    module created by Andrea Stagi stagi.andrea(at)gmail.com
 #
 
-from urllib.request import urlopen
-import base64
+'''Download extension catalogs (themes, plugins) from GitHub.
 
-try:
-    from json import loads
-except ImportError:
-    from simplejson import loads
+The list of files comes from the GitHub API (one request per catalog); the
+files themselves come from raw.githubusercontent.com, which does not count
+against the API limit of 60 requests per hour.'''
 
-API_GITHUB_FETCHBLOB_v2 = "http://github.com/api/v2/json/blob/all/%s/%s/master"
-API_GITHUB_GETRAW_v2 = "http://github.com/api/v2/json/blob/show/%s/%s/%s"
+from urllib.parse import quote
 
-API_GITHUB_FETCHTREE = "https://api.github.com/repos/%s/%s/git/trees/master?recursive=100"
-API_GITHUB_GETRAW = "https://api.github.com/repos/%s/%s/git/blobs/%s"
+import requests
+
+# dueño de los repositorios de temas y complementos de Chac Mool
+OWNER = 'rdarkstar'
+BRANCH = 'master'
+TIMEOUT = 20
+
+API_GITHUB_FETCHTREE = "https://api.github.com/repos/%s/%s/git/trees/%s?recursive=1"
+RAW_GITHUB = "https://raw.githubusercontent.com/%s/%s/%s/%s"
+
+HEADERS = {'User-Agent': 'ChacMool-Messenger'}
+
 
 class Github(object):
 
-    def __init__(self, org):
+    def __init__(self, org=OWNER, branch=BRANCH):
         self._org = org
+        self._branch = branch
 
-    def get_raw(self, repo, sha):
-        response = urlopen(API_GITHUB_GETRAW % (self._org, repo, sha))
-        rq = response.read()
-        content = loads(rq).get('content', '')
-        return base64.b64decode(content)
+    def get_raw(self, repo, path):
+        '''the content (bytes) of one file of the repository'''
+        url = RAW_GITHUB % (self._org, repo, self._branch, quote(path))
+        response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+        response.raise_for_status()
+        return response.content
 
-    def fetch_blob(self, element):
-        response = urlopen(API_GITHUB_FETCHBLOB_v2 % (self._org, element))
-        rq = response.read()
-        return loads(rq)
-
-    def fetch_tree(self, element):
-        response = urlopen(API_GITHUB_FETCHTREE % (self._org, element))
-        rq = response.read()
-        return loads(rq)
+    def fetch_tree(self, repo):
+        '''the list of every file in the repository'''
+        url = API_GITHUB_FETCHTREE % (self._org, repo, self._branch)
+        response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+        response.raise_for_status()
+        return response.json()

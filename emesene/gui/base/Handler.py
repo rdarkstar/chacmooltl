@@ -18,6 +18,7 @@
 
 import os
 import re
+import threading
 import time
 import urllib.request, urllib.parse, urllib.error
 
@@ -26,6 +27,9 @@ import gui
 import extension
 from . import Desktop
 import Info
+
+RELEASES_API = 'https://api.github.com/repos/rdarkstar/ChacMool/releases/latest'
+RELEASES_PAGE = 'https://github.com/rdarkstar/ChacMool/releases'
 
 import logging
 log = logging.getLogger('gui.base.Handler')
@@ -244,40 +248,52 @@ class HelpHandler(object):
             self.debug_window = DebugWindow(debug_close_cb)
             self.debug_window.show()
 
-    def notify_update(self, ver):
-        self.dialog.information(_("New version available: %(ver)s\nVisit the "
-                    "<a href=\"%(web)s\">emesene website</a> for the "
-                    "latest informations about it.") % {"ver" : ver,
-                    "web" : Info.EMESENE_WEBSITE})
+    def notify_update(self, ver, url=None):
+        self.dialog.information(_("New version available: %(ver)s\n"
+                    "Download it from <a href=\"%(web)s\">the Chac Mool "
+                    "releases page</a>.") % {"ver": ver,
+                    "web": url or RELEASES_PAGE})
 
     def on_check_update_selected(self):
-        ''' checks if a new stable version of emesene is available '''
-        f = urllib.request.urlopen("https://github.com/emesene/emesene/raw/master/emesene/Info.py")
-        s = f.read()
-        f.close()
-        s = re.findall(r'EMESENE_LAST_STABLE = "(([^"\\]+|\\.)*)"', s)
-        try:
-            loc_ver = Info.EMESENE_VERSION.split(".")
-            rem_ver = s[0][0].split(".") # [("version","version")]
-            if len(rem_ver[2]) > 2:
-                return # no RCs, BETAs or DEVELs
-            if len(loc_ver[2]) > 2:
-                self.dialog.information(_("You're running a development version of emesene.\n"
-                                          "You might want to use the latest stable version (%s)\n"
-                                          "unless you know what you're doing") % (s[0][0]))
-                return
-            if int(loc_ver[0]) == int(rem_ver[0]):
-                if int(loc_ver[1]) < int(rem_ver[1]):
-                    self.notify_update(s[0][0])
-                    return
-                elif int(loc_ver[1]) == int(rem_ver[1]):
-                    if int(loc_ver[2]) < int(rem_ver[2]):
-                        self.notify_update(s[0][0])
-                        return
-        except IndexError:
-            pass # Silently fail
+        '''checks if a new version of Chac Mool was published on GitHub'''
+        threading.Thread(target=self._check_update, name='check-update',
+                         daemon=True).start()
 
-        self.dialog.information(_("No update available"))
+    def _check_update(self):
+        from gi.repository import GLib
+
+        def show(func, *args):
+            def run():
+                func(*args)
+                return False
+            GLib.idle_add(run)
+
+        try:
+            import requests
+            response = requests.get(RELEASES_API, timeout=15,
+                                    headers={'User-Agent': 'ChacMool-Messenger'})
+            response.raise_for_status()
+            release = response.json()
+            remote = release.get('tag_name', '').lstrip('vV')
+            url = release.get('html_url') or RELEASES_PAGE
+        except Exception as ex:
+            log.warning('could not check for updates: %s', ex)
+            show(self.dialog.information,
+                 _("Could not check for updates. Try again later."))
+            return
+
+        log.info('latest release: %s (this is %s)', remote,
+                 Info.EMESENE_VERSION)
+        if version_tuple(remote) > version_tuple(Info.EMESENE_VERSION):
+            show(self.notify_update, remote, url)
+        else:
+            show(self.dialog.information, _("No update available"))
+
+
+def version_tuple(version):
+    '''"3.0.10" -> (3, 0, 10), to compare versions'''
+    return tuple(int(part) for part in re.findall(r'\d+', version or ''))
+
 
 class ContactHandler(object):
     '''this handler contains all the handlers needed to handle the contact
