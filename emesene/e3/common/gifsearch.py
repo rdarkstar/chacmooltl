@@ -32,7 +32,9 @@ log = logging.getLogger('e3.common.gifsearch')
 # Claves que trae el programa. KLIPY da claves gratuitas (partner.klipy.com);
 # GIPHY necesita la clave propia de cada usuario.
 DEFAULT_KEYS = {
-    'klipy': '',  # <- poner aquí la clave de KLIPY del proyecto
+    # clave de producción de KLIPY del proyecto Chac Mool (es pública:
+    # quien quiera puede poner la suya en Preferencias)
+    'klipy': 'kb969Jqsf1yJfygLOYXnOLcEp0NGKPzoeVQssGX7AZ7lqd08oDQKAXvM1cQHbI00',
     'giphy': '',
 }
 
