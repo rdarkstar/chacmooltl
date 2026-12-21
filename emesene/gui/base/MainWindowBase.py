@@ -20,7 +20,6 @@
 import extension
 
 from . import Desktop
-import webbrowser
 import time
 import logging
 log = logging.getLogger('gui.base.MainWindowBase')
@@ -71,10 +70,7 @@ class MainWindowBase(object):
                     self.below_panel, new_extension, 3)
 
     def on_mail_click(self):
-        if self.session.config.b_open_mail_in_desktop:
-            webbrowser.open("mailto:")
-        else:
-            Desktop.open(self.session.get_mail_url())
+        Desktop.open(self.session.get_mail_url())
 
     def on_new_conversation_requested(self, account):
         '''Slot called when the user doubleclicks

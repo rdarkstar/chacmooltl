@@ -1510,11 +1510,6 @@ class GeneralTab(BaseTable):
         fc_button.connect('selection-changed', on_path_selected)
         self.attach(fc_button, 2, 3, 7 + extra, 8 + extra, gtk.EXPAND|gtk.FILL, 0)
 
-        # mail settings
-        self.append_markup('<b>'+_('Mail')+'</b>')
-        self.append_check(_('Open mail in default desktop client'),
-                          'session.config.b_open_mail_in_desktop')
-
         self.append_markup('<b>'+_('Updates')+'</b>')
         self.append_check(_('Weekly check for plugins/themes updates on startup'),
                           'session.config.b_check_for_updates')

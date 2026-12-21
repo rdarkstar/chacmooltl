@@ -689,7 +689,6 @@ class Controller(object):
         self.session.config.get_or_set('override_text_color', '#000000')
         self.session.config.get_or_set('b_conversation_tabs', True)
         self.session.config.get_or_set('b_single_window', False)
-        self.session.config.get_or_set('b_open_mail_in_desktop', False)
 
         # set account uuid for session
         self.session.account_uuid = account.uuid
