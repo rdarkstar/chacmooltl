@@ -661,8 +661,8 @@ class OutputText(gui.base.OutputText, TextBox):
         def got_thumbnail(animation):
             pixbuf = None
             if animation is not None:
-                pixbuf = _cover(animation.get_static_image(),
-                                PREVIEW_W, PREVIEW_H)
+                width, height = preview.thumb_size
+                pixbuf = _cover(animation.get_static_image(), width, height)
             insert(pixbuf)
 
         def got_details(_preview):

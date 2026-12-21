@@ -1,0 +1,8 @@
+{
+    "name": "x_preview",
+    "description": "Vista previa de X (antes Twitter) / X preview: muestra el texto y el autor de las publicaciones de X debajo de sus enlaces; al hacer clic se abre en el navegador.",
+    "configurable": false,
+    "version": "1.0",
+    "required emesene version": "3.0.4",
+    "authors": [["Chac Mool Messenger", "https://github.com/rdarkstar/ChacMool"]]
+}
