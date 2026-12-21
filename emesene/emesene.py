@@ -461,6 +461,9 @@ class Controller(object):
             if self.notification:
                 self.notification.remove_subscriptions()
                 self.notification = None
+            if getattr(self, 'auto_away', None) is not None:
+                self.auto_away.stop()
+                self.auto_away = None
             if self.tray_icon:
                 self.tray_icon.unsubscribe()
             self.window.on_disconnect(self.close_session)
@@ -717,6 +720,9 @@ class Controller(object):
         notificationcls = extension.get_default('notification')
         self.notification = notificationcls(self.session)
         self.soundPlayer = extension.get_and_instantiate('sound', self.session)
+        # Ausente automático por inactividad
+        from gui.common.AutoAway import AutoAway
+        self.auto_away = AutoAway(self.session)
 
     def on_new_conversation(self, cid, members, other_started=True):
         '''callback called when the other user does an action that justify

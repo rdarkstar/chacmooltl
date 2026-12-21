@@ -1367,6 +1367,7 @@ class GeneralTab(BaseTable):
         self.append_row(history_box, None)
 
         self._add_gif_settings()
+        self._add_auto_away_settings()
         # las filas fijas de abajo contaban con que esta sección ocupaba 2
         extra = self.current_row - 2
 
@@ -1487,6 +1488,64 @@ class GeneralTab(BaseTable):
     def get_spell_langs(self):
         return sorted(set(list_dicts()))
 
+
+    def _add_auto_away_settings(self):
+        '''sección Estado: Ausente o Inactivo tras X minutos sin uso'''
+        import e3
+        from e3.common import idletime
+        from gui.common import AutoAway
+        config = self.session.config
+        AutoAway.setup_config(config)
+
+        self.append_markup('<b>' + _('Status') + '</b>')
+        check = self.append_check(
+            _('Change my status when I am inactive'),
+            'session.config.b_auto_away')
+
+        statuses = [(e3.status.AWAY, _('Away')), (e3.status.IDLE, _('Idle'))]
+        combo = gtk.ComboBoxText()
+        for index, (status, label) in enumerate(statuses):
+            combo.append_text(label)
+            if status == config.i_auto_away_status:
+                combo.set_active(index)
+        if combo.get_active() < 0:
+            combo.set_active(0)
+
+        def on_status(widget):
+            config.i_auto_away_status = statuses[widget.get_active()][0]
+        combo.connect('changed', on_status)
+
+        minutes = gtk.SpinButton()
+        minutes.set_range(1, 240)
+        minutes.set_increments(1, 5)
+        minutes.set_digits(0)
+        minutes.set_value(config.i_auto_away_minutes)
+
+        def on_minutes(spin):
+            config.i_auto_away_minutes = spin.get_value_as_int()
+        minutes.connect('value-changed', on_minutes)
+
+        row = gtk.HBox(spacing=6)
+        row.pack_start(gtk.Label(_('Show me as')), False, False)
+        row.pack_start(combo, False, False)
+        row.pack_start(gtk.Label(_('after')), False, False)
+        row.pack_start(minutes, False, False)
+        row.pack_start(gtk.Label(_('minutes')), False, False)
+        self.append_row(row, None)
+
+        def update(*_args):
+            row.set_sensitive(check.get_active())
+        check.connect('toggled', update)
+        update()
+
+        if not idletime.get().available:
+            check.set_sensitive(False)
+            row.set_sensitive(False)
+            note = gtk.Label(_('This desktop does not tell programs how long '
+                               'you have been inactive.'))
+            note.set_alignment(0.0, 0.5)
+            note.set_line_wrap(True)
+            self.append_row(note, None)
 
     def _add_gif_settings(self):
         '''sección GIF: mostrar imágenes recibidas y servicio de búsqueda'''
