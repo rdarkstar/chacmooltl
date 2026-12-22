@@ -302,6 +302,55 @@ class Preferences(gtk.Window):
         selection = self.treeview.get_selection()
         selection.select_path(index)
 
+from gi.repository import GObject, Gtk as _Gtk
+
+
+class SwitchRow(_Gtk.Box):
+    '''una opción de sí/no con un interruptor deslizante (Gtk.Switch) a la
+    derecha y el texto a la izquierda. Se usa igual que un CheckButton:
+    get_active(), set_active() y la señal "toggled"; un clic en el texto
+    también cambia el interruptor.'''
+
+    __gsignals__ = {'toggled': (GObject.SignalFlags.RUN_FIRST, None, ())}
+
+    def __init__(self, text):
+        _Gtk.Box.__init__(self, orientation=_Gtk.Orientation.HORIZONTAL,
+                          spacing=12)
+        self.label = _Gtk.Label(label=text)
+        self.label.set_xalign(0)
+        events = _Gtk.EventBox()
+        events.set_visible_window(False)
+        events.add(self.label)
+        events.connect('button-release-event', self._on_label_clicked)
+        self.switch = _Gtk.Switch()
+        self.switch.set_valign(_Gtk.Align.CENTER)
+        self.switch.connect('notify::active', self._on_switch)
+        self.pack_start(events, True, True, 0)
+        self.pack_end(self.switch, False, False, 0)
+        self.set_margin_top(2)
+        self.set_margin_bottom(2)
+
+    def _on_switch(self, _switch, _param):
+        self.emit('toggled')
+
+    def _on_label_clicked(self, _widget, event):
+        if event.button == 1 and self.is_sensitive():
+            self.switch.set_active(not self.switch.get_active())
+        return False
+
+    def get_active(self):
+        return self.switch.get_active()
+
+    def set_active(self, value):
+        self.switch.set_active(bool(value))
+
+    def get_label(self):
+        return self.label.get_text()
+
+    def set_label(self, text):
+        self.label.set_text(text)
+
+
 class BaseTable(gtk.Table):
     """a base table to display preferences
     """
@@ -451,7 +500,7 @@ class BaseTable(gtk.Table):
         set the check state with default
         """
         default = self.get_attr(property_name)
-        widget = gtk.CheckButton(text)
+        widget = SwitchRow(text)
         widget.set_active(default)
         widget.connect('toggled', self.on_toggled, property_name)
         return widget
@@ -655,7 +704,7 @@ class MainWindow(BaseTable):
                                   has_apply=True)
 
         # antes era "nick renderer" en la pestaña Extensiones
-        plus = gtk.CheckButton(
+        plus = SwitchRow(
             _('Show MSN Plus colors and formatting in names'))
         plus.set_tooltip_text(_('Codes like [b]bold[/b] or [c=4]color[/c] '
                                 'in nicknames. Turned off, the codes are '
@@ -747,9 +796,9 @@ class ConversationWindow(BaseTable):
                             self.get_attr('session.config.override_text_color')))
         self.b_text_color.set_use_alpha(False)
         self.b_text_color.connect('color-set', on_color_selected)
-        h_color_box = gtk.HBox()
-        h_color_box.pack_start(cb_override_text_color)
-        h_color_box.pack_start(self.b_text_color)
+        h_color_box = gtk.HBox(spacing=12)
+        h_color_box.pack_start(cb_override_text_color, True, True)
+        h_color_box.pack_start(self.b_text_color, False, False)
 
         # preference list
 
@@ -836,7 +885,7 @@ class ConversationWindow(BaseTable):
         self.cb_send_with_enter.set_tooltip_text(
             _('If unchecked, Enter adds a new line and messages are sent '
               'with the Send button or with Ctrl+Enter'))
-        indented = gtk.Alignment(0, 0.5, 0, 0)
+        indented = gtk.Alignment(0, 0.5, 1, 0)
         indented.set_padding(0, 0, 24, 0)
         indented.add(self.cb_send_with_enter)
         self.append_row(indented)
@@ -1089,7 +1138,7 @@ class Theme(BaseTable):
         adium_tab.pack_start(hbox, False)
 
         # usar el tema de Adium en las ventanas de conversación (WebKit2)
-        self.adium_use_check = gtk.CheckButton(
+        self.adium_use_check = SwitchRow(
             _('Use the Adium theme in conversation windows (applies to '
               'the conversations you open next)'))
         self.adium_use_check.set_active(self._adium_output_in_use())
@@ -1695,12 +1744,12 @@ class MSNPapylib(BaseTable):
         vbox.set_border_width(10)
         align_prin.add(vbox)
 
-        c_keep = gtk.CheckButton(_("Keep-alive conversations"))
+        c_keep = SwitchRow(_("Keep-alive conversations"))
         c_keep.set_active(self.session.config.b_papylib_keepalive)
         c_keep.connect('toggled', self._on_keepalive_toggled)
         vbox.pack_start(c_keep, False, False)
 
-        c_ep = gtk.CheckButton(_("Disconnect other endpoints when logging in"))
+        c_ep = SwitchRow(_("Disconnect other endpoints when logging in"))
         c_ep.set_active(self.session.config.b_papylib_disconnect_ep)
         c_ep.connect('toggled', self._on_ep_toggled)
         vbox.pack_start(c_ep, False, False)
