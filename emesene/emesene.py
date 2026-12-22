@@ -446,6 +446,11 @@ class Controller(object):
     def _remove_subscriptions(self):
         '''remove the subscriptions to signals'''
         if self.session is not None:
+            try:
+                self.session.config.unsubscribe(self._on_image_theme_changed,
+                                                'image_theme')
+            except Exception:
+                pass  # no se llegó a suscribir (no inició sesión)
             signals = self.session.signals
             signals.close.unsubscribe(self.on_close)
             signals.login_succeed.unsubscribe(self.on_login_succeed)
@@ -541,6 +546,32 @@ class Controller(object):
 
         self.window.go_main(self.session, self.on_new_conversation,
                             self.tray_icon.quit_on_close)
+
+        # cambiar el tema de imágenes en Preferencias se aplica en el momento
+        self.session.config.subscribe(self._on_image_theme_changed,
+                                      'image_theme')
+
+    def _on_image_theme_changed(self, image_name):
+        '''aplica el tema de imágenes nuevo a la lista de contactos, al botón
+        de estado y al ícono junto al reloj'''
+        try:
+            gui.theme.image_theme = gui.theme.image_themes.get_theme(
+                image_name)
+            status = self.session.contacts.me.status
+            main = self.window.content_main
+            contact_list = getattr(main, 'contact_list', None)
+            if contact_list is not None:
+                contact_list.fill()
+            panel = getattr(main, 'panel', None)
+            if panel is not None:
+                panel.status.cache_imgs = {}
+                panel.status.set_status(status)
+            if self.tray_icon is not None and \
+                    hasattr(self.tray_icon, '_on_status_change_succeed'):
+                self.tray_icon._on_status_change_succeed(status)
+            log.info('image theme changed to %s', image_name)
+        except Exception:
+            log.exception('could not apply the image theme')
 
     def _draw_tray_icon(self):
         '''draws the tray icon'''

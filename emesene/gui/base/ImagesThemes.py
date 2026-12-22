@@ -47,7 +47,9 @@ class ImagesThemes(ThemesManager.ThemesManager):
         status, message = self.validate(theme_path)
 
         if not status:
-            log.warning(message)
+            # normal en los temas que solo cambian algunos íconos: los que
+            # faltan se toman del tema predeterminado
+            log.debug('%s: %s', theme_path, message)
 
         return True, ImageTheme.ImageTheme(theme_path)
 
