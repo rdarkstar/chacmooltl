@@ -118,7 +118,7 @@ class Plus(object):
         if arg:
             start_tag = self.stack[stack_index][tag]
             self.stack[stack_index][tag] = (start_tag, arg)
-        if text_before.strip(' '):
+        if text_before:
             if self.parse_emotes:
                 text_before = parse_emotes(text_before)
                 self.stack[stack_index]['childs'] += text_before
@@ -201,7 +201,7 @@ class Plus(object):
 
         if '\n' in text_before:
             splitted_text = text_before.partition('\n')
-            if splitted_text[0].strip(' '):
+            if splitted_text[0]:
                 self.stack[-1]['childs'].append(splitted_text[0])
             text_before = splitted_text[2]
             self._close_stack_tags()
@@ -212,7 +212,7 @@ class Plus(object):
         elif close_all_tags or (tag in TAG_DICT and (tag not in COLOR_TAGS or \
            (tag in COLOR_TAGS and (arg or not open_)))):
             if open_:
-                if text_before.strip(' ') and not was_double_color:
+                if text_before and not was_double_color:
                     self.stack[-1]['childs'].append(text_before)
                 msgdict = {'tag': tag, tag: arg, 'childs': []}
                 self.stack.append(msgdict)

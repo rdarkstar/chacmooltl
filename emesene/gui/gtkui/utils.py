@@ -55,8 +55,9 @@ class GTKTags(object):
         '&': ('style', 'italic'),
         '\'': ('strikethrough', 'true')
     }
-    def FONT_COLOR(self, color):
-        return 'foreground=%s' % color
+    @staticmethod
+    def FONT_COLOR(color):
+        return 'foreground="%s"' % color
 
 extension.implements('toolkit tags', GTKTags)
 

@@ -50,6 +50,16 @@ TAG_REGEX = re.compile("(.*?)<span([^>]*)>", re.IGNORECASE | re.DOTALL)
 CLOSE_TAG_REGEX = re.compile("(.*?)</span>", re.IGNORECASE | re.DOTALL)
 HTML_CODE_REGEX = re.compile("&\\w+;", re.IGNORECASE | re.DOTALL)
 
+# [$COLOR=#ff0000] o [$COLOR=ff0000] o [$COLOR=red] en los formatos de
+# apodo y de grupo de la lista de contactos
+COLOR_REGEX = re.compile(r"\[\$COLOR=\s*(#?[0-9a-zA-Z]+)\s*\]", re.IGNORECASE)
+
+def _color_value(color):
+    '''color en hexadecimal con #, o un nombre de color (red, blue...)'''
+    if re.fullmatch('[0-9a-fA-F]{3}|[0-9a-fA-F]{6}', color):
+        return '#' + color
+    return color
+
 def replace_markup(markup):
     '''replace the tags defined in gui.base.ContactList'''
     Tags = extension.get_default('toolkit tags')
@@ -59,14 +69,10 @@ def replace_markup(markup):
     markup = markup.replace("[$small]", "<span %s>" % Tags.FONT_SIZE_SMALL)
     markup = markup.replace("[$/small]", "</span>")
 
-    while markup.count("[$COLOR=") > 0:
-        hexcolor = color = markup.split("[$COLOR=")[1].split("]")[0]
-        if color.count("#") == 0:
-            hexcolor = "#" + color
-
-        markup = markup.replace("[$COLOR=%s]" % color, \
-                "<span %s>" % Tags.FONT_COLOR(hexcolor))
-    markup = markup.replace("[$/COLOR]", "</span>")
+    markup = COLOR_REGEX.sub(
+        lambda m: "<span %s>" % Tags.FONT_COLOR(_color_value(m.group(1))),
+        markup)
+    markup = re.sub(r"\[\$/COLOR\]", "</span>", markup, flags=re.IGNORECASE)
 
     markup = markup.replace("[$b]", "<span %s>" % Tags.FONT_WEIGHT_BOLD)
     markup = markup.replace("[$/b]", "</span>")
