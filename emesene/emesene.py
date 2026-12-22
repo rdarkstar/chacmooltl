@@ -96,7 +96,9 @@ if not 'USE_GTK2' in os.environ:
         # clase de las ventanas (WM_CLASS), que los paneles y docks usan
         # para asociarlas con chacmool.desktop
         from gi.repository import GLib
-        GLib.set_prgname('chacmool')
+        # en Flatpak el .desktop se llama como el id de la aplicación
+        # (io.github.rdarkstar.ChacMool); en Wayland así se asocia el ícono
+        GLib.set_prgname(os.environ.get('FLATPAK_ID') or 'chacmool')
     except Exception:
         pass
     try:
