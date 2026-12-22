@@ -2,6 +2,8 @@
 
 *[English below](#english)*
 
+[![Estado de la traducción](https://hosted.weblate.org/widget/chac-mool-messenger/svg-badge.svg)](https://hosted.weblate.org/engage/chac-mool-messenger/)
+
 Chac Mool Messenger es un cliente de mensajería instantánea al estilo de MSN
 Messenger para Linux y Windows. Se conecta al servidor [Escargot](https://escargot.chat),
 que mantiene viva la red de MSN, y a cualquier servidor XMPP (Jabber). Es un fork de
@@ -70,9 +72,19 @@ ejemplo jabberes.org: elige el servicio *jabber* y escribe tu dirección
 completa (`usuario@servidor`). El programa encuentra solo el servidor.
 
 Con XMPP también puedes entrar a **salas de chat** desde el menú
-*Join group chat…*: escribe la dirección de la sala o búscala con
-*Discover rooms…*. La ventana de la sala muestra quién está; con doble clic
+*Entrar a un chat de grupo…*: escribe la dirección de la sala o búscala con
+*Buscar salas…*. La ventana de la sala muestra quién está; con doble clic
 en alguien abres un chat privado.
+
+## Traducciones
+
+Las traducciones se hacen en [Weblate](https://hosted.weblate.org/engage/chac-mool-messenger/):
+eliges tu idioma y traduces desde el navegador, sin instalar nada. Si el
+programa no está completo en tu idioma, ¡ayúdanos!
+
+[![Estado de la traducción](https://hosted.weblate.org/widget/chac-mool-messenger/multi-auto.svg)](https://hosted.weblate.org/engage/chac-mool-messenger/)
+
+Para quien programa: [TRADUCCIONES.md](TRADUCCIONES.md).
 
 ## Versión anterior
 
@@ -150,6 +162,12 @@ jabberes.org: choose the *jabber* service and enter your full address
 With XMPP you can also join **group chats** from the *Join group chat…* menu:
 type the room address or find it with *Discover rooms…*. The room window
 shows who is there; double-click someone to open a private chat.
+
+### Translations
+
+Chac Mool is translated on [Weblate](https://hosted.weblate.org/engage/chac-mool-messenger/):
+pick your language and translate in your browser, nothing to install. If the
+program is not complete in your language, please help!
 
 ### Previous version
 
