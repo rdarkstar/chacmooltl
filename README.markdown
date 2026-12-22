@@ -9,6 +9,11 @@ Messenger para Linux y Windows. Se conecta al servidor [Escargot](https://escarg
 que mantiene viva la red de MSN, y a cualquier servidor XMPP (Jabber). Es un fork de
 [emesene](https://github.com/emesene/emesene), portado a **Python 3** y **GTK3**.
 
+Chac Mool continúa el desarrollo de emesene (2008–2014), el cliente libre de
+MSN creado por Mariano Guerra y una gran comunidad de colaboradores. Se
+conserva todo su historial y el reconocimiento a sus autores (ver
+[Créditos](#créditos--credits)); el código sigue bajo la misma licencia GPL.
+
 > **Estado:** versión 3.0.4. Funcionan el inicio de sesión, la lista de
 > contactos, los mensajes, los avatares, la configuración, las salas de chat
 > de XMPP, el historial de conversaciones y el envío de GIF. Puede haber
@@ -100,6 +105,11 @@ Linux and Windows. It connects to the [Escargot](https://escargot.chat) server, 
 the MSN network alive, and to any XMPP (Jabber) server. It is a fork of
 [emesene](https://github.com/emesene/emesene), ported to **Python 3** and
 **GTK3**.
+
+Chac Mool continues the development of emesene (2008–2014), the free MSN
+client created by Mariano Guerra and a large community of contributors. Its
+full history and credit to its authors are preserved (see
+[Credits](#créditos--credits)); the code remains under the same GPL license.
 
 > **Status:** version 3.0.4. Login, contact list, messages, avatars, settings,
 > XMPP group chats, conversation history and GIFs work. Expect bugs.
