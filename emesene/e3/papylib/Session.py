@@ -46,6 +46,9 @@ class Session(e3.Session):
         }
     }
 
+    # Escargot: los códigos de MSN Plus del apodo se ven como colores
+    MSNPLUS_NICK = True
+
     CAPABILITIES = [e3.Session.SERVICE_CONTACT_MANAGING,
                     e3.Session.SERVICE_CONTACT_ALIAS,
                     e3.Session.SERVICE_CONTACT_BLOCK,

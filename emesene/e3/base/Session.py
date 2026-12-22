@@ -39,6 +39,10 @@ class Session(object):
 
     CAPABILITIES = list(range(12))
 
+    # True si el servicio muestra los códigos de MSN Plus del apodo como
+    # colores y estilos (Escargot). En los demás se quitan al guardarlo.
+    MSNPLUS_NICK = False
+
     (SERVICE_CONTACT_MANAGING, SERVICE_CONTACT_ALIAS, SERVICE_CONTACT_BLOCK,
      SERVICE_CONTACT_INVITE, SERVICE_GROUP_MANAGING, SERVICE_FILETRANSFER,
      SERVICE_CALLS, SERVICE_PROFILE_PICTURE, SERVICE_STATUS, SERVICE_CONTACT_NICK,
@@ -280,6 +284,12 @@ class Session(object):
 
     def set_nick(self, nick):
         '''set the nick of the session'''
+        if not self.MSNPLUS_NICK:
+            # en XMPP los contactos verían los corchetes tal cual
+            from e3.common import msnplus
+            nick = msnplus.strip(nick).strip()
+            if not nick:
+                return
         self.add_action(Action.ACTION_SET_NICK, (nick,))
 
     def set_message(self, message):
