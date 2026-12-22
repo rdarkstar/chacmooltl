@@ -247,13 +247,15 @@ class ActionsMenu(gtk.Menu):
         self.append(myaccount)
 
         # --- Unirse a sala (XMPP MUC) ---
-        self.append(gtk.SeparatorMenuItem())
-        join_room = gtk.ImageMenuItem(_('Join group chat...'))
-        join_room.set_image(gtk.image_new_from_stock(gtk.STOCK_ADD,
-            gtk.ICON_SIZE_MENU))
-        join_room.connect('activate',
-            lambda *args: handler.on_join_room_selected())
-        self.append(join_room)
+        # solo con cuentas que tienen chats de grupo (XMPP); Escargot no
+        if callable(getattr(session, 'join_room', None)):
+            self.append(gtk.SeparatorMenuItem())
+            join_room = gtk.ImageMenuItem(_('Join group chat...'))
+            join_room.set_image(gtk.image_new_from_stock(gtk.STOCK_ADD,
+                gtk.ICON_SIZE_MENU))
+            join_room.connect('activate',
+                lambda *args: handler.on_join_room_selected())
+            self.append(join_room)
 
 class OptionsMenu(gtk.Menu):
     """
