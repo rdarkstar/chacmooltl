@@ -608,6 +608,10 @@ class BaseTable(gtk.Table):
         label.set_markup(text)
 
         hbox.pack_start(label, True, True)
+        # espacio arriba de cada título de sección (salvo el primero)
+        # para que no quede pegado a la opción anterior
+        if self.current_row > 0:
+            hbox.set_margin_top(14)
 
         self.append_row(hbox, None)
 
