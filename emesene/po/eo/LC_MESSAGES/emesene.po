@@ -1,0 +1,2362 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Chac Mool\n"
+"Report-Msgid-Bugs-To: https://github.com/rdarkstar/ChacMool/issues\n"
+"POT-Creation-Date: 2026-12-22 12:50-0600\n"
+"PO-Revision-Date: 2012-10-22 18:11+0000\n"
+"Last-Translator: Eliovir <Unknown>\n"
+"Language-Team: Esperanto <eo@li.org>\n"
+"Language: eo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
+#, python-format
+msgid "%s just sent you a nudge!"
+msgstr "%s ĵus kubutumis vin!"
+
+#: e3/base/Logger.py gui/base/Conversation.py
+msgid "You just sent a nudge!"
+msgstr "Vi ĵus sendis kubutumon!"
+
+#: e3/base/status.py
+msgid "Available"
+msgstr "Disponebla"
+
+#: e3/base/status.py gui/gtkui/Preferences.py
+msgid "Away"
+msgstr "Fora"
+
+#: e3/base/status.py
+msgid "Busy"
+msgstr "Okupita"
+
+#: e3/base/status.py gui/gtkui/Preferences.py
+msgid "Idle"
+msgstr "Senokupa"
+
+#: e3/base/status.py gui/gtkui/ContactList.py
+msgid "Offline"
+msgstr "Malkonektita"
+
+#: e3/common/gifsearch.py
+msgid "The GIF service rejected the API key"
+msgstr ""
+
+#: e3/common/gifsearch.py
+msgid "Too many searches; try again later"
+msgstr ""
+
+#: e3/common/notification.py
+msgid "File transfer canceled"
+msgstr "Dosiertransigo nuligita"
+
+#: e3/common/notification.py
+msgid "File transfer invitation"
+msgstr "Invito por dosiertransigo"
+
+#: e3/common/notification.py
+msgid "File transfer successful"
+msgstr "Dosiero sukcese transigita"
+
+#: e3/common/notification.py
+msgid "Information of another signed in location has been changed"
+msgstr ""
+
+#: e3/common/notification.py
+#, python-format
+msgid "New mail from %s"
+msgstr "Nova retpoŝto de %s"
+
+#: e3/common/notification.py
+msgid "Notification"
+msgstr "Atentigo"
+
+#: e3/common/notification.py
+msgid "You have signed in from another location"
+msgstr "Vi ensalutis en alia loko"
+
+#: e3/common/notification.py
+msgid "is offline"
+msgstr "estas malkonektita"
+
+#: e3/common/notification.py
+msgid "is online"
+msgstr "estas konektita"
+
+#: e3/common/notification.py
+msgid "is typing a message"
+msgstr "estas tajpanta mesaĝon"
+
+#: e3/papylib/PapyEvents.py
+msgid "Authentication failure"
+msgstr "Malsukcesa aŭtentikado"
+
+#: e3/papylib/PapyEvents.py
+msgid "Logged in from another location"
+msgstr ""
+
+#: e3/papylib/PapyEvents.py
+msgid "Network error"
+msgstr "Reta eraro"
+
+#: e3/papylib/PapyEvents.py
+msgid "Protocol error"
+msgstr "Protokola eraro"
+
+#: e3/papylib/PapyEvents.py
+msgid "Server down"
+msgstr ""
+
+#: e3/xmpp/Worker.py
+msgid "Authentication failed"
+msgstr ""
+
+#: e3/xmpp/Worker.py
+msgid "Connection lost"
+msgstr ""
+
+#: e3/xmpp/Worker.py
+msgid "Could not connect to the server"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "%s answered with an error: %s"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "%s did not answer"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "No group chat service found on %s"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "Server %s not found"
+msgstr ""
+
+#: gui/base/AdiumEmoteThemes.py gui/base/AdiumThemes.py
+#: gui/base/ImagesThemes.py gui/base/SoundThemes.py
+#, python-format
+msgid "%s is not a directory"
+msgstr ""
+
+#: gui/base/AdiumEmoteThemes.py
+msgid "Emoticons.plist not found"
+msgstr ""
+
+#: gui/base/AdiumThemes.py
+#, python-format
+msgid "%s is not a file"
+msgstr ""
+
+#: gui/base/AdiumThemes.py
+#, python-format
+msgid "%s is not readable"
+msgstr ""
+
+#: gui/base/AvatarManager.py
+msgid "could not remove"
+msgstr "ne forigeblas"
+
+#: gui/base/ContactList.py gui/gtkui/ContactInformation.py
+#: gui/gtkui/Tooltips.py
+msgid "Blocked"
+msgstr "Blokita"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "%d members"
+msgstr "%d anoj"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "%s has joined the conversation"
+msgstr "%s aliĝis al la konversacio"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "%s has left the conversation"
+msgstr "%s forlasis la koversacion"
+
+#: gui/base/Conversation.py gui/base/Handler.py
+msgid "Are you sure you want to block this contact?"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Error delivering message"
+msgstr "Eraro dum liverado de mesaĝo"
+
+#: gui/base/Conversation.py
+msgid "Group chat"
+msgstr "Babilejo de grupo"
+
+#: gui/base/Handler.py
+msgid "A simple yet powerful instant messaging client"
+msgstr "Simpla kaj potenca tujmesaĝilkliento"
+
+#: gui/base/Handler.py
+#, python-format
+msgid "Are you sure you want to delete %s?"
+msgstr "Ĉu vi certe volas forigi \"%s\"?"
+
+#: gui/base/Handler.py
+#, python-format
+msgid "Are you sure you want to delete the %s group?"
+msgstr "Ĉu vi certe volas forigi la grupon %s?"
+
+#: gui/base/Handler.py
+msgid "Could not check for updates. Try again later."
+msgstr ""
+
+#: gui/base/Handler.py gui/gtkui/Dialog.py
+msgid "Join group chat"
+msgstr ""
+
+#: gui/base/Handler.py
+#, python-format
+msgid ""
+"New version available: %(ver)s\n"
+"Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
+msgstr ""
+
+#: gui/base/Handler.py gui/gtkui/MucOccupants.py
+msgid "Nickname in the room"
+msgstr ""
+
+#: gui/base/Handler.py gui/gtkui/Dialog.py
+msgid "No contact selected"
+msgstr "Neniu elektita kontakto"
+
+#: gui/base/Handler.py
+msgid "No file selected"
+msgstr "Neniu elektita dosiero"
+
+#: gui/base/Handler.py
+msgid "No group selected"
+msgstr "Neniu elektita grupo"
+
+#: gui/base/Handler.py
+msgid "No update available"
+msgstr "Neniu ĝisdatigo disponeblas"
+
+#: gui/base/Handler.py
+msgid "Room address (e.g. room@conference.server)"
+msgstr ""
+
+#: gui/base/Handler.py
+msgid "translator-credits"
+msgstr ""
+"Launchpad Contributions:\n"
+"  Alejandro Morales Lepe https://launchpad.net/~aml240sx\n"
+"  Alekso42 https://launchpad.net/~alekso42\n"
+"  Eliovir https://launchpad.net/~eliovir\n"
+"  Guybrush88 https://launchpad.net/~guybrush\n"
+"  Kristjan SCHMIDT https://launchpad.net/~kristjan-eo\n"
+"  M. https://launchpad.net/~matmututu\n"
+"  Michael Moroni https://launchpad.net/~airon90\n"
+"  William Theaker https://launchpad.net/~williamtheaker\n"
+"  computergeoffrey https://launchpad.net/~computergeoffrey\n"
+"  kitzOgen https://launchpad.net/~kitzogen"
+
+#: gui/base/ImagesThemes.py
+msgid "image theme incomplete"
+msgstr ""
+
+#: gui/base/LinkPreview.py
+msgid ""
+"Applies to every link preview (YouTube, TikTok, X, Telegram). Without "
+"thumbnails only the title and the author are shown. It applies to new "
+"messages."
+msgstr ""
+
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/NickFormat.py plugins/nowplaying/plugin.py
+msgid "Cancel"
+msgstr "Malfari"
+
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
+#: plugins/nowplaying/plugin.py
+msgid "Save"
+msgstr "Konservi"
+
+#: gui/base/LinkPreview.py
+msgid "Show thumbnails in link previews"
+msgstr ""
+
+#: gui/base/LoginBase.py
+msgid "Error while deleting user"
+msgstr "Eraro dum forigado de uzanto"
+
+#: gui/base/MarkupParser.py
+msgid "view more"
+msgstr ""
+
+#: gui/base/SoundThemes.py
+msgid "Sounds.plist not found"
+msgstr ""
+
+#: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
+#: gui/gtkui/MucOccupants.py
+msgid "Close"
+msgstr "Fermi"
+
+#: gui/common/Indicator.py
+msgid "Modern tray icon"
+msgstr ""
+
+#: gui/common/Indicator.py
+msgid ""
+"Modern tray icon (AppIndicator / StatusNotifier). The one that GNOME, KDE "
+"and Wayland show. Click it to open the menu."
+msgstr ""
+
+#: gui/common/NoTrayIcon.py
+msgid "Does not show any icon next to the clock."
+msgstr ""
+
+#: gui/common/NoTrayIcon.py
+msgid "No icon"
+msgstr ""
+
+#: gui/common/TrayIcon.py
+msgid "A menu with sessions' contacts"
+msgstr ""
+
+#: gui/common/TrayIcon.py
+msgid "Classic tray icon"
+msgstr ""
+
+#: gui/common/TrayIcon.py
+msgid "Contacts"
+msgstr "Kontaktaro"
+
+#: gui/common/TrayIcon.py
+msgid ""
+"GTK tray icon. Works on Windows and on Xfce, MATE and other X11 desktops; a "
+"click shows or hides the window. GNOME and Wayland do not show it."
+msgstr ""
+
+#: gui/common/TrayIcon.py
+msgid "Hide/Show emesene"
+msgstr "Montri/kaŝi emesene"
+
+#: gui/common/TrayIcon.py gui/gtkui/Preferences.py
+msgid "Mute sounds"
+msgstr "Silentigi sonojn"
+
+#: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
+#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
+msgid "Status"
+msgstr "Stato"
+
+#: gui/common/TrayIcon.py
+msgid "Unmute sounds"
+msgstr ""
+
+#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py
+msgid "Change profile"
+msgstr "Ŝanĝi profilon"
+
+#: gui/gtkui/AdiumTextBox.py
+msgid "A widget to display conversation messages using adium style"
+msgstr ""
+
+#: gui/gtkui/AdiumTextBox.py
+msgid "Clear"
+msgstr "Vakigi"
+
+#: gui/gtkui/AdiumTextBox.py
+msgid "Select All"
+msgstr "Elekti ĉiujn"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Are you sure you want to remove all items?"
+msgstr "Ĉu vi certe volas forigi ĉiujn erojn?"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Avatar chooser"
+msgstr "Elektilo de avataro"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Contact pictures"
+msgstr "Bildoj de kontakto"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Current"
+msgstr "Nuna"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "No picture"
+msgstr "Neniu bildo"
+
+#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py
+msgid "No picture selected"
+msgstr "Neniu elektita bildo"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Remove all"
+msgstr "Forigi ĉiujn"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "System pictures"
+msgstr "Sistemaj bildoj"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Used"
+msgstr "Uzata"
+
+#: gui/gtkui/CallWidget.py
+msgid "Accept call"
+msgstr "Akcepti vokon"
+
+#: gui/gtkui/CallWidget.py
+msgid "Call Manager"
+msgstr "Vokmastrumilo"
+
+#: gui/gtkui/CallWidget.py
+msgid "Cancel call"
+msgstr "Nuligi vokon"
+
+#: gui/gtkui/CallWidget.py
+msgid "Reject call"
+msgstr "Malakcepti vokon"
+
+#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
+#: gui/gtkui/UserPanel.py
+msgid "Click here to set your avatar"
+msgstr "Alklaki ĉi tie por elekti vian avataron"
+
+#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
+msgid "Click to see informations"
+msgstr "Alklaki por vidi informojn"
+
+#: gui/gtkui/ContactInfoList.py
+msgid "Pictures and list of participants"
+msgstr ""
+
+#: gui/gtkui/ContactInfoList.py
+msgid ""
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
+msgstr ""
+
+#: gui/gtkui/ContactInfoRotate.py
+msgid "Pictures (they take turns in group chats)"
+msgstr ""
+
+#: gui/gtkui/ContactInfoRotate.py
+msgid ""
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the picture of each participant in turn, every 5 seconds."
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Avatar history"
+msgstr "Kronologio de avataro"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Chat history"
+msgstr "Kronologio de babiladoj"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Chats from"
+msgstr "Babilejoj de"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Chats to"
+msgstr "Babilejoj al"
+
+#: gui/gtkui/ContactInformation.py
+#, python-format
+msgid "Contact information (%s)"
+msgstr "Kontaktinformoj (%s)"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
+msgid "Copy contact information"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "E-Mail"
+msgstr "Retpoŝto"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Hide calendars"
+msgstr "Kaŝi kalendarojn"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Image"
+msgstr "Bildo"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/gtkui/MucOccupants.py
+msgid "Information"
+msgstr "Informoj"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Loading chat history. Hang tight for a moment..."
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Max lines:"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
+msgid "Message"
+msgstr "Mesaĝo"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Message history"
+msgstr "Kronologio de mesaĝoj"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Next"
+msgstr "Sekvanta"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Nick"
+msgstr "Kromnomo"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Nick history"
+msgstr "Kronologio de kromnomoj"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+msgid "No"
+msgstr "Ne"
+
+#: gui/gtkui/ContactInformation.py
+msgid "No chat history found"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Previous"
+msgstr "Antaŭa"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Save conversation history"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Search:"
+msgstr "Serĉi:"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Show calendars"
+msgstr "Montri kalendarojn"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Spreadsheet (CSV)"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Status history"
+msgstr "Kronologio de statusoj"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/NickFormat.py
+msgid "Text"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Too many messages to display"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Web page"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+msgid "Yes"
+msgstr "Jes"
+
+#: gui/gtkui/ContactInformation.py
+msgid "history"
+msgstr ""
+
+#: gui/gtkui/ContactList.py
+msgid "No group"
+msgstr "Neniu grupo"
+
+#: gui/gtkui/ContactList.py
+msgid "Online"
+msgstr "Konektita"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Block"
+msgstr "Bloki"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Copy room address"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Copy to group"
+msgstr "Kopii al grupo"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Delete saved conversations"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+#, python-format
+msgid "Delete the conversations with %s saved on this computer?"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Email address"
+msgstr "Retpoŝta adreso"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Join room"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Keep in contact list"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Move to group"
+msgstr "Movi al grupon"
+
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
+msgid "Nickname"
+msgstr "Kromnomo"
+
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+msgid "Personal message"
+msgstr "Persona mesaĝo"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Remove from contact list"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Remove from group"
+msgstr "Forigi el grupo"
+
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+msgid "Set alias"
+msgstr "Agordi kromnomon"
+
+#: gui/gtkui/ContactMenu.py
+msgid "This cannot be undone."
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Unblock"
+msgstr "Malbloki"
+
+#: gui/gtkui/ContactMenu.py
+msgid "View information"
+msgstr "Vidi informojn"
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "%d older messages loaded; scroll up to read them"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "%s is typing..."
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Can't add, default emoticon"
+msgstr "Ĝi ne aldoneblas, apriora mieneto"
+
+#: gui/gtkui/Conversation.py
+msgid "Can't add, own emoticon"
+msgstr "Ĝi ne aldoneblas, propra mieneto"
+
+#: gui/gtkui/Conversation.py
+msgid "Choose custom emoticon's shortcut"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "Could not load older messages: %s"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "File transfer accepted by %s"
+msgstr "Dosiertransigo akceptita de %s"
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "File transfer canceled by %s"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "File transfer completed!"
+msgstr "Dosiertransigo plenumita!"
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "File transfer rejected by %s"
+msgstr "Dosiertransigo malakceptita de %s"
+
+#: gui/gtkui/Conversation.py
+msgid ""
+"GIF search is disabled or has no API key. You can set it up in Preferences, "
+"General."
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Load older messages"
+msgstr ""
+
+#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py
+msgid "Loading..."
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Send"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Send the message"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Shortcut already in use"
+msgstr "Klavkombino jam uzata"
+
+#: gui/gtkui/Conversation.py
+msgid "There are no older messages"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "This room does not keep messages on the server"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Type emoticon's shortcut: "
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Audio/Video Call"
+msgstr "Videa/voĉa voko"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Block contact"
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Block/Unblock contact"
+msgstr "(Mal)bloki kontakton"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Clean the conversation"
+msgstr "Vakigi la babilejon"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Hide avatar"
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Hide/Show avatar"
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Invite a buddy"
+msgstr "Inviti amikon"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Request attention"
+msgstr "Peti atenton"
+
+#: gui/gtkui/ConversationToolbar.py gui/gtkui/Dialog.py
+msgid "Select font"
+msgstr "Elektu tiparon"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Select font color"
+msgstr "Elektu tiparkoloron"
+
+#: gui/gtkui/ConversationToolbar.py gui/gtkui/GifPicker.py
+msgid "Send a GIF"
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Send a file"
+msgstr "Sendi dosieron"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Send an emoticon"
+msgstr "Sendi mieneton"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Show avatar"
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Unblock contact"
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Video Call"
+msgstr "Videa voko"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Voice Call"
+msgstr "Voĉa voko"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Critical"
+msgstr "Kritike"
+
+#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py
+msgid "Debug"
+msgstr "Sencimiga reĝimo"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Error"
+msgstr "Eraro"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Filter"
+msgstr "Filtrigi"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Info"
+msgstr ""
+
+#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py
+msgid "Warning"
+msgstr "Atentu!"
+
+#: gui/gtkui/Dialog.py
+msgid ""
+" has added you.\n"
+"Do you want to add him/her to your contact list?"
+msgstr ""
+" aldonis vin.\n"
+"Ĉu vi volas aldoni lin/ŝin al via kontaktolisto?"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+msgid "Account"
+msgstr "Konto"
+
+#: gui/gtkui/Dialog.py
+msgid "Add contact"
+msgstr "Aldoni kontakton"
+
+#: gui/gtkui/Dialog.py
+msgid "Add emoticon"
+msgstr "Aldoni miensimbolon"
+
+#: gui/gtkui/Dialog.py
+msgid "Add group"
+msgstr "Aldoni grupon"
+
+#: gui/gtkui/Dialog.py
+msgid "Add user"
+msgstr "Aldoni uzanton"
+
+#: gui/gtkui/Dialog.py
+msgid "Advanced"
+msgstr "Progresinta"
+
+#: gui/gtkui/Dialog.py
+msgid "Alias if available, or nick if available or mail"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "All images"
+msgstr "Ĉiuj bildoj"
+
+#: gui/gtkui/Dialog.py
+msgid "Big (50x50)"
+msgstr "Granda (50x50)"
+
+#: gui/gtkui/Dialog.py
+msgid "Change shortcut"
+msgstr "Ŝanĝi fulmoklavaron"
+
+#: gui/gtkui/Dialog.py
+msgid "Choose file"
+msgstr "Elektu dosieron"
+
+#: gui/gtkui/Dialog.py
+msgid "Confirm"
+msgstr "Konfirmi"
+
+#: gui/gtkui/Dialog.py
+msgid "Contact alias"
+msgstr "Kromnomo de kontakto"
+
+#: gui/gtkui/Dialog.py
+msgid "Contacts online"
+msgstr "Konektitaj kontaktoj"
+
+#: gui/gtkui/Dialog.py
+msgid "Could not add the emoticon: the file is not a valid image"
+msgstr ""
+
+#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/gtkui/Preferences.py
+msgid "Delete"
+msgstr "Forigi"
+
+#: gui/gtkui/Dialog.py
+#, python-format
+msgid "Delete the custom emoticon %s?"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Discover rooms..."
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Displays 'Blocked' if a contact is blocked"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Empty shortcut"
+msgstr "Malplena fulmoklavo"
+
+#: gui/gtkui/Dialog.py
+msgid "Error!"
+msgstr "Eraro!"
+
+#: gui/gtkui/Dialog.py
+msgid "Example:"
+msgstr "Ekzemplo:"
+
+#: gui/gtkui/Dialog.py
+msgid "Exception"
+msgstr "Escepto"
+
+#: gui/gtkui/Dialog.py
+msgid "Give text a color (in hex)"
+msgstr "Kolorigi tekston (deksesume)"
+
+#: gui/gtkui/Dialog.py
+msgid "Group"
+msgstr "Grupo"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
+msgid "Group Format Help"
+msgstr "Helpo pri aranĝo de grupoj"
+
+#: gui/gtkui/Dialog.py
+msgid "Group name"
+msgstr "Nomo de grupo"
+
+#: gui/gtkui/Dialog.py
+msgid "Hide details"
+msgstr "Kaŝi detalojn"
+
+#: gui/gtkui/Dialog.py
+msgid "Host"
+msgstr "Gastiga komputilo"
+
+#: gui/gtkui/Dialog.py
+msgid "Image Chooser"
+msgstr "Elektilo de bildo"
+
+#: gui/gtkui/Dialog.py
+msgid "Invite friend"
+msgstr "Inviti geamikojn"
+
+#: gui/gtkui/Dialog.py
+msgid "Mail"
+msgstr "Retpoŝto"
+
+#: gui/gtkui/Dialog.py
+msgid "Make text bold"
+msgstr "Dikigi tekston"
+
+#: gui/gtkui/Dialog.py
+msgid "Make text italic"
+msgstr "Kursivigi tekston"
+
+#: gui/gtkui/Dialog.py
+msgid "Make text small"
+msgstr "Malpligrandigi tekston"
+
+#: gui/gtkui/Dialog.py
+msgid "Message:"
+msgstr "Mesaĝo:"
+
+#: gui/gtkui/Dialog.py
+msgid "New group name"
+msgstr "Nova nomo de grupo"
+
+#: gui/gtkui/Dialog.py
+msgid "New shortcut"
+msgstr "Nova lanĉilo"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
+msgid "Nick Format Help"
+msgstr "Helpo pri kromnomaranĝo"
+
+#: gui/gtkui/Dialog.py
+msgid "Nick:"
+msgstr "Kromnomo:"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+msgid "Password"
+msgstr "Pasvorto"
+
+#: gui/gtkui/Dialog.py
+msgid "Port"
+msgstr "Pordo"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
+msgid "Preferences"
+msgstr "Agordoj"
+
+#: gui/gtkui/Dialog.py
+msgid "Quit"
+msgstr "Eliri"
+
+#: gui/gtkui/Dialog.py
+msgid "Remind me later"
+msgstr "Memorigi poste"
+
+#: gui/gtkui/Dialog.py
+msgid "Rename group"
+msgstr "Alinomigi grupon"
+
+#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py
+msgid "Room"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Save as"
+msgstr "Konservi kiel"
+
+#: gui/gtkui/Dialog.py
+msgid "Select color"
+msgstr "Elektu koloron"
+
+#: gui/gtkui/Dialog.py
+msgid "Server"
+msgstr "Servilo"
+
+#: gui/gtkui/Dialog.py
+msgid "Session:"
+msgstr "Seanco:"
+
+#: gui/gtkui/Dialog.py
+msgid "Shortcut"
+msgstr "Fulmoklavo"
+
+#: gui/gtkui/Dialog.py
+msgid "Show details"
+msgstr "Montri detalojn"
+
+#: gui/gtkui/Dialog.py
+msgid "Small (16x16)"
+msgstr "Malgranda (16x16)"
+
+#: gui/gtkui/Dialog.py
+msgid "The name of the group"
+msgstr "La nomo de la grupo"
+
+#: gui/gtkui/Dialog.py
+msgid "This is a preview text!"
+msgstr "Tio estas antaŭrigarda teksto!"
+
+#: gui/gtkui/Dialog.py
+msgid "Total amount of contacts"
+msgstr "Numero de kontaktoj"
+
+#: gui/gtkui/Dialog.py
+msgid "Use HTTP method"
+msgstr "Uzi HTTP-metodon"
+
+#: gui/gtkui/Dialog.py
+msgid "Use IPv6 connecion"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Use authentication"
+msgstr "Uzi aŭtentokontrolon"
+
+#: gui/gtkui/Dialog.py
+msgid "Use proxy"
+msgstr "Uzi prokurilon"
+
+#: gui/gtkui/Dialog.py
+msgid "User"
+msgstr "Uzanto"
+
+#: gui/gtkui/Dialog.py
+msgid "User invitation"
+msgstr "Uzant-invito"
+
+#: gui/gtkui/Dialog.py
+msgid "You have a broken profile"
+msgstr "Vi havas rompitan profilon"
+
+#: gui/gtkui/Dialog.py
+msgid ""
+"Your live profile seems to be broken,\n"
+"which will cause you to experience issues\n"
+"with your display name, picture\n"
+"and/or personal message.\n"
+"\n"
+"You can fix it now by re-uploading\n"
+"your profile picture on the\n"
+"Live Messenger website that will open,\n"
+"or you can choose to fix it later.\n"
+"To fix your profile, emesene must be closed.\n"
+"Clicking Yes will close emesene.\n"
+"\n"
+"Do you want to fix your profile now?"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "room@conference.server"
+msgstr ""
+
+#: gui/gtkui/EmptyWidget.py
+msgid "Nothing (empty space)"
+msgstr ""
+
+#: gui/gtkui/EmptyWidget.py
+msgid ""
+"Shows nothing in this place. Plugins can put things here, for example the "
+"history of contact status changes."
+msgstr ""
+
+#: gui/gtkui/ExtensionList.py
+msgid "Available for download"
+msgstr ""
+
+#: gui/gtkui/ExtensionList.py
+msgid "Community"
+msgstr "Kolektivo"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Download"
+msgstr "Elŝuti"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Downloading extensions"
+msgstr ""
+
+#: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
+msgid "Installed"
+msgstr "Instalita"
+
+#: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
+#: gui/gtkui/Preferences.py
+msgid "Name"
+msgstr "Nomo"
+
+#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Kromprogramoj"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Refresh extensions"
+msgstr ""
+
+#: gui/gtkui/ExtensionList.py
+msgid "Refresh themes"
+msgstr ""
+
+#: gui/gtkui/ExtensionList.py
+msgid "Supported"
+msgstr "Subtenata"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Updating extensions"
+msgstr ""
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Accept transfer"
+msgstr ""
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Average speed:"
+msgstr "Averaĝa rapido"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Cancel transfer"
+msgstr ""
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Close transfer"
+msgstr ""
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Estimated time left:"
+msgstr "Taksita plurestanta tempo:"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Open file"
+msgstr "Malfermi dosieron"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Open folder"
+msgstr "Malfermi dosierujon"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Reject transfer"
+msgstr ""
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Status:"
+msgstr "Stato:"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Time elapsed:"
+msgstr "Pasita tempo"
+
+#: gui/gtkui/GifPicker.py
+#, python-format
+msgid "Could not load GIFs: %s"
+msgstr ""
+
+#: gui/gtkui/GifPicker.py
+msgid "Load more"
+msgstr ""
+
+#: gui/gtkui/GifPicker.py
+msgid "No GIFs found"
+msgstr ""
+
+#: gui/gtkui/GroupMenu.py
+msgid "Rename"
+msgstr "Alinomigi"
+
+#: gui/gtkui/GroupMenu.py
+msgid "Set as favorite"
+msgstr "Agordi kiel preferata"
+
+#: gui/gtkui/GroupMenu.py
+msgid "Unset as favorite"
+msgstr "Malagordi kiel preferata"
+
+#: gui/gtkui/Header.py
+msgid "Copy mail"
+msgstr "Kopii retpoŝton"
+
+#: gui/gtkui/Header.py
+msgid "Copy nick"
+msgstr "Kopii kromnomon"
+
+#: gui/gtkui/Header.py
+msgid "Copy personal message"
+msgstr "Kopii personan mesaĝon"
+
+#: gui/gtkui/IconView.py
+#, python-format
+msgid ""
+"Could not add picture:\n"
+" %s"
+msgstr ""
+"Bildo ne aldoneblas:\n"
+" %s"
+
+#: gui/gtkui/IconView.py
+msgid "Drag and drop to this IconView is not allowed."
+msgstr ""
+
+#: gui/gtkui/IconView.py
+#, python-format
+msgid "image at %s could not be loaded"
+msgstr ""
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "Draw a square to select an area"
+msgstr "Desegni kvadraton por elekti areon"
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "Rotate"
+msgstr "Turni"
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "Select area of image"
+msgstr "Elektu areon de bildo"
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "The widget that permits to resize an image added as avatar"
+msgstr ""
+
+#: gui/gtkui/Login.py
+#, python-format
+msgid "%s service is not supported on your system"
+msgstr ""
+
+#: gui/gtkui/Login.py
+msgid ""
+"<b>Connection error!\n"
+" </b>"
+msgstr ""
+"<b>Eraro de konektado!\n"
+" </b>"
+
+#: gui/gtkui/Login.py
+#, python-format
+msgid "Are you sure you want to delete the account %s ?"
+msgstr "Ĉu vi certe volas forigi la konton %s?"
+
+#: gui/gtkui/Login.py
+msgid "Auto-login"
+msgstr "Aŭtomate ensaluti"
+
+#: gui/gtkui/Login.py
+msgid "Choose your network"
+msgstr "Elektu vian reton"
+
+#: gui/gtkui/Login.py
+msgid "Connect now"
+msgstr "Konektiĝu nun"
+
+#: gui/gtkui/Login.py
+msgid "Delete user"
+msgstr "Forigi uzanton"
+
+#: gui/gtkui/Login.py
+msgid "Error while reading user config"
+msgstr "Eraro dum legado de uzantagordoj"
+
+#: gui/gtkui/Login.py
+#, python-format
+msgid "Reconnecting in %d seconds"
+msgstr "Rekonektanta en %d sekundoj"
+
+#: gui/gtkui/Login.py
+msgid "Remember me"
+msgstr "Memorigi min"
+
+#: gui/gtkui/Login.py
+msgid "Remember password"
+msgstr "Memorigi pasvorton"
+
+#: gui/gtkui/Login.py
+msgid "user or password fields are empty"
+msgstr "uzant- aŭ pasvort- kampo estas malplenaj"
+
+#: gui/gtkui/MainMenu.py
+msgid "All other endpoints"
+msgstr ""
+
+#: gui/gtkui/MainMenu.py
+msgid "Check for updates"
+msgstr "Kontroli por ĝisdatigoj"
+
+#: gui/gtkui/MainMenu.py
+msgid "Disconnect endpoints"
+msgstr ""
+
+#: gui/gtkui/MainMenu.py
+msgid "G_roup offline contacts"
+msgstr ""
+
+#: gui/gtkui/MainMenu.py
+msgid "Join group chat..."
+msgstr ""
+
+#: gui/gtkui/MainMenu.py
+msgid "Order by _group"
+msgstr "Ordigi laŭ _grupo"
+
+#: gui/gtkui/MainMenu.py
+msgid "Order by _status"
+msgstr "Ordigi laŭ _statuo"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show _blocked contacts"
+msgstr "Montri _blokitajn kontaktojn"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show _empty groups"
+msgstr "Montri malpl_enajn grupojn"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show _offline contacts"
+msgstr "Montri malk_onektitajn kontaktojn"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show..."
+msgstr "Montri..."
+
+#: gui/gtkui/MainMenu.py
+msgid "Sort contacts by _name"
+msgstr ""
+
+#: gui/gtkui/MainMenu.py
+msgid "_Account"
+msgstr "_Konto"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Actions"
+msgstr "_Agoj"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Contact"
+msgstr "_Kontakto"
+
+#: gui/gtkui/MainMenu.py
+msgid "_File"
+msgstr "_Dosiero"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Group"
+msgstr "_Grupo"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Help"
+msgstr "_Helpo"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Options"
+msgstr "_Opcioj"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Profile"
+msgstr "_Profilo"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Website"
+msgstr "_Retejo"
+
+#: gui/gtkui/MainWindow.py
+msgid "Connect Emesene and Facebook"
+msgstr "Konekti Emesene kaj Facebook"
+
+#: gui/gtkui/MainWindow.py
+msgid "Please login into facebook and copy the url opened in your browser here"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "About"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
+msgid "Address"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Administrator"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Affiliation"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Banned"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Birthday"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Hidden by the room"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+#, python-format
+msgid "Information about %s"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Member"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Moderator"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "None"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Owner"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Participant"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Participants"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Private chat"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Role"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Visitor"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
+msgid "Website"
+msgstr "Retejo"
+
+#: gui/gtkui/MucRoomBrowser.py
+#, python-format
+msgid "%d rooms on %s"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+#, python-format
+msgid "%s has no public rooms"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Discover rooms"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Join"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Search"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+#, python-format
+msgid "Searching rooms on %s..."
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Write a server and press Search"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Write the server to query"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "XMPP server to query:"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "server.org or conference.server.org"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Accept"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Background"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Bold"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Choose a color"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Choose the start color"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Choose the start color and then the end color"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Color of:"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Format my nick"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Gradient"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Italic"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "More colors..."
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Now choose the end color"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Preview"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Remove format"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid ""
+"Select part of your nick and choose a style or a color. With nothing "
+"selected, it applies to the whole nick."
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Strikethrough"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid "Underline"
+msgstr ""
+
+#: gui/gtkui/NickFormat.py
+msgid ""
+"Your contacts with Chac Mool or with Messenger + MSN Plus see the colors; "
+"other programs show the codes as they are."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+#, python-format
+msgid "%d saved messages deleted"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "<b>WARNING: The information provided below may be inaccurate.</b>"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"<b>WARNING: This will reset your facebook token.\n"
+"emesene will ask you to login into facebook on next login</b>"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "API key:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Add to contacts"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Adium theme"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Adium theme variant"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Allow auto scroll in conversation"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Allow list:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Also send with Enter (Shift+Enter: new line)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Appearance"
+msgstr "Aspekto"
+
+#: gui/gtkui/Preferences.py
+msgid "Applies to conversation windows opened from now on."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Apply"
+msgstr "Apliki"
+
+#: gui/gtkui/Preferences.py
+#, python-format
+msgid "Are you sure you want to delete %s from your authorized contacts?"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Author"
+msgstr "Aŭtoro"
+
+#: gui/gtkui/Preferences.py
+msgid "Automatic detection"
+msgstr "Aŭtomatan detektadon"
+
+#: gui/gtkui/Preferences.py
+msgid "Automatically check Facebook mail"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Automatically download Facebook status"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Automatically download profile photo"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Avatar on conversation left side"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Behavior"
+msgstr "Konduto"
+
+#: gui/gtkui/Preferences.py
+msgid "Block list:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Bottom"
+msgstr "Malsupre"
+
+#: gui/gtkui/Preferences.py
+msgid "Bottom right"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Categories"
+msgstr "Kategorioj"
+
+#: gui/gtkui/Preferences.py
+msgid "Change my status when I am inactive"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Choose a Directory"
+msgstr "Elektu dosierujon"
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Codes like [b]bold[/b] or [c=4]color[/c] in nicknames. Turned off, the codes "
+"are removed and only the text is shown."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Contact list avatar size"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Contact list:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation Window"
+msgstr "Fenestro de babilejo"
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation avatar size"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation history"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation window: below the messages"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation window: pictures"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Could not set %1 as default extension for %2"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Delete all conversations saved on this computer for this account?"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Delete all saved conversations..."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Deleting..."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Description"
+msgstr "Priskribo"
+
+#: gui/gtkui/Preferences.py
+msgid "Disabled"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Disconnect other endpoints when logging in"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Emote theme"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Enable Facebook integration"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Enable escape hotkey to close tabs"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+#, python-format
+msgid ""
+"Enable spell check if available \n"
+"(requires %s)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Endpoint name"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Escargot Messenger"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Extensions"
+msgstr "Etendaĵoj"
+
+#: gui/gtkui/Preferences.py
+msgid "Facebook"
+msgstr "Facebook"
+
+#: gui/gtkui/Preferences.py
+msgid "Facebook Integration:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "File transfers"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "GIFs"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "GIPHY (needs your own API key)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "General"
+msgstr "Ĝenerala"
+
+#: gui/gtkui/Preferences.py
+msgid "General:"
+msgstr "Ĝenerala:"
+
+#: gui/gtkui/Preferences.py
+msgid "Group format"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Hide menu"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Icon next to the clock"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"If unchecked, Enter adds a new line and messages are sent with the Send "
+"button or with Ctrl+Enter"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"If you have problems with your nickname, message or picture, open the "
+"Escargot website and sign in with your account. Then restart Chac Mool."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Image theme"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Integrated mode"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Keep-alive conversations"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Language"
+msgstr "Lingvo"
+
+#: gui/gtkui/Preferences.py
+msgid "Layout"
+msgstr "Aranĝo"
+
+#: gui/gtkui/Preferences.py
+msgid "Leave empty to use the included key"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Left"
+msgstr "Maldekstre"
+
+#: gui/gtkui/Preferences.py
+msgid "Main Window"
+msgstr "Ĉefa fenestro"
+
+#: gui/gtkui/Preferences.py
+msgid "Main window: below the contact list"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Main window: below the menu"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Main window: below your picture and name"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Messages events:"
+msgstr "Mesaĝokazoj"
+
+#: gui/gtkui/Preferences.py
+msgid "Move to allow list"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Move to block list"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Multiple Conversations"
+msgstr "Pluraj konversacioj"
+
+#: gui/gtkui/Preferences.py
+msgid "Mute notifications"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Mute sounds when the conversation has focus"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Name for this endpoint"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Nick format"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Notifications"
+msgstr "Atentigoj"
+
+#: gui/gtkui/Preferences.py
+msgid "Notify also when the conversation has focus"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Notify on contact offline"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Notify on contact online"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Notify on received message"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Notify when a contact is typing"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Notify when information of signed in location is changed"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Notify when signed in from another location"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "OS X Integration:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Only when available"
+msgstr "Nur kiam disponebla"
+
+#: gui/gtkui/Preferences.py
+msgid "Open escargot.chat website"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Override incoming text color"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on contact offline"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on contact online"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on first received message"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on nudge"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on received message"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on sent message"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Pop-up windows:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Position:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Publish Facebook status"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Red contacts are not in your contact list."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Requires WebKit2GTK. On Debian or Ubuntu install it with: sudo apt install "
+"gir1.2-webkit2-4.1"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Reset"
+msgstr "Reagordi"
+
+#: gui/gtkui/Preferences.py
+msgid "Reset Facebook settings"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Right"
+msgstr "Dekstre"
+
+#: gui/gtkui/Preferences.py
+msgid "Save conversation history on this computer"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Save files to:"
+msgstr "Konservi dosierojn en:"
+
+#: gui/gtkui/Preferences.py
+msgid "Saved messages to show when opening a conversation"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Search GIFs with:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Seconds:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Security events:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Select language:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Selected"
+msgstr "Elektita"
+
+#: gui/gtkui/Preferences.py
+msgid "Sending messages"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show GIFs and images sent as links inside the conversation"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show MSN Plus colors and formatting in names"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show a Send button"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show avatars in taskbar instead of status icons"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show close button on tabs"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show conversation header"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show conversation toolbar"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show dock icon (requires restart of emesene)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show emoticons"
+msgstr "Montri miensimbolon"
+
+#: gui/gtkui/Preferences.py
+msgid "Show me as"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show messages in colored bubbles"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show user panel"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show when the contact is typing"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Single Window"
+msgstr "Sola fenestro"
+
+#: gui/gtkui/Preferences.py
+msgid "Small conversation toolbar"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Some parts of Chac Mool have more than one version; here you choose which "
+"one to use. Plugins can add more options."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Sort received files by sender"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Sound theme"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Sounds"
+msgstr "Sonoj"
+
+#: gui/gtkui/Preferences.py
+msgid "Start minimized/iconified"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Tab position"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Tabbed Conversations"
+msgstr "Langetitaj konversacioj"
+
+#: gui/gtkui/Preferences.py
+msgid "Theme"
+msgstr "Etoso"
+
+#: gui/gtkui/Preferences.py
+msgid "This cannot be undone. Status and nick changes are kept."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "This desktop does not tell programs how long you have been inactive."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "This is how messages will look."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Top"
+msgstr "Supre"
+
+#: gui/gtkui/Preferences.py
+msgid "Top right"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Try it"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Turn it off if conversations look wrong or blank on this computer."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Updates"
+msgstr "Ĝisdatigoj"
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Use Chac Mool pop-ups (Messenger style) instead of the system notifications"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Use hardware acceleration (smoother scrolling)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Use the Adium theme in conversation windows (applies to the conversations "
+"you open next)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "User panel:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Users events:"
+msgstr "Uzanteventoj:"
+
+#: gui/gtkui/Preferences.py
+msgid "Weekly check for plugins/themes updates on startup"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Yellow contacts don't have you in their contact list."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Your API key"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "after"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "minutes"
+msgstr ""
+
+#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+msgid "Parse MSN+ markup, showing colors, gradients and effects"
+msgstr ""
+
+#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+msgid ""
+"Strip MSN+ markup, not showing any effect/color, but improving the "
+"readability"
+msgstr ""
+
+#: gui/gtkui/SearchEntry.py
+msgid "Clear the search"
+msgstr ""
+
+#: gui/gtkui/SearchEntry.py
+msgid "Type to search..."
+msgstr "Tajpi por serĉi..."
+
+#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py
+msgid "Click here to change your status"
+msgstr "Alklaku ĉi tie por ŝanĝi vian staton"
+
+#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py
+msgid "Invisible"
+msgstr "Nevidebla"
+
+#: gui/gtkui/TabWidget.py
+msgid "Close Tab (Ctrl+W)"
+msgstr ""
+
+#: gui/gtkui/TextBox.py
+msgid "A widget to display the conversation messages"
+msgstr ""
+
+#: gui/gtkui/UserPanel.py
+msgid "Click here to access your mail"
+msgstr "Alkalku ĉi tie por akiri al via retpoŝto"
+
+#: gui/gtkui/UserPanel.py
+msgid "Click here to set your message"
+msgstr "Alklaku ĉi tie por agordi vian mesaĝon"
+
+#: gui/gtkui/UserPanel.py
+msgid "Click here to set your nick name"
+msgstr "Alklaku ĉi tie por elekti vian kromnomon"
+
+#: gui/gtkui/UserPanel.py
+msgid "Format my nick (MSN Plus colors and styles)"
+msgstr ""
+
+#: gui/gtkui/UserPanel.py
+msgid "Search (Ctrl+F)"
+msgstr "Serĉi (Stir+F)"
+
+#: plugins/nowplaying/plugin.py
+msgid "(paused)"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "Automatic (whatever is playing)"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid ""
+"No player found right now. Open your player and play something, or type its "
+"name."
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "Player to watch:"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "Players found now:"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr ""
+
+#: plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr ""
+
+#: plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr ""
+
+#: plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr ""

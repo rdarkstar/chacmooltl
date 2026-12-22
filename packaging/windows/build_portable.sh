@@ -157,7 +157,7 @@ fi
 
 echo "== Chac Mool"
 tar -C "$ROOT" --exclude='__pycache__' --exclude='*.pyc' --exclude='./emesene/test' \
-    -cf - ./emesene | tar -C "$OUT" -xf -
+    --exclude='*.po' --exclude='*.pot' -cf - ./emesene | tar -C "$OUT" -xf -
 # de qué commit sale este paquete (lo muestra el registro al iniciar)
 sha="${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo desconocido)}"
 echo "${sha:0:8} $(date -u '+%Y-%m-%d %H:%M UTC')" > "$OUT/emesene/BUILD"
