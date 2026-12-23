@@ -182,7 +182,11 @@ class Worker(e3.base.Worker, papyon.Client):
         self.profile.client_capabilities.supports_rtc_video = PAPY_HAS_AUDIOVIDEO
         self.profile.client_capabilities.has_webcam = PAPY_HAS_AUDIOVIDEO
 
-        self.profile.privacy = papyon.profile.Privacy.BLOCK
+        # «permitir a todos menos a los bloqueados», como Messenger. Con
+        # BLOCK y la lista de permitidos vacía (lo normal en Escargot) el
+        # servidor dejaba de avisar a los contactos de nuestros cambios de
+        # estado: nos veían conectados para siempre.
+        self.profile.privacy = papyon.profile.Privacy.ALLOW
 
         self.my_avatars = self.session.caches.get_avatar_cache(
                 self.session.account.account)
