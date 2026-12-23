@@ -453,16 +453,16 @@ class Plus(object):
 
 def _escape_special_chars(text):
     #escape special chars
-    text = text.replace('\xc2\xb7&amp;', '\xc2\xb7&')
-    text = text.replace('\xc2\xb7&quot;', '\xc2\xb7"')
-    text = text.replace('\xc2\xb7&apos;', '\xc2\xb7\'')
+    text = text.replace('\u00b7&amp;', '\u00b7&')
+    text = text.replace('\u00b7&quot;', '\u00b7"')
+    text = text.replace('\u00b7&apos;', '\u00b7\'')
     return text
 
 def _unescape_special_chars(text):
     #unescape special chars
-    text = text.replace('\xc2\xb7&', '\xc2\xb7&amp;')
-    text = text.replace('\xc2\xb7"', '\xc2\xb7&quot;')
-    text = text.replace('\xc2\xb7\'', '\xc2\xb7&apos;')
+    text = text.replace('\u00b7&', '\u00b7&amp;')
+    text = text.replace('\u00b7"', '\u00b7&quot;')
+    text = text.replace('\u00b7\'', '\u00b7&apos;')
     return text
 
 def msnplus(text, do_parse_emotes=True):

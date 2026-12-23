@@ -18,9 +18,50 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import os
+import sys
 import gettext
 import locale
 import glob
+import warnings
+
+
+def _utf8_text(text):
+    '''los nombres de idioma venían de Python 2 como bytes UTF-8 escritos
+    con \\x..; en Python 3 «Español» se veía «EspaÃ±ol»'''
+    try:
+        return text.encode('latin-1').decode('utf-8')
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return text
+
+
+def _windows_ui_language():
+    '''idioma de la interfaz de Windows, por ejemplo es_MX'''
+    try:
+        import ctypes
+        lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage()
+        return locale.windows_locale.get(lang_id)
+    except Exception:
+        return None
+
+
+def detect_system_language():
+    '''idioma del sistema (es_MX, pt_BR, en_US...) o None.
+    En Linux sale de LANGUAGE/LC_ALL/LC_MESSAGES/LANG; en Windows esas
+    variables no existen y se pregunta el idioma de la interfaz.'''
+    for name in ('LANGUAGE', 'LC_ALL', 'LC_MESSAGES', 'LANG'):
+        value = os.environ.get(name, '').split(':')[0].split('.')[0]
+        if value and value not in ('C', 'POSIX'):
+            return value
+    if sys.platform == 'win32':
+        value = _windows_ui_language()
+        if value:
+            return value
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', DeprecationWarning)
+            return locale.getdefaultlocale()[0]
+    except Exception:
+        return None
 
 
 class Language(object):
@@ -106,8 +147,8 @@ class Language(object):
         """ constructor """
         self._languages = None
 
-        self._default_locale = locale.getdefaultlocale()[0]
-        self._lang = os.getenv('LANGUAGE') or self._default_locale
+        self._default_locale = detect_system_language()
+        self._lang = self._default_locale
         self._locales_path = 'po/' if os.path.exists('po/') else None
 
         self._get_languages_list()
@@ -117,14 +158,19 @@ class Language(object):
         installs translation of the given @language
         @language, a string with the language code or None
         """
-        if language is not None:
+        if not language:
+            # «Detección automática»: el idioma del sistema
+            language = self._default_locale
+
+        if language:
             #if default_locale is something like es_UY or en_XX, strip the end
             #if it's not in LANGUAGES_DICT
             if language not in list(self.LANGUAGES_DICT.keys()):
                 language = language.split("_")[0]
 
             self._lang = language
-            os.putenv('LANGUAGE', language)
+            # también para los textos propios de GTK (botones, diálogos)
+            os.environ['LANGUAGE'] = language
 
             # gettext.translation() receives a _list_ of languages, so make it a list.
             language = [language]
@@ -145,8 +191,7 @@ class Language(object):
         """
         installs a translation relative to system enviroment
         """
-        language = os.getenv('LANGUAGE') or self._default_locale
-        self.install_desired_translation(language)
+        self.install_desired_translation(self._default_locale)
 
     # Getters
     def get_default_locale(self):
@@ -183,6 +228,9 @@ class Language(object):
             self._languages.sort()
 
         return self._languages
+
+Language.LANGUAGES_DICT = {code: _utf8_text(name)
+                           for code, name in Language.LANGUAGES_DICT.items()}
 
 _instance = None
 def get_language_manager():
