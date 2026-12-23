@@ -22,6 +22,7 @@
 import os
 import sys
 import time
+import calendar
 import queue
 import glib
 import hashlib
@@ -512,7 +513,14 @@ class Worker(e3.base.Worker, papyon.Client):
         # override font size!
         msgobj.style.size = self.session.config.i_font_size
         self.session.conv_message(cid, account, msgobj, {})
-        e3.Logger.log_message(self.session, None, msgobj, False)
+        # se guarda con la hora en que lo enviaron, no con la de ahora: si
+        # no, al abrir la conversación el historial local lo mostraba otra
+        # vez (con la hora de llegada) encima del mensaje sin conexión
+        sent_at = None
+        if flnmsg.date is not None:
+            sent_at = calendar.timegm(flnmsg.date.utctimetuple())
+        e3.Logger.log_message(self.session, None, msgobj, False,
+                              new_time=sent_at)
 
     def _on_conversation_user_typing(self, papycontact, pyconvevent):
         ''' handle user typing event '''

@@ -1318,11 +1318,13 @@ class ExporterXml():
                                      encoding="UTF-8").decode("utf-8"))
 
 
-def log_message(session, members, message, sent, error=False, cid=None):
+def log_message(session, members, message, sent, error=False, cid=None,
+                new_time=None):
     '''log a message, session is an e3.Session object, members is a list of
     members only used if sent is True, sent is True if we sent the message,
     False if we received the message. error is True if the message send
-    failed'''
+    failed. new_time (segundos desde 1970, UTC) guarda el mensaje con otra
+    hora en vez de la actual, p. ej. la de un mensaje sin conexión'''
 
     if not session.config.get_or_set('b_log_enabled', True):
         return
@@ -1379,4 +1381,5 @@ def log_message(session, members, message, sent, error=False, cid=None):
         if message.type == e3.Message.TYPE_NUDGE:
             message.body = _("%s just sent you a nudge!" % display_name)
 
-        session.log(event, status, message.body, src, dest, cid=cid)
+        session.log(event, status, message.body, src, dest,
+                    new_time=new_time, cid=cid)
