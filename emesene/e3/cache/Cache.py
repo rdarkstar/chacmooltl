@@ -138,7 +138,11 @@ class Cache(object, metaclass=abc.ABCMeta):
         instalado (comando "magick" de la versión 7 o "convert").
         Devuelve True si lo logró.'''
         import shutil
-        exe = shutil.which('magick') or shutil.which('convert')
+        exe = shutil.which('magick')
+        if exe is None and os.name != 'nt':
+            # en Windows «convert» es C:\\Windows\\System32\\convert.exe (el
+            # que convierte discos FAT a NTFS), no el de ImageMagick
+            exe = shutil.which('convert')
         if exe is None:
             log.warning("Can't resize animated gifs, install ImageMagick")
             return False

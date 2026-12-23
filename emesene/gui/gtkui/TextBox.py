@@ -728,11 +728,18 @@ class OutputText(gui.base.OutputText, TextBox):
     def update_p2p(self, account, _type, *what):
         ''' new p2p data has been received (custom emoticons) '''
         if _type == 'emoticon':
+            # en Windows el mensaje guarda la ruta como «C:/Users/...» (sale
+            # de una URL file://) y la descarga avisa con «C:\\Users\\...»:
+            # se comparan normalizadas para que la imagen sí se ponga
+            def same(one, other):
+                norm = lambda p: os.path.normcase(os.path.normpath(p))
+                return norm(one) == norm(other)
+
             for anchor in list(self._buffer.widgets.keys()):
                 obj = self._buffer.widgets[anchor]
-                if not isinstance(obj, gtk.Widget):
+                if obj is not None and not isinstance(obj, gtk.Widget):
                     path, tip = obj
-                    if path == what[2]:
+                    if same(path, what[2]):
                         self.add_image_at_anchor(anchor, path, tip)
 
 def check_im_context_filter_keypress(target, event):
