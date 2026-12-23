@@ -14,7 +14,7 @@ MSN creado por Mariano Guerra y una gran comunidad de colaboradores. Se
 conserva todo su historial y el reconocimiento a sus autores (ver
 [Créditos](#créditos--credits)); el código sigue bajo la misma licencia GPL.
 
-> **Estado:** versión 3.0.4. Funcionan el inicio de sesión, la lista de
+> **Estado:** versión 3.0.5. Funcionan el inicio de sesión, la lista de
 > contactos, los mensajes, los avatares, la configuración, las salas de chat
 > de XMPP, el historial de conversaciones y el envío de GIF. Puede haber
 > errores.
@@ -111,7 +111,7 @@ client created by Mariano Guerra and a large community of contributors. Its
 full history and credit to its authors are preserved (see
 [Credits](#créditos--credits)); the code remains under the same GPL license.
 
-> **Status:** version 3.0.4. Login, contact list, messages, avatars, settings,
+> **Status:** version 3.0.5. Login, contact list, messages, avatars, settings,
 > XMPP group chats, conversation history and GIFs work. Expect bugs.
 
 ### Download for Windows
