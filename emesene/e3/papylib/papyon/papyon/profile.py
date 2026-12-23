@@ -637,7 +637,9 @@ class Profile(BaseContact):
         self._profile = ""
         self._network_id = NetworkID.MSN
         self._display_name = self._account.split("@", 1)[0]
-        self._privacy = Privacy.BLOCK
+        # «permitir a todos menos a los bloqueados», como Messenger. Con
+        # BLOCK y la lista de permitidos vacía nadie veía nuestro estado.
+        self._privacy = Privacy.ALLOW
         self._end_point_name = "" # NOTE: This set in Session
 
         self._client_capabilities = ClientCapabilities(10)

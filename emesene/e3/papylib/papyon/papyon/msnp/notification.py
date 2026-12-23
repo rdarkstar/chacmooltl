@@ -403,7 +403,11 @@ class NotificationProtocol(BaseProtocol, Timer):
                     SSO.LiveService.CONTACTS,
                     SSO.LiveService.STORAGE,
                     SSO.LiveService.MESSENGER_SECURE,
-                    SSO.LiveService.SPACES)
+                    SSO.LiveService.SPACES,
+                    # messenger.msn.com: el de los mensajes sin conexión
+                    # (rsi.asmx). Pedido aparte, Escargot lo rechaza con
+                    # «Schema validation error»; WLM lo pide aquí.
+                    SSO.LiveService.MESSENGER)
 
                 self._client.address_book.connect("notify::state",
                     self._address_book_state_changed_cb)
