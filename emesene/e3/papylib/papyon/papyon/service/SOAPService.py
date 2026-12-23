@@ -176,9 +176,11 @@ class SOAPService(object):
         http_headers["Cache-Control"] = "no-cache"
         if "Accept" not in http_headers:
             http_headers["Accept"] = "text/*"
-        http_headers["Proxy-Connection"] = "Keep-Alive"
         http_headers["Connection"] = "Keep-Alive"
-        http_headers["Accept-Encoding"] = "gzip"
+        if "X-Papyon-HTTP-Version" not in http_headers:
+            # las peticiones que imitan a WLM no llevan estas dos
+            http_headers["Proxy-Connection"] = "Keep-Alive"
+            http_headers["Accept-Encoding"] = "gzip"
 
         request = compress_xml(soap_template % (soap_header, soap_body))
         # Text -> UTF-8 bytes, kept as a latin-1 str (one char per byte)

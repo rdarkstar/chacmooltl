@@ -39,6 +39,8 @@ def soap_header(security_token):
 # diferencia que queda es el User-Agent, con el que el servidor puede elegir
 # qué versión del protocolo espera.
 WLM_HEADERS = {
+    # WLM pide los mensajes con HTTP/1.1 (Chac Mool usa 1.0 en lo demás)
+    "X-Papyon-HTTP-Version": "1.1",
     "User-Agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.2; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; .NET CLR 2.0.50727; .NET CLR 3.0.30729; .NET CLR 3.5.30729; Windows Live Messenger 14.0.8117.0416)",
     "Accept": "*/*",
 }

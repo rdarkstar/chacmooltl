@@ -200,6 +200,8 @@ class HTTP(gobject.GObject):
     def request(self, resource='/', headers=None, data='', method='GET'):
         if headers is None:
             headers = {}
+        # versión de HTTP por petición: cabecera interna que no se envía
+        version = headers.pop('X-Papyon-HTTP-Version', '1.0')
         # el puerto solo si no es el estándar (RFC 7230): «Host: m1.escargot.chat»
         if self._port in (80, 443):
             headers['Host'] = self._host
@@ -218,7 +220,7 @@ class HTTP(gobject.GObject):
                 headers['Proxy-Authorization'] = 'Basic ' + credentials
         else:
             url = resource
-        request  = HTTPRequest(headers, data, method, url)
+        request  = HTTPRequest(headers, data, method, url, version)
         self._outgoing_queue.append(request)
         self._process_queue()
 
