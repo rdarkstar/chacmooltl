@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/ChacMool/issues\n"
-"POT-Creation-Date: 2026-12-22 12:50-0600\n"
+"POT-Creation-Date: 2026-12-22 21:01-0600\n"
 "PO-Revision-Date: 2012-09-01 22:06+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Ladin <lld@li.org>\n"
@@ -75,6 +75,11 @@ msgstr ""
 
 #: e3/common/notification.py
 msgid "You have signed in from another location"
+msgstr ""
+
+#: e3/common/notification.py
+#, python-format
+msgid "You have signed in from another location: %s"
 msgstr ""
 
 #: e3/common/notification.py

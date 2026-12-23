@@ -351,6 +351,16 @@ class SwitchRow(_Gtk.Box):
         self.label.set_text(text)
 
 
+def _papylib_endpoint_default():
+    '''«Chac Mool (nombre del equipo)»: el botón de restablecer del nombre
+    de la ubicación vuelve a este valor'''
+    try:
+        from e3.papylib.Session import default_endpoint_name
+        return default_endpoint_name()
+    except Exception:
+        return 'Chac Mool'
+
+
 class BaseTable(gtk.Table):
     """a base table to display preferences
     """
@@ -1759,7 +1769,8 @@ class MSNPapylib(BaseTable):
         vbox.pack_start(c_ep, False, False)
         s_entry = self.create_entry_default(_('Endpoint name'), 'epname',
                                   'session.config.s_papylib_endpoint_name',
-                                  'emesene', _('Name for this endpoint'),
+                                  _papylib_endpoint_default(),
+                                  _('Name for this endpoint'),
                                   has_help=False, has_apply=True)
         self.session.config.subscribe(self._on_endpoint_name_changed,
                                       's_papylib_endpoint_name')

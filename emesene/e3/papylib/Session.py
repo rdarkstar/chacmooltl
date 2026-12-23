@@ -18,8 +18,25 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+import os
+import socket
+
 import e3
 from .Worker import Worker
+
+
+def default_endpoint_name():
+    '''nombre con el que esta computadora aparece en "Desconectar otras
+    sesiones" y en el aviso de otra ubicación: «Chac Mool (PC-RAMON)»,
+    como el Messenger original mostraba el nombre del equipo'''
+    host = os.environ.get('COMPUTERNAME') or ''
+    if not host:
+        try:
+            host = socket.gethostname()
+        except Exception:
+            host = ''
+    host = host.split('.')[0].strip()
+    return 'Chac Mool (%s)' % host if host else 'Chac Mool'
 
 import extension
 from papyon.profile import Membership
@@ -69,7 +86,13 @@ class Session(e3.Session):
         '''load the config of the session'''
         e3.Session.load_config(self)
 
-        self.__worker.profile.end_point_name = self.config.get_or_set("s_papylib_endpoint_name", "emesene")
+        ep_name = self.config.get_or_set("s_papylib_endpoint_name",
+                                         default_endpoint_name())
+        if ep_name in ("emesene", ""):
+            # el nombre de antes no distinguía una computadora de otra
+            ep_name = self.config.s_papylib_endpoint_name = \
+                default_endpoint_name()
+        self.__worker.profile.end_point_name = ep_name
         # keepalive conversations...or not
         b_keepalive = self.config.get_or_set("b_papylib_keepalive", False)
         self.__worker.keepalive_conversations = b_keepalive

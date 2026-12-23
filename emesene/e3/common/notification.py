@@ -273,7 +273,11 @@ class Notification():
         '''called when endpoints added'''
         if self.session.config.b_notify_endpoint_added:
             title = _('Notification')
-            text = _('You have signed in from another location')
+            if ep_name:
+                text = _('You have signed in from another location: %s') % \
+                    ep_name
+            else:
+                text = _('You have signed in from another location')
             tooltip = ""
             sound = None
             self._notify("logo", title, text, tooltip, sound)

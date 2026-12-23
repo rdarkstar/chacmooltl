@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/ChacMool/issues\n"
-"POT-Creation-Date: 2026-12-22 12:50-0600\n"
+"POT-Creation-Date: 2026-12-22 21:01-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -64,7 +64,7 @@ msgstr "Transferencia de archivo exitosa"
 
 #: e3/common/notification.py
 msgid "Information of another signed in location has been changed"
-msgstr "La información en otra sesión ha cambiado"
+msgstr "Cambió la información de otra ubicación"
 
 #: e3/common/notification.py
 #, python-format
@@ -77,7 +77,12 @@ msgstr "Notificaciones"
 
 #: e3/common/notification.py
 msgid "You have signed in from another location"
-msgstr "Ha iniciado sesión en otro lugar"
+msgstr "Iniciaste sesión desde otra ubicación"
+
+#: e3/common/notification.py
+#, python-format
+msgid "You have signed in from another location: %s"
+msgstr "Iniciaste sesión desde otra ubicación: %s"
 
 #: e3/common/notification.py
 msgid "is offline"
@@ -97,7 +102,7 @@ msgstr "Fallo de autenticación"
 
 #: e3/papylib/PapyEvents.py
 msgid "Logged in from another location"
-msgstr "Conectado desde otra instancia"
+msgstr "Se cerró la sesión porque entraste desde otra ubicación"
 
 #: e3/papylib/PapyEvents.py
 msgid "Network error"
@@ -1433,7 +1438,7 @@ msgstr "los campos de usuario o contraseña están vacíos"
 
 #: gui/gtkui/MainMenu.py
 msgid "All other endpoints"
-msgstr "Todas las demás instancias"
+msgstr "Todas las demás ubicaciones"
 
 #: gui/gtkui/MainMenu.py
 msgid "Check for updates"
@@ -1441,7 +1446,7 @@ msgstr "Comprobar actualizaciones"
 
 #: gui/gtkui/MainMenu.py
 msgid "Disconnect endpoints"
-msgstr "Desconectar otras sesiones"
+msgstr "Cerrar otras ubicaciones"
 
 #: gui/gtkui/MainMenu.py
 msgid "G_roup offline contacts"
@@ -1899,7 +1904,7 @@ msgstr "Desactivado"
 
 #: gui/gtkui/Preferences.py
 msgid "Disconnect other endpoints when logging in"
-msgstr "Desconectar otras instancias al iniciar sesión"
+msgstr "Cerrar las otras ubicaciones al iniciar sesión"
 
 #: gui/gtkui/Preferences.py
 msgid "Emote theme"
@@ -1924,7 +1929,7 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Endpoint name"
-msgstr "Nombre de la instancia"
+msgstr "Nombre de esta ubicación"
 
 #: gui/gtkui/Preferences.py
 msgid "Escargot Messenger"
@@ -2000,7 +2005,7 @@ msgstr "Modo de integrado"
 
 #: gui/gtkui/Preferences.py
 msgid "Keep-alive conversations"
-msgstr "Mantener activas las conversaciónes"
+msgstr "Mantener activas las conversaciones"
 
 #: gui/gtkui/Preferences.py
 msgid "Language"
@@ -2060,7 +2065,7 @@ msgstr "Silenciar los sonidos cuando la conversación tiene el foco"
 
 #: gui/gtkui/Preferences.py
 msgid "Name for this endpoint"
-msgstr "Nombre para esta instancia"
+msgstr "Nombre con el que aparece esta computadora en tus otras sesiones"
 
 #: gui/gtkui/Preferences.py
 msgid "Nick format"
@@ -2092,11 +2097,11 @@ msgstr "Notificar cuando un contacto está escribiendo"
 
 #: gui/gtkui/Preferences.py
 msgid "Notify when information of signed in location is changed"
-msgstr "Notificar cuando cambia la información de sesiones iniciadas"
+msgstr "Avisar cuando cambie la información de otra ubicación"
 
 #: gui/gtkui/Preferences.py
 msgid "Notify when signed in from another location"
-msgstr "Notificar cuando se inicia sesión en otra lugar"
+msgstr "Avisar cuando se inicie sesión desde otra ubicación"
 
 #: gui/gtkui/Preferences.py
 msgid "OS X Integration:"
