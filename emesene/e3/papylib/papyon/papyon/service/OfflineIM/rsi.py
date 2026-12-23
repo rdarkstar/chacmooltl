@@ -54,8 +54,13 @@ class RSI(SOAPService):
 
     def _HandleGetMessageResponse(self, callback, errback, response, user_data):
         m = email.message_from_string(response.text)
-        run_id = m.get('X-OIM-Run-Id')[1:-1]
-        seq_num = int(m.get('X-OIM-Sequence-Num'))
+        # Escargot entrega el mensaje sin X-OIM-Sequence-Num (y podría
+        # faltar el Run-Id): valores por omisión en lugar de tronar
+        run_id = (m.get('X-OIM-Run-Id') or '{}').strip()[1:-1]
+        try:
+            seq_num = int(m.get('X-OIM-Sequence-Num') or 0)
+        except ValueError:
+            seq_num = 0
         if m.get_content_type().split('/')[1] == 'vnd.ms-msnipg':
             # FIXME : process the IPG data 
             # http://www.amsn-project.net/forums/viewtopic.php?p=21744

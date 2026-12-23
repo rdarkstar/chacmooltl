@@ -200,7 +200,11 @@ class HTTP(gobject.GObject):
     def request(self, resource='/', headers=None, data='', method='GET'):
         if headers is None:
             headers = {}
-        headers['Host'] = self._host + ':' + str(self._port)
+        # el puerto solo si no es el estándar (RFC 7230): «Host: m1.escargot.chat»
+        if self._port in (80, 443):
+            headers['Host'] = self._host
+        else:
+            headers['Host'] = self._host + ':' + str(self._port)
         headers['Content-Length'] = str(len(data))
         if 'User-Agent' not in headers:
             user_agent = GNet.NAME, GNet.VERSION, platform.system(), platform.machine()

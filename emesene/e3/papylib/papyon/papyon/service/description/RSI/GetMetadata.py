@@ -23,7 +23,7 @@ def transport_headers():
     """Returns a dictionary, containing transport (http) headers
     to use for the request"""
 
-    return {}
+    return dict(WLM_HEADERS)
 
 def soap_action():
     """Returns the SOAPAction value to pass to the transport

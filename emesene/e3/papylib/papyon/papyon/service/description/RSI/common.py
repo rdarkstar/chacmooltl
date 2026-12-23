@@ -31,3 +31,14 @@ def soap_header(security_token):
           <p>%s</p>
       </PassportCookie>""" % (xml.escape(t[2:]), 
                               xml.escape(p[2:]))
+
+
+# Cabeceras como las de Windows Live Messenger 2009 (capturadas con Fiddler).
+# El servicio de mensajes sin conexión de Escargot responde «Schema
+# validation error» a Chac Mool aunque el XML es idéntico al de WLM; la
+# diferencia que queda es el User-Agent, con el que el servidor puede elegir
+# qué versión del protocolo espera.
+WLM_HEADERS = {
+    "User-Agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.2; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; .NET CLR 2.0.50727; .NET CLR 3.0.30729; .NET CLR 3.5.30729; Windows Live Messenger 14.0.8117.0416)",
+    "Accept": "*/*",
+}

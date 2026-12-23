@@ -20,6 +20,9 @@ SERVICE_HOST = None
 ESCARGOT = {
     "notification": ("ds.escargot.nina.chat", 1863),
     "services": "m1.escargot.chat",
+    # descarga de mensajes sin conexión (rsi.asmx): WLM 2009 la pide aquí
+    # (capturado con Fiddler); también es el PreferredHostName del servidor
+    "rsi": "ds.escargot.nina.chat",
 }
 
 _SERVICE_MODULES = ("SingleSignOn", "AB", "Sharing", "SchematizedStore",
@@ -54,6 +57,9 @@ def use_escargot():
     NOTIFICATION_SERVER = ESCARGOT["notification"]
     HTTP_GATEWAY = (ESCARGOT["services"], 80)
     use_service_host(ESCARGOT["services"])
+    import importlib
+    rsi = importlib.import_module("papyon.service.description.RSI")
+    rsi.url = _replace_host(rsi.url, ESCARGOT["rsi"])
     return NOTIFICATION_SERVER
 
 
