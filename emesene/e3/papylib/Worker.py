@@ -1397,10 +1397,14 @@ class Worker(e3.base.Worker, papyon.Client):
                 fpath = os.path.join(emoticon_cache.path, cedict[custom_emoticon])
                 d_custom_emoticon = self._filedata_to_string(fpath)
 
+                # «Friendly» va en UTF-16LE terminado en nulo, como lo
+                # manda Messenger; en un byte por letra, «XD» se leía «䑘»
+                friendly = (custom_emoticon.encode('utf-16-le') +
+                            b'\x00\x00').decode('latin-1')
                 msn_object = papyon.p2p.MSNObject(self.session.account.account,
                         len(d_custom_emoticon),
                         papyon.p2p.MSNObjectType.CUSTOM_EMOTICON,
-                        cedict[custom_emoticon], custom_emoticon, None, None,
+                        cedict[custom_emoticon], friendly, None, None,
                         data=StringIO.StringIO(d_custom_emoticon))
 
                 d_msn_objects[custom_emoticon] = msn_object
