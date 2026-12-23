@@ -1,7 +1,12 @@
 # Flatpak de Chac Mool
 
-Para probar Chac Mool como paquete Flatpak (el formato de Flathub) en tu
-computadora, sin publicar nada:
+Chac Mool se publica como Flatpak en un repositorio propio, en GitHub Pages:
+<https://rdarkstar.github.io/ChacMool/>. No está en Flathub; solo el entorno
+de GNOME que usa se descarga de ahí.
+
+## Probarlo en tu computadora
+
+Sin publicar nada:
 
 ```bash
 cd packaging/flatpak
@@ -19,11 +24,74 @@ como esté en ese momento (no hace falta hacer *commit*).
   `~/.var/app/io.github.rdarkstar.ChacMool/config/emesene2`.
 - Para desinstalarlo: `flatpak uninstall --user io.github.rdarkstar.ChacMool`
 
-Diferencias con el `.deb`, por ahora:
+## Cómo se publica
 
-- Sin la vista de conversación de Adium (el entorno de GNOME ya no trae
-  WebKit para GTK3): se usa la vista normal.
+El workflow `.github/workflows/flatpak.yml` corre al subir una etiqueta `v*`
+(junto con los del `.deb` y Windows):
+
+1. Arma el Flatpak con el manifiesto `io.github.rdarkstar.ChacMool.yml`.
+2. Lo pone en un repositorio Flatpak firmado con la llave GPG del proyecto.
+3. Publica en GitHub Pages el repositorio, `chacmool.flatpakref` (instalar
+   con un clic), `chacmool.flatpakrepo` y la página `pagina.html`.
+4. Adjunta `ChacMool-<versión>.flatpak` al lanzamiento. Instalado desde ese
+   archivo, también recibe las actualizaciones del repositorio.
+
+Quien lo instaló recibe la versión nueva con `flatpak update` o desde su
+tienda de software. Dentro de Flatpak, Chac Mool no muestra su propio aviso
+de versión nueva.
+
+También se puede correr a mano (Actions > Flatpak > Run workflow): publica
+lo que haya en `master`.
+
+## Preparación (una sola vez)
+
+### 1. Crear la llave que firma el repositorio
+
+En tu Linux (cambia el correo por el tuyo):
+
+```bash
+gpg --batch --passphrase '' --quick-gen-key \
+    "Chac Mool Messenger (Flatpak) <tu-correo@ejemplo.com>" ed25519 sign never
+gpg --armor --export-secret-keys "Chac Mool Messenger (Flatpak)" > ~/chacmool-flatpak-llave.asc
+```
+
+Va sin contraseña porque la usa GitHub sin nadie que la escriba; la protege
+que solo esté guardada como secreto en GitHub y en tu respaldo.
+
+> **Guarda un respaldo de `chacmool-flatpak-llave.asc`** en un lugar seguro
+> (memoria USB, gestor de contraseñas). Si se pierde, las instalaciones que ya
+> existen no aceptarán las versiones firmadas con otra llave y habría que
+> reinstalar. **Nunca la subas al repositorio.**
+
+### 2. Guardarla como secreto en GitHub
+
+En el repositorio: **Settings > Secrets and variables > Actions > New
+repository secret**.
+
+- Name: `FLATPAK_GPG_KEY`
+- Secret: todo el contenido del archivo, desde
+  `-----BEGIN PGP PRIVATE KEY BLOCK-----` hasta
+  `-----END PGP PRIVATE KEY BLOCK-----` (puedes verlo con
+  `cat ~/chacmool-flatpak-llave.asc`).
+
+### 3. Activar GitHub Pages
+
+**Settings > Pages > Build and deployment > Source: GitHub Actions.**
+
+### 4. Permitir publicar desde etiquetas
+
+Al activar Pages se crea el entorno `github-pages`, que por omisión solo
+permite publicar desde `master`. En **Settings > Environments > github-pages
+> Deployment branches and tags > Add deployment branch or tag rule**: tipo
+**Tag**, patrón `v*`.
+
+### 5. Primera publicación
+
+**Actions > Flatpak > Run workflow** (rama `master`). Tarda unos minutos.
+Al terminar, la página queda en <https://rdarkstar.github.io/ChacMool/>.
+
+## Diferencias con el `.deb`, por ahora
+
 - El ícono junto al reloj usa el método antiguo (bandeja de X11); en Wayland
   puede no aparecer.
-- Tiene acceso a tu carpeta personal para enviar y recibir archivos. Para
-  Flathub habría que cambiarlo por los selectores de archivos del sistema.
+- Tiene acceso a tu carpeta personal para enviar y recibir archivos.

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Página del repositorio Flatpak (GitHub Pages). La arma el workflow
+     .github/workflows/flatpak.yml: cambia @PAGES_URL@, @VERSION@ y @REPO@. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chac Mool Messenger · Flatpak</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto;
+         padding: 0 1rem; line-height: 1.5; color: #222; background: #fafafa; }
+  h1 { margin-bottom: .2rem; }
+  .ver { color: #666; margin-top: 0; }
+  pre { background: #fff; border: 1px solid #ddd; border-radius: 6px;
+        padding: .7rem 1rem; overflow-x: auto; }
+  a.boton { display: inline-block; background: #1a5fb4; color: #fff;
+            padding: .6rem 1.2rem; border-radius: 6px; text-decoration: none;
+            font-weight: 600; }
+  a.boton:hover { background: #154e94; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1e1e1e; color: #ddd; }
+    pre { background: #2a2a2a; border-color: #444; }
+    .ver { color: #aaa; }
+    hr { border-color: #444; }
+    a { color: #78aeed; }
+    a.boton { color: #fff; }
+  }
+</style>
+</head>
+<body>
+<h1>Chac Mool Messenger</h1>
+<p class="ver">Versión @VERSION@ · Flatpak para Linux</p>
+
+<p>Mensajería instantánea para Escargot (MSN) y XMPP, al estilo de los
+mensajeros clásicos. Instalado desde aquí, Chac Mool se actualiza solo junto
+con tus demás aplicaciones Flatpak.</p>
+
+<p><a class="boton" href="chacmool.flatpakref">Instalar con Flatpak</a></p>
+<p>Abre el archivo con tu tienda de software (GNOME Software, Discover).
+O desde la terminal:</p>
+<pre>flatpak install --user @PAGES_URL@/chacmool.flatpakref</pre>
+<p>Para abrirlo: búscalo en el menú de aplicaciones, o
+<code>flatpak run io.github.rdarkstar.ChacMool</code></p>
+
+<h2>Actualizar</h2>
+<p>Tu tienda de software te ofrece las versiones nuevas. Desde la terminal:</p>
+<pre>flatpak update</pre>
+
+<h2>Requisitos</h2>
+<p>Flatpak instalado y el repositorio de Flathub (de ahí sale el entorno de
+GNOME que usa Chac Mool). En Ubuntu y derivados:</p>
+<pre>sudo apt install flatpak
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</pre>
+
+<hr>
+<p lang="en"><b>English:</b> instant messaging for Escargot (MSN) and XMPP.
+Install with <code>flatpak install --user @PAGES_URL@/chacmool.flatpakref</code>;
+updates arrive with <code>flatpak update</code> or your software center.</p>
+
+<p><a href="https://github.com/@REPO@">Código y otras descargas (.deb, Windows)</a></p>
+</body>
+</html>

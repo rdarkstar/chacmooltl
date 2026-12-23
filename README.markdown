@@ -43,6 +43,20 @@ sudo apt install ./chacmool_*_all.deb
 Queda en el menú de aplicaciones como **Chac Mool Messenger**, o se abre
 con el comando `chacmool`. Para quitarlo: `sudo apt remove chacmool`.
 
+## Instalar en Linux con Flatpak (cualquier distribución)
+
+Desde el [repositorio Flatpak de Chac Mool](https://rdarkstar.github.io/ChacMool/),
+con un clic en **Instalar con Flatpak**, o desde la terminal:
+
+```bash
+flatpak install --user https://rdarkstar.github.io/ChacMool/chacmool.flatpakref
+```
+
+Así instalado, las versiones nuevas llegan con `flatpak update` o desde tu
+tienda de software (GNOME Software, Discover). Necesita Flatpak y el
+repositorio de [Flathub](https://flathub.org/setup), de donde sale el entorno
+de GNOME.
+
 ## Desde el código: requisitos (Ubuntu / Debian)
 
 ```bash
@@ -137,6 +151,20 @@ sudo apt install ./chacmool_*_all.deb
 It appears in the applications menu as **Chac Mool Messenger**, or run
 `chacmool`. To remove it: `sudo apt remove chacmool`.
 
+### Install on Linux with Flatpak (any distribution)
+
+From the [Chac Mool Flatpak repository](https://rdarkstar.github.io/ChacMool/)
+with one click on **Instalar con Flatpak**, or from a terminal:
+
+```bash
+flatpak install --user https://rdarkstar.github.io/ChacMool/chacmool.flatpakref
+```
+
+Installed this way, new versions arrive with `flatpak update` or through your
+software center (GNOME Software, Discover). It needs Flatpak and the
+[Flathub](https://flathub.org/setup) repository, which provides the GNOME
+runtime.
+
 ### From source: requirements (Ubuntu / Debian)
 
 ```bash
@@ -199,4 +227,4 @@ Licencia / License: GNU GPL v3 o posterior / or later.
 
 * [papyon](https://github.com/emesene/papyon) (MSN, portada a Python 3 / ported to Python 3)
 * [pygtkcompat](https://gitlab.gnome.org/GNOME/pygobject) (copia local / local copy, LGPL)
-* [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (solo en el paquete .deb y el de Windows / only in the .deb and Windows packages, MIT)
+* [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (solo en los paquetes .deb, Flatpak y de Windows / only in the .deb, Flatpak and Windows packages, MIT)

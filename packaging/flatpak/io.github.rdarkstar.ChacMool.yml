@@ -1,5 +1,6 @@
-# Paquete Flatpak de Chac Mool Messenger (para probarlo en tu computadora
-# y, más adelante, publicarlo en Flathub). Se arma con ./construir.sh
+# Paquete Flatpak de Chac Mool Messenger. Se arma con ./construir.sh para
+# probarlo en tu computadora, y con el workflow .github/workflows/flatpak.yml
+# para publicarlo en el repositorio propio (GitHub Pages).
 id: io.github.rdarkstar.ChacMool
 runtime: org.gnome.Platform
 runtime-version: '51'
@@ -115,6 +116,8 @@ modules:
         path: ../..
         skip:
           - .git
+          - .github
           - .flatpak-builder
           - dist
           - build-dir
+          - site

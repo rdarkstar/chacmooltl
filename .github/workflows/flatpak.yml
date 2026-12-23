@@ -1,0 +1,166 @@
+# Arma el Flatpak de Chac Mool y lo publica en un repositorio Flatpak propio
+# en GitHub Pages (https://<usuario>.github.io/ChacMool/). Quien lo instale
+# desde ahí recibe las versiones nuevas con «flatpak update» o desde su
+# tienda de software (GNOME Software, Discover), sin Flathub.
+#
+# - Al subir una etiqueta v*: publica el repositorio y adjunta
+#   ChacMool-<versión>.flatpak al lanzamiento de esa etiqueta.
+# - A mano: pestaña Actions > "Flatpak" > Run workflow. Arma y publica lo que
+#   haya en la rama (útil para probar el repositorio).
+#
+# Necesita, una sola vez (ver packaging/flatpak/LEEME.md):
+#   - el secreto FLATPAK_GPG_KEY con la llave privada que firma el repositorio
+#   - Settings > Pages > Source: "GitHub Actions"
+
+name: Flatpak
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+# dos publicaciones a la vez se pisarían
+concurrency:
+  group: flatpak-pages
+  cancel-in-progress: false
+
+env:
+  APP_ID: io.github.rdarkstar.ChacMool
+  FLATHUB_REPO: https://dl.flathub.org/repo/flathub.flatpakrepo
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      appver: ${{ steps.ver.outputs.appver }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Versión del programa
+        id: ver
+        run: |
+          appver=$(python3 -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("emesene/Info.py").read()).group(1))')
+          echo "appver=$appver" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "v$appver" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con EMESENE_VERSION=$appver en emesene/Info.py"
+            exit 1
+          fi
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr 'A-Z' 'a-z')
+          echo "PAGES_URL=https://$owner.github.io/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+
+      - name: Llave que firma el repositorio
+        env:
+          FLATPAK_GPG_KEY: ${{ secrets.FLATPAK_GPG_KEY }}
+        run: |
+          if [ -z "$FLATPAK_GPG_KEY" ]; then
+            echo "::error::Falta el secreto FLATPAK_GPG_KEY (instrucciones en packaging/flatpak/LEEME.md)"
+            exit 1
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -m 700 -p "$GNUPGHOME"
+          printf '%s\n' "$FLATPAK_GPG_KEY" | gpg --batch --import
+          keyid=$(gpg --batch --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
+          [ -n "$keyid" ] || { echo "::error::FLATPAK_GPG_KEY no contiene una llave privada"; exit 1; }
+          gpg --batch --export "$keyid" > "$RUNNER_TEMP/chacmool.gpg"
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          echo "KEYID=$keyid" >> "$GITHUB_ENV"
+          echo "Llave: $keyid"
+
+      - name: Instalar flatpak y flatpak-builder
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub "$FLATHUB_REPO"
+
+      - name: Armar Chac Mool (descarga el entorno de GNOME)
+        run: |
+          mkdir -p site
+          flatpak-builder --user --install-deps-from=flathub --force-clean \
+            --disable-rofiles-fuse --default-branch=stable \
+            --gpg-sign="$KEYID" --gpg-homedir="$GNUPGHOME" \
+            --repo=site/repo build-dir "packaging/flatpak/$APP_ID.yml"
+
+      - name: Preparar el repositorio y la página
+        run: |
+          flatpak build-update-repo --generate-static-deltas \
+            --gpg-sign="$KEYID" --gpg-homedir="$GNUPGHOME" \
+            --title="Chac Mool Messenger" --default-branch=stable site/repo
+          key=$(base64 -w0 "$RUNNER_TEMP/chacmool.gpg")
+
+          # instalar con un clic (o con «flatpak install --user URL»)
+          cat > "site/chacmool.flatpakref" <<EOF
+          [Flatpak Ref]
+          Name=$APP_ID
+          Branch=stable
+          Title=Chac Mool Messenger
+          Url=$PAGES_URL/repo/
+          RuntimeRepo=$FLATHUB_REPO
+          IsRuntime=false
+          SuggestRemoteName=chacmool
+          Homepage=https://github.com/$GITHUB_REPOSITORY
+          GPGKey=$key
+          EOF
+
+          # solo el repositorio, para quien prefiera agregarlo a mano
+          cat > "site/chacmool.flatpakrepo" <<EOF
+          [Flatpak Repo]
+          Title=Chac Mool Messenger
+          Url=$PAGES_URL/repo/
+          Homepage=https://github.com/$GITHUB_REPOSITORY
+          Comment=Chac Mool Messenger (Escargot/MSN y XMPP)
+          GPGKey=$key
+          EOF
+          sed -i 's/^ *//' site/chacmool.flatpakref site/chacmool.flatpakrepo
+
+          sed -e "s|@PAGES_URL@|$PAGES_URL|g" -e "s|@VERSION@|${{ steps.ver.outputs.appver }}|g" \
+            -e "s|@REPO@|$GITHUB_REPOSITORY|g" \
+            packaging/flatpak/pagina.html > site/index.html
+
+      - name: Archivo .flatpak para el lanzamiento
+        run: |
+          mkdir -p dist
+          # instalado desde este archivo, también se actualiza desde el
+          # repositorio (lleva su dirección y su llave)
+          flatpak build-bundle --runtime-repo="$FLATHUB_REPO" \
+            --repo-url="$PAGES_URL/repo/" --gpg-keys="$RUNNER_TEMP/chacmool.gpg" \
+            site/repo "dist/ChacMool-${{ steps.ver.outputs.appver }}.flatpak" "$APP_ID" stable
+          ls -lh dist site
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ChacMool-${{ steps.ver.outputs.appver }}-flatpak
+          path: dist/*.flatpak
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Adjuntar al lanzamiento
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          # el de Windows o el de Linux pueden estar creándolo al mismo tiempo
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" \
+              --notes-file packaging/windows/release-notes.md --generate-notes || true
+          gh release view "$tag" >/dev/null
+          gh release upload "$tag" dist/*.flatpak --clobber
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
