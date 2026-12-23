@@ -623,7 +623,8 @@ class Conversation(object):
             text = _('Group chat')
         elif len(self.members) == 1:
             contact = self.session.contacts.safe_get(self.members[0])
-            text = contact.display_name
+            # pestaña y título de la ventana: sin códigos de MSN Plus
+            text = Plus.msnplus_strip(contact.display_name)
         else:
             log.debug('unknown state on Conversation._get_text')
             text = '(?)'
