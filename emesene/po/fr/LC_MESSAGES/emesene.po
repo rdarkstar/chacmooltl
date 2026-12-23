@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/ChacMool/issues\n"
-"POT-Creation-Date: 2026-12-22 21:01-0600\n"
+"POT-Creation-Date: 2026-12-23 14:16-0600\n"
 "PO-Revision-Date: 2012-09-01 18:48+0000\n"
 "Last-Translator: Richard Sellam <Unknown>\n"
 "Language-Team: louiz' <louizatakk@gmail.com>, masterlolo <masterlolo@noos."
@@ -152,6 +152,14 @@ msgstr ""
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
+msgstr ""
+
+#: emesene.py
+#, python-format
+msgid ""
+"A new version of %(name)s is available: %(new)s (you have %(current)s).\n"
+"\n"
+"Open the download page?"
 msgstr ""
 
 #: gui/base/AdiumEmoteThemes.py gui/base/AdiumThemes.py
@@ -2050,6 +2058,10 @@ msgid "Notify when a contact is typing"
 msgstr "Signaler lorsqu'un contact est en train d'écrire"
 
 #: gui/gtkui/Preferences.py
+msgid "Notify when a new version is available"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
 msgid "Notify when information of signed in location is changed"
 msgstr "Prévenir lorsque le lieu de connexion a changé"
 
@@ -2293,6 +2305,10 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Updates"
 msgstr "Mises à jour"
+
+#: gui/gtkui/Preferences.py
+msgid "Updates:"
+msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid ""

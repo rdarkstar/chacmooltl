@@ -735,6 +735,42 @@ class Controller(object):
         # Ausente automático por inactividad
         from gui.common.AutoAway import AutoAway
         self.auto_away = AutoAway(self.session)
+        self._check_new_version()
+
+    def _check_new_version(self):
+        '''pregunta a GitHub si hay una versión nueva (no en la Microsoft
+        Store ni en Flatpak: ahí las actualizaciones llegan solas)'''
+        from e3.common import UpdateCheck
+        if UpdateCheck.updates_managed_elsewhere():
+            return
+        if not self.session.config.get_or_set('b_notify_new_version', True):
+            return
+        UpdateCheck.check(Info.EMESENE_VERSION, self._on_new_version_available)
+
+    def _on_new_version_available(self, version, url):
+        '''hay una versión nueva: avisar, una vez por versión'''
+        if self.session is None:
+            return False
+        config = self.session.config
+        if config.get_or_set('s_update_skipped', '') == version:
+            return False
+
+        from gui.base import stock, Desktop
+
+        def response(answer, *args):
+            if answer == stock.YES:
+                Desktop.open(url)
+            else:
+                # no volver a preguntar por esta versión
+                config.s_update_skipped = version
+
+        dialog = extension.get_default('dialog')
+        dialog.yes_no(
+            _('A new version of %(name)s is available: %(new)s '
+              '(you have %(current)s).\n\nOpen the download page?') %
+            {'name': Info.EMESENE_NAME, 'new': version,
+             'current': Info.EMESENE_VERSION}, response)
+        return False
 
     def on_new_conversation(self, cid, members, other_started=True):
         '''callback called when the other user does an action that justify

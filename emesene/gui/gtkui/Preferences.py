@@ -727,6 +727,15 @@ class MainWindow(BaseTable):
         plus.connect('toggled', self._on_msnplus_toggled)
         self.append_row(plus, None)
 
+        # aviso de versión nueva (no en la Microsoft Store ni en Flatpak:
+        # ahí las actualizaciones llegan solas)
+        from e3.common import UpdateCheck
+        if not UpdateCheck.updates_managed_elsewhere():
+            self.session.config.get_or_set('b_notify_new_version', True)
+            self.append_markup('<b>'+_('Updates:')+'</b>')
+            self.append_check(_('Notify when a new version is available'),
+                'session.config.b_notify_new_version')
+
         if sys.platform == 'darwin':
 
             def do_hideshow(widget):
