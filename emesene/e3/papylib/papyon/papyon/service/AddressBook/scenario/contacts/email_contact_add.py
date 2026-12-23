@@ -50,8 +50,8 @@ class EmailContactAddScenario(BaseScenario):
                                 "information about the contact")
 
     def execute(self):
-        contact_info['passport_name'] = self.__email_address
-        contact_info['is_messenger_user'] = False
+        self.__contact_info['passport_name'] = self.__email_address
+        self.__contact_info['is_messenger_user'] = False
         self.__ab.ContactAdd((self.__contact_add_callback,),
                              (self.__contact_add_errback,),
                              self.__scenario, self.__contact_info, {})

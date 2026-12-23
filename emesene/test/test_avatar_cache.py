@@ -2,7 +2,7 @@ import unittest
 
 import os
 import sys
-import cStringIO
+import io
 sys.path.append(os.path.abspath('.'))
 
 from e3 import cache
@@ -23,7 +23,7 @@ class AvatarCacheTestCase(unittest.TestCase):
                 str((stamp, hash_)) + ' should be in cache.list(): ' + str(items))
 
     def test_insert_raw(self):
-        image = cStringIO.StringIO(testutils.random_binary_data(4096))
+        image = io.BytesIO(testutils.random_binary_data(4096))
         response = self.cache.insert_raw(image)
         self.assertNotEqual(response, None, 'cache.insert_raw should return a tuple')
         stamp, hash_ = response
@@ -33,7 +33,7 @@ class AvatarCacheTestCase(unittest.TestCase):
                 str((stamp, hash_)) + ' should be in cache.list(): ' + str(items))
 
     def test_last(self):
-        image = cStringIO.StringIO(testutils.random_binary_data(4096))
+        image = io.BytesIO(testutils.random_binary_data(4096))
         response = self.cache.insert_raw(image)
         self.assertNotEqual(response, None, 'cache.insert_raw should return a tuple')
         self.assertTrue('last' in self.cache, 'last should be in cache')

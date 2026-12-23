@@ -1,11 +1,14 @@
 '''utilities for unit tests'''
+import builtins
+if not hasattr(builtins, '_'):
+    builtins._ = lambda text: text
 import os
 import string
 import random
 
 def random_string(length=8, with_spaces=True, with_new_lines=False,
         with_tabs=False):
-    letters = string.letters
+    letters = string.ascii_letters
 
     if with_spaces:
         letters += ' '
@@ -16,11 +19,10 @@ def random_string(length=8, with_spaces=True, with_new_lines=False,
     if with_tabs:
         letters += '\t'
 
-    return ''.join([random.choice(letters) for x in xrange(length)])
+    return ''.join([random.choice(letters) for x in range(length)])
 
 def random_binary_data(length):
-    numbers = range(255)
-    return ''.join([chr(random.choice(numbers)) for x in xrange(length)])
+    return bytes(random.randrange(256) for x in range(length))
 
 def create_binary_file(path, name_length=8, content_length=4096):
     '''create a file containing random binary data, save it and return the
@@ -29,7 +31,7 @@ def create_binary_file(path, name_length=8, content_length=4096):
     name = random_string(name_length)
     file_path = os.path.join(path, name)
     content = random_binary_data(content_length)
-    handle = file(file_path, 'w')
+    handle = open(file_path, 'wb')
     handle.write(content)
     handle.close()
     return file_path

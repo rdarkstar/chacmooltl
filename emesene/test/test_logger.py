@@ -1,6 +1,6 @@
 import os
 import time
-import StringIO
+import io
 import unittest
 
 import e3
@@ -45,10 +45,10 @@ class LoggerTestCase(unittest.TestCase):
         message = "oh hai!!"
 
         def callback(result):
-            self.assertEquals(len(result), 1)
+            self.assertEqual(len(result), 1)
             status, timestamp, payload = result[0]
-            self.assertEquals(status, src.status)
-            self.assertEquals(payload, message)
+            self.assertEqual(status, src.status)
+            self.assertEqual(payload, message)
 
         logger.log('message', src.status, message, src, dest)
         logger.get_event(src.account, 'message', 10, callback)
@@ -57,10 +57,10 @@ class LoggerTestCase(unittest.TestCase):
         def test_get_chats():
             def callback(result):
                 self.assertTrue(result)
-                self.assertEquals(len(result), 1)
+                self.assertEqual(len(result), 1)
                 status, timestamp, payload, nick, account = result[0]
-                self.assertEquals(status, e3.status.ONLINE)
-                self.assertEquals(payload, "oh hai!!")
+                self.assertEqual(status, e3.status.ONLINE)
+                self.assertEqual(payload, "oh hai!!")
 
             logger.get_chats(ME_ACCOUNT, CLOUD_ACCOUNT, 10, callback)
             logger.check(True)
@@ -68,10 +68,10 @@ class LoggerTestCase(unittest.TestCase):
         def test_get_chats_between():
             def callback(result):
                 self.assertTrue(result)
-                self.assertEquals(len(result), 1)
+                self.assertEqual(len(result), 1)
                 status, timestamp, payload, nick, account = result[0]
-                self.assertEquals(status, e3.status.ONLINE)
-                self.assertEquals(payload, "oh hai!!")
+                self.assertEqual(status, e3.status.ONLINE)
+                self.assertEqual(payload, "oh hai!!")
 
             to_t = time.time() + 100
             from_t = to_t - 1000
@@ -82,16 +82,16 @@ class LoggerTestCase(unittest.TestCase):
         def test_get_sent_messages():
             def callback(result):
                 self.assertTrue(result)
-                self.assertEquals(len(result), 1)
+                self.assertEqual(len(result), 1)
                 timestamp, payload = result[0]
-                self.assertEquals(payload, "oh hai!!")
+                self.assertEqual(payload, "oh hai!!")
 
             logger.get_sent_messages(ME_ACCOUNT, CLOUD_ACCOUNT, 10, callback)
             logger.check(True)
 
         def test_txt_exporter():
             def callback(result):
-                out = StringIO.StringIO()
+                out = io.StringIO()
                 e3.Logger.save_logs_as_txt(result, out)
                 status, timestamp, payload, nick, account = result[0]
                 out.seek(0)
@@ -120,7 +120,7 @@ class LoggerTestCase(unittest.TestCase):
 
         logger.add_contacts(accounts)
         time.sleep(2)
-        self.assertEquals(len(logger.logger.accounts), 2)
+        self.assertEqual(len(logger.logger.accounts), 2)
 
     def test_add_groups(self):
         g1 = e3.Group("group 1", "g1")
@@ -135,7 +135,7 @@ class LoggerTestCase(unittest.TestCase):
         # add twice to check that they are only added once
         logger.add_groups(groups)
         time.sleep(1)
-        self.assertEquals(len(logger.logger.groups), 2)
+        self.assertEqual(len(logger.logger.groups), 2)
 
     def test_logger_already_created_database(self):
         log = e3.Logger.Logger("test")
@@ -166,12 +166,12 @@ class LoggerTestCase(unittest.TestCase):
 
         account = e3.Logger.Account.from_contact(contact)
 
-        self.assertEquals(contact.account, account.account)
-        self.assertEquals(contact.cid, account.id)
-        self.assertEquals(contact.status, account.status)
-        self.assertEquals(contact.nick, account.nick)
-        self.assertEquals(contact.message, account.message)
-        self.assertEquals(contact.picture, account.path)
+        self.assertEqual(contact.account, account.account)
+        self.assertEqual(contact.cid, account.id)
+        self.assertEqual(contact.status, account.status)
+        self.assertEqual(contact.nick, account.nick)
+        self.assertEqual(contact.message, account.message)
+        self.assertEqual(contact.picture, account.path)
 
     def test_get_chats_between_invalid_src(self):
         def callback(result):
@@ -188,7 +188,7 @@ class LoggerTestCase(unittest.TestCase):
 
         def new_log_error(msg):
             e3.Logger.log.error = old
-            self.assertEquals("invalid action foo on LoggerProcess", msg)
+            self.assertEqual("invalid action foo on LoggerProcess", msg)
 
         e3.Logger.log.error = new_log_error
 
@@ -197,8 +197,8 @@ class LoggerTestCase(unittest.TestCase):
     def test_get_nicks(self):
         def callback(result):
             self.assertTrue(result)
-            self.assertEquals(len(result), 1)
-            self.assertEquals(result[0][2], ME_NICK)
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0][2], ME_NICK)
 
         logger.log('nick change', e3.status.ONLINE, ME_NICK,
             self.build_me())
@@ -209,8 +209,8 @@ class LoggerTestCase(unittest.TestCase):
     def test_get_messages(self):
         def callback(result):
             self.assertTrue(result)
-            self.assertEquals(len(result), 1)
-            self.assertEquals(result[0][2], ME_MESSAGE)
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0][2], ME_MESSAGE)
 
         logger.log('message change', e3.status.ONLINE, ME_MESSAGE,
             self.build_me())
@@ -219,17 +219,17 @@ class LoggerTestCase(unittest.TestCase):
 
     def test_account_str(self):
         me = self.build_me()
-        self.assertEquals(str(me), "<account '%s'>" % me.account)
+        self.assertEqual(str(me), "<account '%s'>" % me.account)
 
     def test_group_str(self):
         group = e3.Logger.Group("g1", "group 1", 1, True)
-        self.assertEquals(str(group), "<group '%s'>" % group.name)
+        self.assertEqual(str(group), "<group '%s'>" % group.name)
 
     def test_get_images(self):
         def callback(result):
             self.assertTrue(result)
-            self.assertEquals(len(result), 1)
-            self.assertEquals(result[0][2], ME_IMAGE)
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0][2], ME_IMAGE)
 
         logger.log('image change', e3.status.ONLINE, ME_IMAGE,
             self.build_me())
@@ -239,8 +239,8 @@ class LoggerTestCase(unittest.TestCase):
     def test_get_status(self):
         def callback(result):
             self.assertTrue(result)
-            self.assertEquals(len(result), 1)
-            self.assertEquals(result[0][2], str(e3.status.ONLINE))
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0][2], str(e3.status.ONLINE))
 
         logger.log('status change', e3.status.ONLINE, str(e3.status.ONLINE),
             self.build_cloud())
@@ -249,14 +249,14 @@ class LoggerTestCase(unittest.TestCase):
 
     def test_get_invalid_event(self):
         def callback(result):
-            self.assertEquals(result, None)
+            self.assertEqual(result, None)
 
         logger.get_event(ME_ACCOUNT, 'asd', 10, callback)
         logger.check(True)
 
     def test_get_event_invalid_account(self):
         def callback(result):
-            self.assertEquals(result, None)
+            self.assertEqual(result, None)
 
         logger.get_event('asd', 'chat', 10, callback)
         logger.check(True)

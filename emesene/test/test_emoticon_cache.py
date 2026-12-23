@@ -2,7 +2,7 @@ import unittest
 
 import os
 import sys
-import cStringIO
+import io
 sys.path.append(os.path.abspath('.'))
 
 from e3 import cache
@@ -23,7 +23,7 @@ class EmoticonCacheTestCase(unittest.TestCase):
                 str((emoticon, hash_)) + ' should be in cache.list(): ' + str(items))
 
     def test_insert(self):
-        image = cStringIO.StringIO(testutils.random_binary_data(4096))
+        image = io.BytesIO(testutils.random_binary_data(4096))
         response = self.cache.insert_raw(('<;)', image))
         self.assertNotEqual(response, None, 'cache.insert should return a tuple')
         emoticon, hash_ = response

@@ -27,6 +27,13 @@ from papyon.util.async_util import *
 
 __all__ = ['OIM']
 
+def _utf8(text):
+    '''texto en bytes UTF-8 (base64 en Python 3 solo acepta bytes)'''
+    if isinstance(text, bytes):
+        return text
+    return (text or '').encode('utf-8')
+
+
 class OIM(SOAPService):
     def __init__(self, sso, proxies=None):
         self._sso = sso
@@ -42,7 +49,9 @@ class OIM(SOAPService):
                to_member_name, session_id, message_number, message_type, message_content):
         import base64
         token = str(self._tokens[LiveService.MESSENGER_SECURE])
-        fname = "=?utf-8?B?%s?=" % base64.b64encode(friendly_name)
+        # base64 trabaja con bytes (en Python 2 aceptaba texto)
+        fname = "=?utf-8?B?%s?=" % base64.b64encode(
+            _utf8(friendly_name)).decode('ascii')
 
         content = self.__build_mail_data(session_id, message_number, message_content)
         user_data = (from_member_name, friendly_name, to_member_name, session_id,
@@ -85,7 +94,7 @@ class OIM(SOAPService):
         mail_data += 'X-OIM-Message-Type: OfflineMessage\r\n'
         mail_data += 'X-OIM-Run-Id: {%s}\r\n' % run_id
         mail_data += 'X-OIM-Sequence-Num: %s\r\n\r\n' % sequence_number
-        mail_data += base64.b64encode(content)
+        mail_data += base64.b64encode(_utf8(content)).decode('ascii')
         return mail_data
 
     def _HandleSOAPResponse(self, request_id, callback, errback, soap_response,

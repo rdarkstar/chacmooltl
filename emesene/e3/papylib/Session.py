@@ -219,10 +219,7 @@ class Session(e3.Session):
     def get_mail_url(self):
         '''return the mail url for the service.
         if mail isn't supported returns None'''
-        # WARNING: This depends on papyon!
-        self.profile = self.get_profile()
-        post_url, token = self.profile.request_mail_url()
-        post_url += self.profile.profile['lang_preference']
-
-        return 'http://emesene.github.com/emesene-pages/hotmail?&&'+post_url+'?&&'+token['token']
+        # Escargot no tiene buzón de Hotmail; el enlace de emesene ya no
+        # existe y su firma (HMAC) estaba hecha para Python 2
+        return None
 

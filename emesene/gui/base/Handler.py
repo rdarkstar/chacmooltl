@@ -326,7 +326,7 @@ class ContactHandler(object):
             to the defined group'''
             if response == gui.stock.ADD:
                 if group:
-                    for group_to_find,group_obj in self.session.groups.items():
+                    for group_to_find,group_obj in list(self.session.groups.items()):
                         if(group_obj.name == group):
                             self.session.add_to_group(account, group_obj.identifier)
                 else:

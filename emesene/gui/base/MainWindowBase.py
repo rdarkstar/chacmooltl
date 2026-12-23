@@ -70,7 +70,9 @@ class MainWindowBase(object):
                     self.below_panel, new_extension, 3)
 
     def on_mail_click(self):
-        Desktop.open(self.session.get_mail_url())
+        url = self.session.get_mail_url()
+        if url:
+            Desktop.open(url)
 
     def on_new_conversation_requested(self, account):
         '''Slot called when the user doubleclicks

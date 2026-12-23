@@ -27,7 +27,7 @@ def get_metadata_from_path(path):
     meta_path = os.path.join(path, 'meta.json')
     meta = {}
     if os.path.exists(meta_path):
-        f = open(meta_path, 'r')
+        f = open(meta_path, 'r', encoding='utf-8')
         meta = json.load(f)
         f.close()
     return meta

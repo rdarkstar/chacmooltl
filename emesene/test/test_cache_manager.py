@@ -2,7 +2,7 @@ import unittest
 
 import os
 import sys
-import cStringIO
+import io
 sys.path.append(os.path.abspath('.'))
 
 from e3 import cache

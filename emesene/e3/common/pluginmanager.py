@@ -51,7 +51,7 @@ class PackageResource(object):
         file_path = self.get_resource_path(relative_path)
         if file_path:
             try:
-                return open(file_path)
+                return open(file_path, encoding='utf-8')
             except IOError:
                 return
 

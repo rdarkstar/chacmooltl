@@ -29,10 +29,11 @@ class CommandPrinter(object):
     def __init__(self, command):
         self.command = command
 
-    def __unicode__(self):
+    def __str__(self):
         printer = getattr(self, "_print_" + self.command.name,
                 self._print_default)
         return printer()
+    __unicode__ = __str__
     
     def _print_default_header(self):
         command = self.command

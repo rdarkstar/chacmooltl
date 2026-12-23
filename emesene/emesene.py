@@ -114,7 +114,7 @@ import time
 import datetime
 import Info
 try:
-    contrib = open("CONTRIBUTORS", "r")
+    contrib = open("CONTRIBUTORS", "r", encoding="utf-8")
     Info.EMESENE_CONTRIBUTORS = contrib.read().split("\n")
     contrib.close()
 except: #gotta catch 'em all!
@@ -143,11 +143,6 @@ try:
 except ImportError as exc:
     papylib = None
     print('Errors occurred while importing msn backend: %s' % str(exc))
-
-try:
-    from e3 import webqq
-except ImportError as exc:
-    webqq = None
 
 from e3.common.pluginmanager import get_pluginmanager
 import interfaces
@@ -206,10 +201,6 @@ class Controller(object):
         # se muestra si se abre el programa con: EMESENE_DUMMY=1 ./emesene
         if os.environ.get('EMESENE_DUMMY'):
             extension.register('session', dummy.Session)
-
-        if webqq is not None:
-            extension.register('session', webqq.Session)
-            extension.set_default('session', webqq.Session)
 
         if xmpp is not None:
             extension.register('session', xmpp.Session)

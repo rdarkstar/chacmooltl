@@ -31,9 +31,7 @@ class PriorityList:
 
     def remove(self, i):
         ''' remove a tuple given an item '''
-        for item in self.items:
-            if item[1] == i:
-                self.items.remove(item)
+        self.items = [item for item in self.items if item[1] != i]
 
     def sorted(self):
         ''' returns a sorted copy of items '''

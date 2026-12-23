@@ -61,7 +61,15 @@ class RSI(SOAPService):
             # http://www.amsn-project.net/forums/viewtopic.php?p=21744
             # set a mobile sender flag
             return
-        run(callback, run_id, seq_num, base64.b64decode(m.get_payload()).decode('latin-1'))
+        # el texto viene en base64 con su juego de caracteres (UTF-8);
+        # decodificarlo como latin-1 dejaba «Ã±» en lugar de «ñ»
+        charset = m.get_content_charset() or 'utf-8'
+        raw = base64.b64decode(m.get_payload())
+        try:
+            text = raw.decode(charset, 'replace')
+        except LookupError:
+            text = raw.decode('utf-8', 'replace')
+        run(callback, run_id, seq_num, text)
 
     def DeleteMessages(self, callback, errback, message_ids):
         self.__soap_request(callback, errback,
