@@ -98,8 +98,12 @@ class BaseP2PTransport(gobject.GObject):
 
     @property
     def version(self):
+        # TLPv2 solo si se conoce la computadora (GUID) del contacto: sin él
+        # el mensaje sale sin P2P-Src/P2P-Dest con GUID y el otro lado lo lee
+        # como TLPv1 («TLPv1 Parse Error: chunk end exceeds blob size»)
         if self._client.profile.client_id.supports_p2pv2 and \
-                self.peer.client_capabilities.supports_p2pv2:
+                self.peer.client_capabilities.supports_p2pv2 and \
+                getattr(self, 'peer_guid', None):
             return 2
         else:
             return 1

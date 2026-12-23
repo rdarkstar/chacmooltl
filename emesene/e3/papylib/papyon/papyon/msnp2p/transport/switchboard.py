@@ -31,6 +31,22 @@ import logging
 
 __all__ = ['SwitchboardP2PTransport']
 
+
+def _looks_like_tlpv2(data):
+    '''True si data tiene la forma de un bloque TLPv2: 1 byte con el largo
+    de la cabecera (8 o más, múltiplo de 4), 1 byte de operación y 2 bytes
+    (big endian) con el largo de los datos, que deben cuadrar con el total.
+    En TLPv1 esos bytes son el identificador de sesión.'''
+    if isinstance(data, str):
+        data = data.encode('latin-1', 'replace')
+    if len(data) < 8:
+        return False
+    header_len, op_code = data[0], data[1]
+    msg_size = (data[2] << 8) | data[3]
+    if header_len < 8 or header_len % 4 or op_code > 3:
+        return False
+    return header_len + msg_size == len(data)
+
 logger = logging.getLogger('papyon.msnp2p.transport.switchboard')
 
 
@@ -131,6 +147,10 @@ class SwitchboardP2PTransport(BaseP2PTransport, SwitchboardHandler):
                peer_guid != self._peer_guid:
                 logger.debug("Received chunk is not for this end point")
                 return
+
+        if version == 1 and _looks_like_tlpv2(message.body[:-4]):
+            # el otro cliente mandó TLPv2 sin GUID en P2P-Dest
+            version = 2
 
         try:
             chunk = MessageChunk.parse(version, message.body[:-4])
