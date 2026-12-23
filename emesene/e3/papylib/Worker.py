@@ -194,6 +194,10 @@ class Worker(e3.base.Worker, papyon.Client):
                 if cr.display_picture is None:
                     raise ValueError("no stored picture")
                 type, data = cr.display_picture
+                if isinstance(data, str):
+                    # la respuesta HTTP llega como texto latin-1: volver a
+                    # bytes («a bytes-like object is required, not 'str'»)
+                    data = data.encode('latin-1')
                 handle, path = tempfile.mkstemp(
                     suffix="." + type.split('/')[1], prefix='emsnpic')
                 os.close(handle)

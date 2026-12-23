@@ -365,7 +365,7 @@ class Controller(object):
                     conv_manager.renew_session(self.session)
                     self.session.conversation_managers.append(conv_manager)
             else:
-                for conv_manager in self.conversations:
+                for conv_manager in list(self.conversations):
                     conv_manager.close_all()
                     self.conversations.remove(conv_manager)
 

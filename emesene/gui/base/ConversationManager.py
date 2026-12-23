@@ -295,7 +295,9 @@ class ConversationManager(object):
         '''reopen all conversations when the user reconnects'''
         self.session = session
         self.subscribe_signals()
-        for cid, conversation in self.conversations.items():
+        # list(): reuse_conversation puede cambiar el diccionario mientras
+        # se recorre («dictionary keys changed during iteration»)
+        for cid, conversation in list(self.conversations.items()):
             conversation.session = session
             conversation.subscribe_signals()
             account = conversation.members[0]
