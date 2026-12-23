@@ -29,7 +29,9 @@ def soap_action():
     """Returns the SOAPAction value to pass to the transport
     or None if no SOAPAction needs to be specified"""
 
-    return "http://www.hotmail.msn.com/ws/2004/09/oim/rsi/GetMessage"
+    # SOAP 1.1: el valor va entre comillas (el servidor de OIM de Escargot
+    # podría ser estricto con esto)
+    return '"http://www.hotmail.msn.com/ws/2004/09/oim/rsi/GetMessage"'
 
 def soap_body(message_id, also_mark_as_read):
     """Returns the SOAP xml body

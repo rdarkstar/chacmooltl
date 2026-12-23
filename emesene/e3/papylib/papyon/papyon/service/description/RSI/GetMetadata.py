@@ -29,7 +29,9 @@ def soap_action():
     """Returns the SOAPAction value to pass to the transport
     or None if no SOAPAction needs to be specified"""
 
-    return "http://www.hotmail.msn.com/ws/2004/09/oim/rsi/GetMetadata"
+    # SOAP 1.1: el valor va entre comillas (el servidor de OIM de Escargot
+    # podría ser estricto con esto)
+    return '"http://www.hotmail.msn.com/ws/2004/09/oim/rsi/GetMetadata"'
 
 def soap_body():
     """Returns the SOAP xml body"""
