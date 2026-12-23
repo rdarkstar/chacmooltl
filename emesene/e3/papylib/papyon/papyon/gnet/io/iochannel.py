@@ -25,7 +25,10 @@ from papyon.util.async_util import run
 from .abstract import AbstractClient
 
 from papyon.util import gobject_compat as gobject
+import select
 import socket
+import ssl
+import time
 from errno import *
 
 from papyon.util.wire import to_wire_bytes
@@ -154,6 +157,32 @@ class GIOChannelClient(AbstractClient):
             return
         self._pre_open()
         self._open(self._host, self._port)
+
+    def flush(self, timeout=1.0):
+        """Manda ya lo que quede en la cola de salida, sin esperar al ciclo
+        de GLib (máximo timeout segundos). close() tira lo pendiente, así
+        que se usa antes de cerrar a propósito: p. ej. para que el «OUT» de
+        cerrar sesión llegue al servidor."""
+        if self._status != IoStatus.OPEN:
+            return
+        deadline = time.time() + timeout
+        while self._outgoing_queue and time.time() < deadline:
+            item = self._outgoing_queue[0]
+            try:
+                item.sent(self._transport.send(item.read()))
+            except (BlockingIOError, InterruptedError,
+                    ssl.SSLWantWriteError, ssl.SSLWantReadError):
+                try:
+                    select.select([], [self._transport], [], 0.1)
+                except (OSError, ValueError):
+                    return
+                continue
+            except (OSError, ValueError):
+                return
+            if item.is_complete():
+                del self._outgoing_queue[0]
+                self.emit("sent", item.buffer, item.size)
+                item.callback()
 
     def close(self):
         if self._status in (IoStatus.CLOSING, IoStatus.CLOSED):

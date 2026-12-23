@@ -272,6 +272,16 @@ class DirectConnection(BaseTransport):
             self.emit("connection-failure", error)
 
         self.__resetting = False
+        if error is None:
+            # cierre a propósito: que salga primero lo pendiente (el «OUT»
+            # de cerrar sesión). Sin esto el servidor no se enteraba y los
+            # contactos nos seguían viendo conectados.
+            flush = getattr(self._transport, "flush", None)
+            if flush is not None:
+                try:
+                    flush()
+                except Exception:
+                    logger.exception("flush before closing failed")
         self._transport.close()
 
     def reset_connection(self, server=None):
