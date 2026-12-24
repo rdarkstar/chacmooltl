@@ -115,7 +115,7 @@ def gtk_main(Controller):
 gtk_main.NAME = "Gtk main function"
 gtk_main.DESCRIPTION  = "This extensions uses Gtk to build the GUI"
 gtk_main.AUTHOR = "marianoguerra"
-gtk_main.WEBSITE = "https://github.com/rdarkstar/ChacMool/"
+gtk_main.WEBSITE = "https://github.com/rdarkstar/chacmooltl/"
 
 extension.category_register('main', gtk_main)
 

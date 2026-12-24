@@ -38,7 +38,7 @@ class ContactList(gui.ContactList, gtk.TreeView):
     NAME = 'Contact List'
     DESCRIPTION = 'The widget that displays the contact list on the main window'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, session):
         '''class constructor'''

@@ -39,7 +39,7 @@ class ConversationToolbar(gtk.Toolbar):
     NAME = 'Conversation Toolbar'
     DESCRIPTION = 'The toolbar for a conversation'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, handler, session):
         """

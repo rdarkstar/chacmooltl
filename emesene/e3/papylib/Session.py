@@ -27,7 +27,7 @@ from .Worker import Worker
 
 def default_endpoint_name():
     '''nombre con el que esta computadora aparece en "Desconectar otras
-    sesiones" y en el aviso de otra ubicación: «Chac Mool (PC-RAMON)»,
+    sesiones" y en el aviso de otra ubicación: «Chac Mool TL (PC-RAMON)»,
     como el Messenger original mostraba el nombre del equipo'''
     host = os.environ.get('COMPUTERNAME') or ''
     if not host:
@@ -36,7 +36,7 @@ def default_endpoint_name():
         except Exception:
             host = ''
     host = host.split('.')[0].strip()
-    return 'Chac Mool (%s)' % host if host else 'Chac Mool'
+    return 'Chac Mool TL (%s)' % host if host else 'Chac Mool TL'
 
 import extension
 from papyon.profile import Membership
@@ -49,7 +49,7 @@ class Session(e3.Session):
     NAME = 'Papyon session'
     DESCRIPTION = 'MSN session (papyon)'
     AUTHOR = ", ".join(AUTHOR_LIST)
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     # Microsoft cerró sus servidores de MSN; por defecto se usa Escargot
     # (escargot.chat). Se puede cambiar en la ventana de inicio de sesión.

@@ -1,11 +1,11 @@
-# Paquete Flatpak de Chac Mool Messenger. Se arma con ./construir.sh para
+# Paquete Flatpak de Chac Mool TL. Se arma con ./construir.sh para
 # probarlo en tu computadora, y con el workflow .github/workflows/flatpak.yml
 # para publicarlo en el repositorio propio (GitHub Pages).
-id: io.github.rdarkstar.ChacMool
+id: io.github.rdarkstar.ChacMoolTL
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
-command: chacmool
+command: chacmooltl
 
 finish-args:
   - --share=network
@@ -74,10 +74,10 @@ modules:
   - name: slixmpp
     buildsystem: simple
     build-commands:
-      - mkdir -p ${FLATPAK_DEST}/share/chacmool/vendor
-      - cp -a slixmpp ${FLATPAK_DEST}/share/chacmool/vendor/
-      - cp LICENSE ${FLATPAK_DEST}/share/chacmool/vendor/slixmpp/LICENSE
-      - find ${FLATPAK_DEST}/share/chacmool/vendor \( -name '*.c' -o -name '*.pyx'
+      - mkdir -p ${FLATPAK_DEST}/share/chacmooltl/vendor
+      - cp -a slixmpp ${FLATPAK_DEST}/share/chacmooltl/vendor/
+      - cp LICENSE ${FLATPAK_DEST}/share/chacmooltl/vendor/slixmpp/LICENSE
+      - find ${FLATPAK_DEST}/share/chacmooltl/vendor \( -name '*.c' -o -name '*.pyx'
         -o -name '*.so' -o -name __pycache__ \) -prune -exec rm -rf {} +
     sources:
       - type: archive
@@ -85,19 +85,19 @@ modules:
         sha256: 75e3f0ad48555f7f5c9228e7066c1d4358b33d640b4fbe773ec34b03b7fae9a3
 
   # el programa
-  - name: chacmool
+  - name: chacmooltl
     buildsystem: simple
     build-commands:
-      - mkdir -p ${FLATPAK_DEST}/share/chacmool
-      - cp -a emesene/. ${FLATPAK_DEST}/share/chacmool/
-      - rm -rf ${FLATPAK_DEST}/share/chacmool/test
-      - find ${FLATPAK_DEST}/share/chacmool/po \( -name '*.po' -o -name '*.pot' \) -delete
-      - find ${FLATPAK_DEST}/share/chacmool \( -name __pycache__ -o -name '*.orig'
+      - mkdir -p ${FLATPAK_DEST}/share/chacmooltl
+      - cp -a emesene/. ${FLATPAK_DEST}/share/chacmooltl/
+      - rm -rf ${FLATPAK_DEST}/share/chacmooltl/test
+      - find ${FLATPAK_DEST}/share/chacmooltl/po \( -name '*.po' -o -name '*.pot' \) -delete
+      - find ${FLATPAK_DEST}/share/chacmooltl \( -name __pycache__ -o -name '*.orig'
         -o -name '*.rej' \) -prune -exec rm -rf {} +
-      - echo "flatpak $(date -u '+%Y-%m-%d %H:%M UTC')" > ${FLATPAK_DEST}/share/chacmool/BUILD
-      - install -Dm755 packaging/flatpak/chacmool.sh ${FLATPAK_DEST}/bin/chacmool
+      - echo "flatpak $(date -u '+%Y-%m-%d %H:%M UTC')" > ${FLATPAK_DEST}/share/chacmooltl/BUILD
+      - install -Dm755 packaging/flatpak/chacmooltl.sh ${FLATPAK_DEST}/bin/chacmooltl
       # menú: el .desktop del .deb, con el nombre que pide Flatpak
-      - install -Dm644 packaging/linux/chacmool.desktop
+      - install -Dm644 packaging/linux/chacmooltl.desktop
         ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
       - desktop-file-edit --set-icon=${FLATPAK_ID} --set-key=StartupWMClass
         --set-value=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop

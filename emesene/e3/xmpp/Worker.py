@@ -46,7 +46,7 @@ import Info
 log = logging.getLogger('xmpp.Worker')
 
 # página del programa, usada como identificador en la firma de capacidades
-CLIENT_URL = 'https://github.com/rdarkstar/ChacMool'
+CLIENT_URL = 'https://github.com/rdarkstar/chacmooltl'
 
 # estado de emesene -> <show> de XMPP (None = disponible sin <show>)
 STATUS_MAP = {

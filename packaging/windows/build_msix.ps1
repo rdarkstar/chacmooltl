@@ -1,13 +1,13 @@
 # Arma el paquete MSIX para la Microsoft Store a partir de la carpeta portable
 # que dejó build_portable.sh (se corre en GitHub Actions, en Windows).
 #
-#   build_msix.ps1 -Source dist\ChacMool-3.0.3-windows -Version 3.0.3
+#   build_msix.ps1 -Source dist\ChacMoolTL-3.0.3-windows -Version 3.0.3
 #
 # Deja en dist\:
-#   ChacMool-<versión>-tienda.msix   sin firmar: es el que se sube a Partner
+#   ChacMoolTL-<versión>-tienda.msix   sin firmar: es el que se sube a Partner
 #                                    Center (la Tienda lo firma)
-#   ChacMool-<versión>-prueba.msix   firmado con un certificado de prueba,
-#   ChacMool-prueba.cer              para instalarlo a mano antes de enviarlo
+#   ChacMoolTL-<versión>-prueba.msix   firmado con un certificado de prueba,
+#   ChacMoolTL-prueba.cer              para instalarlo a mano antes de enviarlo
 
 param(
     [Parameter(Mandatory = $true)] [string] $Source,
@@ -40,8 +40,8 @@ Copy-Item -Recurse (Join-Path $here 'msix\Assets') (Join-Path $root 'Assets')
 (Get-Content -Raw (Join-Path $here 'msix\AppxManifest.xml')).Replace('@VERSION@', $msixVersion) |
     Set-Content -Encoding UTF8 (Join-Path $root 'AppxManifest.xml')
 
-$store = Join-Path $dist "ChacMool-$Version-tienda.msix"
-$test = Join-Path $dist "ChacMool-$Version-prueba.msix"
+$store = Join-Path $dist "ChacMoolTL-$Version-tienda.msix"
+$test = Join-Path $dist "ChacMoolTL-$Version-prueba.msix"
 & $makeappx pack /o /h SHA256 /d $root /p $store
 if ($LASTEXITCODE -ne 0) { throw "makeappx falló ($LASTEXITCODE)" }
 Copy-Item $store $test
@@ -50,13 +50,13 @@ Copy-Item $store $test
 [xml]$manifest = Get-Content (Join-Path $root 'AppxManifest.xml')
 $publisher = $manifest.Package.Identity.Publisher
 $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher `
-    -KeyUsage DigitalSignature -FriendlyName 'Chac Mool (prueba)' `
+    -KeyUsage DigitalSignature -FriendlyName 'Chac Mool TL (prueba)' `
     -CertStoreLocation 'Cert:\CurrentUser\My' `
     -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
 $password = ConvertTo-SecureString -String ([guid]::NewGuid().ToString()) -Force -AsPlainText
 $pfx = Join-Path $env:RUNNER_TEMP 'prueba.pfx'
 Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $password | Out-Null
-Export-Certificate -Cert $cert -FilePath (Join-Path $dist 'ChacMool-prueba.cer') | Out-Null
+Export-Certificate -Cert $cert -FilePath (Join-Path $dist 'ChacMoolTL-prueba.cer') | Out-Null
 $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
     [Runtime.InteropServices.Marshal]::SecureStringToBSTR($password))
 & $signtool sign /fd SHA256 /f $pfx /p $plain $test
@@ -65,4 +65,4 @@ Remove-Item $pfx
 Copy-Item (Join-Path $here 'msix\PRUEBA.txt') (Join-Path $dist 'PRUEBA.txt')
 
 Remove-Item -Recurse -Force $root
-Get-ChildItem $dist -Filter 'ChacMool-*' | Format-Table Name, Length
+Get-ChildItem $dist -Filter 'ChacMoolTL-*' | Format-Table Name, Length

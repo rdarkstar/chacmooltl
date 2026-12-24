@@ -357,7 +357,7 @@ class OutputText(gui.base.OutputText, gtk.Frame):
     DESCRIPTION = _('A widget to display conversation messages using '
                     'adium style')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     # el tema trae sus propios colores de fondo: el color de los mensajes
     # recibidos no se ajusta al tema de GTK

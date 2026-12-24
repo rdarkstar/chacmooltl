@@ -32,7 +32,7 @@ class Window(gtk.Window):
     NAME = 'Window'
     DESCRIPTION = 'The window used to contain all the content of emesene'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, cb_on_close, height=410, width=250, posx=100, posy=100):
         gtk.Window.__init__(self)

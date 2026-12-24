@@ -31,7 +31,7 @@ class ConversationManager(gtk.Notebook, gui.ConversationManager):
     NAME = 'Conversation Manager'
     DESCRIPTION = 'The widget that contains a group of conversations'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, session, on_last_close):
         '''class constructor'''

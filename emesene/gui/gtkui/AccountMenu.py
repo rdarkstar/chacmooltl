@@ -25,7 +25,7 @@ class AccountMenu(gtk.Menu):
     NAME = 'Account menu'
     DESCRIPTION = 'The menu to handle account options'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, handler):
         """

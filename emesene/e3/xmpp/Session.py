@@ -34,7 +34,7 @@ class Session(e3.Session):
     NAME = 'XMPP Session'
     DESCRIPTION = 'Session to connect to any XMPP (Jabber) server'
     AUTHOR = 'Riccardo (c10ud), rdarkstar'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     # Cualquier servidor XMPP: con el host AUTO_HOST el servidor se busca a
     # partir del dominio de la cuenta (usuario@dominio). El host también da

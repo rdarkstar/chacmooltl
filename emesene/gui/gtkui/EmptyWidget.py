@@ -25,7 +25,7 @@ class EmptyWidget(gtk.VBox):
                     'here, for example the history of contact status '
                     'changes.')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, *args, **kwargs):
         gtk.VBox.__init__(self)

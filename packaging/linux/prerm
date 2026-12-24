@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 # borra lo que precompiló postinst
-if [ -d /usr/share/chacmool ]; then
-    find /usr/share/chacmool -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
+if [ -d /usr/share/chacmooltl ]; then
+    find /usr/share/chacmooltl -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
 fi
 exit 0

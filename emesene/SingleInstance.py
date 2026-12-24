@@ -25,8 +25,8 @@ import getpass
 class SingleInstancePosix:
     def __init__(self):
 
-        self._bus_name = 'org.emesene.Service'
-        self._object_path = '/org/emesene/Service'
+        self._bus_name = 'io.github.rdarkstar.ChacMoolTL'
+        self._object_path = '/io/github/rdarkstar/ChacMoolTL'
 
         self.have_dbus = False
         self.dbus = None
@@ -49,7 +49,7 @@ class SingleInstancePosix:
                 print('Unable to use D-Bus: %s' % str(error))
 
         self.lock_file_name = os.path.normpath(tempfile.gettempdir() +
-                            '/emesene-' + getpass.getuser() + '.lock')
+                            '/chacmooltl-' + getpass.getuser() + '.lock')
         self.lock_file = None
 
     def emesene_is_running(self):
@@ -57,7 +57,7 @@ class SingleInstancePosix:
         if self.have_dbus:
             try:
                 bus = self.dbus.SessionBus()
-                return bus.name_has_owner('org.emesene.Service')
+                return bus.name_has_owner(self._bus_name)
             except self.dbus.DBusException:
                 pass
 
@@ -86,7 +86,7 @@ class SingleInstancePosix:
 class SingleInstanceWin32:
     def __init__(self):
         self.lock_file_name = os.path.normpath(tempfile.gettempdir() +
-                            '/emesene-' + getpass.getuser() + '.lock')
+                            '/chacmooltl-' + getpass.getuser() + '.lock')
         self.lock_file = None
 
     def emesene_is_running(self):

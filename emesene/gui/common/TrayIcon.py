@@ -49,7 +49,7 @@ class TrayIcon(gtk.StatusIcon, NumerableTrayIcon):
                     'other X11 desktops; a click shows or hides the window. '
                     'GNOME and Wayland do not show it.')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, handler, main_window=None):
         """
@@ -310,7 +310,7 @@ class ContactsMenu(gtk.Menu):
     NAME = 'Contacts Menu'
     DESCRIPTION = _('A menu with sessions\' contacts')
     AUTHOR = 'Riccardo (C10uD)'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, handler, main_window=None):
         """

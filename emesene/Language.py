@@ -71,7 +71,7 @@ class Language(object):
     NAME = 'Language'
     DESCRIPTION = 'Language management module'
     AUTHOR = 'Lucas F. Ottaviano (lfottaviano)'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
     LANGUAGES_DICT = {'af':'Afrikaans',
       'ar':'\xd8\xa7\xd9\x84\xd8\xb9\xd8\xb1\xd8\xa8\xd9\x8a\xd8\xa9',
       'ast':'Asturianu',

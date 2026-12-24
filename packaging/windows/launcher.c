@@ -1,5 +1,5 @@
 /*
- * Chac Mool Messenger - lanzador para la versión portable de Windows.
+ * Chac Mool TL - lanzador para la versión portable de Windows.
  *
  * Arranca bin\pythonw.exe con el programa (carpeta emesene) sin ventana de
  * consola, y prepara las variables de entorno para que Python, GTK y las
@@ -8,7 +8,7 @@
  *
  * Se compila en GitHub Actions (MSYS2 UCRT64) con:
  *   windres launcher.rc -O coff -o launcher.res
- *   gcc -O2 -municode -mwindows launcher.c launcher.res -o "Chac Mool.exe"
+ *   gcc -O2 -municode -mwindows launcher.c launcher.res -o "Chac Mool TL.exe"
  */
 
 #include <windows.h>
@@ -82,10 +82,10 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR args, int show
                         &startup, &process)) {
         wchar_t message[BIG * 2];
         _snwprintf(message, BIG * 2,
-                   L"No se pudo iniciar Chac Mool Messenger.\n\n%ls\n\n"
+                   L"No se pudo iniciar Chac Mool TL.\n\n%ls\n\n"
                    L"Error de Windows %lu.", python, GetLastError());
         message[BIG * 2 - 1] = 0;
-        MessageBoxW(NULL, message, L"Chac Mool Messenger",
+        MessageBoxW(NULL, message, L"Chac Mool TL",
                     MB_OK | MB_ICONERROR);
         return 1;
     }

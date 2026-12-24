@@ -11,12 +11,12 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Chac Mool Messenger"
-      VALUE "FileDescription", "Chac Mool Messenger"
-      VALUE "ProductName", "Chac Mool Messenger"
+      VALUE "CompanyName", "Chac Mool TL"
+      VALUE "FileDescription", "Chac Mool TL"
+      VALUE "ProductName", "Chac Mool TL"
       VALUE "ProductVersion", "@VERSION@"
       VALUE "FileVersion", "@VERSION@"
-      VALUE "OriginalFilename", "Chac Mool.exe"
+      VALUE "OriginalFilename", "Chac Mool TL.exe"
       VALUE "LegalCopyright", "GNU GPL v3"
     END
   END

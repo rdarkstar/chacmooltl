@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Arma la versión portable de Chac Mool Messenger para Windows.
+# Arma la versión portable de Chac Mool TL para Windows.
 #
 # Se corre dentro de MSYS2 UCRT64 (en GitHub Actions, ver
 # .github/workflows/windows-portable.yml), desde la raíz del repositorio,
@@ -7,8 +7,8 @@
 # .zip en dist/<nombre>.zip.
 #
 # Estructura de la carpeta:
-#   Chac Mool.exe                 lanzador (sin consola)
-#   Chac Mool (consola).bat       igual, con consola y registro (-v)
+#   Chac Mool TL.exe                 lanzador (sin consola)
+#   Chac Mool TL (consola).bat       igual, con consola y registro (-v)
 #   LEEME.txt
 #   bin/                          Python, DLL de GTK y demás
 #   lib/python3.X/                biblioteca de Python y paquetes
@@ -24,10 +24,10 @@ PREFIX="${MINGW_PREFIX:-/ucrt64}"
 ROOT="$(pwd)"
 PYVER="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
 APPVER="$(python -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("emesene/Info.py").read()).group(1))')"
-NAME="ChacMool-${APPVER}-windows"
+NAME="ChacMoolTL-${APPVER}-windows"
 OUT="$ROOT/dist/$NAME"
 
-echo "== Python $PYVER, Chac Mool $APPVER -> $OUT"
+echo "== Python $PYVER, Chac Mool TL $APPVER -> $OUT"
 rm -rf "$ROOT/dist"
 mkdir -p "$OUT"/{bin,lib,share,etc}
 
@@ -155,7 +155,7 @@ fi
 # ---------------------------------------------------------------------------
 # el programa
 
-echo "== Chac Mool"
+echo "== Chac Mool TL"
 tar -C "$ROOT" --exclude='__pycache__' --exclude='*.pyc' --exclude='./emesene/test' \
     --exclude='*.po' --exclude='*.pot' -cf - ./emesene | tar -C "$OUT" -xf -
 # de qué commit sale este paquete (lo muestra el registro al iniciar)
@@ -182,13 +182,13 @@ sed -e "s/@VERSION@/$APPVER/g" -e "s/@VERSION_COMMA@/$vercomma/g" \
 windres "$ROOT/dist/launcher.rc" -O coff -o "$ROOT/dist/launcher.res" \
     --include-dir "$here"
 gcc -O2 -municode -mwindows "$here/launcher.c" "$ROOT/dist/launcher.res" \
-    -o "$OUT/Chac Mool.exe"
+    -o "$OUT/Chac Mool TL.exe"
 rm -f "$ROOT/dist/launcher.res" "$ROOT/dist/launcher.rc"
 
-cp "$here/consola.bat" "$OUT/Chac Mool (consola).bat"
+cp "$here/consola.bat" "$OUT/Chac Mool TL (consola).bat"
 cp "$here/LEEME.txt" "$OUT/LEEME.txt"
 # saltos de línea de Windows para el .bat y el LEEME
-sed -i 's/\r*$/\r/' "$OUT/Chac Mool (consola).bat" "$OUT/LEEME.txt"
+sed -i 's/\r*$/\r/' "$OUT/Chac Mool TL (consola).bat" "$OUT/LEEME.txt"
 
 # ---------------------------------------------------------------------------
 # prueba rápida: Python de la carpeta portable importa GTK y el programa

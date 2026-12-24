@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.rdarkstar.ChacMoolTL</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Chac Mool TL</name>
+  <summary>Telegram client in the style of the classic messengers</summary>
+  <summary xml:lang="es">Cliente de Telegram al estilo de los mensajeros clásicos</summary>
+  <developer id="io.github.rdarkstar">
+    <name>Ramón (rdarkstar)</name>
+  </developer>
+  <description>
+    <p>
+      Chac Mool TL is a free desktop client for Telegram in the style of the
+      classic messengers of the 2000s: contact list with statuses, avatars,
+      personal messages and emoticons.
+    </p>
+    <p>
+      It is based on Chac Mool Messenger, which continues the development of
+      emesene.
+    </p>
+    <p xml:lang="es">
+      Chac Mool TL es un cliente libre de Telegram para escritorio al estilo
+      de los mensajeros clásicos de los 2000: lista de contactos con estados,
+      avatares, mensajes personales y emoticonos.
+    </p>
+    <p xml:lang="es">
+      Está basado en Chac Mool Messenger, que continúa el desarrollo de
+      emesene.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.rdarkstar.ChacMoolTL.desktop</launchable>
+  <url type="homepage">https://github.com/rdarkstar/chacmooltl</url>
+  <url type="bugtracker">https://github.com/rdarkstar/chacmooltl/issues</url>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+  </categories>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-audio">none</content_attribute>
+    <content_attribute id="social-contacts">intense</content_attribute>
+    <content_attribute id="social-info">mild</content_attribute>
+  </content_rating>
+  <releases>
+    <release version="0.1.0" date="2026-12-24"/>
+  </releases>
+</component>

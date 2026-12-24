@@ -1,7 +1,7 @@
-# Flatpak de Chac Mool
+# Flatpak de Chac Mool TL
 
-Chac Mool se publica como Flatpak en un repositorio propio, en GitHub Pages:
-<https://rdarkstar.github.io/ChacMool/>. No está en Flathub; solo el entorno
+Chac Mool TL se publica como Flatpak en un repositorio propio, en GitHub Pages:
+<https://rdarkstar.github.io/chacmooltl/>. No está en Flathub; solo el entorno
 de GNOME que usa se descarga de ahí.
 
 ## Probarlo en tu computadora
@@ -11,33 +11,33 @@ Sin publicar nada:
 ```bash
 cd packaging/flatpak
 ./construir.sh
-flatpak run io.github.rdarkstar.ChacMool
+flatpak run io.github.rdarkstar.ChacMoolTL
 ```
 
 La primera vez descarga el entorno de GNOME desde Flathub (alrededor de 1 GB);
 las siguientes es mucho más rápido. Se arma con el código de tu carpeta tal
 como esté en ese momento (no hace falta hacer *commit*).
 
-- `./construir.sh --paquete` crea además `ChacMool.flatpak`, que se puede
-  instalar en otra computadora con `flatpak install --user ChacMool.flatpak`.
+- `./construir.sh --paquete` crea además `ChacMoolTL.flatpak`, que se puede
+  instalar en otra computadora con `flatpak install --user ChacMoolTL.flatpak`.
 - La configuración del Flatpak es aparte de la del `.deb`: vive en
-  `~/.var/app/io.github.rdarkstar.ChacMool/config/emesene2`.
-- Para desinstalarlo: `flatpak uninstall --user io.github.rdarkstar.ChacMool`
+  `~/.var/app/io.github.rdarkstar.ChacMoolTL/config/chacmooltl`.
+- Para desinstalarlo: `flatpak uninstall --user io.github.rdarkstar.ChacMoolTL`
 
 ## Cómo se publica
 
 El workflow `.github/workflows/flatpak.yml` corre al subir una etiqueta `v*`
 (junto con los del `.deb` y Windows):
 
-1. Arma el Flatpak con el manifiesto `io.github.rdarkstar.ChacMool.yml`.
+1. Arma el Flatpak con el manifiesto `io.github.rdarkstar.ChacMoolTL.yml`.
 2. Lo pone en un repositorio Flatpak firmado con la llave GPG del proyecto.
-3. Publica en GitHub Pages el repositorio, `chacmool.flatpakref` (instalar
-   con un clic), `chacmool.flatpakrepo` y la página `pagina.html`.
-4. Adjunta `ChacMool-<versión>.flatpak` al lanzamiento. Instalado desde ese
+3. Publica en GitHub Pages el repositorio, `chacmooltl.flatpakref` (instalar
+   con un clic), `chacmooltl.flatpakrepo` y la página `pagina.html`.
+4. Adjunta `ChacMoolTL-<versión>.flatpak` al lanzamiento. Instalado desde ese
    archivo, también recibe las actualizaciones del repositorio.
 
 Quien lo instaló recibe la versión nueva con `flatpak update` o desde su
-tienda de software. Dentro de Flatpak, Chac Mool no muestra su propio aviso
+tienda de software. Dentro de Flatpak, Chac Mool TL no muestra su propio aviso
 de versión nueva.
 
 También se puede correr a mano (Actions > Flatpak > Run workflow): publica
@@ -51,14 +51,14 @@ En tu Linux (cambia el correo por el tuyo):
 
 ```bash
 gpg --batch --passphrase '' --quick-gen-key \
-    "Chac Mool Messenger (Flatpak) <tu-correo@ejemplo.com>" ed25519 sign never
-gpg --armor --export-secret-keys "Chac Mool Messenger (Flatpak)" > ~/chacmool-flatpak-llave.asc
+    "Chac Mool TL (Flatpak) <tu-correo@ejemplo.com>" ed25519 sign never
+gpg --armor --export-secret-keys "Chac Mool TL (Flatpak)" > ~/chacmooltl-flatpak-llave.asc
 ```
 
 Va sin contraseña porque la usa GitHub sin nadie que la escriba; la protege
 que solo esté guardada como secreto en GitHub y en tu respaldo.
 
-> **Guarda un respaldo de `chacmool-flatpak-llave.asc`** en un lugar seguro
+> **Guarda un respaldo de `chacmooltl-flatpak-llave.asc`** en un lugar seguro
 > (memoria USB, gestor de contraseñas). Si se pierde, las instalaciones que ya
 > existen no aceptarán las versiones firmadas con otra llave y habría que
 > reinstalar. **Nunca la subas al repositorio.**
@@ -72,7 +72,7 @@ repository secret**.
 - Secret: todo el contenido del archivo, desde
   `-----BEGIN PGP PRIVATE KEY BLOCK-----` hasta
   `-----END PGP PRIVATE KEY BLOCK-----` (puedes verlo con
-  `cat ~/chacmool-flatpak-llave.asc`).
+  `cat ~/chacmooltl-flatpak-llave.asc`).
 
 ### 3. Activar GitHub Pages
 
@@ -88,7 +88,7 @@ permite publicar desde `master`. En **Settings > Environments > github-pages
 ### 5. Primera publicación
 
 **Actions > Flatpak > Run workflow** (rama `master`). Tarda unos minutos.
-Al terminar, la página queda en <https://rdarkstar.github.io/ChacMool/>.
+Al terminar, la página queda en <https://rdarkstar.github.io/chacmooltl/>.
 
 ## Diferencias con el `.deb`, por ahora
 

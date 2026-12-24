@@ -1,218 +1,66 @@
-# Chac Mool Messenger
+# Chac Mool TL
 
 *[English below](#english)*
 
-[![Estado de la traducción](https://hosted.weblate.org/widget/chac-mool-messenger/svg-badge.svg)](https://hosted.weblate.org/engage/chac-mool-messenger/)
+Chac Mool TL es un cliente de **Telegram** para escritorio (Linux y Windows)
+al estilo de los mensajeros clásicos de los 2000: lista de contactos con
+estados, avatares, mensajes personales y emoticonos.
 
-Chac Mool Messenger es un cliente de mensajería instantánea al estilo de MSN
-Messenger para Linux y Windows. Se conecta al servidor [Escargot](https://escargot.chat),
-que mantiene viva la red de MSN, y a cualquier servidor XMPP (Jabber). Es un fork de
-[emesene](https://github.com/emesene/emesene), portado a **Python 3** y **GTK3**.
+Está basado en [Chac Mool Messenger](https://github.com/rdarkstar/ChacMool),
+el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
+[emesene](https://github.com/emesene/emesene) (2008–2014), portado a
+**Python 3** y **GTK3**. Se conserva todo su historial y el reconocimiento a
+sus autores (ver [Créditos](#créditos--credits)); el código sigue bajo la
+misma licencia GPL.
 
-Chac Mool continúa el desarrollo de emesene (2008–2014), el cliente libre de
-MSN creado por Mariano Guerra y una gran comunidad de colaboradores. Se
-conserva todo su historial y el reconocimiento a sus autores (ver
-[Créditos](#créditos--credits)); el código sigue bajo la misma licencia GPL.
+> **Estado:** en desarrollo, todavía no hay versión para usar. Por ahora el
+> código es el de Chac Mool Messenger con nombre e identidades propias; la
+> conexión con Telegram es el siguiente paso.
 
-> **Estado:** versión 3.0.5. Funcionan el inicio de sesión, la lista de
-> contactos, los mensajes, los avatares, la configuración, las salas de chat
-> de XMPP, el historial de conversaciones y el envío de GIF. Puede haber
-> errores.
-
-## Descargar para Windows
-
-Descarga `ChacMool-<versión>-windows.zip` de la
-[página de lanzamientos](https://github.com/rdarkstar/ChacMool/releases/latest),
-descomprímelo donde quieras y abre `Chac Mool.exe`. No necesita instalarse.
-
-El `.zip` no está firmado digitalmente, así que Windows puede mostrar
-"Windows protegió su PC" (SmartScreen): elige "Más información" y luego
-"Ejecutar de todas formas". Ver también la
-[política de privacidad](PRIVACY.md).
-
-## Instalar en Linux (Debian, Ubuntu, Mint, Raspberry Pi OS)
-
-Descarga `chacmool_<versión>_all.deb` de la
-[página de lanzamientos](https://github.com/rdarkstar/ChacMool/releases/latest)
-e instálalo (apt instala también lo que falte):
-
-```bash
-sudo apt install ./chacmool_*_all.deb
-```
-
-Queda en el menú de aplicaciones como **Chac Mool Messenger**, o se abre
-con el comando `chacmool`. Para quitarlo: `sudo apt remove chacmool`.
-
-## Instalar en Linux con Flatpak (cualquier distribución)
-
-Desde el [repositorio Flatpak de Chac Mool](https://rdarkstar.github.io/ChacMool/),
-con un clic en **Instalar con Flatpak**, o desde la terminal:
-
-```bash
-flatpak install --user https://rdarkstar.github.io/ChacMool/chacmool.flatpakref
-```
-
-Así instalado, las versiones nuevas llegan con `flatpak update` o desde tu
-tienda de software (GNOME Software, Discover). Necesita Flatpak y el
-repositorio de [Flathub](https://flathub.org/setup), de donde sale el entorno
-de GNOME.
+Chac Mool TL se instala aparte de Chac Mool Messenger y no comparte con él
+cuentas ni configuración: se pueden usar los dos al mismo tiempo.
 
 ## Desde el código: requisitos (Ubuntu / Debian)
 
 ```bash
-sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
-    python3-pycryptodome python3-requests python3-slixmpp \
-    gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
+sudo apt install python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 \
+    python3-requests python3-pyasn1 python3-pyasn1-modules python3-pycryptodome
 ```
-
-Opcional, para ver las conversaciones con temas de Adium (burbujas,
-avatares): `sudo apt install gir1.2-webkit2-4.1` y luego activarlo en
-Preferencias → Temas → Tema de Adium.
 
 ## Desde el código: descargar y abrir
 
 ```bash
-git clone https://github.com/rdarkstar/ChacMool.git
-cd ChacMool/emesene
+git clone https://github.com/rdarkstar/chacmooltl.git
+cd chacmooltl/emesene
 ./emesene
 ```
 
-No hace falta compilar nada: es Python, se abre directamente.
-
-## Cuenta
-
-Necesitas una cuenta de Escargot. Puedes crearla en
-[escargot.chat](https://escargot.chat). En la ventana de inicio de sesión deja
-el servicio MSN (viene elegido de fábrica) y escribe tu correo y contraseña de
-Escargot.
-
-También puedes usar una cuenta **XMPP (Jabber)** de cualquier servidor, por
-ejemplo jabberes.org: elige el servicio *jabber* y escribe tu dirección
-completa (`usuario@servidor`). El programa encuentra solo el servidor.
-
-Con XMPP también puedes entrar a **salas de chat** desde el menú
-*Entrar a un chat de grupo…*: escribe la dirección de la sala o búscala con
-*Buscar salas…*. La ventana de la sala muestra quién está; con doble clic
-en alguien abres un chat privado.
-
-## Traducciones
-
-Las traducciones se hacen en [Weblate](https://hosted.weblate.org/engage/chac-mool-messenger/):
-eliges tu idioma y traduces desde el navegador, sin instalar nada. Si el
-programa no está completo en tu idioma, ¡ayúdanos!
-
-[![Estado de la traducción](https://hosted.weblate.org/widget/chac-mool-messenger/multi-auto.svg)](https://hosted.weblate.org/engage/chac-mool-messenger/)
-
-Para quien programa: [TRADUCCIONES.md](TRADUCCIONES.md).
-
-## Versión anterior
-
-La versión original en Python 2 (GTK2) se conserva en la etiqueta
-[`v2-python2`](https://github.com/rdarkstar/ChacMool/tree/v2-python2).
-
----
+La configuración se guarda en `~/.config/chacmooltl` (en Windows,
+`%APPDATA%\chacmooltl`).
 
 ## English
 
-Chac Mool Messenger is an MSN Messenger–style instant messaging client for
-Linux and Windows. It connects to the [Escargot](https://escargot.chat) server, which keeps
-the MSN network alive, and to any XMPP (Jabber) server. It is a fork of
-[emesene](https://github.com/emesene/emesene), ported to **Python 3** and
-**GTK3**.
+Chac Mool TL is a desktop **Telegram** client (Linux and Windows) in the style
+of the classic messengers of the 2000s: contact list with statuses, avatars,
+personal messages and emoticons.
 
-Chac Mool continues the development of emesene (2008–2014), the free MSN
-client created by Mariano Guerra and a large community of contributors. Its
-full history and credit to its authors are preserved (see
-[Credits](#créditos--credits)); the code remains under the same GPL license.
+It is based on [Chac Mool Messenger](https://github.com/rdarkstar/ChacMool),
+the Escargot (MSN) and XMPP client, which in turn continues the development
+of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
+**Python 3** and **GTK3**. Its full history and credit to its authors are
+kept; the code remains under the same GPL license.
 
-> **Status:** version 3.0.5. Login, contact list, messages, avatars, settings,
-> XMPP group chats, conversation history and GIFs work. Expect bugs.
+> **Status:** in development, there is no usable release yet. For now the
+> code is Chac Mool Messenger's with its own name and identities; connecting
+> to Telegram is the next step.
 
-### Download for Windows
+Chac Mool TL installs separately from Chac Mool Messenger and shares no
+accounts or settings with it: both can be used at the same time.
 
-Download `ChacMool-<version>-windows.zip` from the
-[Releases page](https://github.com/rdarkstar/ChacMool/releases/latest), unzip
-it anywhere and open `Chac Mool.exe`. No installation needed.
-
-The `.zip` is not digitally signed, so Windows may show "Windows protected
-your PC" (SmartScreen): choose "More info" and then "Run anyway". See also
-the [privacy policy](PRIVACY.md).
-
-### Install on Linux (Debian, Ubuntu, Mint, Raspberry Pi OS)
-
-Download `chacmool_<version>_all.deb` from the
-[Releases page](https://github.com/rdarkstar/ChacMool/releases/latest) and
-install it (apt also installs whatever is missing):
-
-```bash
-sudo apt install ./chacmool_*_all.deb
-```
-
-It appears in the applications menu as **Chac Mool Messenger**, or run
-`chacmool`. To remove it: `sudo apt remove chacmool`.
-
-### Install on Linux with Flatpak (any distribution)
-
-From the [Chac Mool Flatpak repository](https://rdarkstar.github.io/ChacMool/)
-with one click on **Instalar con Flatpak**, or from a terminal:
-
-```bash
-flatpak install --user https://rdarkstar.github.io/ChacMool/chacmool.flatpakref
-```
-
-Installed this way, new versions arrive with `flatpak update` or through your
-software center (GNOME Software, Discover). It needs Flatpak and the
-[Flathub](https://flathub.org/setup) repository, which provides the GNOME
-runtime.
-
-### From source: requirements (Ubuntu / Debian)
-
-```bash
-sudo apt install git python3 python3-gi python3-gi-cairo python3-dbus \
-    python3-pycryptodome python3-requests python3-slixmpp \
-    gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
-```
-
-Optional, to show conversations with Adium message styles (bubbles,
-avatars): `sudo apt install gir1.2-webkit2-4.1`, then enable it in
-Preferences → Themes → Adium theme.
-
-### From source: download and run
-
-```bash
-git clone https://github.com/rdarkstar/ChacMool.git
-cd ChacMool/emesene
-./emesene
-```
-
-There is nothing to compile: it is Python and runs directly.
-
-### Account
-
-You need an Escargot account; you can create one at
-[escargot.chat](https://escargot.chat). In the login window keep the MSN
-service (selected by default) and enter your Escargot email and password.
-
-You can also use an **XMPP (Jabber)** account from any server, e.g.
-jabberes.org: choose the *jabber* service and enter your full address
-(`user@server`). The program finds the server on its own.
-
-With XMPP you can also join **group chats** from the *Join group chat…* menu:
-type the room address or find it with *Discover rooms…*. The room window
-shows who is there; double-click someone to open a private chat.
-
-### Translations
-
-Chac Mool is translated on [Weblate](https://hosted.weblate.org/engage/chac-mool-messenger/):
-pick your language and translate in your browser, nothing to install. If the
-program is not complete in your language, please help!
-
-### Previous version
-
-The original Python 2 (GTK2) version is kept in the
-[`v2-python2`](https://github.com/rdarkstar/ChacMool/tree/v2-python2) tag.
-
----
+To run it from source, install the packages listed above, then
+`git clone https://github.com/rdarkstar/chacmooltl.git`,
+`cd chacmooltl/emesene` and `./emesene`. Settings live in
+`~/.config/chacmooltl` (on Windows, `%APPDATA%\chacmooltl`).
 
 ## Créditos / Credits
 

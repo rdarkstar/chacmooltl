@@ -16,29 +16,30 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-EMESENE_NAME = "Chac Mool Messenger"
+EMESENE_NAME = "Chac Mool TL"
 # Use the -dev suffix for development releases, it will enable the dummy backend
-EMESENE_VERSION = "3.0.5"
+EMESENE_VERSION = "0.1.0"
 EMESENE_LAST_STABLE = "2.12.9"
-EMESENE_WEBSITE = "https://github.com/rdarkstar/ChacMool/"
+EMESENE_WEBSITE = "https://github.com/rdarkstar/chacmooltl/"
 EMESENE_AUTHORS = "c10ud, pepeleproso, sbte, marianoguerra & rdarkstar"
 EMESENE_CONTRIBUTORS = [] # Loaded in emesene.py at runtime from CONTRIBUTORS
 EMESENE_LICENSE = '''
-    Chac Mool Messenger is free software; you can redistribute it and/or
+    Chac Mool TL is free software; you can redistribute it and/or
     modify it under the terms of the GNU General Public License as published
     by the Free Software Foundation; either version 3 of the License, or
     (at your option) any later version.
 
-    Chac Mool Messenger is distributed in the hope that it will be useful,
+    Chac Mool TL is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Chac Mool Messenger. If not, see
+    along with Chac Mool TL. If not, see
     <https://www.gnu.org/licenses/>.
 
-    Chac Mool Messenger is based on emesene
+    Chac Mool TL is based on Chac Mool Messenger
+    (https://github.com/rdarkstar/ChacMool), which is based on emesene
     (https://github.com/emesene/emesene).
 '''
 

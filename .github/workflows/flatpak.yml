@@ -1,10 +1,10 @@
-# Arma el Flatpak de Chac Mool y lo publica en un repositorio Flatpak propio
-# en GitHub Pages (https://<usuario>.github.io/ChacMool/). Quien lo instale
+# Arma el Flatpak de Chac Mool TL y lo publica en un repositorio Flatpak propio
+# en GitHub Pages (https://<usuario>.github.io/chacmooltl/). Quien lo instale
 # desde ahí recibe las versiones nuevas con «flatpak update» o desde su
 # tienda de software (GNOME Software, Discover), sin Flathub.
 #
 # - Al subir una etiqueta v*: publica el repositorio y adjunta
-#   ChacMool-<versión>.flatpak al lanzamiento de esa etiqueta.
+#   ChacMoolTL-<versión>.flatpak al lanzamiento de esa etiqueta.
 # - A mano: pestaña Actions > "Flatpak" > Run workflow. Arma y publica lo que
 #   haya en la rama (útil para probar el repositorio).
 #
@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  APP_ID: io.github.rdarkstar.ChacMool
+  APP_ID: io.github.rdarkstar.ChacMoolTL
   FLATHUB_REPO: https://dl.flathub.org/repo/flathub.flatpakrepo
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
           printf '%s\n' "$FLATPAK_GPG_KEY" | gpg --batch --import
           keyid=$(gpg --batch --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
           [ -n "$keyid" ] || { echo "::error::FLATPAK_GPG_KEY no contiene una llave privada"; exit 1; }
-          gpg --batch --export "$keyid" > "$RUNNER_TEMP/chacmool.gpg"
+          gpg --batch --export "$keyid" > "$RUNNER_TEMP/chacmooltl.gpg"
           echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
           echo "KEYID=$keyid" >> "$GITHUB_ENV"
           echo "Llave: $keyid"
@@ -75,7 +75,7 @@ jobs:
           sudo apt-get install -y -q flatpak flatpak-builder
           flatpak remote-add --user --if-not-exists flathub "$FLATHUB_REPO"
 
-      - name: Armar Chac Mool (descarga el entorno de GNOME)
+      - name: Armar Chac Mool TL (descarga el entorno de GNOME)
         run: |
           mkdir -p site
           flatpak-builder --user --install-deps-from=flathub --force-clean \
@@ -87,33 +87,33 @@ jobs:
         run: |
           flatpak build-update-repo --generate-static-deltas \
             --gpg-sign="$KEYID" --gpg-homedir="$GNUPGHOME" \
-            --title="Chac Mool Messenger" --default-branch=stable site/repo
-          key=$(base64 -w0 "$RUNNER_TEMP/chacmool.gpg")
+            --title="Chac Mool TL" --default-branch=stable site/repo
+          key=$(base64 -w0 "$RUNNER_TEMP/chacmooltl.gpg")
 
           # instalar con un clic (o con «flatpak install --user URL»)
-          cat > "site/chacmool.flatpakref" <<EOF
+          cat > "site/chacmooltl.flatpakref" <<EOF
           [Flatpak Ref]
           Name=$APP_ID
           Branch=stable
-          Title=Chac Mool Messenger
+          Title=Chac Mool TL
           Url=$PAGES_URL/repo/
           RuntimeRepo=$FLATHUB_REPO
           IsRuntime=false
-          SuggestRemoteName=chacmool
+          SuggestRemoteName=chacmooltl
           Homepage=https://github.com/$GITHUB_REPOSITORY
           GPGKey=$key
           EOF
 
           # solo el repositorio, para quien prefiera agregarlo a mano
-          cat > "site/chacmool.flatpakrepo" <<EOF
+          cat > "site/chacmooltl.flatpakrepo" <<EOF
           [Flatpak Repo]
-          Title=Chac Mool Messenger
+          Title=Chac Mool TL
           Url=$PAGES_URL/repo/
           Homepage=https://github.com/$GITHUB_REPOSITORY
-          Comment=Chac Mool Messenger (Escargot/MSN y XMPP)
+          Comment=Chac Mool TL (cliente de Telegram)
           GPGKey=$key
           EOF
-          sed -i 's/^ *//' site/chacmool.flatpakref site/chacmool.flatpakrepo
+          sed -i 's/^ *//' site/chacmooltl.flatpakref site/chacmooltl.flatpakrepo
 
           sed -e "s|@PAGES_URL@|$PAGES_URL|g" -e "s|@VERSION@|${{ steps.ver.outputs.appver }}|g" \
             -e "s|@REPO@|$GITHUB_REPOSITORY|g" \
@@ -125,13 +125,13 @@ jobs:
           # instalado desde este archivo, también se actualiza desde el
           # repositorio (lleva su dirección y su llave)
           flatpak build-bundle --runtime-repo="$FLATHUB_REPO" \
-            --repo-url="$PAGES_URL/repo/" --gpg-keys="$RUNNER_TEMP/chacmool.gpg" \
-            site/repo "dist/ChacMool-${{ steps.ver.outputs.appver }}.flatpak" "$APP_ID" stable
+            --repo-url="$PAGES_URL/repo/" --gpg-keys="$RUNNER_TEMP/chacmooltl.gpg" \
+            site/repo "dist/ChacMoolTL-${{ steps.ver.outputs.appver }}.flatpak" "$APP_ID" stable
           ls -lh dist site
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ChacMool-${{ steps.ver.outputs.appver }}-flatpak
+          name: ChacMoolTL-${{ steps.ver.outputs.appver }}-flatpak
           path: dist/*.flatpak
 
       - uses: actions/upload-pages-artifact@v5
@@ -146,7 +146,7 @@ jobs:
           tag="$GITHUB_REF_NAME"
           # el de Windows o el de Linux pueden estar creándolo al mismo tiempo
           gh release view "$tag" >/dev/null 2>&1 || \
-            gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" \
+            gh release create "$tag" --title "Chac Mool TL ${tag#v}" \
               --notes-file packaging/windows/release-notes.md --generate-notes || true
           gh release view "$tag" >/dev/null
           gh release upload "$tag" dist/*.flatpak --clobber

@@ -1,5 +1,5 @@
 @echo off
-rem Chac Mool Messenger con ventana de consola y registro (-v).
+rem Chac Mool TL con ventana de consola y registro (-v).
 rem Útil para ver qué pasa si algo falla; la ventana se queda abierta al final.
 setlocal
 set "DIR=%~dp0"

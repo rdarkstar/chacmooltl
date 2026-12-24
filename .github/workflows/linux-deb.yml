@@ -38,7 +38,7 @@ jobs:
       - name: Revisar el paquete
         run: |
           dpkg-deb --info dist/*.deb
-          dpkg-deb --contents dist/*.deb | grep -E 'usr/bin/chacmool|chacmool.desktop|vendor/slixmpp/__init__.py'
+          dpkg-deb --contents dist/*.deb | grep -E 'usr/bin/chacmooltl|chacmooltl.desktop|vendor/slixmpp/__init__.py'
 
       - name: Nombre del paquete
         id: name
@@ -57,7 +57,7 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
             # el de Windows puede estar creándolo al mismo tiempo
             gh release view "$tag" >/dev/null 2>&1 || \
-              gh release create "$tag" --title "Chac Mool Messenger ${tag#v}" \
+              gh release create "$tag" --title "Chac Mool TL ${tag#v}" \
                 --notes-file packaging/windows/release-notes.md --generate-notes || true
             gh release view "$tag" >/dev/null
           elif ! gh release view "$tag" >/dev/null 2>&1; then

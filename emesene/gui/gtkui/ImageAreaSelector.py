@@ -39,7 +39,7 @@ class ImageAreaSelectorDialog(gtk.Dialog):
     NAME = 'ImageAreaSelector'
     DESCRIPTION = _('The widget that permits to resize an image added as avatar')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, callback, pixbuf, title = _("Select area of image"),
                  parent = None):

@@ -54,16 +54,16 @@ class UnityLauncher(NumerableTrayIcon):
     NAME = 'Unity Launcher'
     DESCRIPTION = 'Unity message count and quicklist'
     AUTHOR = 'Sven (Sbte)'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__ (self, handler=None):
         '''constructor'''
         NumerableTrayIcon.__init__(self, handler)
         # contador de mensajes en el ícono del dock (Ubuntu Dock, Plank,
-        # KDE...); el .desktop instalado por el paquete es chacmool.desktop
+        # KDE...); el .desktop instalado por el paquete es chacmooltl.desktop
         try:
             self.launcher = UnityDBusController(
-                "application://chacmool.desktop")
+                "application://chacmooltl.desktop")
         except Exception as ex:
             # sin bus de sesión de D-Bus: el programa sigue sin contador
             log.info('Unity launcher disabled: %s', ex)

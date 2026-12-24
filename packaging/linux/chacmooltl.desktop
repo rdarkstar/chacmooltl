@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Chac Mool TL
+GenericName=Instant Messenger
+GenericName[es]=Mensajería instantánea
+Comment=Telegram client in the style of the classic messengers
+Comment[es]=Cliente de Telegram al estilo de los mensajeros clásicos
+Exec=chacmooltl
+Icon=chacmooltl
+Terminal=false
+StartupNotify=true
+StartupWMClass=chacmooltl
+Categories=Network;InstantMessaging;GTK;
+Keywords=chat;messenger;telegram;
+Keywords[es]=chat;mensajería;mensajero;telegram;

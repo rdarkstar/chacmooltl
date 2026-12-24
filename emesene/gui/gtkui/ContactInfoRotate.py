@@ -30,7 +30,7 @@ class ContactInfoRotate(gtk.VBox):
                     'In group conversations it shows the picture of each '
                     'participant in turn, every 5 seconds.')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, session, members):
         gtk.VBox.__init__(self)

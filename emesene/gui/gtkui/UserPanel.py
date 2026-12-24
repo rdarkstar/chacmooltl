@@ -30,7 +30,7 @@ class UserPanel(gtk.VBox):
     NAME = 'User Panel'
     DESCRIPTION = 'A widget to display/modify the account information on the main window'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, session, main_window):
         '''constructor'''

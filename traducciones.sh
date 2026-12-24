@@ -45,7 +45,7 @@ find . -name '*.py' -not -path './po/*' -not -path './test/*' | LC_ALL=C sort > 
 xgettext --language=Python --keyword=_ --from-code=UTF-8 \
     --add-comments=TRANSLATORS: --add-location=file --sort-by-file \
     --package-name="Chac Mool" \
-    --msgid-bugs-address="https://github.com/rdarkstar/ChacMool/issues" \
+    --msgid-bugs-address="https://github.com/rdarkstar/chacmooltl/issues" \
     -f /tmp/chacmool-archivos.txt -o po/emesene.pot
 rm -f /tmp/chacmool-archivos.txt
 echo "Plantilla: $(( $(grep -c "^msgid " po/emesene.pot) - 1 )) frases."

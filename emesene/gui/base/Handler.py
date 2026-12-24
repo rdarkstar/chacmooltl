@@ -28,8 +28,8 @@ import extension
 from . import Desktop
 import Info
 
-RELEASES_API = 'https://api.github.com/repos/rdarkstar/ChacMool/releases/latest'
-RELEASES_PAGE = 'https://github.com/rdarkstar/ChacMool/releases'
+RELEASES_API = 'https://api.github.com/repos/rdarkstar/chacmooltl/releases/latest'
+RELEASES_PAGE = 'https://github.com/rdarkstar/chacmooltl/releases'
 
 import logging
 log = logging.getLogger('gui.base.Handler')

@@ -68,7 +68,7 @@ class Indicator(gui.BaseTray):
                     'one that GNOME, KDE and Wayland show. Click it to open '
                     'the menu.')
     AUTHOR = 'Riccardo (C10ud), Stefano(Cando)'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, handler, main_window=None):
         """

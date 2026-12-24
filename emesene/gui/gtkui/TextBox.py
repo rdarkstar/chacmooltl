@@ -246,7 +246,7 @@ class InputText(TextBox):
     NAME = 'Input Text'
     DESCRIPTION = 'A widget to enter messages on the conversation'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, session, on_send_message, on_cycle_history,
                 on_drag_data_received, send_typing_notification):
@@ -536,7 +536,7 @@ class OutputText(gui.base.OutputText, TextBox):
     NAME = 'Output Text'
     DESCRIPTION = _('A widget to display the conversation messages')
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, config, handler):
         '''constructor'''

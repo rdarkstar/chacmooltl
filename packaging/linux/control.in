@@ -1,4 +1,4 @@
-Package: chacmool
+Package: chacmooltl
 Version: @DEBVER@
 Architecture: all
 Maintainer: Ramón (rdarkstar) <49957222+rdarkstar@users.noreply.github.com>
@@ -8,11 +8,10 @@ Recommends: gir1.2-webkit2-4.1, gir1.2-notify-0.7, python3-dbus, gir1.2-gstreame
 Suggests: imagemagick
 Section: net
 Priority: optional
-Homepage: https://github.com/rdarkstar/ChacMool
-Description: instant messaging client for Escargot and XMPP
- Chac Mool Messenger is a free desktop instant messaging client in the
- style of the classic messengers of the 2000s: contact list with
- statuses, avatars, personal messages, nudges and emoticons.
+Homepage: https://github.com/rdarkstar/chacmooltl
+Description: Telegram client in the style of the classic messengers
+ Chac Mool TL is a free desktop client for Telegram in the style of the
+ classic messengers of the 2000s: contact list with statuses, avatars,
+ personal messages and emoticons.
  .
- It connects to the Escargot network (MSNP) and to any XMPP (Jabber)
- server, including group chats. It is a fork of emesene.
+ It is based on Chac Mool Messenger, a fork of emesene.

@@ -25,7 +25,7 @@ class NoTrayIcon(gui.BaseTray):
     NAME = _('No icon')
     DESCRIPTION = _('Does not show any icon next to the clock.')
     AUTHOR = 'Sbte'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, handler, main_window=None):
         """

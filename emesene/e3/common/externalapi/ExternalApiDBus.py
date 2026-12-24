@@ -33,8 +33,8 @@ except ImportError as e:
     log.warning('Failed some import on dbus: %s' % str(e))
     raise e
 
-BUS_NAME = 'org.emesene.Service'
-OBJECT_PATH = '/org/emesene/Service'
+BUS_NAME = 'io.github.rdarkstar.ChacMoolTL'
+OBJECT_PATH = '/io/github/rdarkstar/ChacMoolTL'
 
 
 class DBusController():

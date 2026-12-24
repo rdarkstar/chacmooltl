@@ -6,7 +6,7 @@ This program will not transfer any information to other networked systems
 unless specifically requested by the user or the person installing or
 operating it.
 
-Chac Mool Messenger has no telemetry, no analytics and no advertising. The
+Chac Mool TL has no telemetry, no analytics and no advertising. The
 project does not run any server and does not receive any data from users.
 
 ## What is sent, and to whom
@@ -41,7 +41,7 @@ everything.
 ## Contact
 
 Questions about this policy:
-[open an issue](https://github.com/rdarkstar/ChacMool/issues).
+[open an issue](https://github.com/rdarkstar/chacmooltl/issues).
 
 ---
 
@@ -51,7 +51,7 @@ Este programa no transfiere ninguna información a otros sistemas en red a
 menos que lo pida expresamente el usuario o la persona que lo instala o lo
 usa.
 
-Chac Mool Messenger no tiene telemetría, estadísticas de uso ni publicidad.
+Chac Mool TL no tiene telemetría, estadísticas de uso ni publicidad.
 El proyecto no tiene servidores propios y no recibe datos de los usuarios.
 
 **Qué se envía y a quién:**
@@ -78,4 +78,4 @@ conversaciones. Solo en tu equipo: `~/.config/emesene/` en Linux y
 Preferencias → General → *Borrar todas las conversaciones guardadas…*;
 borrar esa carpeta elimina todo.
 
-**Contacto:** [abre un reporte](https://github.com/rdarkstar/ChacMool/issues).
+**Contacto:** [abre un reporte](https://github.com/rdarkstar/chacmooltl/issues).

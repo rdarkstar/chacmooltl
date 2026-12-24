@@ -1,12 +1,12 @@
-Chac Mool Messenger - versión portable para Windows
+Chac Mool TL - versión portable para Windows
 ====================================================
 
 No necesita instalarse: descomprime la carpeta donde quieras (por
-ejemplo en Documentos o en una memoria USB) y abre "Chac Mool.exe".
+ejemplo en Documentos o en una memoria USB) y abre "Chac Mool TL.exe".
 
 Archivos:
-  Chac Mool.exe              abre el programa.
-  Chac Mool (consola).bat    lo abre con una ventana de consola donde se
+  Chac Mool TL.exe              abre el programa.
+  Chac Mool TL (consola).bat    lo abre con una ventana de consola donde se
                              ve el registro; úsalo si algo falla y copia
                              lo que aparezca al reportar el problema.
 
@@ -29,7 +29,7 @@ Diferencias con la versión de Linux:
   - Sin notificaciones emergentes de libnotify.
 
 Código fuente, avisos de problemas y novedades:
-  https://github.com/rdarkstar/ChacMool
+  https://github.com/rdarkstar/chacmooltl
 
-Chac Mool Messenger es software libre (GNU GPL versión 3 o posterior,
+Chac Mool TL es software libre (GNU GPL versión 3 o posterior,
 ver COPYING y LICENSE). Está basado en emesene.

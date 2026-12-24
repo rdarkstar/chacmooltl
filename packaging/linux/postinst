@@ -2,6 +2,6 @@
 set -e
 # precompila el código (la carpeta no es escribible para los usuarios)
 if [ "$1" = "configure" ] && [ -x /usr/bin/python3 ]; then
-    /usr/bin/python3 -m compileall -q -x '/test/' /usr/share/chacmool >/dev/null 2>&1 || true
+    /usr/bin/python3 -m compileall -q -x '/test/' /usr/share/chacmooltl >/dev/null 2>&1 || true
 fi
 exit 0

@@ -33,13 +33,14 @@ import cairo
 from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, Pango
 
 from gui.base import Plus
+import Info
 
 log = logging.getLogger('gui.common.GtkNotification')
 
 NAME = 'GtkNotification'
 DESCRIPTION = 'Chac Mool pop-up notifications (MSN Messenger style)'
 AUTHOR = 'arielj, Chac Mool Messenger'
-WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
 WIDTH = 300
 AVATAR = 52
@@ -247,7 +248,8 @@ class Toast(Gtk.Window):
         header.set_margin_end(4)
         app = Gtk.Label()
         app.set_markup('<span size="small" weight="bold" foreground="%s">'
-                       'Chac Mool Messenger</span>' % HEADER_TEXT)
+                       '%s</span>' % (HEADER_TEXT,
+                                      GLib.markup_escape_text(Info.EMESENE_NAME)))
         app.set_xalign(0.0)
         close = Gtk.Button()
         close.set_relief(Gtk.ReliefStyle.NONE)

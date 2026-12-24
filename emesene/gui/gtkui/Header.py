@@ -30,7 +30,7 @@ class Header(gtk.HBox):
     NAME = 'Header'
     DESCRIPTION = 'The widget that displays information about the conversation'
     AUTHOR = 'Mariano Guerra, Ivan25'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, session, members):
         '''constructor'''

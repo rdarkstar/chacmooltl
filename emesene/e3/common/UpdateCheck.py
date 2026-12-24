@@ -1,5 +1,5 @@
 '''Aviso de versión nueva: consulta el último lanzamiento (Release) de
-Chac Mool en GitHub y avisa si es más nuevo que el que está corriendo.
+Chac Mool TL en GitHub y avisa si es más nuevo que el que está corriendo.
 
 No se usa donde las actualizaciones ya llegan solas: la versión de la
 Microsoft Store y la de Flatpak.
@@ -22,8 +22,8 @@ import glib
 log = logging.getLogger('e3.common.UpdateCheck')
 
 LATEST_RELEASE_API = \
-    'https://api.github.com/repos/rdarkstar/ChacMool/releases/latest'
-DOWNLOAD_PAGE = 'https://github.com/rdarkstar/ChacMool/releases/latest'
+    'https://api.github.com/repos/rdarkstar/chacmooltl/releases/latest'
+DOWNLOAD_PAGE = 'https://github.com/rdarkstar/chacmooltl/releases/latest'
 
 # una sola consulta por ejecución del programa, aunque se inicie sesión
 # varias veces
@@ -31,7 +31,7 @@ _checked = False
 
 
 def updates_managed_elsewhere():
-    '''True si otro sistema ya se encarga de actualizar este Chac Mool'''
+    '''True si otro sistema ya se encarga de actualizar este Chac Mool TL'''
     if os.environ.get('FLATPAK_ID'):
         return True
     if os.name == 'nt':
@@ -68,7 +68,7 @@ def _fetch_latest():
     import requests
     response = requests.get(LATEST_RELEASE_API, timeout=15, headers={
         'Accept': 'application/vnd.github+json',
-        'User-Agent': 'ChacMool-update-check',
+        'User-Agent': 'ChacMoolTL-update-check',
     })
     response.raise_for_status()
     data = response.json()

@@ -58,7 +58,7 @@ class Dialog(object):
     NAME = 'Dialog'
     DESCRIPTION = 'Class to show all the dialogs of the application'
     AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/ChacMool/'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     @classmethod
     def close_all(cls):

@@ -12,17 +12,20 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
+  <!-- Name y Publisher deben ser los que da Partner Center para esta app
+       (Product management > Product identity) al reservar «Chac Mool TL».
+       «rdarkstar.ChacMoolTL» es provisional: cámbialo por el que te asignen. -->
   <Identity
-    Name="rdarkstar.ChacMoolMessenger"
+    Name="rdarkstar.ChacMoolTL"
     Publisher="CN=6767DE42-E595-47AE-9583-6FED3C3845B1"
     Version="@VERSION@"
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Chac Mool Messenger</DisplayName>
+    <DisplayName>Chac Mool TL</DisplayName>
     <PublisherDisplayName>rdarkstar</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-    <Description>MSN Messenger-style instant messaging client for Escargot and XMPP</Description>
+    <Description>Telegram client in the style of the classic messengers</Description>
   </Properties>
 
   <Dependencies>
@@ -35,19 +38,19 @@
   </Resources>
 
   <Applications>
-    <Application Id="ChacMool"
-      Executable="Chac Mool.exe"
+    <Application Id="ChacMoolTL"
+      Executable="Chac Mool TL.exe"
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Chac Mool Messenger"
-        Description="MSN Messenger-style instant messaging client for Escargot and XMPP"
+        DisplayName="Chac Mool TL"
+        Description="Telegram client in the style of the classic messengers"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile
           Wide310x150Logo="Assets\Wide310x150Logo.png"
           Square310x310Logo="Assets\Square310x310Logo.png"
-          ShortName="Chac Mool" />
+          ShortName="Chac Mool TL" />
       </uap:VisualElements>
     </Application>
   </Applications>

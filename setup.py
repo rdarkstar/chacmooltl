@@ -15,9 +15,9 @@ setup_info = dict(
     description = "Instant Messaging Client",
     author = emesene.Info.EMESENE_AUTHORS,
     author_email = "luismarianoguerra@gmail.com",
-    keywords = "messenger im msn escargot xmpp jabber",
-    long_description = """Chac Mool Messenger is an MSN-style instant messenger
-    for Escargot (MSN) and XMPP, based on emesene.""",
+    keywords = "messenger im telegram",
+    long_description = """Chac Mool TL is a Telegram client in the style of the
+    classic messengers, based on Chac Mool Messenger and emesene.""",
     url = emesene.Info.EMESENE_WEBSITE,
     license = "GNU GPL 3",
     classifiers = [

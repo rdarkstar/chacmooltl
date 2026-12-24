@@ -1,7 +1,7 @@
-Chac Mool Messenger - notas para desarrolladores
+Chac Mool TL - notas para desarrolladores
 ==============================================
 
-Chac Mool Messenger es un fork de emesene 2 portado a Python 3 y GTK3.
+Chac Mool TL es un fork de emesene 2 portado a Python 3 y GTK3.
 Conecta a Escargot (MSN) con papylib/papyon y a XMPP con slixmpp.
 Las instrucciones para usuarios (dependencias, descarga) están en
 README.markdown; aquí va lo necesario para trabajar en el código.
@@ -119,7 +119,7 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
     1. Cambiar EMESENE_VERSION en emesene/Info.py y hacer commit.
     2. Etiquetar y subir la etiqueta:
-         git tag -a v3.0.2 -m 'Chac Mool Messenger 3.0.2'
+         git tag -a v3.0.2 -m 'Chac Mool TL 3.0.2'
          git push --tags
     3. En GitHub, Releases > Draft a new release, elegir la etiqueta y
        describir los cambios. GitHub agrega solo los .zip y .tar.gz del
@@ -131,7 +131,7 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   Se arma en GitHub Actions (.github/workflows/windows-portable.yml) con
   MSYS2 UCRT64: instala Python, GTK3 y los paquetes, y
   packaging/windows/build_portable.sh copia todo a una carpeta con su
-  lanzador (Chac Mool.exe, compilado de packaging/windows/launcher.c) y la
+  lanzador (Chac Mool TL.exe, compilado de packaging/windows/launcher.c) y la
   comprime.
 
   - A mano: en GitHub, pestaña Actions > "Windows portable" > Run
@@ -169,9 +169,9 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   MSIX con packaging/windows/build_msix.ps1 (manifiesto y logotipos en
   packaging/windows/msix/). Queda en el artefacto "...-tienda":
 
-  - ChacMool-<versión>-tienda.msix: sin firmar; se sube a Partner Center
+  - ChacMoolTL-<versión>-tienda.msix: sin firmar; se sube a Partner Center
     (la Tienda lo firma).
-  - ChacMool-<versión>-prueba.msix y ChacMool-prueba.cer: copia firmada
+  - ChacMoolTL-<versión>-prueba.msix y ChacMoolTL-prueba.cer: copia firmada
     con un certificado de prueba para instalarla a mano (ver PRUEBA.txt).
 
   Identity Name/Publisher/PublisherDisplayName del manifiesto son los de

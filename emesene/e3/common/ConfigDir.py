@@ -25,7 +25,9 @@ class ConfigDir(object):
     def __init__(self, base_dir=None):
         '''constructor'''
 
-        self.app_name = 'emesene2'
+        # carpeta propia: no comparte cuentas ni configuración con Chac Mool
+        # Messenger (que usa «emesene2»)
+        self.app_name = 'chacmooltl'
 
         self.paths = {}
 
