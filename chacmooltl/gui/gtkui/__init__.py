@@ -40,7 +40,6 @@ def gtk_main(Controller):
     from . import Avatar
     from . import AvatarChooser
     from . import AvatarManager
-    from . import CallWidget
     from . import ContactMenu
     from . import ContactList
     from . import ContactInfoRotate
@@ -56,10 +55,7 @@ def gtk_main(Controller):
     from . import GroupMenu
 
     from . import Header
-    if not check_gtk3():
-        from . import ImageAreaSelector
-    else:
-        from . import ImageAreaSelectorNew as ImageAreaSelector
+    from . import ImageAreaSelectorNew as ImageAreaSelector
 
     from . import Login
     from . import MainMenu
@@ -69,10 +65,7 @@ def gtk_main(Controller):
 
     from . import Preferences
 
-    if not check_gtk3():
-        from . import Renderers
-    else:
-        from . import RenderersNew as Renderers
+    from . import RenderersNew as Renderers
 
     from . import StatusMenu
     from . import TabWidget
@@ -92,10 +85,7 @@ def gtk_main(Controller):
 
     from . import PictureHandler
 
-    if check_gtk3():
-        from . import TinyButtonNew
-    else:
-        from . import TinyButton
+    from . import TinyButtonNew
 
     setup()
     gobject.threads_init()
@@ -150,14 +140,9 @@ def setup():
     extension.category_register('window frame', Window.Window)
     extension.category_register('main window', MainWindow.MainWindow)
     extension.category_register('contact list', ContactList.ContactList)
-    if not check_gtk3():
-        extension.category_register('avatar renderer', Renderers.AvatarRenderer)
-        extension.category_register('nick renderer', Renderers.CellRendererNick)
-        extension.register('smiley label', Renderers.SmileyLabel)
-    else:
-        extension.category_register('avatar renderer', RenderersNew.AvatarRenderer)
-        extension.category_register('nick renderer', RenderersNew.CellRendererNick)
-        extension.register('smiley label', RenderersNew.SmileyLabel)
+    extension.category_register('avatar renderer', RenderersNew.AvatarRenderer)
+    extension.category_register('nick renderer', RenderersNew.CellRendererNick)
+    extension.register('smiley label', RenderersNew.SmileyLabel)
 
     extension.category_register('user panel', UserPanel.UserPanel)
 
@@ -179,7 +164,6 @@ def setup():
     extension.category_register('below panel', EmptyWidget.EmptyWidget)
     extension.category_register('below userlist', EmptyWidget.EmptyWidget)
 
-    extension.category_register('call widget', CallWidget.CallWindow)
     extension.category_register('conversation window', \
         ConversationManager.ConversationManager)
     extension.category_register('conversation', Conversation.Conversation)
@@ -193,12 +177,8 @@ def setup():
     extension.category_register('conversation input', TextBox.InputText)
     extension.category_register('conversation toolbar', \
         ConversationToolbar.ConversationToolbar)
-    if not check_gtk3():
-        extension.category_register('image area selector', ImageAreaSelector.ImageAreaSelectorDialog)
-        extension.category_register('tiny button', TinyButton.TinyButton)
-    else:
-        extension.category_register('image area selector', ImageAreaSelectorNew.ImageAreaSelectorDialog)
-        extension.category_register('tiny button', TinyButtonNew.TinyButton)
+    extension.category_register('image area selector', ImageAreaSelectorNew.ImageAreaSelectorDialog)
+    extension.category_register('tiny button', TinyButtonNew.TinyButton)
 
     extension.category_register('filetransfer pool', FileTransferBarWidget.FileTransferBarWidget)
     extension.category_register('filetransfer widget', FileTransferWidget.FileTransferWidget)

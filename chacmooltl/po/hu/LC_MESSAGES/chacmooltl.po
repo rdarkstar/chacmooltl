@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-08-23 13:59+0000\n"
 "Last-Translator: Richard Somlói <ricsipontaz@gmail.com>\n"
 "Language-Team: Kárász András <karaszandris@egon.hu>\n"
@@ -256,8 +256,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Mégsem"
 
@@ -393,22 +392,6 @@ msgstr "Rendszerképek"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Használt"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Hívás fogadása"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "Híváskezelő"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "Hívás visszavonása"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "Hívás visszautasítása"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -723,10 +706,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "Hangulatjelhez tartozó gyorsbillentyű: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "Hang és videóhívás"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "Partner letiltása"
 
@@ -781,14 +760,6 @@ msgstr "Profilkép megjelenítése"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "Partner tiltásának feloldása"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Videóhívás"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "Hanghívás"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1089,22 +1060,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "Elérhető letöltések"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Közösségi"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Letöltés"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "Kiterjesztések letöltése"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Telepített"
@@ -1113,26 +1068,6 @@ msgstr "Telepített"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Név"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Bővítmények"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "Kiterjesztések frissítése"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "Témák frissítése"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Támogatott"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "Kiterjesztések frissítése"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1229,19 +1164,19 @@ msgstr "A „fogd és ejts rá” módszer itt nem használható."
 msgid "image at %s could not be loaded"
 msgstr "A kép nem adható hozzá: %s"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Rajzoljon egy négyzetet a kiválasztott terület köré"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Forgatás"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Jelölje ki a kép használni kívánt részét"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "Ablak amely lehetővé teszi a kép átméretezését profilképpé"
 
@@ -1663,10 +1598,6 @@ msgid "Group format"
 msgstr "Csoport formátum"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Menü elrejtése"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1765,10 +1696,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr "OS X integráció:"
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Csak ha elérhető"
 
@@ -1799,6 +1726,10 @@ msgstr "Hang lejátszása üzenet fogadás esetén"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "Hang lejátszása üzenet küldés esetén"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Bővítmények"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1877,10 +1808,6 @@ msgstr "Társalgás fejlécének megjelenítése"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Társalgási eszköztár megjelenítése"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr "Dokkikon megjelenítése (újraindítást igényel)"
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1973,10 +1900,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Frissítések"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -2004,10 +1927,6 @@ msgid "Users events:"
 msgstr "Felhasználói események:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr "Bővítmények/Témák frissítéseinek ellenőrzése hetente induláskor."
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2019,7 +1938,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

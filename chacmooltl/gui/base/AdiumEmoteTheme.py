@@ -21,10 +21,7 @@ import re
 import os
 import plistlib
 
-try:
-    from collections import OrderedDict
-except:
-    from e3.common.OrderedDict import OrderedDict
+from collections import OrderedDict
 
 from e3.common.MetaData import MetaData
 

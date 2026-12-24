@@ -69,7 +69,6 @@ class Preferences(gtk.Window):
             {'stock_id' : gtk.STOCK_SELECT_COLOR,'text' : _('Theme')},
             {'stock_id' : gtk.STOCK_EXECUTE,'text' : _('Extensions')},
             {'stock_id' : gtk.STOCK_DISCONNECT,'text' : _('Plugins')},
-            {'stock_id' : gtk.STOCK_REFRESH,'text' : _('Updates')},
         ]
 
         self.set_default_size(600, 400)
@@ -121,7 +120,6 @@ class Preferences(gtk.Window):
         self.extension = Extension(session)
         self.plugins = PluginWindow.PluginMainVBox(
             session, config_dir.join('plugins'))
-        self.updates = Update(session)
 
         self.buttons = gtk.HButtonBox()
         self.buttons.set_border_width(2)
@@ -145,7 +143,6 @@ class Preferences(gtk.Window):
         self.theme_page = self.theme
         self.extensions_page = self.extension
         self.plugins_page = self.plugins
-        self.updates_page = self.updates
 
         self.__init_list()
 
@@ -157,18 +154,6 @@ class Preferences(gtk.Window):
         def hide_on_delete(self, event, data):
             self.hide()
             return True
-
-    def check_for_updates(self):
-        self.showPage(self.page_dict.index(self.updates_page))
-        self.showPage(0)
-
-    def show_updates_tab(self):
-        if self.get_visible():
-            return
-
-        self.show()
-        self.present()
-        self.set_page(self.page_dict.index(self.updates_page))
 
     def save_and_hide(self, widget):
         self.hide()
@@ -222,7 +207,6 @@ class Preferences(gtk.Window):
         self.page_dict.append(self.theme_page)
         self.page_dict.append(self.extensions_page)
         self.page_dict.append(self.plugins_page)
-        self.page_dict.append(self.updates_page)
 
         for i in self.LIST:
             # we should use always the same icon size,
@@ -676,30 +660,6 @@ class MainWindow(BaseTable):
             self.append_check(_('Notify when a new version is available'),
                 'session.config.b_notify_new_version')
 
-        if sys.platform == 'darwin':
-
-            def do_hideshow(widget):
-                if widget.get_active():
-                    subprocess.call('defaults write '
-                                    '/Applications/emesene.app/Contents/Info'
-                                    ' LSUIElement -bool false', shell=True)
-                else:
-                    subprocess.call('defaults write '
-                                    '/Applications/emesene.app/Contents/Info'
-                                    ' LSUIElement -bool true', shell=True)
-
-            self.append_markup('<b>'+_('OS X Integration:')+'</b>')
-            self.session.config.get_or_set('b_show_dock_icon', True)
-
-            button = self.append_check(_('Show dock icon '
-                                       '(requires restart)'),
-                                       'session.config.b_show_dock_icon')
-            button.connect("toggled", do_hideshow)
-            self.session.config.get_or_set('b_hide_menu', False)
-            button = self.append_check(_('Hide menu'),
-                                       'session.config.b_hide_menu')
-
-
         self.show_all()
 
 class ConversationWindow(BaseTable):
@@ -1146,44 +1106,11 @@ class Theme(BaseTable):
             gui.theme.conv_theme.get_theme_variants,
             'session.config.adium_theme_variant')
 
-class Update(BaseTable):
-    """the panel to display/modify the config related to the theme
-    """
-
-    def __init__(self, session):
-        """constructor
-        """
-        BaseTable.__init__(self, 1, 1)
-        self.set_border_width(5)
-        self.session = session
-
-        self.tabs = ExtensionList.UpdateList(session)
-
-        self.tabs.append_theme(_('Image theme'), 'images',
-                               gui.theme.image_themes,
-                               'session.config.image_theme')
-
-        self.tabs.append_theme(_('Sound theme'), 'sounds',
-                               gui.theme.sound_themes,
-                               'session.config.sound_theme')
-
-        self.tabs.append_theme(_('Emote theme'), 'emotes',
-                               gui.theme.emote_themes,
-                               'session.config.emote_theme')
-
-        self.tabs.append_theme(_('Adium theme'), 'conversations',
-                               gui.theme.conv_themes,
-                               'session.config.adium_theme')
-        self.add(self.tabs)
-
-    def on_update(self):
-        self.tabs.on_update()
-
 # categorías que se eligen en otra parte de Preferencias (o que no tiene
 # caso elegir): no se muestran en la pestaña Extensiones
 HIDDEN_CATEGORIES = ('conversation output',   # Temas > Tema de Adium
                      'history exporter',      # al guardar el historial
-                     'nick renderer',         # Ventana principal
+                     'nick renderer',         # solo hay uno
                      'notificationGUI',       # Notificaciones
                      'notificationImage', 'nice bar', 'smiley label')
 
@@ -1488,9 +1415,6 @@ class GeneralTab(BaseTable):
         fc_button.connect('selection-changed', on_path_selected)
         self.attach(fc_button, 2, 3, 7 + extra, 8 + extra, gtk.EXPAND|gtk.FILL, 0)
 
-        self.append_markup('<b>'+_('Updates')+'</b>')
-        self.append_check(_('Weekly check for plugins/themes updates on startup'),
-                          'session.config.b_check_for_updates')
 
     def remove_subscriptions(self):
         self.session.config.unsubscribe(self._on_language_changed,

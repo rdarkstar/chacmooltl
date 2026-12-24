@@ -47,12 +47,6 @@ except Exception:
 # we will set the default encoding ourselves to UTF-8.
 raw_input = input
 
-if sys.platform == 'darwin':
-    sys.path.append("/Applications/emesene.app/Contents/Resources/gtk/inst/lib/python2.7/site-packages")
-    sys.path.append("/Applications/emesene.app/Contents/Resources/gtk/inst/lib/python2.7/site-packages/gtk-2.0")
-    sys.path.append("/Applications/emesene.app/Contents/Resources/gtk/inst/lib/python2.6/site-packages")
-    sys.path.append("/Applications/emesene.app/Contents/Resources/gtk/inst/lib/python2.6/site-packages/gtk-2.0")
-
 # Extract any non-GStreamer arguments, and leave the GStreamer arguments for
 # processing by GStreamer. This needs to be done before GStreamer is imported,
 # so that GStreamer doesn't hijack e.g. ``--help``.
@@ -636,8 +630,6 @@ class Controller(object):
 
         self._restore_session()
 
-        self.check_for_updates()
-
         self.logged_in = True
         self.network_checker.set_new_session(self.session)
 
@@ -867,28 +859,6 @@ class Controller(object):
                     os.remove(last_avatar_path)
                 except OSError as e:
                     log.warning("Cannot remove file: %s" % e)
-
-    def check_for_updates(self):
-        '''Search for any updates'''
-        if not self.session.config.get_or_set('b_check_for_updates', True):
-            return
-
-        updates_time = datetime.date.fromtimestamp(
-                        self.config.get_or_set('f_check_updates_time', 0))
-        now = datetime.date.today()
-        delta = datetime.timedelta(weeks=1)
-        if now - updates_time < delta:
-            return
-
-        self.config.f_check_updates_time = time.time()
-        preferences = extension.get_and_instantiate('preferences',
-                                                    self.session)
-        if self.session is not preferences.session:
-            extension.delete_instance('preferences')
-            preferences = extension.get_and_instantiate('preferences',
-                                                        self.session)
-
-        preferences.check_for_updates()
 
 def main():
     """

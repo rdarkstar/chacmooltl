@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-09-02 15:29+0000\n"
 "Last-Translator: computergeoffrey <Unknown>\n"
 "Language-Team: Sweden\n"
@@ -256,8 +256,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -392,22 +391,6 @@ msgstr "Systembilder"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Använt"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Acceptera samtal"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "Samtalshanterare"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "Avbryt samtal"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "Avböj samtal"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -722,10 +705,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "Skriv genvägens kortkommando: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "Ljud/Video-samtal"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "Blockera kontakt"
 
@@ -780,14 +759,6 @@ msgstr "Visa avatar"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "Avblockera kontakt"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Videosamtal"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "Röstsamtal"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1088,22 +1059,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "Tillgänglig för hämtning"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Community"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Hämta"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "Hämtar tilläggen"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Installerad"
@@ -1112,26 +1067,6 @@ msgstr "Installerad"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Namn"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Tillägg"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "Uppdatera tillägg"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "Uppdatera teman"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Stöds"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "Uppdaterar tillägg"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1228,19 +1163,19 @@ msgstr "Drag och släpp till denna ikonvy är ej tillåtet."
 msgid "image at %s could not be loaded"
 msgstr "bild %s kan ej laddas"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Dra en kvadrat för att markera ett område"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Rotera"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Markera bildens område"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "Widgeten som tillåter omskalning har lagt till bilden som avatar"
 
@@ -1662,10 +1597,6 @@ msgid "Group format"
 msgstr "Gruppformat"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Dölj meny"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1764,10 +1695,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr "OS X Integration:"
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Endast när \"Tillgänglig\""
 
@@ -1798,6 +1725,10 @@ msgstr "Spela ljud vid mottaget meddelande"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "Spela ljud vid sänt meddelande"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Tillägg"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1876,10 +1807,6 @@ msgstr "Visa huvud av konversation"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Visa verktygsfält för konversation"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr "Visa meny-ikonen (kräver omstart av Chac Mool TL)"
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1972,10 +1899,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Uppdateringar"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -2003,10 +1926,6 @@ msgid "Users events:"
 msgstr "Användarhändelser:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr "Veckovis kontroll av uppdateringar för tillägg och teman vid start"
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2018,7 +1937,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

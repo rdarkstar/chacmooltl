@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-12-20 10:49+0000\n"
 "Last-Translator: Natan Juszkiewicz <Unknown>\n"
 "Language-Team: hebrew <LL@li.org>\n"
@@ -252,8 +252,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -388,22 +387,6 @@ msgstr "תמונות מערכת"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "בשימוש"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "קבלת השיחה"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "מנהל השיחות"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "ביטול השיחה"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "דחיית השיחה"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -718,10 +701,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "יש להזין את קיצור הדרך לרגשון: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "שיחת שמע/וידאו"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "חסימת איש קשר"
 
@@ -776,14 +755,6 @@ msgstr ""
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "שיחת וידאו"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "שיחה קולית"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1084,22 +1055,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "קהילה"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "הורדה"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "מוריד הוספות"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "מותקנת"
@@ -1108,26 +1063,6 @@ msgstr "מותקנת"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "שם"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "תוספים"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "נתמכת"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "מעדכן הוספות"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1224,19 +1159,19 @@ msgstr "גרירה והשלכה של IconView זה אינה מורשית."
 msgid "image at %s could not be loaded"
 msgstr "לא ניתן לטעון את התמונה מהמיקום %s"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "יש לצייר ריבוע כדי לבחור באזור"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "הטייה"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "בחירת אזור בתמונה"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "הווידג׳ט מאפשר לשנות את גודל התמונה שנוספה כתמונה אישית"
 
@@ -1656,10 +1591,6 @@ msgid "Group format"
 msgstr "מבנה הקבוצה"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "הסתר תפריט"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1758,10 +1689,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "רק כאשר זמין"
 
@@ -1792,6 +1719,10 @@ msgstr "השמעת צליל כשמתקבלת הודעה"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "השמעת צליל בעת שליחת הודעה"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "תוספים"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1870,10 +1801,6 @@ msgstr "הצגת כותרת הדיון"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "הצגת סרגל כלים בדיונים"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1966,10 +1893,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "עדכונים"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -1997,10 +1920,6 @@ msgid "Users events:"
 msgstr "אירועי משתמשים:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2012,7 +1931,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

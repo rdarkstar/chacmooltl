@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-09-05 15:23+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Macedonian <mk@li.org>\n"
@@ -241,8 +241,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Откажи"
 
@@ -377,22 +376,6 @@ msgstr "Системски слики"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Се користи"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr ""
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr ""
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr ""
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr ""
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -707,10 +690,6 @@ msgid "Type emoticon's shortcut: "
 msgstr ""
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr ""
 
@@ -764,14 +743,6 @@ msgstr ""
 
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
 msgstr ""
 
 #: gui/gtkui/DebugWindow.py
@@ -1073,22 +1044,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Општество"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Превземи"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr ""
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Инсталирана"
@@ -1097,26 +1052,6 @@ msgstr "Инсталирана"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Име"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Додатоци"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Поддржани"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr ""
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1213,19 +1148,19 @@ msgstr ""
 msgid "image at %s could not be loaded"
 msgstr ""
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Нацртај квадрат за да изберете областа"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Ротирај"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Изберете место на слика"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr ""
 
@@ -1643,10 +1578,6 @@ msgid "Group format"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1745,10 +1676,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Само кога сум присутен"
 
@@ -1779,6 +1706,10 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Додатоци"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1856,10 +1787,6 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -1953,10 +1880,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Ажурирања"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -1984,10 +1907,6 @@ msgid "Users events:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -1999,7 +1918,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

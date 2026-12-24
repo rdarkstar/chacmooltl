@@ -69,6 +69,12 @@ README.markdown; aquí va lo necesario para trabajar en el código.
                        PyGObject (permite el código heredado de PyGTK)
     plugins/           complementos
     themes/            imágenes, emoticones, sonidos y temas de Adium
+                       Aquí está todo el catálogo: el programa ya no
+                       descarga complementos ni temas de internet. Para
+                       agregar uno, se copia su carpeta aquí. Los que el
+                       usuario ponga a mano en su carpeta de configuración
+                       (~/.config/chacmooltl/plugins o themes) también se
+                       cargan y se pueden quitar desde Preferencias.
     po/                traducciones compiladas (.mo)
 
 

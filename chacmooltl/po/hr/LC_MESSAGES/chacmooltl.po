@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-09-05 10:09+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Croatian <hr@li.org>\n"
@@ -247,8 +247,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -383,22 +382,6 @@ msgstr "Slike sustava"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Korišteno"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Prihvati poziv"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "Upravitelj pozivima"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "Otkazi poziv"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "Odbij poziv"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -713,10 +696,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "Upišite kraticu za smješko: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "Audio/Video poziv"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr ""
 
@@ -771,14 +750,6 @@ msgstr ""
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Video poziv"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "Video poziv"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1079,22 +1050,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "Dostupno za preuzeti"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Zajednica"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Preuzimanje"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "Preuzimanje dodataka"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Instalirano"
@@ -1103,26 +1058,6 @@ msgstr "Instalirano"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Ime"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Dodatci"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "Osvježi dodatke"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Podržano"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr ""
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1219,19 +1154,19 @@ msgstr ""
 msgid "image at %s could not be loaded"
 msgstr "nemoguće učitati sliku na %s"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Crtanje kvadrata za odabir područja"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Zakreni"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Odredi područje na slici"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "Widget koji dopušta promjenu veličine slike dodane kao avatar"
 
@@ -1651,10 +1586,6 @@ msgid "Group format"
 msgstr "Grupni format"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Sakrij izbornik"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1753,10 +1684,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Samo kada je dostupno"
 
@@ -1787,6 +1714,10 @@ msgstr "Odsviraj zvuk kod pristigle poruke"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "Odsviraj zvuk kod slanja poruke"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Dodatci"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1865,10 +1796,6 @@ msgstr "Prikaži naslov razgovora"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Prikaži alatnu traku razgovora"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1961,10 +1888,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Dopune"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -1992,10 +1915,6 @@ msgid "Users events:"
 msgstr "Događaji vezani uz korisnike:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2007,7 +1926,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

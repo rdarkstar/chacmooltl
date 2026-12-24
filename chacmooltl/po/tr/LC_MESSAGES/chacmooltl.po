@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-09-02 20:32+0000\n"
 "Last-Translator: İbrahim Çelik <ibrahimcelik89@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -274,8 +274,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Vazgeç"
 
@@ -410,22 +409,6 @@ msgstr "Sistem resimleri"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Kullanımda"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Aramayı kabul et"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "Arama Yöneticisi"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "Aramayı iptal et"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "Aramayı reddet"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -740,10 +723,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "İfâde için kısaltma yazın: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "Sesli/Görüntülü Arama"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "Kişiyi engelle"
 
@@ -798,14 +777,6 @@ msgstr "Avatarı göster"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "Kişi engelini kaldır"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Görüntülü Arama"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "Sesli Arama"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1106,22 +1077,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "İndirilebilir durumda"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Topluluk"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "İndir"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "Eklentiler indiriliyor"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Yüklendi"
@@ -1130,26 +1085,6 @@ msgstr "Yüklendi"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Ad"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Eklentiler"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "Eklentileri tazele"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "Temaları yenile"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Destekleniyor"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "Eklentiler güncelleniyor"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1246,19 +1181,19 @@ msgstr "Sürükleyip bırakmaya bu SimgeGörünümü'nde izin verilmiyor"
 msgid "image at %s could not be loaded"
 msgstr "%s adresindeki resim yüklenemedi"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Alanı seçmek için kare çizin"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Döndür"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Resim alanını seçin"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "Avatar olarak eklenen resmi boyutlandımaya yarayan araç"
 
@@ -1680,10 +1615,6 @@ msgid "Group format"
 msgstr "Grup biçimi"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Menüyü gizle"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1782,10 +1713,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr "OS X tümleştirmesi:"
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Yalnızca uygun olduğunda"
 
@@ -1816,6 +1743,10 @@ msgstr "İleti alındığında ses çal"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "İleti gönderildiğinde ses çal"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Eklentiler"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1894,10 +1825,6 @@ msgstr "Konuşma başlığını göster"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Konuşma araç kutusunu göster"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr "Dock simgesini göster (Chac Mool TL'yi tekrar başlatmayı gerektirir)"
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1990,10 +1917,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Güncelleştirmeler"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -2021,10 +1944,6 @@ msgid "Users events:"
 msgstr "Kullanıcı olayları:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr "Haftalık olarak eklentileri/temaları başlangıçta denetle"
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2036,7 +1955,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

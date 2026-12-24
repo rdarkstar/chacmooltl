@@ -4,6 +4,5 @@ doc/
 *.sw?
 chacmooltl.egg-info/*
 dist/*
-docs/_build
 chacmooltl/build
 chacmooltl/BUILD

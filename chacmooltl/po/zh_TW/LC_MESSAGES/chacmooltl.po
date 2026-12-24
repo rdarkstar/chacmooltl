@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-09-12 18:13+0000\n"
 "Last-Translator: Hiunn-hué <Unknown>\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
@@ -271,8 +271,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "取消"
 
@@ -407,22 +406,6 @@ msgstr "系統圖示"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "曾用過的圖示"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "接受通話"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "通話管理員"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "取消通話"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "拒絕通話"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -737,10 +720,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "輸入表情符號的快速鍵： "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "視訊/語音通話"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "封鎖聯絡人"
 
@@ -795,14 +774,6 @@ msgstr "顯示個人圖示"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "取消封鎖聯絡人"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "視訊通話"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "語音通話"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1103,22 +1074,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "可供下載"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "社群提供的"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "下载"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "正在下載擴充套件"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "已安裝"
@@ -1127,26 +1082,6 @@ msgstr "已安裝"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "名稱"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "外掛程式"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "重新整理擴充套件清單"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "重新整理主題清單"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "官方支援的"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "正在更新擴充套件"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1243,19 +1178,19 @@ msgstr "拖放到 IconView 是無效的"
 msgid "image at %s could not be loaded"
 msgstr "無法載入位於 %s 的圖片"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "畫出方塊來選擇一個區域"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "旋轉"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "選取圖片範圍"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "這個小工具讓您能夠重新調整已被加入的個人圖示大小"
 
@@ -1677,10 +1612,6 @@ msgid "Group format"
 msgstr "群組格式"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "隱藏選單"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1779,10 +1710,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr "OS X 整合："
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "只有狀態為線上時"
 
@@ -1813,6 +1740,10 @@ msgstr "收到訊息時播放音效"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "傳送訊息時播放音效"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "外掛程式"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1891,10 +1822,6 @@ msgstr "顯示對話視窗的標頭"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "顯示對話工具列"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr "顯示 dock 圖示 (需重新啟動 Chac Mool TL)"
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1987,10 +1914,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "更新"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -2018,10 +1941,6 @@ msgid "Users events:"
 msgstr "使用者事件："
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr "每週定期在程式啟動時檢查外掛程式與佈景主題的更新"
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2033,7 +1952,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

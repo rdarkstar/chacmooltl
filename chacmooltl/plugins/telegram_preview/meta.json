@@ -3,6 +3,10 @@
     "description": "Vista previa de Telegram / Telegram preview: muestra nombre, imagen y texto de los enlaces públicos de t.me (canales, grupos, usuarios y publicaciones); al hacer clic se abre en el navegador.",
     "configurable": true,
     "version": "1.0",
-    "required emesene version": "3.0.4",
-    "authors": [["Chac Mool Messenger", "https://github.com/rdarkstar/ChacMool"]]
+    "authors": [
+        [
+            "Chac Mool Messenger",
+            "https://github.com/rdarkstar/ChacMool"
+        ]
+    ]
 }

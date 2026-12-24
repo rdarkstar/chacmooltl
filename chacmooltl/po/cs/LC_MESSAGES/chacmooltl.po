@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-07-11 17:33+0000\n"
 "Last-Translator: Martin Bárta <martin.bartama@gmail.com>\n"
 "Language-Team: Czech <cs@li.org>\n"
@@ -247,8 +247,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -383,22 +382,6 @@ msgstr "Systémové obrázky"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Použito"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Přijmout hovor"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "manažer hovorů"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "zrušit hovor"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "odmítnout hovor"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -713,10 +696,6 @@ msgid "Type emoticon's shortcut: "
 msgstr ""
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "zvukový / video hovor"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "Zablokovat kontakt"
 
@@ -771,14 +750,6 @@ msgstr "zobrazit avatar"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "Odblokovat kontakt"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Videohovor"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "telefonní hovor"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1078,22 +1049,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "dostupný ke stažení"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Komunita"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Stáhnout"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "stáhnout doplňky"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Instalováno"
@@ -1102,26 +1057,6 @@ msgstr "Instalováno"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Název"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Pluginy"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "obnovit doplňky"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "obnovit témata"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Podporováno"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "aktualizovat doplňky"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1218,19 +1153,19 @@ msgstr ""
 msgid "image at %s could not be loaded"
 msgstr ""
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Nakreslete čtverec pro výběr oblasti"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Otočit"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Zvolte oblast obrázku"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr ""
 
@@ -1650,10 +1585,6 @@ msgid "Group format"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Skrýt nabídku"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1752,10 +1683,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Jen, když jsem k dispozici"
 
@@ -1786,6 +1713,10 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "přehrát zvuk po odeslání zprávy"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Pluginy"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1864,10 +1795,6 @@ msgstr "zobrazit hlavičku konverzace"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "zobrazit panel nástrojů konverzace"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1960,10 +1887,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Aktualitzace"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -1991,10 +1914,6 @@ msgid "Users events:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2006,7 +1925,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

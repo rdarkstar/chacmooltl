@@ -16,12 +16,11 @@ project does not run any server and does not receive any data from users.
 | You sign in and chat | The server of **your** account: the XMPP server you chose | Your address and password, contacts, status, messages, pictures and files you send | It is how instant messaging works |
 | You open the GIF search | The GIF service chosen in Preferences (KLIPY by default, or GIPHY) | Your search words, a random identifier of this installation (not linked to your account) and your IP address | Yes: Preferences → General → GIFs → *Disabled* |
 | A message contains a link to a GIF or image | The website that hosts that image | Your IP address (the image is downloaded to show it) | Yes: Preferences → General → GIFs, uncheck *Show GIFs and images…* |
-| Weekly check for plugin and theme updates | GitHub (github.com) | Your IP address | Yes: Preferences → General → Updates |
 | You click a link | Your web browser opens it | — | — |
 
 Each of those services has its own privacy policy:
 [KLIPY](https://klipy.com),
-[GIPHY](https://giphy.com), [GitHub](https://github.com), and the policy of
+[GIPHY](https://giphy.com), and the policy of
 your XMPP server.
 
 ## What is stored on your computer
@@ -67,8 +66,6 @@ El proyecto no tiene servidores propios y no recibe datos de los usuarios.
   la imagen, que ve tu dirección IP al descargarla para mostrarla. Se
   desactiva quitando *Mostrar dentro de la conversación los GIF e
   imágenes…*.
-- **Revisión semanal de actualizaciones de complementos y temas:** a GitHub,
-  que ve tu dirección IP. Se desactiva en Preferencias → General.
 - **Al hacer clic en un enlace:** lo abre tu navegador.
 
 **Qué se guarda en tu equipo:** cuentas (contraseñas solo si pides que se

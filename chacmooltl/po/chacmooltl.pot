@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -236,8 +236,7 @@ msgid "image theme incomplete"
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr ""
 
@@ -378,22 +377,6 @@ msgstr ""
 
 #: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py
 msgid "No picture selected"
-msgstr ""
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr ""
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr ""
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr ""
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
 msgstr ""
 
 #: gui/gtkui/ContactInfoList.py
@@ -764,18 +747,6 @@ msgstr ""
 msgid "Hide/Show avatar"
 msgstr ""
 
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr ""
-
 #: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py
 msgid "Debug"
 msgstr ""
@@ -1078,44 +1049,8 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr ""
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
 msgstr ""
 
 #: gui/gtkui/FileTransferWidget.py
@@ -1211,19 +1146,19 @@ msgstr ""
 msgid "image at %s could not be loaded"
 msgstr ""
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr ""
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr ""
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr ""
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr ""
 
@@ -1501,7 +1436,7 @@ msgid "Extensions"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
+msgid "Plugins"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -1546,18 +1481,6 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Hide menu"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -1925,10 +1848,6 @@ msgid "Choose a Directory"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Change my status when I am inactive"
 msgstr ""
 
@@ -1997,7 +1916,7 @@ msgstr ""
 msgid "%d saved messages deleted"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

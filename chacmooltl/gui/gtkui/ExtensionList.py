@@ -17,6 +17,7 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import os
+import shutil
 import gtk
 
 import logging
@@ -127,40 +128,8 @@ class ExtensionListTab(gtk.VBox):
         self.buttonbox.set_layout(gtk.BUTTONBOX_EDGE)
         self.buttonbox.set_border_width(2)
 
-        #progressbar widgets
-        self.progressbox = gtk.VBox()
-        self.progressbox.set_border_width(2)
-        box = gtk.HBox()
-        box.set_border_width(2)
-        self.progresslabel = gtk.Label()
-        self.progressbar = gtk.ProgressBar()
-        TinyButton = extension.get_default('tiny button')
-        self.progress_cancel_button = TinyButton(gtk.STOCK_CANCEL)
-        self.progress_cancel_button.set_tooltip_text(_('Cancel'))
-        self.end_progress_handler = None
-
-        box.pack_start(self.progresslabel, False, False, 0)
-        box.pack_start(self.progressbar, False, False, 5)
-        box.pack_start(self.progress_cancel_button, False, False, 0)
-
-        separator = gtk.HSeparator()
-        self.progressbox.pack_start(separator, False, False, 0)
-        self.progressbox.pack_start(box, False, False, 2)
-
         self.pack_start(self.lists)
         self.pack_start(self.buttonbox, False)
-        self.pack_start(self.progressbox, False)
-
-    def set_action(self, action):
-        '''called when the action changes'''
-        self.progresslabel.set_text(action)
-        self.progressbar.set_fraction(0)
-        self.progressbar.set_text("0 %")
-
-    def update_action(self, progress):
-        '''called when the progress is updated'''
-        self.progressbar.set_fraction(min(progress / 100.0, 1.0))
-        self.progressbar.set_text("%d %s" % (progress, "%"))
 
     def _make_list(self, type_, radio):
         '''make a new extension list'''
@@ -219,124 +188,18 @@ class ExtensionListTab(gtk.VBox):
         setattr(obj, terms[-1], value)
         return obj
 
-class DownloadListBase(ExtensionListTab):
-    def __init__(self, session, radio=False, use_tabs=False):
-        '''constructor'''
-        ExtensionListTab.__init__(self, session, radio, use_tabs)
-        self.updated_amount = 0
-        self.default_action = _('Refresh extensions')
-        self.progress = False
-
-
-        self.config_dir = e3.common.ConfigDir()
-
-        self.list_types = ['plugins', 'themes']
-
-        self.collections = \
-        {
-            'plugins':
-            {
-                'supported': extension.get_and_instantiate(
-                                'supported plugins collection',
-                                self.config_dir.join('plugins')),
-                'community': extension.get_and_instantiate(
-                                'community plugins collection',
-                                self.config_dir.join('plugins'))
-            },
-            'themes':
-            {
-                'supported': extension.get_and_instantiate(
-                                'supported themes collection',
-                                self.config_dir.join('themes')),
-                'community': extension.get_and_instantiate(
-                                'community themes collection',
-                                self.config_dir.join('themes'))
-            }
-        }
-
-    def on_update(self, widget=None, refresh=False):
-        '''called when the liststore need to be changed'''
-        if self.progress:
-            return
-
-        self.show_update(True)
-
-        self.progress = True
-        self.set_action(self.default_action)
-        self.progressbox.show_all()
-        self.end_progress_handler = self.progress_cancel_button.connect('clicked', self._end_progress_cb)
-        gobject.timeout_add_seconds(1, self.update_progress)
-        utils.GtkRunner(self.show_update_callback, self.update, refresh)
-
-    def update(self, refresh):
-        '''update the collection data'''
-        self.updated_amount = 0
-        for list_type in self.list_types:
-            for current_collection in self.collections[list_type].values():
-                current_collection.fetch(refresh)
-                if self.progress is None:
-                    return
-
-                current_collection.fetch_all_metadata(refresh)
-                if self.progress is None:
-                    return
-
-                self.updated_amount += 1
-
-    def update_progress(self):
-        if not self.progress:
-            return False
-
-        progress = self.updated_amount / (len(self.list_types) * 2.0)
-        for collection in self.collections.values():
-            for current_collection in collection.values():
-                progress += current_collection.progress / (len(self.list_types) * 2.0)
-
-        self.update_action(100.0 * progress)
-
-        return True
-
-    def show_update_callback(self, result=None):
-        '''method used as callback, because both GtkRunner and buttons
-        need the first argument on the on_update method'''
-        if not self.progress:
-            return
-
-        #hide progressbox
-        self.progressbox.hide()
-        self.progress_cancel_button.disconnect(self.end_progress_handler)
-        self.progress = False
-        self.show_update()
-
-    def _end_progress_cb(self, *args):
-        '''stops download of plugins'''
-        for collection in self.collections.values():
-            for current_collection in collection.values():
-                current_collection.stop()
-        self.show_update_callback()
-
-class DownloadList(DownloadListBase):
+class InstalledList(ExtensionListTab):
+    '''lista de lo que ya está instalado (complementos o temas): los que
+    trae el programa y los que el usuario puso en su carpeta de
+    configuración; estos últimos se pueden quitar'''
     def __init__(self, session, list_type, init_path,
                  radio=False, use_tabs=False):
         '''constructor'''
-        DownloadListBase.__init__(self, session, radio, use_tabs)
+        ExtensionListTab.__init__(self, session, radio, use_tabs)
 
+        self.config_dir = e3.common.ConfigDir()
         self.list_types = [list_type]
-
-        self.current_collection = self.collections[list_type]['supported']
-
-        self.download_list = {}
         self.removable_list = {}
-
-        refresh_button = gtk.Button(stock=gtk.STOCK_REFRESH)
-        refresh_button.connect('clicked', self.on_update, True)
-        self.refresh_button = refresh_button
-
-        self.download_button = gtk.Button(_('Download'))
-        self.download_button.set_image(gtk.image_new_from_stock(
-                                       gtk.STOCK_GO_DOWN, gtk.ICON_SIZE_MENU))
-        self.download_button.connect('clicked', self.start_download)
-        self.download_button.set_property('no-show-all', True)
 
         self.remove_button = gtk.Button(stock=gtk.STOCK_REMOVE)
         self.remove_button.connect('clicked', self.remove)
@@ -345,26 +208,17 @@ class DownloadList(DownloadListBase):
         self.no_button = gtk.HBox()
         self.no_button2 = gtk.HBox()
 
-        combo_store = gtk.ListStore(str, str)
-        combo_store.append((_('Supported'), 'supported'))
-        combo_store.append((_('Community'), 'community'))
-
-        source_combo = gtk.ComboBox()
-        source_combo.set_model(combo_store)
-
-        cell = gtk.CellRendererText()
-        source_combo.pack_start(cell, True)
-        source_combo.add_attribute(cell, 'text', 0)
-        source_combo.set_active(0)
-        source_combo.connect('changed', self.on_change_source)
-        self.source_combo = source_combo
-
-        self.buttonbox.pack_start(source_combo, fill=False)
-        self.buttonbox.pack_start(refresh_button, fill=False)
         self.buttonbox.pack_start(self.no_button)
         self.buttonbox.pack_start(self.no_button2)
         self.buttonbox.pack_start(self.remove_button, fill=False)
-        self.buttonbox.pack_start(self.download_button, fill=False)
+
+    def on_update(self, widget=None, refresh=False):
+        '''called when the page is shown'''
+        self.show_update()
+
+    def show_update(self, installed_only=False):
+        '''llenan la lista las clases hijas'''
+        pass
 
     def on_cursor_changed(self, list_view, type_, extra_button=None):
         '''called when a row is selected'''
@@ -374,27 +228,11 @@ class DownloadList(DownloadListBase):
 
         value = self.get_selected_name(list_view)
         if value is not None:
-            if ( value in self.download_list.get(type_, []) ) and \
-               not self.progress:
-                self.download_item = value
-                self.show_download_button(True)
-            else:
-                self.show_download_button(False)
-            if ( value in self.removable_list.get(type_, {}) ) and \
-               not self.progress:
+            if value in self.removable_list.get(type_, {}):
                 self.remove_item = (type_, value)
                 self.show_remove_button(True)
             else:
                 self.show_remove_button(False)
-
-    def show_download_button(self, value):
-        '''show download buttons when action can be performed'''
-        if value:
-            self.download_button.show()
-            self.extra_button.hide()
-        else:
-            self.download_button.hide()
-            self.extra_button.show()
 
     def show_remove_button(self, value):
         '''show remove buttons when action can be performed'''
@@ -415,79 +253,27 @@ class DownloadList(DownloadListBase):
                 return name
         return None
 
-    def on_change_source(self, combobox):
-        '''called when the source is changed'''
-        index = combobox.get_active()
-        collection_type = combobox.get_model()[index][1]
-        self.current_collection = self.collections[self.list_types[0]][collection_type]
-        self.show_update()
-
-    def start_download(self, widget=None):
-        '''start the download of an extension'''
-        if self.progress:
-            return
-
-        self.show_download_button(False)
-
-        self.progress = True
-        self.set_action(_('Downloading extensions'))
-        self.progressbox.show_all()
-        self.progress_cancel_button.connect('clicked', self._end_progress_cb)
-        self.end_progress_handler = self.progress_cancel_button.connect('clicked',
-                                        self._end_progress_cb)
-        gobject.timeout_add_seconds(1, self.update_progress)
-        utils.GtkRunner(self.show_update_callback, self.download)
-
-    def download(self):
-        '''download an extension'''
-        self.updated_amount = 0
-        self.current_collection.download(self.download_item)
-
     def remove(self, widget):
-        '''remove an extension'''
+        '''quita un complemento o tema de la carpeta del usuario'''
         path = self.removable_list[self.remove_item[0]][self.remove_item[1]]
-        self.current_collection.remove(path)
+        # solo dentro de la carpeta de configuración, nunca los del programa
+        if os.path.abspath(path).startswith(
+                os.path.abspath(self.config_dir.base_dir) + os.sep):
+            try:
+                shutil.rmtree(path)
+            except OSError as error:
+                log.warning('could not remove %s: %s', path, error)
         self.removable_list[self.remove_item[0]].pop(self.remove_item[1])
         self.show_update()
 
         self.show_remove_button(False)
 
-    def fetch_metadata(self, type_, name):
-        ''' fetch metadata '''
-        meta = self.current_collection.fetch_metadata(type_, name)
-        return meta
-
-    def show_update(self, installed_only=False):
-        '''show an update list of the set collection'''
-        if installed_only:
-            return
-
-        self.download_list = {}
-
-        for box in self.boxes:
-            if box.extension_type not in self.download_list:
-                self.download_list[box.extension_type] = []
-
-            element = self.current_collection.extensions_descs.get(box.extension_type, {})
-            box.append(False, _('Available for download'),
-                       'installable', visible=False)
-
-            for label in element:
-                if label not in box.extension_list:
-                    self.download_list[box.extension_type].append(label)
-
-                box.append(False, self.strip_name(label, box.extension_type),
-                           label, False, description=self.fetch_metadata(
-                                box.extension_type, label).get('description'))
-
-class ThemeList(DownloadList):
+class ThemeList(InstalledList):
     def __init__(self, session):
         self.config_dir = e3.common.ConfigDir()
-        DownloadList.__init__(
+        InstalledList.__init__(
             self, session, 'themes',
             self.config_dir.join('themes'), True, True)
-
-        self.default_action = _('Refresh themes')
 
         self.themes = {}
         self.theme_configs = {}
@@ -526,7 +312,6 @@ class ThemeList(DownloadList):
                 if path.startswith(self.config_dir.base_dir) and not is_current:
                     self.removable_list[box.extension_type][name] = path
                 box.append(is_current, label, name, path=path)
-        DownloadList.show_update(self, installed_only)
 
     def strip_name(self, name, type_):
         '''return a stripped version of theme name.'''
@@ -544,156 +329,3 @@ class ThemeList(DownloadList):
             self.callbacks[theme_type] = self.set_theme
         box = self.append_tab(name, theme_type, True)
         return box
-
-class UpdateList(DownloadListBase):
-    def __init__(self, session):
-        DownloadListBase.__init__(self, session)
-        self.update_list = {'plugins': {}, 'themes': {}}
-
-        self.update_amount = 0
-        self.first = True
-
-        self.themes = {}
-        self.theme_names = {}
-        self.theme_configs = {}
-
-        refresh_button = gtk.Button(stock=gtk.STOCK_REFRESH)
-        refresh_button.connect('clicked', self.on_update, True)
-
-        self.download_button = gtk.Button(_('Download'))
-        self.download_button.set_image(gtk.image_new_from_stock(
-                                       gtk.STOCK_GO_DOWN, gtk.ICON_SIZE_MENU))
-        self.download_button.connect('clicked', self.start_download)
-
-        self.buttonbox.pack_start(refresh_button, fill=False)
-        self.buttonbox.pack_start(self.download_button, fill=False)
-
-    def on_toggled(self, widget, path, model, type_):
-        '''remove from or add to the update_list'''
-        model[path][0] = not model[path][0]
-        if model[path][6] == 'plugin':
-            item = self.update_list['plugins'][model[path][6]]
-        else:
-            item = self.update_list['themes'][model[path][6]]
-        if model[path][0]:
-            item[model[path][2]] = model[path][5]
-        else:
-            del item[model[path][2]]
-
-    def download(self, name, current_extension):
-        '''download an extension'''
-        current_extension.download(name)
-
-    def remove(self, path, current_extension):
-        '''remove an extension'''
-        current_extension.remove(path)
-
-    def get_collection(self, collection, type_, name):
-        if self.collections[collection]['supported'].has_item(type_, name):
-            return self.collections[collection]['supported']
-        elif self.collections[collection]['community'].has_item(type_, name):
-            return self.collections[collection]['community']
-
-    def start_download(self, widget=None):
-        '''start the download of an extension'''
-        if self.progress:
-            return
-
-        self.progress = True
-        self.set_action(_('Updating extensions'))
-        self.progressbox.show_all()
-        self.end_progress_handler = self.progress_cancel_button.connect('clicked',
-                                        self._end_progress_cb)
-        gobject.timeout_add_seconds(1, self.update_download_progress)
-        utils.GtkRunner(self.show_update_callback, self.download_updates)
-
-    def download_updates(self):
-        self.updated_amount = 0
-        for collection_name, items in self.update_list.items():
-            for ext_type, ext_list in items.items():
-                for ext, path in ext_list.items():
-                    if self.progress is None:
-                        return
-
-                    current_extension = self.get_collection(collection_name, ext_type, ext)
-                    self.download(ext, current_extension)
-                    self.updated_amount += 1
-                ext_list = {}
-        self.show_update()
-
-    def update_download_progress(self):
-        if not self.progress:
-            return False
-
-        if not self.update_amount:
-            progress = 1.0
-        else:
-            progress = self.updated_amount / float(self.update_amount)
-            for collection in self.collections.values():
-                for current_collection in collection.values():
-                    progress += current_collection.progress / float(self.update_amount)
-
-        self.update_action(100.0 * progress)
-
-        return True
-
-    def fetch_metadata(self, collection, type_, name):
-        meta = self.collections[collection]['supported'].fetch_metadata(type_, name)
-        if not meta:
-            meta = self.collections[collection]['community'].fetch_metadata(type_, name)
-        return meta
-
-    def check_updates(self, collection, type_, path, instance=None):
-        '''check whether updates are available'''
-        if not self.collections[collection]['supported'].check_updates(type_, path):
-            return self.collections[collection]['community'].check_updates(type_, path)
-        return True
-
-    def show_update(self, installed_only=False):
-        '''called when the liststore need to be changed'''
-        self.clear_all()
-        self.update_amount = 0
-
-        for theme_type in self.themes.keys():
-            first = True
-            if theme_type not in self.update_list['themes']:
-                self.update_list['themes'][theme_type] = {}
-
-            for path in self.themes[theme_type].list():
-                if not self.check_updates('themes', theme_type, path):
-                    continue
-                if first:
-                    self.append(False, self.theme_names[theme_type], theme_type, visible=False)
-                    first = False
-                name = os.path.basename(path)
-                label = self.themes[theme_type].get_name_from_path(path)
-                self.update_list['themes'][theme_type][name] = path
-                self.update_amount += 1
-                self.append(True, label, name, path=path, type_=theme_type)
-
-        pluginmanager = get_pluginmanager()
-
-        first = True
-        if 'plugin' not in self.update_list['plugins']:
-            self.update_list['plugins']['plugin'] = {}
-
-        for name, plugin in pluginmanager.get_plugins():
-            path = plugin.path
-            if not self.check_updates('plugins', 'plugin', path, plugin):
-                continue
-            if first:
-                self.append(False, _('Plugins'), 'installed', True, False)
-                first = False
-            self.update_list['plugins']['plugin'][name] = path
-            self.update_amount += 1
-            self.append(True, name, name, path=path, type_='plugin',
-                        description=pluginmanager.plugin_description(name))
-
-        if self.update_amount > 0 and self.first:
-            self.first = False
-            extension.get_instance('preferences').show_updates_tab()
-
-    def append_theme(self, name, theme_type, theme, theme_config):
-        self.themes[theme_type] = theme
-        self.theme_configs[theme_type] = theme_config
-        self.theme_names[theme_type] = name

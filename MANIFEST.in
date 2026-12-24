@@ -1,7 +1,0 @@
-# Archivos que entran en el paquete de código fuente (python3 setup.py sdist)
-include COPYING LICENSE CONTRIBUTORS DEPENDS README.markdown README.developers
-include PRIVACY.md TRADUCCIONES.md traducciones.sh
-recursive-include docs/man *
-recursive-include chacmooltl *
-
-global-exclude *.pyc *.pyo *~ .gitignore

@@ -184,8 +184,7 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
     def show(self):
         '''show the widget'''
         gtk.VBox.show(self)
-        if not self.session.config.b_hide_menu:
-            self.menu.show_all()
+        self.menu.show_all()
         self.contact_list.show()
         self.below_menu.show()
         self.below_panel.show()

@@ -21,7 +21,6 @@ sys.path.append('..')
 from . import html
 from . import locations
 from . import notification
-from . import Collections
 from . import networkmanager
 from . import externalapi
 
@@ -35,6 +34,5 @@ from .ConfigDir import ConfigDir
 from .RingBuffer import RingBuffer
 from .MessageFormatter import MessageFormatter
 from .Sounds import SoundPlayer
-from .OrderedDict import OrderedDict
 from .PriorityList import PriorityList
 

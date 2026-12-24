@@ -107,9 +107,6 @@ class ConversationToolbar(gtk.Toolbar):
         self.emotes.set_sensitive(is_sensitive)
         self.gif.set_sensitive(is_sensitive)
         self.invite.set_sensitive(is_sensitive)
-        self.invite_av_call.set_sensitive(is_sensitive)
-        self.invite_video_call.set_sensitive(is_sensitive)
-        self.invite_audio_call.set_sensitive(is_sensitive)
         self.invite_file_transfer.set_sensitive(is_sensitive)
 
     def draw(self):
@@ -161,9 +158,6 @@ class ConversationToolbar(gtk.Toolbar):
             self.theme_tool_hide_avatar = gtk.STOCK_GO_FORWARD
             self.theme_tool_show_avatar = gtk.STOCK_GO_BACK
 
-        theme_tool_call = utils.gtk_ico_image_load(image_theme.call, size)
-        theme_tool_video = utils.gtk_ico_image_load(image_theme.video, size)
-        theme_tool_av = utils.gtk_ico_image_load(image_theme.av, size)
 
         self.font = _tool_button(theme_tool_font)
         self.font.set_label(_('Select font'))
@@ -232,24 +226,6 @@ class ConversationToolbar(gtk.Toolbar):
         self.toggle_avatar.connect('clicked',
             lambda *args: self.handler.on_toggle_avatar_selected())
 
-        self.invite_video_call = _tool_button(theme_tool_video)
-        self.invite_video_call.set_label(_('Video Call'))
-        self.invite_video_call.set_tooltip_text(_('Video Call'))
-        self.invite_video_call.connect('clicked',
-            lambda *args: self.handler.on_invite_video_call_selected())
-
-        self.invite_audio_call = _tool_button(theme_tool_call)
-        self.invite_audio_call.set_label(_('Voice Call'))
-        self.invite_audio_call.set_tooltip_text(_('Voice Call'))
-        self.invite_audio_call.connect('clicked',
-            lambda *args: self.handler.on_invite_voice_call_selected())
-
-        self.invite_av_call = _tool_button(theme_tool_av)
-        self.invite_av_call.set_label(_('Audio/Video Call'))
-        self.invite_av_call.set_tooltip_text(_('Audio/Video Call'))
-        self.invite_av_call.connect('clicked',
-            lambda *args: self.handler.on_invite_av_call_selected())
-
         self.add(self.font)
         self.add(self.color)
         self.add(gtk.SeparatorToolItem())
@@ -264,12 +240,6 @@ class ConversationToolbar(gtk.Toolbar):
         if self.handler.session_service_supported(e3.Session.SERVICE_FILETRANSFER):
             self.add(self.invite_file_transfer)
         self.add(gtk.SeparatorToolItem())
-
-        if self.handler.session_service_supported(e3.Session.SERVICE_CALLS):
-            self.add(self.invite_video_call)
-            self.add(self.invite_audio_call)
-            self.add(self.invite_av_call)
-            self.add(gtk.SeparatorToolItem())
 
         self.add(self.clean)
         if self.handler.session_service_supported(e3.Session.SERVICE_CONTACT_BLOCK):

@@ -112,20 +112,12 @@ class FileMenu(gtk.Menu):
         self.append(self.quit)
 
     def set_accels(self, accel_group):
-        if sys.platform == 'darwin':
-            self.quit.add_accelerator(
-                    'activate', accel_group, gtk.keysyms.Q,
-                    gtk.gdk.META_MASK, gtk.ACCEL_VISIBLE)
-            self.disconnect.add_accelerator(
-                    'activate', accel_group, gtk.keysyms.D,
-                    gtk.gdk.META_MASK, gtk.ACCEL_VISIBLE)
-        else:
-            self.quit.add_accelerator(
-                    'activate', accel_group, gtk.keysyms.Q,
-                    gtk.gdk.CONTROL_MASK, gtk.ACCEL_VISIBLE)
-            self.disconnect.add_accelerator(
-                    'activate', accel_group, gtk.keysyms.D,
-                    gtk.gdk.CONTROL_MASK, gtk.ACCEL_VISIBLE)
+        self.quit.add_accelerator(
+                'activate', accel_group, gtk.keysyms.Q,
+                gtk.gdk.CONTROL_MASK, gtk.ACCEL_VISIBLE)
+        self.disconnect.add_accelerator(
+                'activate', accel_group, gtk.keysyms.D,
+                gtk.gdk.CONTROL_MASK, gtk.ACCEL_VISIBLE)
 
     def remove_subscriptions(self):
         pass

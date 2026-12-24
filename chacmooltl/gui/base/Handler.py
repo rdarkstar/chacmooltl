@@ -626,18 +626,6 @@ class ConversationToolbarHandler(object):
         '''hide or show the avatar bar'''
         self.conversation.on_toggle_avatar()
 
-    def on_invite_video_call_selected(self):
-        '''called when the user is requesting a video-only call'''
-        self.conversation.on_video_call()
-
-    def on_invite_voice_call_selected(self):
-        '''called when the user is requesting an audio-only call'''
-        self.conversation.on_voice_call()
-
-    def on_invite_av_call_selected(self):
-        '''called when the user is requesting an audio-video call'''
-        self.conversation.on_av_call()
-
 class OutputViewHandler(object):
     '''this handler contains all the methods to handle output view
     '''

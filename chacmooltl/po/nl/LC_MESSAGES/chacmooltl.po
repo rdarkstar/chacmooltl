@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-09-12 12:46+0000\n"
 "Last-Translator: Bas Duineveld <basduineveld@gmail.com>\n"
 "Language-Team: Dutch <LL@li.org>\n"
@@ -269,8 +269,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Annuleer"
 
@@ -405,22 +404,6 @@ msgstr "Systeemafbeeldingen"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Gebruikt"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Accepteer oproep"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "Oproepbeheerder"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "Beëindig oproep"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "Weiger oproep"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -735,10 +718,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "Typ sneltoets voor de emoticon: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "Audio-/videogesprek"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "Blokkeer contactpersoon"
 
@@ -793,14 +772,6 @@ msgstr "Toon schermafbeelding"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "Deblokkeer contactpersoon"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Videogesprek"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "Audiogesprek"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1101,22 +1072,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "Beschikbaar om te downloaden"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Gemeenschap"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Download"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "Bezig met downloaden"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Geïnstalleerd"
@@ -1125,26 +1080,6 @@ msgstr "Geïnstalleerd"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Naam"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Plug-ins"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "Ververs extensies"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "Ververs thema's"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Ondersteund"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "Bezig met bijwerken"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1241,19 +1176,19 @@ msgstr "Slepen-en-neerzetten is niet toegestaan naar deze PictogramWeergave"
 msgid "image at %s could not be loaded"
 msgstr "afbeelding in %s kon niet worden geladen"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Teken een vierkant om een gebied te selecteren"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Draai"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Selecteer gebied van afbeelding"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr ""
 "De widget die de grootte van een schermafbeelding aanpast bij het toevoegen"
@@ -1676,10 +1611,6 @@ msgid "Group format"
 msgstr "Groepsformaat"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Verberg menu"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1778,10 +1709,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr "OSX-integratie:"
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Alleen wanneer beschikbaar"
 
@@ -1812,6 +1739,10 @@ msgstr "Speel geluid af bij ontvangen bericht"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "Speel geluid af bij verzonden bericht"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Plug-ins"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1890,10 +1821,6 @@ msgstr "Toon gesprekskop"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Toon gesprekswerkbalk"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr "Toon dockicoon (vereist herstart van Emesene)"
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1986,10 +1913,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Updates"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -2017,11 +1940,6 @@ msgid "Users events:"
 msgstr "Gebruikersgebeurtenissen:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr ""
-"Controleer wekelijks op updates voor plug-ins en thema's bij het opstarten"
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2033,7 +1951,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

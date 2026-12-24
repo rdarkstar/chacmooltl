@@ -70,7 +70,6 @@ class Conversation(gtk.VBox, gui.Conversation):
         ConversationToolbar = extension.get_default(
             'conversation toolbar')
         TransfersBar = extension.get_default('filetransfer pool')
-        CallWidget = extension.get_default('call widget')
 
         BelowConversation = extension.get_default('below conversation')
         if BelowConversation is not None:
@@ -129,7 +128,6 @@ class Conversation(gtk.VBox, gui.Conversation):
             self.info.set_sensitive(False)
 
         self.transfers_bar = TransfersBar(self.session)
-        self.call_widget = CallWidget(self.session)
 
         frame_input = gtk.Frame()
         frame_input.set_shadow_type(gtk.SHADOW_IN)
@@ -889,37 +887,6 @@ class Conversation(gtk.VBox, gui.Conversation):
             msg = gui.Message.from_information(contact, message)
             self.output.information(msg)
             self.conv_status.post_process_message(msg)
-
-    def on_call_invitation(self, call, cid, westart=False):
-        '''called when a new call is issued both from us or other party'''
-        if cid == self.cid:
-            self.call_widget.add_call(call, westart)
-            self.call_widget.show_all_widgets()
-            self.call_widget.set_xids()
-
-    def on_video_call(self):
-        '''called when the user is requesting a video-only call'''
-        account = self.members[0]
-        self.call_widget.show_all()
-        x_other, x_self = self.call_widget.get_xids()
-        self.session.call_invite(self.cid, account, 0,
-                                 x_other, x_self) # 0 = Video only
-
-    def on_voice_call(self):
-        '''called when the user is requesting an audio-only call'''
-        account = self.members[0]
-        self.call_widget.show_all()
-        x_other, x_self = self.call_widget.get_xids()
-        self.session.call_invite(self.cid, account, 1,
-                                 x_other, x_self) # 1 = Audio only
-
-    def on_av_call(self):
-        '''called when the user is requesting an audio-video call'''
-        account = self.members[0]
-        self.call_widget.show_all()
-        x_other, x_self = self.call_widget.get_xids()
-        self.session.call_invite(self.cid, account, 2,
-                                 x_other, x_self) # 2 = Audio/Video
 
     def on_drag_data_received(self, widget, context,
                               posx, posy, selection,

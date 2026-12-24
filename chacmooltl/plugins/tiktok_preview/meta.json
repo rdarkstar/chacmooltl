@@ -3,6 +3,10 @@
     "description": "Vista previa de TikTok / TikTok preview: muestra miniatura, descripción y autor debajo de los enlaces de TikTok; al hacer clic se abre en el navegador.",
     "configurable": true,
     "version": "1.0",
-    "required emesene version": "3.0.4",
-    "authors": [["Chac Mool Messenger", "https://github.com/rdarkstar/ChacMool"]]
+    "authors": [
+        [
+            "Chac Mool Messenger",
+            "https://github.com/rdarkstar/ChacMool"
+        ]
+    ]
 }

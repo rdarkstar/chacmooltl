@@ -1,0 +1,16 @@
+{
+    "name": "Capitalization",
+    "version": 2,
+    "configurable": false,
+    "description": "Mayúscula inicial / Capitalization: pone en mayúscula la primera letra de los mensajes que envías (también después de ¿ o ¡). No toca enlaces, GIF ni comandos.",
+    "authors": [
+        [
+            "c10ud",
+            ""
+        ],
+        [
+            "Chac Mool Messenger",
+            "https://github.com/rdarkstar/ChacMool"
+        ]
+    ]
+}

@@ -35,7 +35,7 @@ find "$PKG/usr/share/chacmooltl/po" \( -name '*.po' -o -name '*.pot' \) -delete
 sha="${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo desconocido)}"
 echo "${sha:0:8} $(date -u '+%Y-%m-%d %H:%M UTC')" > "$PKG/usr/share/chacmooltl/BUILD"
 app="$PKG/usr/share/chacmooltl"
-rm -rf "$app/test" "$app/lintreport.sh" "$app/documentation.epydoc"
+rm -rf "$app/test"
 find "$app" \( -name __pycache__ -o -name '*.pyc' -o -name '*.pyo' \
                -o -name '*.orig' -o -name '*.rej' -o -name '*~' \) -prune \
      -exec rm -rf {} +
@@ -74,6 +74,9 @@ done
 
 echo "== documentación"
 install -m 644 "$here/copyright" "$PKG/usr/share/doc/chacmooltl/copyright"
+mkdir -p "$PKG/usr/share/man/man1"
+gzip -9n < "$here/chacmooltl.1" > "$PKG/usr/share/man/man1/chacmooltl.1.gz"
+chmod 644 "$PKG/usr/share/man/man1/chacmooltl.1.gz"
 for f in README.markdown PRIVACY.md CONTRIBUTORS; do
     install -m 644 "$ROOT/$f" "$PKG/usr/share/doc/chacmooltl/$f"
 done

@@ -111,8 +111,6 @@ class Conversation(object):
         self.session.signals.filetransfer_canceled.subscribe(
                 self.on_filetransfer_canceled)
 
-        self.session.signals.call_invitation.subscribe(
-                self.on_call_invitation)
 
         self.session.signals.contact_block_succeed.subscribe(
                 self.on_contact_block_succeed)
@@ -156,8 +154,6 @@ class Conversation(object):
         self.session.signals.filetransfer_canceled.unsubscribe(
                 self.on_filetransfer_canceled)
 
-        self.session.signals.call_invitation.unsubscribe(
-                self.on_call_invitation)
 
         self.session.signals.contact_block_succeed.unsubscribe(
                 self.on_contact_block_succeed)
@@ -240,10 +236,6 @@ class Conversation(object):
             from receiving messages '''
         raise NotImplementedError
 
-    def on_video_call(self):
-        '''called when the user is requesting a video-only call'''
-        raise NotImplementedError
-
     def on_toggle_avatar(self):
         '''hide or show the avatar bar'''
         # widget visibility is handled in _on_show_info_changed
@@ -258,14 +250,6 @@ class Conversation(object):
             self.info.avatar.set_from_file(path)
         elif account in self.members:
             self.info.his_avatar.set_from_file(path)
-
-    def on_voice_call(self):
-        '''called when the user is requesting an audio-only call'''
-        raise NotImplementedError
-
-    def on_av_call(self):
-        '''called when the user is requesting an audio-video call'''
-        raise NotImplementedError
 
     def on_clean(self):
         '''called when the clean button is clicked'''

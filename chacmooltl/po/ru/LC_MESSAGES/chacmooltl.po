@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-06-09 11:09+0000\n"
 "Last-Translator: Eugene Marshal <Unknown>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -254,8 +254,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Отменить"
 
@@ -391,22 +390,6 @@ msgstr "Системные изображения"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Используется"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Принять вызов"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "Управление звонками"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "Завершить вызов"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "Отклонить вызов"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -721,10 +704,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "Введите строку для смайла: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "Звуковой/видеозвонок"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "Заблокировать контакт"
 
@@ -779,14 +758,6 @@ msgstr "Показать значок пользователя"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "Разблокировать контакт"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Видеовызов"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "Голосовой вызов"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1089,22 +1060,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "Доступные для загрузки"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Сообщество"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Загрузить"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "Загрузка расширений"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Установленные"
@@ -1113,26 +1068,6 @@ msgstr "Установленные"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Имя"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Дополнения"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "Перезагрузить расширения"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "Обновить темы"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Поддерживается"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "Обновление расширений"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1230,19 +1165,19 @@ msgstr ""
 msgid "image at %s could not be loaded"
 msgstr "не удалось загрузить изображение «%s»"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Нарисуйте квадрат, чтобы выбрать область"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Повернуть"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Выберите область изображения"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr ""
 "Виджет, позволяющий изменять размеры изображения, добавленного как аватар"
@@ -1663,10 +1598,6 @@ msgid "Group format"
 msgstr "Составление группы"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Скрыть меню"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1765,10 +1696,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr "Интеграция в OS X:"
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Только когда доступен"
 
@@ -1799,6 +1726,10 @@ msgstr "Звуковой сигнал при получении сообщени
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "Звуковой сигнал при отправке сообщения"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Дополнения"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1877,10 +1808,6 @@ msgstr "Показывать заголовок разговора"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Показывать панель инструментов разговора"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr "Показывать значок в панели (требуется перезапуск Emesene)"
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1973,10 +1900,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Обновления"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -2004,10 +1927,6 @@ msgid "Users events:"
 msgstr "События пользователей:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2019,7 +1938,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

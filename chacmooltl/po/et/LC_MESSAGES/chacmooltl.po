@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"POT-Creation-Date: 2026-12-24 13:30-0600\n"
 "PO-Revision-Date: 2012-08-29 17:06+0000\n"
 "Last-Translator: René Pärts <Unknown>\n"
 "Language-Team: Emesene <LL@li.org>\n"
@@ -250,8 +250,7 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Katkesta"
 
@@ -386,22 +385,6 @@ msgstr "Süsteemi pildid"
 #: gui/gtkui/AvatarChooser.py
 msgid "Used"
 msgstr "Kasutuses"
-
-#: gui/gtkui/CallWidget.py
-msgid "Accept call"
-msgstr "Vasta kõnele"
-
-#: gui/gtkui/CallWidget.py
-msgid "Call Manager"
-msgstr "Kõnehaldur"
-
-#: gui/gtkui/CallWidget.py
-msgid "Cancel call"
-msgstr "Tühista kõne"
-
-#: gui/gtkui/CallWidget.py
-msgid "Reject call"
-msgstr "Keeldu kõnest"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
 #: gui/gtkui/UserPanel.py
@@ -716,10 +699,6 @@ msgid "Type emoticon's shortcut: "
 msgstr "Emotikoni kiirklahv: "
 
 #: gui/gtkui/ConversationToolbar.py
-msgid "Audio/Video Call"
-msgstr "Heli/videokõne"
-
-#: gui/gtkui/ConversationToolbar.py
 msgid "Block contact"
 msgstr "Blokeeri kontakt"
 
@@ -774,14 +753,6 @@ msgstr "Näita avatari"
 #: gui/gtkui/ConversationToolbar.py
 msgid "Unblock contact"
 msgstr "Deblokeeri kontakt"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Video Call"
-msgstr "Videokõne"
-
-#: gui/gtkui/ConversationToolbar.py
-msgid "Voice Call"
-msgstr "Helikõne"
 
 #: gui/gtkui/DebugWindow.py
 msgid "Critical"
@@ -1082,22 +1053,6 @@ msgid ""
 "history of contact status changes."
 msgstr ""
 
-#: gui/gtkui/ExtensionList.py
-msgid "Available for download"
-msgstr "Allalaetavad"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Community"
-msgstr "Kogukond"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Download"
-msgstr "Laadi alla"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Downloading extensions"
-msgstr "Laiendite allalaadimine"
-
 #: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
 msgid "Installed"
 msgstr "Paigaldatud"
@@ -1106,26 +1061,6 @@ msgstr "Paigaldatud"
 #: gui/gtkui/Preferences.py
 msgid "Name"
 msgstr "Nimi"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
-msgid "Plugins"
-msgstr "Pluginad"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh extensions"
-msgstr "Laiendite värskendamine"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Refresh themes"
-msgstr "Teemade värskendamine"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Supported"
-msgstr "Toetatud"
-
-#: gui/gtkui/ExtensionList.py
-msgid "Updating extensions"
-msgstr "Laiendite uuendamine"
 
 #: gui/gtkui/FileTransferWidget.py
 msgid "Accept transfer"
@@ -1222,19 +1157,19 @@ msgstr "Lohistamine sellesse ikoonivaatesse pole lubatud."
 msgid "image at %s could not be loaded"
 msgstr "pildi %s laadimine ebaõnnestus"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Draw a square to select an area"
 msgstr "Ala märkimiseks joonista ruut"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Rotate"
 msgstr "Pööra"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "Select area of image"
 msgstr "Vali pildi ala"
 
-#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+#: gui/gtkui/ImageAreaSelectorNew.py
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "Vidin ekraanipiltide suuruse muutmiseks"
 
@@ -1656,10 +1591,6 @@ msgid "Group format"
 msgstr "Grupi vorming"
 
 #: gui/gtkui/Preferences.py
-msgid "Hide menu"
-msgstr "Menüü peitmine"
-
-#: gui/gtkui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -1758,10 +1689,6 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "OS X Integration:"
-msgstr "OS X lõimumine:"
-
-#: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Ainult saadaolevana"
 
@@ -1792,6 +1719,10 @@ msgstr "Heli esitamine sõnumi saabumisel"
 #: gui/gtkui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "Heli esitamine sõnumi saatmisel"
+
+#: gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Pluginad"
 
 #: gui/gtkui/Preferences.py
 msgid "Pop-up windows:"
@@ -1870,10 +1801,6 @@ msgstr "Päise näitamine"
 #: gui/gtkui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Tööriistariba näitamine"
-
-#: gui/gtkui/Preferences.py
-msgid "Show dock icon (requires restart)"
-msgstr "Doki ikooni näitamine (vajab Chac Mool TL taaskäivitust)"
 
 #: gui/gtkui/Preferences.py
 msgid "Show emoticons"
@@ -1966,10 +1893,6 @@ msgid "Turn it off if conversations look wrong or blank on this computer."
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Updates"
-msgstr "Uuendused"
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -1997,10 +1920,6 @@ msgid "Users events:"
 msgstr "Kasutaja sündmused:"
 
 #: gui/gtkui/Preferences.py
-msgid "Weekly check for plugins/themes updates on startup"
-msgstr "Pluginate/teemade uuenduste kontroll kord nädalas"
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2012,7 +1931,7 @@ msgstr ""
 msgid "minutes"
 msgstr ""
 
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+#: gui/gtkui/RenderersNew.py
 msgid "Shows names with their emoticons"
 msgstr ""
 

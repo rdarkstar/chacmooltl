@@ -21,11 +21,11 @@ import gtk
 import e3
 
 from e3.common.pluginmanager import get_pluginmanager
-from .ExtensionList import DownloadList
+from .ExtensionList import InstalledList
 
-class PluginMainVBox(DownloadList):
+class PluginMainVBox(InstalledList):
     def __init__(self, session, init_path):
-        DownloadList.__init__(
+        InstalledList.__init__(
             self, session, 'plugins', init_path)
 
         self.config_dir = e3.common.ConfigDir()
@@ -54,7 +54,6 @@ class PluginMainVBox(DownloadList):
                 self.removable_list['plugin'][name] = path
             self.append(is_active, name, name, path=path,
                         description=pluginmanager.plugin_description(name))
-        DownloadList.show_update(self, installed_only)
 
     def on_toggled(self, widget, path, model, type_):
         '''called when the toggle button in list view is pressed'''
@@ -75,7 +74,7 @@ class PluginMainVBox(DownloadList):
         pluginmanager = get_pluginmanager()
         self.config_button.set_sensitive(pluginmanager.plugin_configurable(name))
 
-        DownloadList.on_cursor_changed(self, list_view, type_,
+        InstalledList.on_cursor_changed(self, list_view, type_,
                                        self.config_button)
 
     def on_start(self, name):
