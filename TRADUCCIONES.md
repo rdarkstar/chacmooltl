@@ -7,9 +7,9 @@ Si una frase no está traducida a tu idioma, se muestra en inglés.
 
 | Archivo | Qué es |
 |---|---|
-| `emesene/po/emesene.pot` | Plantilla: todas las frases del programa, en inglés |
-| `emesene/po/<idioma>/LC_MESSAGES/emesene.po` | La traducción de un idioma (este es el que se edita) |
-| `emesene/po/<idioma>/LC_MESSAGES/emesene.mo` | La misma traducción compilada; es la que usa el programa |
+| `chacmooltl/po/chacmooltl.pot` | Plantilla: todas las frases del programa, en inglés |
+| `chacmooltl/po/<idioma>/LC_MESSAGES/chacmooltl.po` | La traducción de un idioma (este es el que se edita) |
+| `chacmooltl/po/<idioma>/LC_MESSAGES/chacmooltl.mo` | La misma traducción compilada; es la que usa el programa |
 
 Los `.po` y la plantilla no entran en el `.deb` ni en el portable de Windows:
 solo hacen falta los `.mo`.
@@ -41,7 +41,7 @@ sudo apt install gettext        # solo la primera vez
 ./traducciones.sh               # agrega las frases nuevas a todos los idiomas y compila
 ```
 
-Luego traduce las frases nuevas en `emesene/po/es/LC_MESSAGES/emesene.po`
+Luego traduce las frases nuevas en `chacmooltl/po/es/LC_MESSAGES/chacmooltl.po`
 (cualquier editor de texto sirve, o Poedit) y compila:
 
 ```bash

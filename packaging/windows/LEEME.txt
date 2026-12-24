@@ -11,7 +11,7 @@ Archivos:
                              lo que aparezca al reportar el problema.
 
 Tus cuentas, configuración e historial se guardan en
-%APPDATA%\emesene (fuera de esta carpeta), así que puedes reemplazar la
+%APPDATA%\chacmooltl (fuera de esta carpeta), así que puedes reemplazar la
 carpeta por una versión nueva sin perderlos.
 
 Este paquete no está firmado digitalmente: Windows puede mostrar

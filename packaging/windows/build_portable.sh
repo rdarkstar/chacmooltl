@@ -16,14 +16,14 @@
 #   lib/gdk-pixbuf-2.0/           cargadores de imágenes
 #   share/                        íconos, esquemas de GSettings, traducciones
 #   etc/                          certificados, fontconfig, ajustes de GTK
-#   emesene/                      el programa
+#   chacmooltl/                   el programa
 
 set -euo pipefail
 
 PREFIX="${MINGW_PREFIX:-/ucrt64}"
 ROOT="$(pwd)"
 PYVER="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
-APPVER="$(python -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("emesene/Info.py").read()).group(1))')"
+APPVER="$(python -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("chacmooltl/Info.py").read()).group(1))')"
 NAME="ChacMoolTL-${APPVER}-windows"
 OUT="$ROOT/dist/$NAME"
 
@@ -156,17 +156,17 @@ fi
 # el programa
 
 echo "== Chac Mool TL"
-tar -C "$ROOT" --exclude='__pycache__' --exclude='*.pyc' --exclude='./emesene/test' \
-    --exclude='*.po' --exclude='*.pot' -cf - ./emesene | tar -C "$OUT" -xf -
+tar -C "$ROOT" --exclude='__pycache__' --exclude='*.pyc' --exclude='./chacmooltl/test' \
+    --exclude='*.po' --exclude='*.pot' -cf - ./chacmooltl | tar -C "$OUT" -xf -
 # de qué commit sale este paquete (lo muestra el registro al iniciar)
 sha="${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo desconocido)}"
-echo "${sha:0:8} $(date -u '+%Y-%m-%d %H:%M UTC')" > "$OUT/emesene/BUILD"
+echo "${sha:0:8} $(date -u '+%Y-%m-%d %H:%M UTC')" > "$OUT/chacmooltl/BUILD"
 cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown,PRIVACY.md} "$OUT/"
 
 # precompilar Python: arranque más rápido (sin escribir en la carpeta)
 # (checked-hash: válidos aunque cambie la fecha de los archivos, p. ej. al
 # instalar el paquete MSIX de la Tienda, donde la carpeta es de solo lectura)
-"$PREFIX/bin/python.exe" -m compileall -q -j 0 --invalidation-mode checked-hash "$OUT/emesene" \
+"$PREFIX/bin/python.exe" -m compileall -q -j 0 --invalidation-mode checked-hash "$OUT/chacmooltl" \
     "$OUT/lib/python$PYVER" >/dev/null 2>&1 || true
 
 # ---------------------------------------------------------------------------
@@ -174,7 +174,7 @@ cp "$ROOT"/{COPYING,LICENSE,CONTRIBUTORS,README.markdown,PRIVACY.md} "$OUT/"
 
 echo "== lanzador"
 here="$ROOT/packaging/windows"
-# la versión del .exe (Propiedades > Detalles) sale de emesene/Info.py
+# la versión del .exe (Propiedades > Detalles) sale de chacmooltl/Info.py
 vercomma="$(echo "$APPVER" | sed 's/[^0-9.].*//; s/\./,/g'),0,0,0"
 vercomma="$(echo "$vercomma" | cut -d, -f1-4)"
 sed -e "s/@VERSION@/$APPVER/g" -e "s/@VERSION_COMMA@/$vercomma/g" \
@@ -195,7 +195,7 @@ sed -i 's/\r*$/\r/' "$OUT/Chac Mool TL (consola).bat" "$OUT/LEEME.txt"
 
 echo "== prueba"
 (
-    cd "$OUT/emesene"
+    cd "$OUT/chacmooltl"
     PATH="$OUT/bin:/usr/bin" PYTHONHOME="$(cygpath -w "$OUT")" \
     GI_TYPELIB_PATH="$(cygpath -w "$OUT/lib/girepository-1.0")" \
     SSL_CERT_FILE="$(cygpath -w "$OUT/etc/ssl/certs/ca-bundle.crt")" \

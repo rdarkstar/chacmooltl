@@ -25,10 +25,10 @@ jobs:
       - name: Versión del programa
         id: ver
         run: |
-          appver=$(python3 -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("emesene/Info.py").read()).group(1))')
+          appver=$(python3 -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("chacmooltl/Info.py").read()).group(1))')
           echo "appver=$appver" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "v$appver" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con EMESENE_VERSION=$appver en emesene/Info.py"
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con EMESENE_VERSION=$appver en chacmooltl/Info.py"
             exit 1
           fi
 

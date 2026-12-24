@@ -1,6 +1,6 @@
 // Icon and version information for the Windows launcher
 // @VERSION@ and @VERSION_COMMA@ are filled in by build_portable.sh
-// from EMESENE_VERSION in emesene/Info.py
+// from EMESENE_VERSION in chacmooltl/Info.py
 1 ICON "chacmool.ico"
 
 1 VERSIONINFO

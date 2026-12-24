@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Manifiesto del paquete MSIX para la Microsoft Store.
-  build_msix.ps1 reemplaza @VERSION@ (X.Y.Z.0, tomado de emesene/Info.py).
+  build_msix.ps1 reemplaza @VERSION@ (X.Y.Z.0, tomado de chacmooltl/Info.py).
   Identity/Name, Publisher y PublisherDisplayName son los que asignó
   Partner Center (Administración de productos > Identidad del producto);
   si no coinciden, la Tienda rechaza el paquete.

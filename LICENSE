@@ -22,7 +22,7 @@ CONTRIBUTORS); new code belongs to its respective authors.
 Licenses of Bundled Third Party Code
 --------------------------------------------------------------------------------
 
-Default sounds (emesene/themes/sounds/default.AdiumSoundset/*)
+Default sounds (chacmooltl/themes/sounds/default.AdiumSoundset/*)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Default sounds are taken from Pidgin under the GNU GPL v2 (or any later version)
 
@@ -31,7 +31,7 @@ Translations (po/*)
 Translations are released under the same license as Chac Mool TL
 (GNU GPL v3) and the copyright owners are their respective translators.
 
-OrderedDict (emesene/e3/common/OrderedDict.py) - A port of the Python 2.7+
+OrderedDict (chacmooltl/e3/common/OrderedDict.py) - A port of the Python 2.7+
 OrderedDict to Python 2.6
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

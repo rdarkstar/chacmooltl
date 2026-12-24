@@ -10,8 +10,8 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
 * Ejecutar desde el código fuente
 
-    cd emesene
-    python3 -X faulthandler ./emesene -v
+    cd chacmooltl
+    python3 -X faulthandler ./chacmooltl -v
 
   Opciones útiles:
     -v, --verbose     registro en la terminal (información)
@@ -41,9 +41,9 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   programa usa el visor de texto y todo lo demás funciona igual.
 
 
-* Estructura del código (dentro de emesene/)
+* Estructura del código (dentro de chacmooltl/)
 
-    emesene.py         arranque, sesión y configuración por omisión
+    chacmooltl.py      arranque, sesión y configuración por omisión
     Info.py            nombre, versión, licencia y créditos
     debugger.py        registro (logging) y filtro de secretos
     extension.py       sistema de extensiones: varias implementaciones
@@ -74,27 +74,13 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
 * Traducciones
 
-  En el repositorio solo están los archivos compilados
-  emesene/po/<idioma>/LC_MESSAGES/emesene.mo (las fuentes .po estaban en
-  Launchpad, que ya no se usa). Para editar una traducción:
+  Las traducciones están en chacmooltl/po/<idioma>/LC_MESSAGES/chacmooltl.po
+  (y su versión compilada, chacmooltl.mo, que es la que usa el programa).
+  El script traducciones.sh de la raíz actualiza la plantilla
+  chacmooltl/po/chacmooltl.pot con los textos del código, agrega las frases
+  nuevas a cada idioma y compila los .mo (más detalles en TRADUCCIONES.md).
 
-    cd emesene/po/es/LC_MESSAGES
-    msgunfmt emesene.mo -o emesene.po      (sacar el .po)
-    ... editar emesene.po (a mano o con Poedit) ...
-    msgfmt emesene.po -o emesene.mo        (volver a compilar)
-
-  msgunfmt y msgfmt vienen en el paquete gettext. No subas el .po si no
-  hace falta; el programa solo usa el .mo.
-
-  Para regenerar la plantilla emesene.pot (en la raíz del repositorio)
-  con todos los textos del código:
-
-    find emesene -name '*.py' -not -path '*/test/*' | \
-        xgettext --language=Python --from-code=UTF-8 --keyword=_ \
-                 -f - -o emesene.pot
-
-  Los textos del código se escriben en inglés dentro de _("...") y la
-  traducción al español va en el .mo.
+  Los textos del código se escriben en inglés dentro de _("...").
 
 
 * Aplicar parches
@@ -111,10 +97,10 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
 * Versión y lanzamientos
 
-  La versión está en emesene/Info.py (EMESENE_VERSION). Para publicar
+  La versión está en chacmooltl/Info.py (EMESENE_VERSION). Para publicar
   una versión:
 
-    1. Cambiar EMESENE_VERSION en emesene/Info.py y hacer commit.
+    1. Cambiar EMESENE_VERSION en chacmooltl/Info.py y hacer commit.
     2. Etiquetar y subir la etiqueta:
          git tag -a v3.0.2 -m 'Chac Mool TL 3.0.2'
          git push --tags
@@ -185,12 +171,3 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
   Si alguien aparece repetido con otro correo, agregar la equivalencia
   al archivo .mailmap (formato estándar de git).
-
-
-* Archivos heredados de emesene 2
-
-  emesene-installer-MUI.nsi y emesene-portable-MUI.nsi (con su imagen
-  windows/header.bmp) son de la época de Python 2 y no funcionan con el
-  código actual. Se conservan como referencia para el instalador de
-  Windows (NSIS sigue vigente) hasta que exista el empaquetado nuevo
-  (versión portable con GitHub Actions y paquetes para Linux).

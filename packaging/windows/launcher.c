@@ -1,7 +1,7 @@
 /*
  * Chac Mool TL - lanzador para la versión portable de Windows.
  *
- * Arranca bin\pythonw.exe con el programa (carpeta emesene) sin ventana de
+ * Arranca bin\pythonw.exe con el programa (carpeta chacmooltl) sin ventana de
  * consola, y prepara las variables de entorno para que Python, GTK y las
  * bibliotecas se busquen dentro de la carpeta portable y no en el sistema.
  * Los argumentos que reciba se pasan al programa (p. ej. -v).
@@ -46,7 +46,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR args, int show
     }
 
     _snwprintf(python, BIG, L"%ls\\bin\\pythonw.exe", dir);
-    _snwprintf(appdir, BIG, L"%ls\\emesene", dir);
+    _snwprintf(appdir, BIG, L"%ls\\chacmooltl", dir);
     python[BIG - 1] = appdir[BIG - 1] = 0;
 
     /* todo se busca dentro de la carpeta portable */
@@ -70,7 +70,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR args, int show
         SetEnvironmentVariableW(L"PATH", newpath);
     }
 
-    _snwprintf(command, BIG * 2, L"\"%ls\" emesene %ls", python,
+    _snwprintf(command, BIG * 2, L"\"%ls\" chacmooltl %ls", python,
                args != NULL ? args : L"");
     command[BIG * 2 - 1] = 0;
 

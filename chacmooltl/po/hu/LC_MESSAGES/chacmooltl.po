@@ -1,0 +1,2098 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Chac Mool\n"
+"Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
+"POT-Creation-Date: 2026-12-24 13:07-0600\n"
+"PO-Revision-Date: 2012-08-23 13:59+0000\n"
+"Last-Translator: Richard Somlói <ricsipontaz@gmail.com>\n"
+"Language-Team: Kárász András <karaszandris@egon.hu>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Country: HUNGARY\n"
+"X-Poedit-Language: Hungarian\n"
+
+#: chacmooltl.py
+#, python-format
+msgid ""
+"A new version of %(name)s is available: %(new)s (you have %(current)s).\n"
+"\n"
+"Open the download page?"
+msgstr ""
+
+#: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
+#, python-format
+msgid "%s just sent you a nudge!"
+msgstr "%s rezgő figyelemfelkeltést küldött!"
+
+#: e3/base/Logger.py gui/base/Conversation.py
+msgid "You just sent a nudge!"
+msgstr "Rezgő figyelemfelkeltés elküldve!"
+
+#: e3/base/status.py
+msgid "Available"
+msgstr "Elérhető"
+
+#: e3/base/status.py gui/gtkui/Preferences.py
+msgid "Away"
+msgstr "Nincs a gépnél"
+
+#: e3/base/status.py
+msgid "Busy"
+msgstr "Elfoglalt"
+
+#: e3/base/status.py gui/gtkui/Preferences.py
+msgid "Idle"
+msgstr "Tétlen"
+
+#: e3/base/status.py gui/gtkui/ContactList.py
+msgid "Offline"
+msgstr "Nem elérhető"
+
+#: e3/common/gifsearch.py
+msgid "The GIF service rejected the API key"
+msgstr ""
+
+#: e3/common/gifsearch.py
+msgid "Too many searches; try again later"
+msgstr ""
+
+#: e3/common/notification.py
+msgid "File transfer canceled"
+msgstr "A fájlátvitel megszakadt"
+
+#: e3/common/notification.py
+msgid "File transfer invitation"
+msgstr "Felkérés fájl fogadására"
+
+#: e3/common/notification.py
+msgid "File transfer successful"
+msgstr "A fájlátvitel sikeresen befejeződött"
+
+#: e3/common/notification.py
+msgid "is offline"
+msgstr "nem elérhető"
+
+#: e3/common/notification.py
+msgid "is online"
+msgstr "elérhető"
+
+#: e3/common/notification.py
+msgid "is typing a message"
+msgstr "üzenetet gépel"
+
+#: e3/xmpp/Worker.py
+msgid "Authentication failed"
+msgstr ""
+
+#: e3/xmpp/Worker.py
+msgid "Connection lost"
+msgstr ""
+
+#: e3/xmpp/Worker.py
+msgid "Could not connect to the server"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "%s answered with an error: %s"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "%s did not answer"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "No group chat service found on %s"
+msgstr ""
+
+#: e3/xmpp/muc.py
+#, python-format
+msgid "Server %s not found"
+msgstr ""
+
+#: gui/base/AdiumEmoteThemes.py gui/base/AdiumThemes.py
+#: gui/base/ImagesThemes.py gui/base/SoundThemes.py
+#, python-format
+msgid "%s is not a directory"
+msgstr "%s nem egy mappa"
+
+#: gui/base/AdiumEmoteThemes.py
+msgid "Emoticons.plist not found"
+msgstr "Emoticons.plist nem található"
+
+#: gui/base/AdiumThemes.py
+#, python-format
+msgid "%s is not a file"
+msgstr "%s nem egy fájl"
+
+#: gui/base/AdiumThemes.py
+#, python-format
+msgid "%s is not readable"
+msgstr "%s nem olvasható"
+
+#: gui/base/AvatarManager.py
+msgid "could not remove"
+msgstr "nem távolítható el"
+
+#: gui/base/ContactList.py gui/gtkui/ContactInformation.py
+#: gui/gtkui/Tooltips.py
+msgid "Blocked"
+msgstr "Tiltott"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "%d members"
+msgstr "%d résztvevő"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "%s has joined the conversation"
+msgstr "%s csatlakozott a beszélgetéshez"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "%s has left the conversation"
+msgstr "%s elhagyta a beszélgetést"
+
+#: gui/base/Conversation.py gui/base/Handler.py
+msgid "Are you sure you want to block this contact?"
+msgstr "Biztosan tiltani kívánja ezt a partnerét?"
+
+#: gui/base/Conversation.py
+msgid "Error delivering message"
+msgstr "Hiba az üzenet kézbesítése közben"
+
+#: gui/base/Conversation.py
+msgid "Group chat"
+msgstr "Csoportos beszélgetés"
+
+#: gui/base/Handler.py
+msgid "A simple yet powerful instant messaging client"
+msgstr "Egy egyszerű, mégis nagyszerű azonnali üzenetküldő"
+
+#: gui/base/Handler.py
+#, python-format
+msgid "Are you sure you want to delete %s?"
+msgstr "Biztosan el kívánja távolítani a következő fiókot: %s"
+
+#: gui/base/Handler.py
+#, python-format
+msgid "Are you sure you want to delete the %s group?"
+msgstr "Biztosan el kívánja távolítani a következő csoportot: %s"
+
+#: gui/base/Handler.py
+msgid "Could not check for updates. Try again later."
+msgstr ""
+
+#: gui/base/Handler.py gui/gtkui/Dialog.py
+msgid "Join group chat"
+msgstr ""
+
+#: gui/base/Handler.py
+#, python-format
+msgid ""
+"New version available: %(ver)s\n"
+"Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
+msgstr ""
+
+#: gui/base/Handler.py gui/gtkui/MucOccupants.py
+msgid "Nickname in the room"
+msgstr ""
+
+#: gui/base/Handler.py gui/gtkui/Dialog.py
+msgid "No contact selected"
+msgstr "Nincs partner kiválasztva"
+
+#: gui/base/Handler.py
+msgid "No file selected"
+msgstr "Nincs fájl kiválasztva"
+
+#: gui/base/Handler.py
+msgid "No group selected"
+msgstr "Nincs csoport kiválasztva"
+
+#: gui/base/Handler.py
+msgid "No update available"
+msgstr "Nincs elérhető frissítés"
+
+#: gui/base/Handler.py
+msgid "Room address (e.g. room@conference.server)"
+msgstr ""
+
+#: gui/base/Handler.py
+msgid "translator-credits"
+msgstr ""
+"Kárász András <karaszandris@egon.hu>\n"
+"\n"
+"Launchpad Contributions:\n"
+"  András Kárász https://launchpad.net/~karaszandris\n"
+"  CruelAngel https://launchpad.net/~hendricha\n"
+"  Dániel Várnai https://launchpad.net/~dvarnai-deactivatedaccount\n"
+"  Emilio Pozuelo Monfort https://launchpad.net/~pochu\n"
+"  Fox https://launchpad.net/~younfox\n"
+"  Krasznecz Zoltán https://launchpad.net/~krasznecz-zoltan\n"
+"  Liszy Szilveszter https://launchpad.net/~sziszi\n"
+"  Mark Lutring https://launchpad.net/~marcus-elitemail\n"
+"  Mice Teeth https://launchpad.net/~micecrosoft\n"
+"  Nagy Tamás https://launchpad.net/~burningchurch666\n"
+"  Pummer Péter https://launchpad.net/~pummer-peter\n"
+"  Richard Somlói https://launchpad.net/~ricsipontaz\n"
+"  Váradi Zsolt https://launchpad.net/~reasonable-alternative\n"
+"  drummingdemon https://launchpad.net/~drummingdemon"
+
+#: gui/base/ImagesThemes.py
+msgid "image theme incomplete"
+msgstr "A képtéma nem teljes"
+
+#: gui/base/LinkPreview.py
+msgid ""
+"Applies to every link preview (YouTube, TikTok, X, Telegram). Without "
+"thumbnails only the title and the author are shown. It applies to new "
+"messages."
+msgstr ""
+
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
+#: plugins/nowplaying/plugin.py
+msgid "Cancel"
+msgstr "Mégsem"
+
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
+#: plugins/nowplaying/plugin.py
+msgid "Save"
+msgstr "Mentés"
+
+#: gui/base/LinkPreview.py
+msgid "Show thumbnails in link previews"
+msgstr ""
+
+#: gui/base/LoginBase.py
+msgid "Error while deleting user"
+msgstr "Hiba a felhasználó törlése közben"
+
+#: gui/base/MarkupParser.py
+msgid "view more"
+msgstr "több megjelenítése"
+
+#: gui/base/SoundThemes.py
+msgid "Sounds.plist not found"
+msgstr "Sounds.plist nem található"
+
+#: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
+#: gui/gtkui/MucOccupants.py
+msgid "Close"
+msgstr "Bezárás"
+
+#: gui/common/Indicator.py
+msgid "Modern tray icon"
+msgstr ""
+
+#: gui/common/Indicator.py
+msgid ""
+"Modern tray icon (AppIndicator / StatusNotifier). The one that GNOME, KDE "
+"and Wayland show. Click it to open the menu."
+msgstr ""
+
+#: gui/common/NoTrayIcon.py
+msgid "Does not show any icon next to the clock."
+msgstr ""
+
+#: gui/common/NoTrayIcon.py
+msgid "No icon"
+msgstr ""
+
+#: gui/common/TrayIcon.py
+msgid "A menu with sessions' contacts"
+msgstr "Egy menü a munkamenet partnereivel"
+
+#: gui/common/TrayIcon.py
+msgid "Classic tray icon"
+msgstr ""
+
+#: gui/common/TrayIcon.py
+msgid "Contacts"
+msgstr "Partnerek"
+
+#: gui/common/TrayIcon.py
+msgid ""
+"GTK tray icon. Works on Windows and on Xfce, MATE and other X11 desktops; a "
+"click shows or hides the window. GNOME and Wayland do not show it."
+msgstr ""
+
+#: gui/common/TrayIcon.py
+msgid "Hide/Show Chac Mool TL"
+msgstr "Emesene elrejtése/megjelenítése"
+
+#: gui/common/TrayIcon.py gui/gtkui/Preferences.py
+msgid "Mute sounds"
+msgstr "Hang némítása"
+
+#: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
+#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
+msgid "Status"
+msgstr "Állapot"
+
+#: gui/common/TrayIcon.py
+msgid "Unmute sounds"
+msgstr "Hangok visszahangosítása"
+
+#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py
+msgid "Change profile"
+msgstr "Profil változtatása"
+
+#: gui/gtkui/AdiumTextBox.py
+msgid "A widget to display conversation messages using adium style"
+msgstr ""
+"Egy felület a társalgás üzeneteinek adium stílusban való megjelenítéséhez"
+
+#: gui/gtkui/AdiumTextBox.py
+msgid "Clear"
+msgstr "Törlés"
+
+#: gui/gtkui/AdiumTextBox.py
+msgid "Select All"
+msgstr "Összes kijelölése"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Are you sure you want to remove all items?"
+msgstr "Biztos benne, hogy eltávolítja az összes elemet?"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Avatar chooser"
+msgstr "Profilkép választó"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Contact pictures"
+msgstr "Partner képek"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Current"
+msgstr "Jelenlegi"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "No picture"
+msgstr "Nincs kép"
+
+#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py
+msgid "No picture selected"
+msgstr "Nincs kép kijelölve"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Remove all"
+msgstr "Összes eltávolítása"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "System pictures"
+msgstr "Rendszerképek"
+
+#: gui/gtkui/AvatarChooser.py
+msgid "Used"
+msgstr "Használt"
+
+#: gui/gtkui/CallWidget.py
+msgid "Accept call"
+msgstr "Hívás fogadása"
+
+#: gui/gtkui/CallWidget.py
+msgid "Call Manager"
+msgstr "Híváskezelő"
+
+#: gui/gtkui/CallWidget.py
+msgid "Cancel call"
+msgstr "Hívás visszavonása"
+
+#: gui/gtkui/CallWidget.py
+msgid "Reject call"
+msgstr "Hívás visszautasítása"
+
+#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
+#: gui/gtkui/UserPanel.py
+msgid "Click here to set your avatar"
+msgstr "Kattintson ide a profilkép beállításához"
+
+#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
+msgid "Click to see informations"
+msgstr "Kattintson az információk megtekintéséhez"
+
+#: gui/gtkui/ContactInfoList.py
+msgid "Pictures and list of participants"
+msgstr ""
+
+#: gui/gtkui/ContactInfoList.py
+msgid ""
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
+msgstr ""
+
+#: gui/gtkui/ContactInfoRotate.py
+msgid "Pictures (they take turns in group chats)"
+msgstr ""
+
+#: gui/gtkui/ContactInfoRotate.py
+msgid ""
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the picture of each participant in turn, every 5 seconds."
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Avatar history"
+msgstr "Profilkép változások"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Chat history"
+msgstr "Társalgási előzmények"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Chats from"
+msgstr "Társalgások ettől:"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Chats to"
+msgstr "Társalgások eddig:"
+
+#: gui/gtkui/ContactInformation.py
+#, python-format
+msgid "Contact information (%s)"
+msgstr "Partnerinformációk (%s)"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
+msgid "Copy contact information"
+msgstr "Partnerinformációk másolása"
+
+#: gui/gtkui/ContactInformation.py
+msgid "E-Mail"
+msgstr "E-mail"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Hide calendars"
+msgstr "Naptár elrejtése"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Image"
+msgstr "Kép"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/gtkui/MucOccupants.py
+msgid "Information"
+msgstr "Információ"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Loading chat history. Hang tight for a moment..."
+msgstr "A társalgási előzmény betöltése, kérem várjon…"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Max lines:"
+msgstr "Sorok maximális hossza:"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
+msgid "Message"
+msgstr "Üzenet"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Message history"
+msgstr "Személyes üzenet előzmények"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Next"
+msgstr "Következő"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Nick"
+msgstr "Becenév"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Nick history"
+msgstr "Becenév előzmények"
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+msgid "No"
+msgstr "Nem"
+
+#: gui/gtkui/ContactInformation.py
+msgid "No chat history found"
+msgstr "Nem található társalgási előzmény"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Previous"
+msgstr "Előző"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Save conversation history"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Search:"
+msgstr "Keresés:"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Show calendars"
+msgstr "Naptár megjelenítése"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Spreadsheet (CSV)"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Status history"
+msgstr "Állapot előzmények"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Text"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py
+msgid "Too many messages to display"
+msgstr "Túl sok a megjelenítendő üzenet"
+
+#: gui/gtkui/ContactInformation.py
+msgid "Web page"
+msgstr ""
+
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+msgid "Yes"
+msgstr "Igen"
+
+#: gui/gtkui/ContactInformation.py
+msgid "history"
+msgstr ""
+
+#: gui/gtkui/ContactList.py
+msgid "No group"
+msgstr "Nincs csoport"
+
+#: gui/gtkui/ContactList.py
+msgid "Online"
+msgstr "Elérhető"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Block"
+msgstr "Tiltás"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Copy room address"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Copy to group"
+msgstr "Másolás csoportba"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Delete saved conversations"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+#, python-format
+msgid "Delete the conversations with %s saved on this computer?"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Email address"
+msgstr "E-mail cím"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Join room"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Keep in contact list"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Move to group"
+msgstr "Mozgatás csoportba"
+
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
+msgid "Nickname"
+msgstr "Becenév"
+
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+msgid "Personal message"
+msgstr "Személyes üzenet"
+
+#: gui/gtkui/ContactMenu.py
+msgid "Remove from contact list"
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Remove from group"
+msgstr "Eltávolítás a csoportból"
+
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+msgid "Set alias"
+msgstr "Álnév beállítás"
+
+#: gui/gtkui/ContactMenu.py
+msgid "This cannot be undone."
+msgstr ""
+
+#: gui/gtkui/ContactMenu.py
+msgid "Unblock"
+msgstr "Tiltás feloldása"
+
+#: gui/gtkui/ContactMenu.py
+msgid "View information"
+msgstr "Információk megtekintése"
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "%d older messages loaded; scroll up to read them"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "%s is typing..."
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Can't add, default emoticon"
+msgstr "Alap hangulatjel, nem adható hozzá"
+
+#: gui/gtkui/Conversation.py
+msgid "Can't add, own emoticon"
+msgstr "Saját hangulatjel, nem adható hozzá"
+
+#: gui/gtkui/Conversation.py
+msgid "Choose custom emoticon's shortcut"
+msgstr "Egyéni hangulatjel gyorsbillentyű kiválasztása"
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "Could not load older messages: %s"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "File transfer accepted by %s"
+msgstr "%s elfogadta a fájlátvitelt"
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "File transfer canceled by %s"
+msgstr "%s megszakította a fájlátvitelt"
+
+#: gui/gtkui/Conversation.py
+msgid "File transfer completed!"
+msgstr "A fájlátvitel befejeződött!"
+
+#: gui/gtkui/Conversation.py
+#, python-format
+msgid "File transfer rejected by %s"
+msgstr "%s elutasította a fájlátvitelt"
+
+#: gui/gtkui/Conversation.py
+msgid ""
+"GIF search is disabled or has no API key. You can set it up in Preferences, "
+"General."
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Load older messages"
+msgstr ""
+
+#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py
+msgid "Loading..."
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Send"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Send the message"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Shortcut already in use"
+msgstr "A parancs már használatban van"
+
+#: gui/gtkui/Conversation.py
+msgid "There are no older messages"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "This room does not keep messages on the server"
+msgstr ""
+
+#: gui/gtkui/Conversation.py
+msgid "Type emoticon's shortcut: "
+msgstr "Hangulatjelhez tartozó gyorsbillentyű: "
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Audio/Video Call"
+msgstr "Hang és videóhívás"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Block contact"
+msgstr "Partner letiltása"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Block/Unblock contact"
+msgstr "Partner tiltása/tiltás feloldása"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Clean the conversation"
+msgstr "Üzenetek törlése"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Hide avatar"
+msgstr "Profilkép elrejtése"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Hide/Show avatar"
+msgstr "Profilképek elrejtése/mutatása"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Invite a buddy"
+msgstr "Partner meghívása"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Request attention"
+msgstr "Figyelemfelkeltés"
+
+#: gui/gtkui/ConversationToolbar.py gui/gtkui/Dialog.py
+msgid "Select font"
+msgstr "Betűtípus"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Select font color"
+msgstr "Betűszín"
+
+#: gui/gtkui/ConversationToolbar.py gui/gtkui/GifPicker.py
+msgid "Send a GIF"
+msgstr ""
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Send a file"
+msgstr "Fájlküldés"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Send an emoticon"
+msgstr "Hangulatjel küldése"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Show avatar"
+msgstr "Profilkép megjelenítése"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Unblock contact"
+msgstr "Partner tiltásának feloldása"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Video Call"
+msgstr "Videóhívás"
+
+#: gui/gtkui/ConversationToolbar.py
+msgid "Voice Call"
+msgstr "Hanghívás"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Critical"
+msgstr "Kritikus hiba"
+
+#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py
+msgid "Debug"
+msgstr "Hibakeresés"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Error"
+msgstr "Hiba"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Filter"
+msgstr "Szűrő"
+
+#: gui/gtkui/DebugWindow.py
+msgid "Info"
+msgstr "Információ"
+
+#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py
+msgid "Warning"
+msgstr "Figyelem!"
+
+#: gui/gtkui/Dialog.py
+msgid ""
+" has added you.\n"
+"Do you want to add him/her to your contact list?"
+msgstr ""
+" felvette Önt a partnerei közé.\n"
+"Ön is felveszi őt a listájára?"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+msgid "Account"
+msgstr "Fiók"
+
+#: gui/gtkui/Dialog.py
+msgid "Add contact"
+msgstr "Partner hozzáadása"
+
+#: gui/gtkui/Dialog.py
+msgid "Add emoticon"
+msgstr "Hangulatjel hozzáadása"
+
+#: gui/gtkui/Dialog.py
+msgid "Add group"
+msgstr "Csoport hozzáadása"
+
+#: gui/gtkui/Dialog.py
+msgid "Add user"
+msgstr "Partner hozzáadása"
+
+#: gui/gtkui/Dialog.py
+msgid "Advanced"
+msgstr "Haladó"
+
+#: gui/gtkui/Dialog.py
+msgid "Alias if available, or nick if available or mail"
+msgstr "Ha lehetséges álnév, becenév vagy e-mail cím"
+
+#: gui/gtkui/Dialog.py
+msgid "All images"
+msgstr "Összes kép"
+
+#: gui/gtkui/Dialog.py
+msgid "Big (50x50)"
+msgstr "Nagy (50x50)"
+
+#: gui/gtkui/Dialog.py
+msgid "Change shortcut"
+msgstr "Gyorsbillentyű cseréje"
+
+#: gui/gtkui/Dialog.py
+msgid "Choose file"
+msgstr "Fájl kiválasztása"
+
+#: gui/gtkui/Dialog.py
+msgid "Confirm"
+msgstr "Megerősítés"
+
+#: gui/gtkui/Dialog.py
+msgid "Contact alias"
+msgstr "Partner álneve"
+
+#: gui/gtkui/Dialog.py
+msgid "Contacts online"
+msgstr "Elérhető partnerek"
+
+#: gui/gtkui/Dialog.py
+msgid "Could not add the emoticon: the file is not a valid image"
+msgstr ""
+
+#: gui/gtkui/Dialog.py gui/gtkui/IconView.py
+msgid "Delete"
+msgstr "Törlés"
+
+#: gui/gtkui/Dialog.py
+#, python-format
+msgid "Delete the custom emoticon %s?"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Discover rooms..."
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Displays 'Blocked' if a contact is blocked"
+msgstr "„Tiltott” címke megjelenítése, ha a partner tiltva van"
+
+#: gui/gtkui/Dialog.py
+msgid "Empty shortcut"
+msgstr "Nincs gyorsbillentyű megadva"
+
+#: gui/gtkui/Dialog.py
+msgid "Error!"
+msgstr "Hiba!"
+
+#: gui/gtkui/Dialog.py
+msgid "Example:"
+msgstr "Példa:"
+
+#: gui/gtkui/Dialog.py
+msgid "Exception"
+msgstr "Kivétel"
+
+#: gui/gtkui/Dialog.py
+msgid "Give text a color (in hex)"
+msgstr "Betűszín megadása (hexben)"
+
+#: gui/gtkui/Dialog.py
+msgid "Group"
+msgstr "Csoport"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
+msgid "Group Format Help"
+msgstr "Csoport formátum súgó"
+
+#: gui/gtkui/Dialog.py
+msgid "Group name"
+msgstr "Csoport neve"
+
+#: gui/gtkui/Dialog.py
+msgid "Hide details"
+msgstr "Részletek elrejtése"
+
+#: gui/gtkui/Dialog.py
+msgid "Host"
+msgstr "Gépnév"
+
+#: gui/gtkui/Dialog.py
+msgid "Image Chooser"
+msgstr "Képválasztó"
+
+#: gui/gtkui/Dialog.py
+msgid "Invite friend"
+msgstr "Barát meghívása"
+
+#: gui/gtkui/Dialog.py
+msgid "Mail"
+msgstr "E-mail cím"
+
+#: gui/gtkui/Dialog.py
+msgid "Make text bold"
+msgstr "Félkövér szöveg"
+
+#: gui/gtkui/Dialog.py
+msgid "Make text italic"
+msgstr "Dőlt szöveg"
+
+#: gui/gtkui/Dialog.py
+msgid "Make text small"
+msgstr "Apró szöveg"
+
+#: gui/gtkui/Dialog.py
+msgid "Message:"
+msgstr "Üzenet:"
+
+#: gui/gtkui/Dialog.py
+msgid "New group name"
+msgstr "Új csoportnév"
+
+#: gui/gtkui/Dialog.py
+msgid "New shortcut"
+msgstr "Új gyorsbillentyű"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
+msgid "Nick Format Help"
+msgstr "Becenév formátum súgó"
+
+#: gui/gtkui/Dialog.py
+msgid "Nick:"
+msgstr "Becenév:"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+msgid "Password"
+msgstr "Jelszó"
+
+#: gui/gtkui/Dialog.py
+msgid "Port"
+msgstr "Port"
+
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
+msgid "Preferences"
+msgstr "Tulajdonságok"
+
+#: gui/gtkui/Dialog.py
+msgid "Quit"
+msgstr "Kilépés"
+
+#: gui/gtkui/Dialog.py
+msgid "Remind me later"
+msgstr "Emlékeztessen később"
+
+#: gui/gtkui/Dialog.py
+msgid "Rename group"
+msgstr "Csoport átnevezése"
+
+#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py
+msgid "Room"
+msgstr ""
+
+#: gui/gtkui/Dialog.py
+msgid "Save as"
+msgstr "Mentés másként"
+
+#: gui/gtkui/Dialog.py
+msgid "Select color"
+msgstr "Szín kiválasztása"
+
+#: gui/gtkui/Dialog.py
+msgid "Server"
+msgstr "Kiszolgáló"
+
+#: gui/gtkui/Dialog.py
+msgid "Session:"
+msgstr "Munkamenet:"
+
+#: gui/gtkui/Dialog.py
+msgid "Shortcut"
+msgstr "Gyorsbillentyű"
+
+#: gui/gtkui/Dialog.py
+msgid "Show details"
+msgstr "Részletek megjelenítése"
+
+#: gui/gtkui/Dialog.py
+msgid "Small (16x16)"
+msgstr "Kicsi (16x16)"
+
+#: gui/gtkui/Dialog.py
+msgid "The name of the group"
+msgstr "A csoport neve"
+
+#: gui/gtkui/Dialog.py
+msgid "This is a preview text!"
+msgstr "Ez egy bemutató szöveg!"
+
+#: gui/gtkui/Dialog.py
+msgid "Total amount of contacts"
+msgstr "Összes partner"
+
+#: gui/gtkui/Dialog.py
+msgid "Use HTTP method"
+msgstr "HTTP eljárás használata"
+
+#: gui/gtkui/Dialog.py
+msgid "Use IPv6 connecion"
+msgstr "IPv6 kapcsolat használata"
+
+#: gui/gtkui/Dialog.py
+msgid "Use authentication"
+msgstr "Hitelesítés használata"
+
+#: gui/gtkui/Dialog.py
+msgid "Use proxy"
+msgstr "Proxy használata"
+
+#: gui/gtkui/Dialog.py
+msgid "User"
+msgstr "Felhasználó"
+
+#: gui/gtkui/Dialog.py
+msgid "User invitation"
+msgstr "Partner meghívása"
+
+#: gui/gtkui/Dialog.py
+msgid "room@conference.server"
+msgstr ""
+
+#: gui/gtkui/EmptyWidget.py
+msgid "Nothing (empty space)"
+msgstr ""
+
+#: gui/gtkui/EmptyWidget.py
+msgid ""
+"Shows nothing in this place. Plugins can put things here, for example the "
+"history of contact status changes."
+msgstr ""
+
+#: gui/gtkui/ExtensionList.py
+msgid "Available for download"
+msgstr "Elérhető letöltések"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Community"
+msgstr "Közösségi"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Download"
+msgstr "Letöltés"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Downloading extensions"
+msgstr "Kiterjesztések letöltése"
+
+#: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
+msgid "Installed"
+msgstr "Telepített"
+
+#: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
+#: gui/gtkui/Preferences.py
+msgid "Name"
+msgstr "Név"
+
+#: gui/gtkui/ExtensionList.py gui/gtkui/Preferences.py
+msgid "Plugins"
+msgstr "Bővítmények"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Refresh extensions"
+msgstr "Kiterjesztések frissítése"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Refresh themes"
+msgstr "Témák frissítése"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Supported"
+msgstr "Támogatott"
+
+#: gui/gtkui/ExtensionList.py
+msgid "Updating extensions"
+msgstr "Kiterjesztések frissítése"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Accept transfer"
+msgstr "Átvitel elfogadása"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Average speed:"
+msgstr "Átlagos sebesség:"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Cancel transfer"
+msgstr "Átvitel visszavonása"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Close transfer"
+msgstr "Átvitel bezárása"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Estimated time left:"
+msgstr "Becsült hátralévő idő:"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Open file"
+msgstr "Fájl megnyitása"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Reject transfer"
+msgstr "Átvitel elutasítása"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Status:"
+msgstr "Állapot:"
+
+#: gui/gtkui/FileTransferWidget.py
+msgid "Time elapsed:"
+msgstr "Eltelt idő:"
+
+#: gui/gtkui/GifPicker.py
+#, python-format
+msgid "Could not load GIFs: %s"
+msgstr ""
+
+#: gui/gtkui/GifPicker.py
+msgid "Load more"
+msgstr ""
+
+#: gui/gtkui/GifPicker.py
+msgid "No GIFs found"
+msgstr ""
+
+#: gui/gtkui/GroupMenu.py
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: gui/gtkui/GroupMenu.py
+msgid "Set as favorite"
+msgstr "Beállítás kedvencnek"
+
+#: gui/gtkui/GroupMenu.py
+msgid "Unset as favorite"
+msgstr "Törlés a kedvencekből"
+
+#: gui/gtkui/Header.py
+msgid "Copy mail"
+msgstr "E-mail cím másolása"
+
+#: gui/gtkui/Header.py
+msgid "Copy nick"
+msgstr "Becenév másolása"
+
+#: gui/gtkui/Header.py
+msgid "Copy personal message"
+msgstr "Személyes üzenet másolása"
+
+#: gui/gtkui/IconView.py
+#, python-format
+msgid ""
+"Could not add picture:\n"
+" %s"
+msgstr ""
+"Nem sikerült a kép hozzáadása:\n"
+" %s"
+
+#: gui/gtkui/IconView.py
+msgid "Drag and drop to this IconView is not allowed."
+msgstr "A „fogd és ejts rá” módszer itt nem használható."
+
+#: gui/gtkui/IconView.py
+#, python-format
+msgid "image at %s could not be loaded"
+msgstr "A kép nem adható hozzá: %s"
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "Draw a square to select an area"
+msgstr "Rajzoljon egy négyzetet a kiválasztott terület köré"
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "Rotate"
+msgstr "Forgatás"
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "Select area of image"
+msgstr "Jelölje ki a kép használni kívánt részét"
+
+#: gui/gtkui/ImageAreaSelector.py gui/gtkui/ImageAreaSelectorNew.py
+msgid "The widget that permits to resize an image added as avatar"
+msgstr "Ablak amely lehetővé teszi a kép átméretezését profilképpé"
+
+#: gui/gtkui/Login.py
+#, python-format
+msgid "%s service is not supported on your system"
+msgstr "A következő szolgáltatás nem támogatott az Ön rendszerén: %s"
+
+#: gui/gtkui/Login.py
+msgid ""
+"<b>Connection error!\n"
+" </b>"
+msgstr ""
+"<b>Csatlakozási hiba!\n"
+" </b>"
+
+#: gui/gtkui/Login.py
+#, python-format
+msgid "Are you sure you want to delete the account %s ?"
+msgstr "Biztos benne hogy törölni szeretné a következő fiókot: %s"
+
+#: gui/gtkui/Login.py
+msgid "Auto-login"
+msgstr "Automatikus bejelentkezés"
+
+#: gui/gtkui/Login.py
+msgid "Choose your network"
+msgstr "Hálózat kiválasztása"
+
+#: gui/gtkui/Login.py
+msgid "Connect now"
+msgstr "Csatlakozás most"
+
+#: gui/gtkui/Login.py
+msgid "Delete user"
+msgstr "Felhasználónév törlése"
+
+#: gui/gtkui/Login.py
+msgid "Error while reading user config"
+msgstr "Hiba a felhasználó beállításainak beolvasása közben"
+
+#: gui/gtkui/Login.py
+#, python-format
+msgid "Reconnecting in %d seconds"
+msgstr "Újracsatlakozás %d másodperc múlva"
+
+#: gui/gtkui/Login.py
+msgid "Remember me"
+msgstr "Emlékezz rám"
+
+#: gui/gtkui/Login.py
+msgid "Remember password"
+msgstr "Jelszó megjegyzése"
+
+#: gui/gtkui/Login.py
+msgid "user or password fields are empty"
+msgstr "a felhasználónév vagy a jelszó mező üres"
+
+#: gui/gtkui/MainMenu.py
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+#: gui/gtkui/MainMenu.py
+msgid "G_roup offline contacts"
+msgstr "_Nem elérhető partnerek csoportosítása"
+
+#: gui/gtkui/MainMenu.py
+msgid "Join group chat..."
+msgstr ""
+
+#: gui/gtkui/MainMenu.py
+msgid "Order by _group"
+msgstr "_Csoportok szerint rendezze"
+
+#: gui/gtkui/MainMenu.py
+msgid "Order by _status"
+msgstr "_Állapot szerint rendezze"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show _blocked contacts"
+msgstr "_Tiltott partnerek megjelenítése"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show _empty groups"
+msgstr "_Üres csoportok megjelenítése"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show _offline contacts"
+msgstr "_Nem elérhető partnerek megjelenítése"
+
+#: gui/gtkui/MainMenu.py
+msgid "Show..."
+msgstr "Megjelenítés…"
+
+#: gui/gtkui/MainMenu.py
+msgid "Sort contacts by _name"
+msgstr "_Partnerek név szerinti rendezése"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Account"
+msgstr "_Fiók"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Actions"
+msgstr "_Műveletek"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Contact"
+msgstr "P_artnerek"
+
+#: gui/gtkui/MainMenu.py
+msgid "_File"
+msgstr "_Fájl"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Group"
+msgstr "_Csoport"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Help"
+msgstr "_Súgó"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Options"
+msgstr "_Beállítások"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Profile"
+msgstr "_Profil"
+
+#: gui/gtkui/MainMenu.py
+msgid "_Website"
+msgstr "_Honlap"
+
+#: gui/gtkui/MucOccupants.py
+msgid "About"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
+msgid "Address"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Administrator"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Affiliation"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Banned"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Birthday"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Hidden by the room"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+#, python-format
+msgid "Information about %s"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Member"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Moderator"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "None"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Owner"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Participant"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Participants"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Private chat"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Role"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py
+msgid "Visitor"
+msgstr ""
+
+#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
+msgid "Website"
+msgstr "Honlap"
+
+#: gui/gtkui/MucRoomBrowser.py
+#, python-format
+msgid "%d rooms on %s"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+#, python-format
+msgid "%s has no public rooms"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Discover rooms"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Join"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Search"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+#, python-format
+msgid "Searching rooms on %s..."
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Write a server and press Search"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "Write the server to query"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "XMPP server to query:"
+msgstr ""
+
+#: gui/gtkui/MucRoomBrowser.py
+msgid "server.org or conference.server.org"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+#, python-format
+msgid "%d saved messages deleted"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "API key:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Adium theme"
+msgstr "Adium téma"
+
+#: gui/gtkui/Preferences.py
+msgid "Adium theme variant"
+msgstr "Adium téma változat"
+
+#: gui/gtkui/Preferences.py
+msgid "Allow auto scroll in conversation"
+msgstr "Automatikus görgetés engedélyezése a társalgásnál"
+
+#: gui/gtkui/Preferences.py
+msgid "Also send with Enter (Shift+Enter: new line)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Appearance"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Applies to conversation windows opened from now on."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Apply"
+msgstr "Alkalmaz"
+
+#: gui/gtkui/Preferences.py
+msgid "Author"
+msgstr "Szerző"
+
+#: gui/gtkui/Preferences.py
+msgid "Automatic detection"
+msgstr "Automatikus kiválasztás"
+
+#: gui/gtkui/Preferences.py
+msgid "Avatar on conversation left side"
+msgstr "Profilkép a társalgás baloldalán"
+
+#: gui/gtkui/Preferences.py
+msgid "Behavior"
+msgstr "Viselkedés"
+
+#: gui/gtkui/Preferences.py
+msgid "Bottom"
+msgstr "Lent"
+
+#: gui/gtkui/Preferences.py
+msgid "Bottom right"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: gui/gtkui/Preferences.py
+msgid "Change my status when I am inactive"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Choose a Directory"
+msgstr "Mappa kiválasztása"
+
+#: gui/gtkui/Preferences.py
+msgid "Contact list avatar size"
+msgstr "Partnerlista profilkép mérete"
+
+#: gui/gtkui/Preferences.py
+msgid "Contact list:"
+msgstr "Partnerlista:"
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation Window"
+msgstr "Társalgási ablak"
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation avatar size"
+msgstr "Társalgás profilkép mérete"
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation history"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation window: below the messages"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Conversation window: pictures"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Could not set %1 as default extension for %2"
+msgstr "%1 nem adható meg alapértelmezett bővítménynek ehhez: %2"
+
+#: gui/gtkui/Preferences.py
+msgid "Delete all conversations saved on this computer for this account?"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Delete all saved conversations..."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Deleting..."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Description"
+msgstr "Leírás"
+
+#: gui/gtkui/Preferences.py
+msgid "Disabled"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Emote theme"
+msgstr "Hangulatjel téma"
+
+#: gui/gtkui/Preferences.py
+msgid "Enable escape hotkey to close tabs"
+msgstr "Az escape, mint lapbezáró gyorsbillentyű engedélyezése"
+
+#: gui/gtkui/Preferences.py
+#, python-format
+msgid ""
+"Enable spell check if available \n"
+"(requires %s)"
+msgstr ""
+"Helyesírás-ellenőrzés engedélyezése, ha elérhető: \n"
+"(%s szükséges hozzá)"
+
+#: gui/gtkui/Preferences.py
+msgid "Extensions"
+msgstr "Kiterjesztések"
+
+#: gui/gtkui/Preferences.py
+msgid "File transfers"
+msgstr "Fájlátvitel"
+
+#: gui/gtkui/Preferences.py
+msgid "GIFs"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "GIPHY (needs your own API key)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "General"
+msgstr "Általános"
+
+#: gui/gtkui/Preferences.py
+msgid "General:"
+msgstr "Általános:"
+
+#: gui/gtkui/Preferences.py
+msgid "Group format"
+msgstr "Csoport formátum"
+
+#: gui/gtkui/Preferences.py
+msgid "Hide menu"
+msgstr "Menü elrejtése"
+
+#: gui/gtkui/Preferences.py
+msgid "Icon next to the clock"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"If unchecked, Enter adds a new line and messages are sent with the Send "
+"button or with Ctrl+Enter"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Image theme"
+msgstr "Képtéma"
+
+#: gui/gtkui/Preferences.py
+msgid "Integrated mode"
+msgstr "Felület integráció"
+
+#: gui/gtkui/Preferences.py
+msgid "Language"
+msgstr "Nyelv"
+
+#: gui/gtkui/Preferences.py
+msgid "Layout"
+msgstr "Elrendezés"
+
+#: gui/gtkui/Preferences.py
+msgid "Leave empty to use the included key"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Left"
+msgstr "Balra"
+
+#: gui/gtkui/Preferences.py
+msgid "Main Window"
+msgstr "Főablak"
+
+#: gui/gtkui/Preferences.py
+msgid "Main window: below the contact list"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Main window: below the menu"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Main window: below your picture and name"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Messages events:"
+msgstr "Üzenet események:"
+
+#: gui/gtkui/Preferences.py
+msgid "Multiple Conversations"
+msgstr "Beszélgetésenként külön ablak"
+
+#: gui/gtkui/Preferences.py
+msgid "Mute notifications"
+msgstr "Értesítések némítása"
+
+#: gui/gtkui/Preferences.py
+msgid "Mute sounds when the conversation has focus"
+msgstr "Hangok némítása, ha a társalgási ablaké a fókusz"
+
+#: gui/gtkui/Preferences.py
+msgid "Nick format"
+msgstr "Becenév formátum"
+
+#: gui/gtkui/Preferences.py
+msgid "Notifications"
+msgstr "Értesítések"
+
+#: gui/gtkui/Preferences.py
+msgid "Notify also when the conversation has focus"
+msgstr "Értesítés akkor is, ha a társalgási ablaké a fókusz"
+
+#: gui/gtkui/Preferences.py
+msgid "Notify on contact offline"
+msgstr "Értesítsen, ha a partner kijelentkezik"
+
+#: gui/gtkui/Preferences.py
+msgid "Notify on contact online"
+msgstr "Értesítsen, ha a partner bejelentkezik"
+
+#: gui/gtkui/Preferences.py
+msgid "Notify on received message"
+msgstr "Értesítsen fogadott üzenet esetén"
+
+#: gui/gtkui/Preferences.py
+msgid "Notify when a contact is typing"
+msgstr "Értesítés, ha egy partner üzenetet gépel"
+
+#: gui/gtkui/Preferences.py
+msgid "Notify when a new version is available"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "OS X Integration:"
+msgstr "OS X integráció:"
+
+#: gui/gtkui/Preferences.py
+msgid "Only when available"
+msgstr "Csak ha elérhető"
+
+#: gui/gtkui/Preferences.py
+msgid "Override incoming text color"
+msgstr "Bejövő üzenet betűszínének felülírása"
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on contact offline"
+msgstr "Hang lejátszása, ha a partner kijelentkezik"
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on contact online"
+msgstr "Hang lejátszása, ha a partner bejelentkezik"
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on first received message"
+msgstr "Hang lejátszása az első fogadott üzenet esetén"
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on nudge"
+msgstr "Hang lejátszása rezgő figyelemfelkeltés esetén"
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on received message"
+msgstr "Hang lejátszása üzenet fogadás esetén"
+
+#: gui/gtkui/Preferences.py
+msgid "Play sound on sent message"
+msgstr "Hang lejátszása üzenet küldés esetén"
+
+#: gui/gtkui/Preferences.py
+msgid "Pop-up windows:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Position:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Requires WebKit2GTK. On Debian or Ubuntu install it with: sudo apt install "
+"gir1.2-webkit2-4.1"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Reset"
+msgstr "Formázás visszaállítása"
+
+#: gui/gtkui/Preferences.py
+msgid "Right"
+msgstr "Jobbra"
+
+#: gui/gtkui/Preferences.py
+msgid "Save conversation history on this computer"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Save files to:"
+msgstr "Fájlok mentése ide:"
+
+#: gui/gtkui/Preferences.py
+msgid "Saved messages to show when opening a conversation"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Search GIFs with:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Seconds:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Select language:"
+msgstr "Nyelv kiválasztása:"
+
+#: gui/gtkui/Preferences.py
+msgid "Selected"
+msgstr "Kiválasztott"
+
+#: gui/gtkui/Preferences.py
+msgid "Sending messages"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show GIFs and images sent as links inside the conversation"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show a Send button"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show avatars in taskbar instead of status icons"
+msgstr "Profilképek megjelenítése a tálcán az állapotikonok helyett"
+
+#: gui/gtkui/Preferences.py
+msgid "Show close button on tabs"
+msgstr "Bezárógomb megjelenítése a lapokon"
+
+#: gui/gtkui/Preferences.py
+msgid "Show conversation header"
+msgstr "Társalgás fejlécének megjelenítése"
+
+#: gui/gtkui/Preferences.py
+msgid "Show conversation toolbar"
+msgstr "Társalgási eszköztár megjelenítése"
+
+#: gui/gtkui/Preferences.py
+msgid "Show dock icon (requires restart)"
+msgstr "Dokkikon megjelenítése (újraindítást igényel)"
+
+#: gui/gtkui/Preferences.py
+msgid "Show emoticons"
+msgstr "Hangulatjelek megjelenítése"
+
+#: gui/gtkui/Preferences.py
+msgid "Show me as"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show messages in colored bubbles"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Show user panel"
+msgstr "Felhasználói panel megjelenítése"
+
+#: gui/gtkui/Preferences.py
+msgid "Show when the contact is typing"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Single Window"
+msgstr "Egyablakos mód"
+
+#: gui/gtkui/Preferences.py
+msgid "Small conversation toolbar"
+msgstr "Kicsinyített társalgási eszköztár"
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Some parts of Chac Mool have more than one version; here you choose which "
+"one to use. Plugins can add more options."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Sort received files by sender"
+msgstr "Fogadott fájlok rendezése küldő alapján"
+
+#: gui/gtkui/Preferences.py
+msgid "Sound theme"
+msgstr "Hangtéma"
+
+#: gui/gtkui/Preferences.py
+msgid "Sounds"
+msgstr "Hangok"
+
+#: gui/gtkui/Preferences.py
+msgid "Start minimized/iconified"
+msgstr "Minimalizált (ikon) indítás"
+
+#: gui/gtkui/Preferences.py
+msgid "Tab position"
+msgstr "Lap helyzete"
+
+#: gui/gtkui/Preferences.py
+msgid "Tabbed Conversations"
+msgstr "Társalgások lapokra bontása"
+
+#: gui/gtkui/Preferences.py
+msgid "Theme"
+msgstr "Téma"
+
+#: gui/gtkui/Preferences.py
+msgid "This cannot be undone. Status and nick changes are kept."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "This desktop does not tell programs how long you have been inactive."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "This is how messages will look."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Top"
+msgstr "Fent"
+
+#: gui/gtkui/Preferences.py
+msgid "Top right"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Try it"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Turn it off if conversations look wrong or blank on this computer."
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Updates"
+msgstr "Frissítések"
+
+#: gui/gtkui/Preferences.py
+msgid "Updates:"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "Use hardware acceleration (smoother scrolling)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid ""
+"Use the Adium theme in conversation windows (applies to the conversations "
+"you open next)"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "User panel:"
+msgstr "Felhasználói panel:"
+
+#: gui/gtkui/Preferences.py
+msgid "Users events:"
+msgstr "Felhasználói események:"
+
+#: gui/gtkui/Preferences.py
+msgid "Weekly check for plugins/themes updates on startup"
+msgstr "Bővítmények/Témák frissítéseinek ellenőrzése hetente induláskor."
+
+#: gui/gtkui/Preferences.py
+msgid "Your API key"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "after"
+msgstr ""
+
+#: gui/gtkui/Preferences.py
+msgid "minutes"
+msgstr ""
+
+#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
+msgid "Shows names with their emoticons"
+msgstr ""
+
+#: gui/gtkui/SearchEntry.py
+msgid "Clear the search"
+msgstr "Keresés törlése"
+
+#: gui/gtkui/SearchEntry.py
+msgid "Type to search..."
+msgstr "Gépeljen a kereséshez…"
+
+#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py
+msgid "Click here to change your status"
+msgstr "Kattintson ide az állapot megváltoztatásához"
+
+#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py
+msgid "Invisible"
+msgstr "Láthatatlan"
+
+#: gui/gtkui/TabWidget.py
+msgid "Close Tab (Ctrl+W)"
+msgstr "Lap bezárása (Ctrl+W)"
+
+#: gui/gtkui/TextBox.py
+msgid "A widget to display the conversation messages"
+msgstr "Egy felület a társalgás üzeneteinek megjelenítésére"
+
+#: gui/gtkui/UserPanel.py
+msgid "Click here to set your message"
+msgstr "Kattintson ide a személyes üzenet megadásához"
+
+#: gui/gtkui/UserPanel.py
+msgid "Click here to set your nick name"
+msgstr "Kattintson ide a becenév megadásához"
+
+#: gui/gtkui/UserPanel.py
+msgid "Search (Ctrl+F)"
+msgstr "Keresés (Ctrl+F)"
+
+#: plugins/nowplaying/plugin.py
+msgid "(paused)"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "Automatic (whatever is playing)"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid ""
+"No player found right now. Open your player and play something, or type its "
+"name."
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "Player to watch:"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "Players found now:"
+msgstr ""
+
+#: plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr ""
+
+#: plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr ""
+
+#: plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr ""
+
+#: plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr ""

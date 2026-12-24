@@ -11,7 +11,7 @@ set "GI_TYPELIB_PATH=%DIR%\lib\girepository-1.0"
 set "SSL_CERT_FILE=%DIR%\etc\ssl\certs\ca-bundle.crt"
 set "XDG_DATA_DIRS=%DIR%\share"
 set "PATH=%DIR%\bin;%PATH%"
-cd /d "%DIR%\emesene"
-"%DIR%\bin\python.exe" -X faulthandler emesene -v %*
+cd /d "%DIR%\chacmooltl"
+"%DIR%\bin\python.exe" -X faulthandler chacmooltl -v %*
 echo.
 pause

@@ -81,7 +81,7 @@ modules:
     buildsystem: simple
     build-commands:
       - mkdir -p ${FLATPAK_DEST}/share/chacmooltl
-      - cp -a emesene/. ${FLATPAK_DEST}/share/chacmooltl/
+      - cp -a chacmooltl/. ${FLATPAK_DEST}/share/chacmooltl/
       - rm -rf ${FLATPAK_DEST}/share/chacmooltl/test
       - find ${FLATPAK_DEST}/share/chacmooltl/po \( -name '*.po' -o -name '*.pot' \) -delete
       - find ${FLATPAK_DEST}/share/chacmooltl \( -name __pycache__ -o -name '*.orig'
@@ -97,10 +97,10 @@ modules:
         ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
       - |
         for size in 16x16 22x22 24x24 32x32 48x48 64x64 128x128 256x256; do
-          f=emesene/data/icons/hicolor/$size/apps/emesene.png
+          f=chacmooltl/data/icons/hicolor/$size/apps/chacmooltl.png
           [ -f "$f" ] && install -Dm644 "$f" ${FLATPAK_DEST}/share/icons/hicolor/$size/apps/${FLATPAK_ID}.png
         done
-        f=emesene/data/icons/hicolor/scalable/apps/emesene.svg
+        f=chacmooltl/data/icons/hicolor/scalable/apps/chacmooltl.svg
         [ -f "$f" ] && install -Dm644 "$f" ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
         true
     sources:

@@ -30,8 +30,8 @@ Your accounts (passwords only if you ask the program to remember them),
 settings, avatars and, if enabled, your conversation history. They are kept
 only on your computer:
 
-- Linux: `~/.config/emesene/`
-- Windows: `%APPDATA%\emesene\`
+- Linux: `~/.config/chacmooltl/`
+- Windows: `%APPDATA%\chacmooltl\`
 
 You can delete the saved conversations from Preferences → General →
 *Delete all saved conversations…*, or stop saving them with *Save
@@ -73,8 +73,8 @@ El proyecto no tiene servidores propios y no recibe datos de los usuarios.
 
 **Qué se guarda en tu equipo:** cuentas (contraseñas solo si pides que se
 recuerden), configuración, avatares y, si está activado, el historial de
-conversaciones. Solo en tu equipo: `~/.config/emesene/` en Linux y
-`%APPDATA%\emesene\` en Windows. Las conversaciones se pueden borrar desde
+conversaciones. Solo en tu equipo: `~/.config/chacmooltl/` en Linux y
+`%APPDATA%\chacmooltl\` en Windows. Las conversaciones se pueden borrar desde
 Preferencias → General → *Borrar todas las conversaciones guardadas…*;
 borrar esa carpeta elimina todo.
 

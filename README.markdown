@@ -31,8 +31,8 @@ sudo apt install python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 \
 
 ```bash
 git clone https://github.com/rdarkstar/chacmooltl.git
-cd chacmooltl/emesene
-./emesene
+cd chacmooltl/chacmooltl
+./chacmooltl
 ```
 
 La configuración se guarda en `~/.config/chacmooltl` (en Windows,
@@ -59,13 +59,13 @@ accounts or settings with it: both can be used at the same time.
 
 To run it from source, install the packages listed above, then
 `git clone https://github.com/rdarkstar/chacmooltl.git`,
-`cd chacmooltl/emesene` and `./emesene`. Settings live in
+`cd chacmooltl/chacmooltl` and `./chacmooltl`. Settings live in
 `~/.config/chacmooltl` (on Windows, `%APPDATA%\chacmooltl`).
 
 ## Créditos / Credits
 
 c10ud, pepeleproso, sbte, marianoguerra & rdarkstar, y todos los
-colaboradores de emesene (ver `emesene/CONTRIBUTORS`).
+colaboradores de emesene (ver `chacmooltl/CONTRIBUTORS`).
 
 Licencia / License: GNU GPL v3 o posterior / or later.
 

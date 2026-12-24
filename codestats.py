@@ -17,7 +17,7 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-"""Genera CONTRIBUTORS (raíz del repositorio y emesene/CONTRIBUTORS, que es
+"""Genera CONTRIBUTORS (raíz del repositorio y chacmooltl/CONTRIBUTORS, que es
 el que lee "Acerca de") con los autores de los commits, de más a menos
 commits.
 
@@ -88,10 +88,10 @@ def main():
                       reverse=True)
     text = "".join("%s\n" % contributor for contributor in contributors)
 
-    for path in ("CONTRIBUTORS", os.path.join("emesene", "CONTRIBUTORS")):
+    for path in ("CONTRIBUTORS", os.path.join("chacmooltl", "CONTRIBUTORS")):
         with open(os.path.join(root, path), "w", encoding="utf-8") as f:
             f.write(text)
-    print("%d colaboradores escritos en CONTRIBUTORS y emesene/CONTRIBUTORS"
+    print("%d colaboradores escritos en CONTRIBUTORS y chacmooltl/CONTRIBUTORS"
           % len(contributors))
 
 

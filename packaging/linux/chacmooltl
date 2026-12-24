@@ -4,4 +4,4 @@
 # slixmpp con la que se probó, que se usa antes que la del sistema.
 APPDIR=/usr/share/chacmooltl
 export PYTHONPATH="$APPDIR/vendor${PYTHONPATH:+:$PYTHONPATH}"
-exec /usr/bin/python3 "$APPDIR/emesene.py" "$@"
+exec /usr/bin/python3 "$APPDIR/chacmooltl.py" "$@"

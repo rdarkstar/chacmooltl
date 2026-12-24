@@ -15,7 +15,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 here="$ROOT/packaging/linux"
 SLIXMPP_VERSION=1.8.5
 
-APPVER="$(python3 -c 'import re,sys; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open(sys.argv[1]).read()).group(1))' "$ROOT/emesene/Info.py")"
+APPVER="$(python3 -c 'import re,sys; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open(sys.argv[1]).read()).group(1))' "$ROOT/chacmooltl/Info.py")"
 # 3.0.5-beta1 -> 3.0.5~beta1 (así dpkg la ordena antes que la 3.0.5)
 DEBVER="${APPVER//-/\~}"
 echo "== Chac Mool $APPVER (paquete $DEBVER)"
@@ -28,7 +28,7 @@ mkdir -p "$PKG/DEBIAN" "$PKG/usr/bin" "$PKG/usr/share/chacmooltl/vendor" \
          "$PKG/usr/share/applications" "$PKG/usr/share/doc/chacmooltl"
 
 echo "== programa"
-cp -a "$ROOT/emesene/." "$PKG/usr/share/chacmooltl/"
+cp -a "$ROOT/chacmooltl/." "$PKG/usr/share/chacmooltl/"
 # las traducciones editables (.po/.pot) no hacen falta: el programa usa los .mo
 find "$PKG/usr/share/chacmooltl/po" \( -name '*.po' -o -name '*.pot' \) -delete
 # de qué commit sale este paquete (lo muestra el registro al iniciar)
@@ -61,10 +61,10 @@ find "$app/vendor" \( -name '*.c' -o -name '*.pyx' -o -name '*.so' \
 echo "== lanzador, menú e íconos"
 install -m 755 "$here/chacmooltl" "$PKG/usr/bin/chacmooltl"
 install -m 644 "$here/chacmooltl.desktop" "$PKG/usr/share/applications/chacmooltl.desktop"
-icons="$ROOT/emesene/data/icons/hicolor"
+icons="$ROOT/chacmooltl/data/icons/hicolor"
 for dir in "$icons"/*/; do
     size="$(basename "$dir")"
-    for f in "$dir"apps/emesene.png "$dir"apps/emesene.svg; do
+    for f in "$dir"apps/chacmooltl.png "$dir"apps/chacmooltl.svg; do
         [ -f "$f" ] || continue
         dest="$PKG/usr/share/icons/hicolor/$size/apps"
         mkdir -p "$dest"
