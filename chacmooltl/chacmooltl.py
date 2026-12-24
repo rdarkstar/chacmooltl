@@ -37,7 +37,6 @@ try:
     import signal as _signal
     faulthandler.enable()
     if hasattr(_signal, 'SIGUSR2'):
-        # (SIGUSR1 no: WebKit lo usa internamente)
         faulthandler.register(_signal.SIGUSR2, all_threads=True)
 except Exception:
     pass
@@ -506,11 +505,7 @@ class Controller(object):
         image_name = self.session.config.get_or_set('image_theme', 'default')
         emote_name = self.session.config.get_or_set('emote_theme', 'default')
         sound_name = self.session.config.get_or_set('sound_theme', 'default')
-        conv_name = self.session.config.get_or_set('adium_theme',
-                'renkoo.AdiumMessagesStyle')
-        conv_name_variant = self.session.config.get_or_set('adium_theme_variant',
-                '')
-        gui.theme.set_theme(image_name, emote_name, sound_name, conv_name, conv_name_variant)
+        gui.theme.set_theme(image_name, emote_name, sound_name)
 
         self.session.config.get_or_set('last_avatar', last_avatar_path)
 
@@ -678,12 +673,10 @@ class Controller(object):
         self.session.config.get_or_set('b_show_userpanel', True)
         self.session.config.get_or_set('b_show_emoticons', True)
         self.session.config.get_or_set('b_conversation_bubbles', True)
-        self.session.config.get_or_set('b_adium_hw_acceleration', True)
         self.session.config.get_or_set('b_show_header', True)
         self.session.config.get_or_set('b_show_info', True)
         self.session.config.get_or_set('b_show_toolbar', True)
         self.session.config.get_or_set('b_allow_auto_scroll', True)
-        self.session.config.get_or_set('adium_theme', 'renkoo.AdiumMessageStyle')
         self.session.config.get_or_set('b_enable_spell_check', False)
         self.session.config.get_or_set('b_download_folder_per_account', False)
         self.session.config.get_or_set('b_override_text_color', False)

@@ -15,7 +15,7 @@ Los complementos registran "proveedores" que reconocen enlaces de un sitio
 Para leer páginas hay ayudas: http_get(url) y page_meta(html), que saca
 las etiquetas Open Graph (og:title, og:description, og:image).
 
-Las vistas de conversación (TextBox, AdiumTextBox) dibujan la tarjeta.'''
+La vista de conversación (TextBox) dibuja la tarjeta.'''
 
 import html
 import logging

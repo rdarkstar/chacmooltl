@@ -1,1 +1,0 @@
-talkTo('%sender%', '%userIconPath%');

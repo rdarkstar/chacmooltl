@@ -221,7 +221,6 @@ class Conversation(gtk.VBox, gui.Conversation):
         if len(self.members) == 0:
             self.header.information = ('connecting', 'creating conversation')
         else:
-            #update adium theme header/footer
             account = self.members[0]
             contact = self.session.contacts.safe_get(account)
             his_picture = contact.picture or \
@@ -266,9 +265,6 @@ class Conversation(gtk.VBox, gui.Conversation):
         fondo (negro en un tema oscuro, blanco o muy claro en un tema
         claro), se usa el color de texto del tema. Un color que sí se lee
         (verde, azul, rojo...) se respeta.'''
-        if getattr(self.output, 'OWN_COLORS', False):
-            # el tema (Adium) pone su propio fondo
-            return color
         theme = self._theme_text_color()
         if theme is None:
             return color

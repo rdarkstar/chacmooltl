@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:30-0600\n"
+"POT-Creation-Date: 2026-12-24 13:42-0600\n"
 "PO-Revision-Date: 2012-09-12 18:13+0000\n"
 "Last-Translator: Hiunn-hué <Unknown>\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
@@ -116,8 +116,8 @@ msgstr ""
 msgid "Server %s not found"
 msgstr ""
 
-#: gui/base/AdiumEmoteThemes.py gui/base/AdiumThemes.py
-#: gui/base/ImagesThemes.py gui/base/SoundThemes.py
+#: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
+#: gui/base/SoundThemes.py
 #, python-format
 msgid "%s is not a directory"
 msgstr "%s 不是一個目錄"
@@ -125,16 +125,6 @@ msgstr "%s 不是一個目錄"
 #: gui/base/AdiumEmoteThemes.py
 msgid "Emoticons.plist not found"
 msgstr "找不到 Emoticons.plist"
-
-#: gui/base/AdiumThemes.py
-#, python-format
-msgid "%s is not a file"
-msgstr "%s 不是一個檔案"
-
-#: gui/base/AdiumThemes.py
-#, python-format
-msgid "%s is not readable"
-msgstr "%s 為不可讀"
 
 #: gui/base/AvatarManager.py
 msgid "could not remove"
@@ -270,7 +260,7 @@ msgid ""
 "messages."
 msgstr ""
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
 #: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "取消"
@@ -358,18 +348,6 @@ msgstr "取消靜音"
 #: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py
 msgid "Change profile"
 msgstr "修改個人資料"
-
-#: gui/gtkui/AdiumTextBox.py
-msgid "A widget to display conversation messages using adium style"
-msgstr "一款以 Adium 風格來呈現對話訊息的小工具"
-
-#: gui/gtkui/AdiumTextBox.py
-msgid "Clear"
-msgstr "清除"
-
-#: gui/gtkui/AdiumTextBox.py
-msgid "Select All"
-msgstr "全選"
 
 #: gui/gtkui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -1451,14 +1429,6 @@ msgid "API key:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Adium theme"
-msgstr "Adium 佈景主題"
-
-#: gui/gtkui/Preferences.py
-msgid "Adium theme variant"
-msgstr "Adium 佈景主題樣式"
-
-#: gui/gtkui/Preferences.py
 msgid "Allow auto scroll in conversation"
 msgstr "對話中使用自動捲軸"
 
@@ -1469,10 +1439,6 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Appearance"
 msgstr "外觀"
-
-#: gui/gtkui/Preferences.py
-msgid "Applies to conversation windows opened from now on."
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Apply"
@@ -1754,12 +1720,6 @@ msgid "Position:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid ""
-"Requires WebKit2GTK. On Debian or Ubuntu install it with: sudo apt install "
-"gir1.2-webkit2-4.1"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Reset"
 msgstr "重設"
 
@@ -1910,26 +1870,12 @@ msgid "Try it"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Turn it off if conversations look wrong or blank on this computer."
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Use hardware acceleration (smoother scrolling)"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"Use the Adium theme in conversation windows (applies to the conversations "
-"you open next)"
 msgstr ""
 
 #: gui/gtkui/Preferences.py

@@ -36,10 +36,6 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     pip install slixmpp==1.8.5   (o el paquete python3-slixmpp de la
                                   distribución, si es la 1.8)
 
-  Opcional: gir1.2-webkit2-4.1 para el visor de conversación con temas
-  de Adium (Preferencias > Temas > Tema de Adium). Sin WebKit2 el
-  programa usa el visor de texto y todo lo demás funciona igual.
-
 
 * Estructura del código (dentro de chacmooltl/)
 
@@ -62,13 +58,13 @@ README.markdown; aquí va lo necesario para trabajar en el código.
       common/          utilidades (MessageFormatter: formato y hora)
     gui/
       base/            lógica de interfaz independiente del toolkit
-                       (Conversation, Handler, temas de Adium)
+                       (Conversation, Handler, temas)
       gtkui/           interfaz GTK3 (ventanas, diálogos, visores
-                       TextBox.py y AdiumTextBox.py)
+                       TextBox.py: el visor de la conversación)
     pygicompat.py      capa de compatibilidad gtk/gobject sobre
                        PyGObject (permite el código heredado de PyGTK)
     plugins/           complementos
-    themes/            imágenes, emoticones, sonidos y temas de Adium
+    themes/            imágenes, emoticones y sonidos
                        Aquí está todo el catálogo: el programa ya no
                        descarga complementos ni temas de internet. Para
                        agregar uno, se copia su carpeta aquí. Los que el

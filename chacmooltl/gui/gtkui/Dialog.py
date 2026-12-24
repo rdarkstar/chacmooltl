@@ -38,18 +38,6 @@ from . import SearchEntry
 import logging
 log = logging.getLogger('gtkui.Dialog')
 
-try:
-    #check for webkit gi package
-    from gui.gtkui import check_gtk3
-    if check_gtk3():
-        import gi.pygtkcompat
-        gi.pygtkcompat.enable_webkit(version='3.0')
-
-    import webkit
-    use_webkit = True
-except (ImportError, ValueError):
-    use_webkit = False
-
 # A list of all open dialogs
 dialogs = []
 
@@ -1108,22 +1096,6 @@ class Dialog(object):
         window.hbox.pack_start(content)
         window.show_all()
 
-    @classmethod
-    def progress_window(cls, title, callback):
-        '''returns a progress window used for emesene 1 synch'''
-        dialog = ProgressWindow(title, callback)
-        dialog.show_all()
-        return dialog
-
-    @classmethod
-    def web_window(cls, title, url, callback):
-        '''returns a window with a webview'''
-        if not use_webkit:
-            return None
-        dialog = WebWindow(title, url, callback)
-        dialog.show_all()
-        return dialog
-
 class ImageChooser(gtk.Window):
     '''a class to select images'''
 
@@ -1945,77 +1917,3 @@ class AddBuddy(gtk.Window):
         self.accepted.append(mail.lower())
         self.mails.pop(self.pointer)
         self.switchmail(None, -1)
-
-class ProgressWindow(gtk.Window):
-    '''A class for a progressbar dialog'''
-
-    def __init__(self, title, callback):
-        '''Constructor. Packs widgets'''
-        gtk.Window.__init__(self)
-
-        global dialogs
-        dialogs.append(self)
-
-        self.set_title(title)
-        self.set_role("dialog")
-        self.buttoncancel = gtk.Button()
-        self.buttoncancel.set_label(_("Cancel"))
-        self.buttoncancel.connect('clicked', callback)
-        self.connect('delete-event', callback)
-        self.set_type_hint(gtk.gdk.WINDOW_TYPE_HINT_DIALOG)
-        self.set_default_size(300, 50)
-        self.set_position(gtk.WIN_POS_CENTER)
-        self.set_border_width(8)
-        vbox = gtk.VBox()
-        self.progressbar = gtk.ProgressBar()
-        self.desclabel = gtk.Label()
-        vbox.pack_start(self.desclabel)
-        vbox.pack_start(self.progressbar)
-        vbox.pack_start(self.buttoncancel)
-        self.add(vbox)
-
-    def destroy(self):
-        '''override destroy method'''
-        global dialogs
-        dialogs.remove(self)
-        gtk.Window.destroy(self)
-
-    def update(self, progress):
-        '''called when the progress is updated'''
-        self.progressbar.set_fraction(progress / 100.0)
-        self.progressbar.set_text("%d %s" % (progress, "%"))
-
-    def set_action(self, action):
-        '''called when the action changes'''
-        self.desclabel.set_text(action)
-
-class WebWindow(gtk.Window):
-    '''A class for a progressbar dialog'''
-
-    def __init__(self, title, url, callback = None):
-        '''Constructor. Packs widgets'''
-        gtk.Window.__init__(self)
-
-        global dialogs
-        dialogs.append(self)
-
-        self.set_title(title)
-        self._callback = callback
-        scroll = gtk.ScrolledWindow()
-        bro = webkit.WebView()
-        bro.set_size_request(350, 350)
-        bro.connect('load-committed', self._load_committed_cb)
-        bro.open(url)
-        scroll.add(bro)
-        self.add(scroll)
-
-    def destroy(self):
-        '''override destroy method'''
-        global dialogs
-        dialogs.remove(self)
-        gtk.Window.destroy(self)
-
-    def _load_committed_cb(self, web_view, frame):
-        uri = frame.get_uri()
-        if self._callback != None:
-            self._callback(uri)

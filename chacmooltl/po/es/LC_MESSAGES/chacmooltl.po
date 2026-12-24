@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:30-0600\n"
+"POT-Creation-Date: 2026-12-24 13:42-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -117,8 +117,8 @@ msgstr "No se encontró un servicio de chats de grupo en %s"
 msgid "Server %s not found"
 msgstr "No se encontró el servidor %s"
 
-#: gui/base/AdiumEmoteThemes.py gui/base/AdiumThemes.py
-#: gui/base/ImagesThemes.py gui/base/SoundThemes.py
+#: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
+#: gui/base/SoundThemes.py
 #, python-format
 msgid "%s is not a directory"
 msgstr "%s no es un directorio"
@@ -126,16 +126,6 @@ msgstr "%s no es un directorio"
 #: gui/base/AdiumEmoteThemes.py
 msgid "Emoticons.plist not found"
 msgstr "Emoticons.plist no encontrado"
-
-#: gui/base/AdiumThemes.py
-#, python-format
-msgid "%s is not a file"
-msgstr "%s no es un archivo"
-
-#: gui/base/AdiumThemes.py
-#, python-format
-msgid "%s is not readable"
-msgstr "%s no se puede leer"
 
 #: gui/base/AvatarManager.py
 msgid "could not remove"
@@ -313,7 +303,7 @@ msgstr ""
 "miniaturas solo se muestran el título y el autor. Se aplica a los mensajes "
 "nuevos."
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
 #: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Cancelar"
@@ -406,18 +396,6 @@ msgstr "Activar sonidos"
 #: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py
 msgid "Change profile"
 msgstr "Cambiar perfil"
-
-#: gui/gtkui/AdiumTextBox.py
-msgid "A widget to display conversation messages using adium style"
-msgstr "Un widget para mostrar mensajes en conversaciones al estilo Adium"
-
-#: gui/gtkui/AdiumTextBox.py
-msgid "Clear"
-msgstr "Limpiar"
-
-#: gui/gtkui/AdiumTextBox.py
-msgid "Select All"
-msgstr "Seleccionar todo"
 
 #: gui/gtkui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -1508,14 +1486,6 @@ msgid "API key:"
 msgstr "Clave:"
 
 #: gui/gtkui/Preferences.py
-msgid "Adium theme"
-msgstr "Tema de Adium"
-
-#: gui/gtkui/Preferences.py
-msgid "Adium theme variant"
-msgstr "Variante del tema Adium"
-
-#: gui/gtkui/Preferences.py
 msgid "Allow auto scroll in conversation"
 msgstr "Permitir desplazamiento automático en la conversación"
 
@@ -1526,11 +1496,6 @@ msgstr "Enviar también con Enter (Mayús+Enter: nueva línea)"
 #: gui/gtkui/Preferences.py
 msgid "Appearance"
 msgstr "Apariencia"
-
-#: gui/gtkui/Preferences.py
-msgid "Applies to conversation windows opened from now on."
-msgstr ""
-"Se aplica a las ventanas de conversación que se abran a partir de ahora."
 
 #: gui/gtkui/Preferences.py
 msgid "Apply"
@@ -1815,14 +1780,6 @@ msgid "Position:"
 msgstr "Posición:"
 
 #: gui/gtkui/Preferences.py
-msgid ""
-"Requires WebKit2GTK. On Debian or Ubuntu install it with: sudo apt install "
-"gir1.2-webkit2-4.1"
-msgstr ""
-"Requiere WebKit2GTK. En Debian o Ubuntu se instala con: sudo apt install "
-"gir1.2-webkit2-4.1"
-
-#: gui/gtkui/Preferences.py
 msgid "Reset"
 msgstr "Restablecer"
 
@@ -1978,11 +1935,6 @@ msgid "Try it"
 msgstr "Probar"
 
 #: gui/gtkui/Preferences.py
-msgid "Turn it off if conversations look wrong or blank on this computer."
-msgstr ""
-"Desactívala si en este equipo las conversaciones se ven mal o en blanco."
-
-#: gui/gtkui/Preferences.py
 msgid "Updates:"
 msgstr "Actualizaciones:"
 
@@ -1990,18 +1942,6 @@ msgstr "Actualizaciones:"
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Use hardware acceleration (smoother scrolling)"
-msgstr "Usar aceleración gráfica (desplazamiento más fluido)"
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"Use the Adium theme in conversation windows (applies to the conversations "
-"you open next)"
-msgstr ""
-"Usar el tema de Adium en las ventanas de conversación (se aplica a las "
-"conversaciones que abras después)"
 
 #: gui/gtkui/Preferences.py
 msgid "User panel:"

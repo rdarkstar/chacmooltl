@@ -559,17 +559,6 @@ def enable_poppler():
     _patch(Poppler, "pypoppler_version", (1, 0, 0))
 
 
-def enable_webkit(version='1.0'):
-    if _check_enabled("webkit", version):
-        return
-
-    gi.require_version('WebKit', version)
-    from gi.repository import WebKit
-    _patch_module('webkit', WebKit)
-
-    _patch(WebKit.WebView, "get_web_inspector", WebKit.WebView.get_inspector)
-
-
 def enable_gudev():
     if _check_enabled("gudev"):
         return

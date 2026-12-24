@@ -24,8 +24,6 @@ tú usas (tu servidor XMPP y, si buscas GIF, KLIPY). Detalles
 en PRIVACY.md.
 
 Diferencias con la versión de Linux:
-  - No hay temas de Adium (WebKit2 no existe para Windows); se usa el
-    visor de texto con burbujas de color.
   - Sin notificaciones emergentes de libnotify.
 
 Código fuente, avisos de problemas y novedades:

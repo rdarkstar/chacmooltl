@@ -21,14 +21,12 @@ import extension
 
 log = logging.getLogger("gtkui")
 
-WEBKITERROR = False
-ADIUM_AVAILABLE = False
 INFOBARERROR = False
 
 def gtk_main(Controller):
     """ main method for gtk frontend
     """
-    global WEBKITERROR, INFOBARERROR, ADIUM_AVAILABLE
+    global INFOBARERROR
 
     import os
     import gtk
@@ -73,16 +71,6 @@ def gtk_main(Controller):
     from . import UserPanel
     from . import Window
 
-    # visor con temas de Adium (WebKit2GTK). El WebKit viejo ya no existe,
-    # así que WEBKITERROR (ventanas web de Facebook) queda siempre activo.
-    WEBKITERROR = True
-    try:
-        from . import AdiumTextBox
-        ADIUM_AVAILABLE = True
-    except ImportError as ex:
-        log.info('Adium conversation output not available: %s', ex)
-        ADIUM_AVAILABLE = False
-
     from . import PictureHandler
 
     from . import TinyButtonNew
@@ -113,7 +101,7 @@ def setup():
     """
     define all the components for a gtk environment
     """
-    global WEBKITERROR, INFOBARERROR, ADIUM_AVAILABLE
+    global INFOBARERROR
 
     import gtk
     gtk.settings_get_default().set_property("gtk-error-bell", False)
@@ -183,11 +171,7 @@ def setup():
     extension.category_register('filetransfer pool', FileTransferBarWidget.FileTransferBarWidget)
     extension.category_register('filetransfer widget', FileTransferWidget.FileTransferWidget)
 
-    # el visor de texto es el predeterminado; el de Adium se elige en
-    # Preferencias > Temas > Tema de Adium
     extension.category_register('conversation output', TextBox.OutputText)
-    if ADIUM_AVAILABLE:
-        extension.register('conversation output', AdiumTextBox.OutputText)
 
     extension.category_register('picture handler', PictureHandler.PictureHandler)
     extension.category_register('toolkit tags', utils.GTKTags)

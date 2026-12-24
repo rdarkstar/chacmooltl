@@ -991,8 +991,6 @@ class Theme(BaseTable):
         self.set_border_width(5)
         self.session = session
 
-        self.session.config.get_or_set('adium_theme', 'renkoo')
-
         self.tabs = ExtensionList.ThemeList(session)
 
         self.tabs.append_theme_tab(_('Image theme'), 'images',
@@ -1007,77 +1005,7 @@ class Theme(BaseTable):
         self.tabs.append_theme_tab(_('Emote theme'), 'emotes',
                                    gui.theme.emote_themes,
                                    'session.config.emote_theme')
-
-        adium_tab = self.tabs.append_theme_tab(_('Adium theme'),
-                                           'conversations',
-                                           gui.theme.conv_themes,
-                                           'session.config.adium_theme',
-                                           self._on_adium_theme_combo_changed)
         self.add(self.tabs)
-
-        hbox = gtk.HBox(True)
-        label = gtk.Label(_('Adium theme variant'))
-        label.set_alignment(0.0, 0.5)
-        self.adium_variant_combo = self.create_combo(gui.theme.conv_theme.get_theme_variants,
-                'session.config.adium_theme_variant',
-                changed_cb = self._on_adium_variant_combo_changed)
-
-        hbox.pack_start(label, True, True)
-        hbox.pack_start(self.adium_variant_combo, False)
-        adium_tab.pack_start(hbox, False)
-
-        # usar el tema de Adium en las ventanas de conversación (WebKit2)
-        self.adium_use_check = SwitchRow(
-            _('Use the Adium theme in conversation windows (applies to '
-              'the conversations you open next)'))
-        self.adium_use_check.set_active(self._adium_output_in_use())
-        self.adium_use_check.connect('toggled', self._on_adium_use_toggled)
-        adium_tab.pack_start(self.adium_use_check, False)
-        self.session.config.get_or_set('b_adium_hw_acceleration', True)
-        self.adium_accel_check = self.create_check(
-            _('Use hardware acceleration (smoother scrolling)'),
-            'session.config.b_adium_hw_acceleration')
-        self.adium_accel_check.set_tooltip_text(
-            _('Turn it off if conversations look wrong or blank on this '
-              'computer.'))
-        self.adium_accel_check.set_sensitive(gui.gtkui.ADIUM_AVAILABLE)
-        adium_tab.pack_start(self.adium_accel_check, False)
-        self.adium_accel_check.show()
-        if gui.gtkui.ADIUM_AVAILABLE:
-            note = _('Applies to conversation windows opened from now on.')
-        else:
-            self.adium_use_check.set_sensitive(False)
-            note = _('Requires WebKit2GTK. On Debian or Ubuntu install it '
-                     'with: sudo apt install gir1.2-webkit2-4.1')
-        note_label = gtk.Label(note)
-        note_label.set_alignment(0.0, 0.5)
-        note_label.set_line_wrap(True)
-        note_label.set_selectable(True)
-        adium_tab.pack_start(note_label, False)
-        self.adium_use_check.show()
-        note_label.show()
-
-    @staticmethod
-    def _adium_output_class():
-        if not gui.gtkui.ADIUM_AVAILABLE:
-            return None
-        from . import AdiumTextBox
-        return AdiumTextBox.OutputText
-
-    def _adium_output_in_use(self):
-        adium = self._adium_output_class()
-        return adium is not None and \
-            extension.get_default('conversation output') is adium
-
-    def _on_adium_use_toggled(self, check):
-        from . import TextBox
-        adium = self._adium_output_class()
-        cls = adium if (check.get_active() and adium) else TextBox.OutputText
-        identifier = extension._get_class_name(cls)
-        extension.set_default_by_id('conversation output', identifier)
-        if self.session.config.d_extensions is None:
-            self.session.config.d_extensions = {}
-        self.session.config.d_extensions['conversation output'] = identifier
 
     def on_update(self):
         self.tabs.on_update()
@@ -1087,28 +1015,9 @@ class Theme(BaseTable):
         self.set_attr(property_name, value)
         gui.theme.sound_theme = value
 
-    def _on_adium_variant_combo_changed(self, combo,
-                                        property_name, value):
-
-        variant_name = combo.get_active_text()
-        #update adium variants combo
-        self.set_attr(property_name, variant_name)
-        gui.theme.conv_theme.variant = variant_name
-
-    def _on_adium_theme_combo_changed(self, property_name, value):
-        #update adium variants combo
-        self.set_attr(property_name, value)
-
-        gui.theme.conv_theme = value
-        #clear combo
-        self.adium_variant_combo.get_model().clear()
-        self.fill_combo(self.adium_variant_combo,
-            gui.theme.conv_theme.get_theme_variants,
-            'session.config.adium_theme_variant')
-
 # categorías que se eligen en otra parte de Preferencias (o que no tiene
 # caso elegir): no se muestran en la pestaña Extensiones
-HIDDEN_CATEGORIES = ('conversation output',   # Temas > Tema de Adium
+HIDDEN_CATEGORIES = ('conversation output',   # solo hay uno
                      'history exporter',      # al guardar el historial
                      'nick renderer',         # solo hay uno
                      'notificationGUI',       # Notificaciones
