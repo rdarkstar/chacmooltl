@@ -1,0 +1,568 @@
+# -*- coding: utf-8 -*-
+#    This file is part of Chac Mool TL.
+#
+#    Chac Mool TL is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation; either version 3 of the License, or
+#    (at your option) any later version.
+'''Diálogos de la interfaz de Qt.
+
+Mismos métodos y mismas respuestas (gui.base.stock) que los de GTK, así el
+resto del programa los usa sin saber cuál interfaz está en uso. Ninguno
+bloquea: la respuesta llega al callback cuando la persona elige.
+'''
+
+import logging
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel,
+                               QLineEdit, QPushButton, QComboBox,
+                               QFormLayout, QCheckBox, QGroupBox, QStyle,
+                               QFileDialog, QListWidget, QListWidgetItem,
+                               QMessageBox, QDialogButtonBox, QTextBrowser,
+                               QWidget, QTabWidget, QPlainTextEdit)
+
+import e3
+import gui
+from gui.base import stock
+
+from . import utils
+
+log = logging.getLogger('qt6ui.Dialog')
+
+# ventanas abiertas (para no perder la referencia y para close_all)
+dialogs = []
+
+_ICONS = {
+    'error': QStyle.SP_MessageBoxCritical,
+    'warning': QStyle.SP_MessageBoxWarning,
+    'info': QStyle.SP_MessageBoxInformation,
+    'question': QStyle.SP_MessageBoxQuestion,
+}
+
+_LABELS = {
+    stock.OK: lambda: _('OK'),
+    stock.ACCEPT: lambda: _('OK'),
+    stock.CANCEL: lambda: _('Cancel'),
+    stock.CLOSE: lambda: _('Close'),
+    stock.YES: lambda: _('Yes'),
+    stock.NO: lambda: _('No'),
+    stock.ADD: lambda: _('Add'),
+    stock.CLEAR: lambda: _('Clear'),
+    stock.SAVE: lambda: _('Save'),
+    stock.OPEN: lambda: _('Open'),
+}
+
+# botones que van a la izquierda (los que cancelan) y el que se activa
+# con Enter
+_REJECT = (stock.CANCEL, stock.NO, stock.CLOSE)
+
+
+class _Window(QDialog):
+    '''ventana de diálogo con un área de contenido y una fila de botones.
+    Al cerrarla con la X o Esc se llama a response_cb(stock.CLOSE, *args)'''
+
+    def __init__(self, title, response_cb=None, close_args=(), parent=None):
+        QDialog.__init__(self, parent)
+        self.setWindowTitle(title)
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.response_cb = response_cb
+        self.close_args = close_args
+        self._answered = False
+
+        layout = QVBoxLayout(self)
+        self.content = QHBoxLayout()
+        self.content.setSpacing(12)
+        layout.addLayout(self.content, 1)
+        self.buttons = QHBoxLayout()
+        self.buttons.addStretch(1)
+        layout.addLayout(self.buttons)
+
+        dialogs.append(self)
+        self.finished.connect(self._on_finished)
+
+    def add_icon(self, kind):
+        label = QLabel()
+        label.setPixmap(self.style().standardIcon(_ICONS[kind]).pixmap(48, 48))
+        label.setAlignment(Qt.AlignTop)
+        self.content.addWidget(label)
+
+    def add_label(self, text):
+        label = QLabel(text)
+        label.setWordWrap(True)
+        label.setTextFormat(Qt.PlainText if '<' not in text else Qt.AutoText)
+        label.setTextInteractionFlags(Qt.TextBrowserInteraction)
+        label.setOpenExternalLinks(True)
+        label.setMinimumWidth(280)
+        self.content.addWidget(label, 1)
+        return label
+
+    def add_button(self, response, callback, default=False, text=None):
+        '''agrega un botón; al pulsarlo se llama callback(response) y se
+        cierra la ventana'''
+        button = QPushButton(text or _LABELS.get(response, lambda: '')())
+        if default:
+            button.setDefault(True)
+            button.setAutoDefault(True)
+        else:
+            button.setAutoDefault(False)
+
+        def clicked():
+            self._answered = True
+            self.close()
+            callback(response)
+        button.clicked.connect(clicked)
+        self.buttons.addWidget(button)
+        return button
+
+    def respond(self, *args):
+        '''llama a response_cb (si hay) con args'''
+        if self.response_cb is not None:
+            self.response_cb(*args)
+
+    def _on_finished(self, *args):
+        if self in dialogs:
+            dialogs.remove(self)
+        if not self._answered and self.response_cb is not None:
+            self._answered = True
+            self.response_cb(stock.CLOSE, *self.close_args)
+
+    def show(self):
+        QDialog.show(self)
+        self.raise_()
+        self.activateWindow()
+
+
+class Dialog(object):
+    '''los diálogos del programa'''
+    NAME = 'Dialog'
+    DESCRIPTION = 'Class to show all the dialogs of the application'
+    AUTHOR = 'Chac Mool TL'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
+
+    @classmethod
+    def close_all(cls):
+        '''cierra todas las ventanas de diálogo abiertas'''
+        for window in list(dialogs):
+            window._answered = True
+            window.close()
+        del dialogs[:]
+
+    # --- mensajes ---
+
+    @classmethod
+    def _message(cls, kind, message, response_cb, title):
+        window = _Window(title, response_cb)
+        window.add_icon(kind)
+        window.add_label(message)
+        window.add_button(stock.CLOSE,
+                          lambda response: window.respond(response),
+                          default=True)
+        window.setModal(True)
+        window.show()
+        return window
+
+    @classmethod
+    def error(cls, message, response_cb=None, title=None):
+        return cls._message('error', message, response_cb,
+                            title or _('Error!'))
+
+    @classmethod
+    def exc_error(cls, message, response_cb=None, title=None):
+        import traceback
+        details = traceback.format_exc()
+        window = cls.error(message, response_cb, title)
+        if details and details.strip() != 'NoneType: None':
+            label = window.findChild(QLabel)
+            text = QPlainTextEdit(details)
+            text.setReadOnly(True)
+            window.layout().insertWidget(1, text)
+        return window
+
+    @classmethod
+    def warning(cls, message, response_cb=None, title=None):
+        return cls._message('warning', message, response_cb,
+                            title or _('Warning'))
+
+    @classmethod
+    def information(cls, message, response_cb=None, title=None):
+        return cls._message('info', message, response_cb,
+                            title or _('Information'))
+
+    @classmethod
+    def exception(cls, message, response_cb=None, title=None):
+        return cls._message('error', message, response_cb,
+                            title or _('Exception'))
+
+    # --- preguntas ---
+
+    @classmethod
+    def _question(cls, message, response_cb, responses, args, default):
+        window = _Window(_('Confirm'), response_cb, args)
+        window.add_icon('question')
+        window.add_label(message)
+        for response in responses:
+            window.add_button(response,
+                              lambda r: window.respond(r, *args),
+                              default=(response == default))
+        window.setModal(True)
+        window.show()
+        return window
+
+    @classmethod
+    def yes_no(cls, message, response_cb, *args):
+        return cls._question(message, response_cb, (stock.NO, stock.YES),
+                             args, stock.YES)
+
+    @classmethod
+    def yes_no_cancel(cls, message, response_cb, *args):
+        return cls._question(message, response_cb,
+                             (stock.CANCEL, stock.NO, stock.YES), args,
+                             stock.YES)
+
+    @classmethod
+    def accept_cancel(cls, message, response_cb, *args):
+        return cls._question(message, response_cb,
+                             (stock.CANCEL, stock.ACCEPT), args, stock.ACCEPT)
+
+    # --- campos de texto ---
+
+    @classmethod
+    def entry_window(cls, message, text, response_cb, title, *args):
+        '''ventana con una etiqueta y un campo de texto; response_cb recibe
+        (respuesta, *args, texto)'''
+        window = _Window(title, response_cb, args)
+        box = QVBoxLayout()
+        box.addWidget(QLabel(message))
+        entry = QLineEdit(text)
+        entry.selectAll()
+        box.addWidget(entry)
+        window.content.addLayout(box, 1)
+        window.entry = entry
+        window.setMinimumWidth(320)
+
+        def answer(response):
+            window.respond(response, *(list(args) + [entry.text()]))
+
+        window.add_button(stock.CANCEL, answer)
+        window.add_button(stock.ACCEPT, answer, default=True)
+        window._answer = answer
+        return window
+
+    @classmethod
+    def add_group(cls, response_cb, title=None):
+        window = cls.entry_window(_('Group name'), '', response_cb,
+                                  title or _('Add group'))
+        window.show()
+
+    @classmethod
+    def rename_group(cls, group, response_cb, title=None):
+        window = cls.entry_window(_('New group name'), group.name,
+                                  response_cb, title or _('Rename group'),
+                                  group)
+        window.show()
+
+    @classmethod
+    def set_contact_alias(cls, account, alias, response_cb, title=None):
+        alias = alias or ''
+        window = cls.entry_window(_('Contact alias'), alias, response_cb,
+                                  title or _('Set alias'), account, alias)
+        clear = window.add_button(stock.CLEAR, window._answer)
+        # "Borrar" a la izquierda de Cancelar
+        window.buttons.insertWidget(1, clear)
+        window.show()
+
+    @classmethod
+    def add_contact(cls, groups, group_selected, response_cb, title=None):
+        '''pide la dirección del contacto y (opcional) el grupo;
+        response_cb recibe (respuesta, cuenta, grupo)'''
+        window = _Window(title or _('Add user'), response_cb, ('', ''))
+        form = QFormLayout()
+        entry = QLineEdit()
+        combo = QComboBox()
+        combo.addItem('')
+        selected = 0
+        for index, group in enumerate(sorted(groups, key=lambda g: g.name)):
+            combo.addItem(group.name)
+            if group.name == group_selected:
+                selected = index + 1
+        combo.setCurrentIndex(selected)
+        form.addRow(_('Account'), entry)
+        form.addRow(_('Group'), combo)
+        window.content.addLayout(form, 1)
+        window.setMinimumWidth(360)
+
+        def answer(response):
+            window.respond(response, entry.text().strip().lower(),
+                           combo.currentText())
+
+        window.add_button(stock.CANCEL, answer)
+        window.add_button(stock.ADD, answer, default=True)
+        window.show()
+        entry.setFocus()
+
+    @classmethod
+    def contact_added_you(cls, accounts, response_cb, title=None):
+        '''personas que te agregaron: se acepta o rechaza cada una;
+        response_cb recibe un diccionario {'accepted': [...],
+        'rejected': [...]}'''
+        for window in list(dialogs):
+            if getattr(window, 'is_invitation', False):
+                window._answered = True
+                window.close()
+
+        window = _Window(title or _('User invitation'), None)
+        window.is_invitation = True
+        box = QVBoxLayout()
+        box.addWidget(QLabel(
+            _('These people added you to their contact list. Check the ones '
+              'you want to add to yours:')))
+        listing = QListWidget()
+        for account, nick in accounts:
+            text = account if not nick or nick == account else \
+                '%s <%s>' % (nick, account)
+            item = QListWidgetItem(text)
+            item.setData(Qt.UserRole, account)
+            item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
+            item.setCheckState(Qt.Checked)
+            listing.addItem(item)
+        box.addWidget(listing)
+        window.content.addLayout(box, 1)
+
+        def collect(accept_checked):
+            accepted, rejected = [], []
+            for row in range(listing.count()):
+                item = listing.item(row)
+                account = item.data(Qt.UserRole)
+                if accept_checked and item.checkState() == Qt.Checked:
+                    accepted.append(account)
+                else:
+                    rejected.append(account)
+            response_cb({'accepted': accepted, 'rejected': rejected})
+
+        window.add_button(stock.CANCEL, lambda r: None,
+                          text=_('Decide later'))
+        window.add_button(stock.NO, lambda r: collect(False),
+                          text=_('Reject all'))
+        window.add_button(stock.ACCEPT, lambda r: collect(True),
+                          default=True, text=_('Accept checked'))
+        window.resize(420, 300)
+        window.show()
+
+    @classmethod
+    def join_room(cls, recent_rooms, default_nick, response_cb, title=None,
+                  discover_cb=None):
+        '''unirse a una sala; response_cb recibe (respuesta, sala, apodo)'''
+        window = _Window(title or _('Join group chat'), response_cb, ('', ''))
+        last_nick = dict((room, nick) for room, nick in reversed(recent_rooms))
+        form = QFormLayout()
+        room = QComboBox()
+        room.setEditable(True)
+        room.lineEdit().setPlaceholderText(_('room@conference.server'))
+        for address, _nick in recent_rooms:
+            room.addItem(address)
+        nick = QLineEdit(recent_rooms[0][1] if recent_rooms else
+                         (default_nick or ''))
+        if not recent_rooms:
+            room.setEditText('')
+
+        def on_room_changed(text):
+            known = last_nick.get(text.strip())
+            if known:
+                nick.setText(known)
+        room.editTextChanged.connect(on_room_changed)
+
+        row = QHBoxLayout()
+        row.addWidget(room, 1)
+        if discover_cb is not None:
+            discover = QPushButton(_('Discover rooms...'))
+
+            def set_room(address):
+                room.setEditText(address)
+                window.raise_()
+                nick.setFocus()
+            discover.clicked.connect(lambda: discover_cb(window, set_room))
+            row.addWidget(discover)
+        form.addRow(_('Room'), row)
+        form.addRow(_('Nickname'), nick)
+        window.content.addLayout(form, 1)
+        window.setMinimumWidth(480)
+
+        def answer(response):
+            window.respond(response, room.currentText().strip(),
+                           nick.text().strip())
+
+        window.add_button(stock.CANCEL, answer)
+        window.add_button(stock.ACCEPT, answer, default=True)
+        window.show()
+        room.setFocus()
+        return window
+
+    @classmethod
+    def discover_rooms(cls, session, default_server, on_room_chosen,
+                       parent=None):
+        cls.information(_('Room discovery is not available yet in this '
+                          'version.'))
+
+    # --- archivos ---
+
+    @classmethod
+    def choose_file(cls, current_path, response_cb, title=None):
+        path, _filter = QFileDialog.getOpenFileName(
+            None, title or _('Choose file'), current_path or '')
+        if path:
+            response_cb(stock.OPEN, path)
+        else:
+            response_cb(stock.CANCEL, None)
+
+    @classmethod
+    def save_as(cls, current_path, response_cb, title=None):
+        path, _filter = QFileDialog.getSaveFileName(
+            None, title or _('Save as'), current_path or '')
+        if path:
+            response_cb(stock.SAVE, path)
+        else:
+            response_cb(stock.CANCEL, None)
+
+    # --- cuenta ---
+
+    @classmethod
+    def edit_profile(cls, handler, user_nick, user_message, last_avatar):
+        '''cambiar el apodo y el mensaje personal'''
+        window = _Window(_('Change profile'))
+        Avatar = __import__('gui.qt6ui.Avatar', fromlist=['Avatar']).Avatar
+        avatar = Avatar(cell_dimension=96)
+        avatar.set_from_file(last_avatar)
+        window.content.addWidget(avatar)
+        form = QFormLayout()
+        nick = QLineEdit(user_nick or '')
+        message = QLineEdit(user_message or '')
+        form.addRow(_('Nick:'), nick)
+        form.addRow(_('Message:'), message)
+        window.content.addLayout(form, 1)
+        window.setMinimumWidth(420)
+
+        def answer(response):
+            handler.save_profile(nick.text(), message.text())
+
+        window.add_button(stock.CANCEL, lambda r: None)
+        window.add_button(stock.SAVE, answer, default=True)
+        window.show()
+
+    @classmethod
+    def login_preferences(cls, service, ext, callback, use_http, use_ipv6,
+                          proxy):
+        '''servidor, puerto y proxy de la ventana de inicio de sesión'''
+        from gui.base.LoginBase import service_label
+
+        window = _Window(_('Preferences'))
+        box = QVBoxLayout()
+        header = QHBoxLayout()
+        image = QLabel()
+        image.setPixmap(utils.pixmap(
+            getattr(gui.theme.image_theme, 'service_' + service, None), 24))
+        header.addWidget(QLabel(_('Session:')))
+        header.addWidget(image)
+        header.addWidget(QLabel(service_label(service)))
+        header.addStretch(1)
+        box.addLayout(header)
+
+        service_data = ext.SERVICES[service]
+        server = QGroupBox(_('Server'))
+        server_form = QFormLayout(server)
+        server_host = QLineEdit(service_data.get('host', ''))
+        server_port = QLineEdit(str(service_data.get('port', '')))
+        server_form.addRow(_('Server'), server_host)
+        server_form.addRow(_('Port'), server_port)
+        box.addWidget(server)
+
+        c_use_http = QCheckBox(_('Use HTTP method'))
+        c_use_http.setChecked(bool(use_http))
+        box.addWidget(c_use_http)
+
+        proxy_box = QGroupBox(_('Use proxy'))
+        proxy_box.setCheckable(True)
+        proxy_box.setChecked(bool(proxy.use_proxy))
+        proxy_form = QFormLayout(proxy_box)
+        proxy_host = QLineEdit(proxy.host or '')
+        proxy_port = QLineEdit(proxy.port or '')
+        c_use_auth = QCheckBox(_('Use authentication'))
+        c_use_auth.setChecked(bool(proxy.use_auth))
+        user = QLineEdit(proxy.user or '')
+        passwd = QLineEdit(proxy.passwd or '')
+        passwd.setEchoMode(QLineEdit.Password)
+        proxy_form.addRow(_('Host'), proxy_host)
+        proxy_form.addRow(_('Port'), proxy_port)
+        proxy_form.addRow(c_use_auth)
+        proxy_form.addRow(_('User'), user)
+        proxy_form.addRow(_('Password'), passwd)
+
+        def auth_toggled(checked):
+            user.setEnabled(checked)
+            passwd.setEnabled(checked)
+        c_use_auth.toggled.connect(auth_toggled)
+        auth_toggled(c_use_auth.isChecked())
+        box.addWidget(proxy_box)
+        window.content.addLayout(box, 1)
+        window.setMinimumWidth(380)
+
+        def answer(response):
+            new_proxy = e3.Proxy(proxy_box.isChecked(), proxy_host.text(),
+                                 proxy_port.text(), c_use_auth.isChecked(),
+                                 user.text(), passwd.text())
+            callback(c_use_http.isChecked(), bool(use_ipv6), new_proxy,
+                     service, server_host.text(), server_port.text(), True)
+
+        window.add_button(stock.CANCEL, lambda r: None)
+        window.add_button(stock.ACCEPT, answer, default=True)
+        window.setModal(True)
+        window.show()
+
+    # --- acerca de ---
+
+    @classmethod
+    def about_dialog(cls, name, version, copyright, comments, license,
+                     website, authors, translators, logo_path):
+        window = _Window(_('About %s') % name)
+        window.resize(480, 420)
+        box = QVBoxLayout()
+        top = QHBoxLayout()
+        logo = QLabel()
+        logo.setPixmap(utils.pixmap(logo_path, 64))
+        top.addWidget(logo)
+        title = QLabel('<h2>%s %s</h2><p>%s</p><p><a href="%s">%s</a></p>'
+                       '<p><small>%s</small></p>' % (
+                           utils.escape(name), utils.escape(version),
+                           utils.escape(comments), website,
+                           utils.escape(website), utils.escape(copyright)))
+        title.setWordWrap(True)
+        title.setOpenExternalLinks(True)
+        top.addWidget(title, 1)
+        box.addLayout(top)
+
+        tabs = QTabWidget()
+        for label, text in ((_('Credits'), '\n'.join(authors or [])),
+                            (_('Translators'), translators or ''),
+                            (_('License'), license or '')):
+            view = QPlainTextEdit(text)
+            view.setReadOnly(True)
+            tabs.addTab(view, label)
+        box.addWidget(tabs, 1)
+        window.content.addLayout(box, 1)
+        window.add_button(stock.CLOSE, lambda r: None, default=True)
+        window.show()
+
+    # --- todavía no hechos en Qt ---
+
+    @classmethod
+    def _not_yet(cls, *args, **kwargs):
+        cls.information(_('This window is not available yet in the Qt '
+                          'version of %s.') % __import__('Info').EMESENE_NAME)
+
+    contact_information_dialog = _not_yet
+    select_font = _not_yet
+    select_color = _not_yet
+    select_emote = _not_yet
+    select_image = _not_yet
+    invite_dialog = _not_yet
+    contactlist_format_help = _not_yet

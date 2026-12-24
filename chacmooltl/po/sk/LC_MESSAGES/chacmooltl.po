@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:42-0600\n"
+"POT-Creation-Date: 2026-12-24 14:07-0600\n"
 "PO-Revision-Date: 2012-09-05 10:08+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Slovak <sk@li.org>\n"
@@ -44,7 +44,7 @@ msgstr "Zaneprázdnený"
 msgid "Idle"
 msgstr "Nečinný"
 
-#: e3/base/status.py gui/gtkui/ContactList.py
+#: e3/base/status.py gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "Offline"
 msgstr "Odpojený"
 
@@ -127,7 +127,7 @@ msgid "could not remove"
 msgstr ""
 
 #: gui/base/ContactList.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/Tooltips.py
+#: gui/gtkui/Tooltips.py gui/qt6ui/ContactList.py
 msgid "Blocked"
 msgstr "Blokován"
 
@@ -176,7 +176,7 @@ msgstr "Ste si istý, že chcete odstrániť %s skupinu?"
 msgid "Could not check for updates. Try again later."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/Dialog.py
+#: gui/base/Handler.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
 msgstr ""
 
@@ -231,11 +231,12 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py gui/qt6ui/Login.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/qt6ui/Dialog.py
 #: plugins/nowplaying/plugin.py
 msgid "Save"
 msgstr "Uložiť"
@@ -257,7 +258,8 @@ msgid "Sounds.plist not found"
 msgstr ""
 
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
+#: gui/qt6ui/Placeholders.py
 msgid "Close"
 msgstr "Zavrieť"
 
@@ -308,6 +310,7 @@ msgstr ""
 #: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
+#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Stav"
 
@@ -315,7 +318,8 @@ msgstr "Stav"
 msgid "Unmute sounds"
 msgstr ""
 
-#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Menus.py
 msgid "Change profile"
 msgstr ""
 
@@ -356,7 +360,7 @@ msgid "Used"
 msgstr "Použitá"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
 msgstr "Kliknite sem pre nastavenie avatara"
 
@@ -405,7 +409,7 @@ msgstr ""
 msgid "Contact information (%s)"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
 msgstr ""
 
@@ -422,7 +426,7 @@ msgid "Image"
 msgstr "Obrázok"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py
 msgid "Information"
 msgstr "Informácia"
 
@@ -454,7 +458,7 @@ msgstr "Prezývka"
 msgid "Nick history"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
 msgid "No"
 msgstr "Nie"
 
@@ -498,7 +502,7 @@ msgstr ""
 msgid "Web page"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
 msgid "Yes"
 msgstr "Áno"
 
@@ -506,80 +510,82 @@ msgstr "Áno"
 msgid "history"
 msgstr ""
 
-#: gui/gtkui/ContactList.py
+#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "No group"
 msgstr "Žiadna skupina"
 
-#: gui/gtkui/ContactList.py
+#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "Online"
 msgstr "Pripojený"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Block"
 msgstr "Blokovať"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy room address"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy to group"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Email address"
 msgstr "Emailová adresa"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Join room"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Keep in contact list"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Move to group"
 msgstr ""
 
 #: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
 msgstr "Prezývka"
 
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Menus.py
 msgid "Personal message"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Remove from contact list"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Remove from group"
 msgstr "Odstrániť zo skupiny"
 
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Menus.py
 msgid "Set alias"
 msgstr "Nastaviť alias"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "This cannot be undone."
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Unblock"
 msgstr "Odblokovať"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "View information"
 msgstr ""
 
@@ -727,7 +733,7 @@ msgstr ""
 msgid "Critical"
 msgstr "Kritická"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Debug"
 msgstr "Ladenie"
 
@@ -743,7 +749,7 @@ msgstr "Súbory"
 msgid "Info"
 msgstr "Informácie"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Warning"
 msgstr "Varovanie"
 
@@ -755,7 +761,8 @@ msgstr ""
 " vás pridal do zoznamu.\n"
 "Chcete ho/ju pridať do zoznamu kontaktov?"
 
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py
 msgid "Account"
 msgstr "Účet"
 
@@ -767,11 +774,11 @@ msgstr "Pridať kontakt"
 msgid "Add emoticon"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Add group"
 msgstr "Pridať skupinu"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Add user"
 msgstr "Pridať užívateľa"
 
@@ -795,15 +802,15 @@ msgstr ""
 msgid "Change shortcut"
 msgstr "Zmeniť odkaz"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Choose file"
 msgstr "Vyberte súbor"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Confirm"
 msgstr "Potvrdiť"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Contact alias"
 msgstr "Alias kontaktu"
 
@@ -824,7 +831,7 @@ msgstr "Odstrániť"
 msgid "Delete the custom emoticon %s?"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
 msgstr ""
 
@@ -836,7 +843,7 @@ msgstr ""
 msgid "Empty shortcut"
 msgstr "Prázdna skratka"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Error!"
 msgstr "Chyba!"
 
@@ -844,7 +851,7 @@ msgstr "Chyba!"
 msgid "Example:"
 msgstr "Ukážka:"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Exception"
 msgstr "Výnimka"
 
@@ -852,7 +859,7 @@ msgstr "Výnimka"
 msgid "Give text a color (in hex)"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Group"
 msgstr "Skupina"
 
@@ -860,7 +867,7 @@ msgstr "Skupina"
 msgid "Group Format Help"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Group name"
 msgstr "Názov skupiny"
 
@@ -868,7 +875,7 @@ msgstr "Názov skupiny"
 msgid "Hide details"
 msgstr "Skryť podrobnosti"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Host"
 msgstr "Názov počítača"
 
@@ -896,11 +903,11 @@ msgstr ""
 msgid "Make text small"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Message:"
 msgstr "Správa:"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "New group name"
 msgstr "Nový názov skupiny"
 
@@ -912,23 +919,26 @@ msgstr "Nový odkaz"
 msgid "Nick Format Help"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Nick:"
 msgstr "Prezývka:"
 
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py
 msgid "Password"
 msgstr "Heslo"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Port"
 msgstr "Port"
 
 #: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Placeholders.py gui/qt6ui/TrayIcon.py
 msgid "Preferences"
 msgstr "Predvoľby"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
 msgstr "Ukončit"
 
@@ -936,15 +946,15 @@ msgstr "Ukončit"
 msgid "Remind me later"
 msgstr "Pripomenúť neskôr"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Rename group"
 msgstr "Premenovať skupinu"
 
-#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py
 msgid "Room"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Save as"
 msgstr "Uložiť ako"
 
@@ -952,11 +962,11 @@ msgstr "Uložiť ako"
 msgid "Select color"
 msgstr "Vyberte farbu"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Server"
 msgstr "Server"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Session:"
 msgstr "Sedenie:"
 
@@ -984,7 +994,7 @@ msgstr ""
 msgid "Total amount of contacts"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
 msgstr ""
 
@@ -992,23 +1002,23 @@ msgstr ""
 msgid "Use IPv6 connecion"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use authentication"
 msgstr "Používať autentifikáciu"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use proxy"
 msgstr "Používať proxy"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "User"
 msgstr "Používateľ"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "User invitation"
 msgstr "Pozvanie užívateľa"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "room@conference.server"
 msgstr ""
 
@@ -1084,15 +1094,15 @@ msgstr ""
 msgid "No GIFs found"
 msgstr ""
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Rename"
 msgstr "Premenovať"
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Set as favorite"
 msgstr ""
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Unset as favorite"
 msgstr ""
 
@@ -1142,7 +1152,7 @@ msgstr "Zvoľte oblasť obrázku"
 msgid "The widget that permits to resize an image added as avatar"
 msgstr ""
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
 msgstr ""
@@ -1153,85 +1163,85 @@ msgid ""
 " </b>"
 msgstr ""
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "Are you sure you want to delete the account %s ?"
 msgstr "Ste si istý, že chcete odstrániť účet %s ?"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Auto-login"
 msgstr "Prihlásiť pri spustení"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Choose your network"
 msgstr ""
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Connect now"
 msgstr ""
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Delete user"
 msgstr "Zmazať používateľa"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Error while reading user config"
 msgstr ""
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "Reconnecting in %d seconds"
 msgstr ""
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Remember me"
 msgstr "Zostať prihlásený"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Remember password"
 msgstr "Zapamätať heslo"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "user or password fields are empty"
 msgstr ""
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Check for updates"
 msgstr "Kontrola aktualizácií"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
 msgstr ""
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Join group chat..."
 msgstr ""
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Order by _group"
 msgstr "Zoradiť podľa _skupín"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Order by _status"
 msgstr "Zoradiť podľa _stavu"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _blocked contacts"
 msgstr ""
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _empty groups"
 msgstr "Zobraziť _prázdne skupiny"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _offline contacts"
 msgstr ""
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show..."
 msgstr "Zobraziť..."
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
 msgstr ""
 
@@ -1239,39 +1249,39 @@ msgstr ""
 msgid "_Account"
 msgstr "_Účet"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Actions"
 msgstr "_Akcie"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Contact"
 msgstr "_Kontakt"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_File"
 msgstr "_Súbor"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Group"
 msgstr "_Zoskupiť"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Help"
 msgstr "_Pomocník"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Options"
 msgstr "_Nastavenia"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Profile"
 msgstr "_Profil"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Website"
 msgstr "_Webstránka"
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Menus.py
 msgid "About"
 msgstr ""
 
@@ -1876,11 +1886,13 @@ msgstr "Vyčistí hľadanie"
 msgid "Type to search..."
 msgstr "Hľadanie začnete písaním..."
 
-#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py
+#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/UserPanel.py
 msgid "Click here to change your status"
 msgstr "Kliknite sem na zmenu svojho stavu"
 
-#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py
+#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
 msgid "Invisible"
 msgstr "Neviditeľný"
 
@@ -1892,16 +1904,118 @@ msgstr ""
 msgid "A widget to display the conversation messages"
 msgstr ""
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
 msgstr ""
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Kliknúť sem pre nastavenie nicku"
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+#, python-format
+msgid "About %s"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Accept checked"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Add"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Clear"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Credits"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Decide later"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "License"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "OK"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Open"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Reject all"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Room discovery is not available yet in this version."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid ""
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+#, python-format
+msgid "This window is not available yet in the Qt version of %s."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Translators"
+msgstr ""
+
+#: gui/qt6ui/Login.py
+msgid "Connect"
+msgstr ""
+
+#: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
+msgid "Disconnect"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Remove"
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+#, python-format
+msgid "%(what)s is not available yet in the Qt version of %(name)s."
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+msgid "Choosing your picture"
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+#, python-format
+msgid "Conversations are not available yet in the Qt version of %s."
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+msgid "The debug window"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Show/Hide"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Shows an icon next to the clock"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Shows notifications as messages of the icon next to the clock"
 msgstr ""
 
 #: plugins/nowplaying/plugin.py

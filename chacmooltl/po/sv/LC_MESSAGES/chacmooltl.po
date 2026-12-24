@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:42-0600\n"
+"POT-Creation-Date: 2026-12-24 14:07-0600\n"
 "PO-Revision-Date: 2012-09-02 15:29+0000\n"
 "Last-Translator: computergeoffrey <Unknown>\n"
 "Language-Team: Sweden\n"
@@ -44,7 +44,7 @@ msgstr "Upptagen"
 msgid "Idle"
 msgstr "Inaktiv"
 
-#: e3/base/status.py gui/gtkui/ContactList.py
+#: e3/base/status.py gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "Offline"
 msgstr "Frånkopplad"
 
@@ -127,7 +127,7 @@ msgid "could not remove"
 msgstr "Kunde ej ta bort"
 
 #: gui/base/ContactList.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/Tooltips.py
+#: gui/gtkui/Tooltips.py gui/qt6ui/ContactList.py
 msgid "Blocked"
 msgstr "Blockerad"
 
@@ -176,7 +176,7 @@ msgstr "Är du säker att du vill ta bort gruppen %s?"
 msgid "Could not check for updates. Try again later."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/Dialog.py
+#: gui/base/Handler.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
 msgstr ""
 
@@ -246,11 +246,12 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py gui/qt6ui/Login.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/qt6ui/Dialog.py
 #: plugins/nowplaying/plugin.py
 msgid "Save"
 msgstr "Spara"
@@ -272,7 +273,8 @@ msgid "Sounds.plist not found"
 msgstr "Sounds.plist hittades inte"
 
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
+#: gui/qt6ui/Placeholders.py
 msgid "Close"
 msgstr "Stäng"
 
@@ -323,6 +325,7 @@ msgstr "Stäng av ljud"
 #: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
+#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Status"
 
@@ -330,7 +333,8 @@ msgstr "Status"
 msgid "Unmute sounds"
 msgstr "Sätt på ljud"
 
-#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Menus.py
 msgid "Change profile"
 msgstr "Ändra profil"
 
@@ -371,7 +375,7 @@ msgid "Used"
 msgstr "Använt"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
 msgstr "Klicka här för att välja din visningsbild"
 
@@ -420,7 +424,7 @@ msgstr "Chatt till"
 msgid "Contact information (%s)"
 msgstr "Kontaktinformation (%s)"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
 msgstr "Kopiera kontaktinformation"
 
@@ -437,7 +441,7 @@ msgid "Image"
 msgstr "Bild"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py
 msgid "Information"
 msgstr "Information"
 
@@ -469,7 +473,7 @@ msgstr "Smeknamn"
 msgid "Nick history"
 msgstr "Smeknamnshistorik"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
 msgid "No"
 msgstr "Nej"
 
@@ -513,7 +517,7 @@ msgstr "För många meddelanden för att visas"
 msgid "Web page"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
 msgid "Yes"
 msgstr "Ja"
 
@@ -521,80 +525,82 @@ msgstr "Ja"
 msgid "history"
 msgstr ""
 
-#: gui/gtkui/ContactList.py
+#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "No group"
 msgstr "Utan grupp"
 
-#: gui/gtkui/ContactList.py
+#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "Online"
 msgstr "Tillgänglig"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Block"
 msgstr "Blockera"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy room address"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy to group"
 msgstr "Kopiera till grupp"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Email address"
 msgstr "E-postadress"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Join room"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Keep in contact list"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Move to group"
 msgstr "Flytta till grupp"
 
 #: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
 msgstr "Smeknamn"
 
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Menus.py
 msgid "Personal message"
 msgstr "Personligt meddelande"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Remove from contact list"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Remove from group"
 msgstr "Ta bort från grupp"
 
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Menus.py
 msgid "Set alias"
 msgstr "Välj alias"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "This cannot be undone."
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Unblock"
 msgstr "Ta bort blockering"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "View information"
 msgstr "Visa information"
 
@@ -742,7 +748,7 @@ msgstr "Avblockera kontakt"
 msgid "Critical"
 msgstr "Kritisk"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Debug"
 msgstr "Felsökning"
 
@@ -758,7 +764,7 @@ msgstr "Filter"
 msgid "Info"
 msgstr "Information"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Warning"
 msgstr "Varning"
 
@@ -770,7 +776,8 @@ msgstr ""
 " har lagt till dig.\n"
 "Vill du lägga till honom/henne i din kontaktlista?"
 
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py
 msgid "Account"
 msgstr "Konto"
 
@@ -782,11 +789,11 @@ msgstr "Lägg till kontakt"
 msgid "Add emoticon"
 msgstr "Lägg till smiley"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Add group"
 msgstr "Lägg till grupp"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Add user"
 msgstr "Lägg till kontakt"
 
@@ -810,15 +817,15 @@ msgstr "Stor (50x50)"
 msgid "Change shortcut"
 msgstr "Ändra genväg"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Choose file"
 msgstr "Välj fil"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Confirm"
 msgstr "Bekräfta"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Contact alias"
 msgstr "Kontaktalias"
 
@@ -839,7 +846,7 @@ msgstr "Ta bort"
 msgid "Delete the custom emoticon %s?"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
 msgstr ""
 
@@ -851,7 +858,7 @@ msgstr "Visar 'Blockerad' om en kontakt är blockerad"
 msgid "Empty shortcut"
 msgstr "Tom genväg"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Error!"
 msgstr "Fel!"
 
@@ -859,7 +866,7 @@ msgstr "Fel!"
 msgid "Example:"
 msgstr "Exempel:"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Exception"
 msgstr "Undantag"
 
@@ -867,7 +874,7 @@ msgstr "Undantag"
 msgid "Give text a color (in hex)"
 msgstr "Ge texten färg (hex-format)"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Group"
 msgstr "Grupp"
 
@@ -875,7 +882,7 @@ msgstr "Grupp"
 msgid "Group Format Help"
 msgstr "Hjälp gruppformat"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Group name"
 msgstr "Gruppnamn"
 
@@ -883,7 +890,7 @@ msgstr "Gruppnamn"
 msgid "Hide details"
 msgstr "Dölj detaljer"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Host"
 msgstr "Värd"
 
@@ -911,11 +918,11 @@ msgstr "Gör text kursiv"
 msgid "Make text small"
 msgstr "Gör text liten"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Message:"
 msgstr "Meddelande:"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "New group name"
 msgstr "Nytt gruppnamn"
 
@@ -927,23 +934,26 @@ msgstr "Ny genväg"
 msgid "Nick Format Help"
 msgstr "Hjälp smeknamnsformat"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Nick:"
 msgstr "Smeknamn:"
 
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py
 msgid "Password"
 msgstr "Lösenord"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Port"
 msgstr "Port"
 
 #: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Placeholders.py gui/qt6ui/TrayIcon.py
 msgid "Preferences"
 msgstr "Inställningar"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
 msgstr "Avsluta"
 
@@ -951,15 +961,15 @@ msgstr "Avsluta"
 msgid "Remind me later"
 msgstr "Påminn mig senare"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Rename group"
 msgstr "Byt namn på grupp"
 
-#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py
 msgid "Room"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Save as"
 msgstr "Spara som"
 
@@ -967,11 +977,11 @@ msgstr "Spara som"
 msgid "Select color"
 msgstr "Välj färg"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Server"
 msgstr "Server"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Session:"
 msgstr "Session:"
 
@@ -999,7 +1009,7 @@ msgstr "Förhandsvisning av text!"
 msgid "Total amount of contacts"
 msgstr "Totalt antal kontakter"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
 msgstr "Använd HTTP"
 
@@ -1007,23 +1017,23 @@ msgstr "Använd HTTP"
 msgid "Use IPv6 connecion"
 msgstr "Använd IPv6-anslutning"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use authentication"
 msgstr "Använd autentisering"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use proxy"
 msgstr "Använd proxy"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "User"
 msgstr "Användare"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "User invitation"
 msgstr "Användarinbjudan"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "room@conference.server"
 msgstr ""
 
@@ -1099,15 +1109,15 @@ msgstr ""
 msgid "No GIFs found"
 msgstr ""
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Rename"
 msgstr "Ändra namn"
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Set as favorite"
 msgstr "Markera som favorit"
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Unset as favorite"
 msgstr "Avmarkera som favorit"
 
@@ -1157,7 +1167,7 @@ msgstr "Markera bildens område"
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "Widgeten som tillåter omskalning har lagt till bilden som avatar"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
 msgstr "%s-tjänsten stödjs inte av ditt system"
@@ -1170,85 +1180,85 @@ msgstr ""
 "<b>Anslutningsfel!\n"
 " </b>"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "Are you sure you want to delete the account %s ?"
 msgstr "Är du säker på att du vill radera kontot %s?"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Auto-login"
 msgstr "Logga in automatiskt"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Choose your network"
 msgstr "Välj nätverk"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Connect now"
 msgstr "Anslut nu"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Delete user"
 msgstr "Ta bort användare"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Error while reading user config"
 msgstr "Fel vid läsning av inställning"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "Reconnecting in %d seconds"
 msgstr "Återansluter om %d sekunder"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Remember me"
 msgstr "Kom ihåg mig"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Remember password"
 msgstr "Kom ihåg lösenord"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "user or password fields are empty"
 msgstr "användar- eller lösenordsfält är tomma"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Check for updates"
 msgstr "Leta efter uppdateringar"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
 msgstr "G_ruppera offlinekontakter"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Join group chat..."
 msgstr ""
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Order by _group"
 msgstr "Sortera efter _grupp"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Order by _status"
 msgstr "Sortera efter _status"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _blocked contacts"
 msgstr "Visa _blockerade kontakter"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _empty groups"
 msgstr "Visa _tomma grupper"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _offline contacts"
 msgstr "Visa _offlinekontakter"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show..."
 msgstr "Visa..."
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
 msgstr "Sortera kontakter efter _namn"
 
@@ -1256,39 +1266,39 @@ msgstr "Sortera kontakter efter _namn"
 msgid "_Account"
 msgstr "_Konto"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Actions"
 msgstr "V_erktyg"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Contact"
 msgstr "Kon_takt"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_File"
 msgstr "_Arkiv"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Group"
 msgstr "_Grupp"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Help"
 msgstr "_Hjälp"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Options"
 msgstr "_Inställningar"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Profile"
 msgstr "_Profil"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Website"
 msgstr "Webbsida"
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Menus.py
 msgid "About"
 msgstr ""
 
@@ -1895,11 +1905,13 @@ msgstr "Rensa sökningen"
 msgid "Type to search..."
 msgstr "Skriv för att söka..."
 
-#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py
+#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/UserPanel.py
 msgid "Click here to change your status"
 msgstr "Klicka här för att ändra din status"
 
-#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py
+#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
 msgid "Invisible"
 msgstr "Osynlig"
 
@@ -1911,17 +1923,119 @@ msgstr "Stäng flik (Ctrl+W)"
 msgid "A widget to display the conversation messages"
 msgstr "En widget för att visa konversationsmeddelanden"
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
 msgstr "Klicka här för att ange meddelande"
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Klicka här för att välja ditt smeknamn"
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
 msgstr "Sök (Ctrl+F)"
+
+#: gui/qt6ui/Dialog.py
+#, python-format
+msgid "About %s"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Accept checked"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Add"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Clear"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Credits"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Decide later"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "License"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "OK"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Open"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Reject all"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Room discovery is not available yet in this version."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid ""
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+#, python-format
+msgid "This window is not available yet in the Qt version of %s."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Translators"
+msgstr ""
+
+#: gui/qt6ui/Login.py
+msgid "Connect"
+msgstr ""
+
+#: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
+msgid "Disconnect"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Remove"
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+#, python-format
+msgid "%(what)s is not available yet in the Qt version of %(name)s."
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+msgid "Choosing your picture"
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+#, python-format
+msgid "Conversations are not available yet in the Qt version of %s."
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+msgid "The debug window"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Show/Hide"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Shows an icon next to the clock"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Shows notifications as messages of the icon next to the clock"
+msgstr ""
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

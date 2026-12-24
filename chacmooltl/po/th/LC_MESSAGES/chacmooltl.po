@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 13:42-0600\n"
+"POT-Creation-Date: 2026-12-24 14:07-0600\n"
 "PO-Revision-Date: 2012-09-02 12:39+0000\n"
 "Last-Translator: Pichai Sivawat <Unknown>\n"
 "Language-Team: Thai Loco Team\n"
@@ -44,7 +44,7 @@ msgstr "ไม่ว่าง"
 msgid "Idle"
 msgstr "นิ่งเฉย"
 
-#: e3/base/status.py gui/gtkui/ContactList.py
+#: e3/base/status.py gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "Offline"
 msgstr "ออฟไลน์"
 
@@ -127,7 +127,7 @@ msgid "could not remove"
 msgstr "ไม่สามารถเอาออกได้"
 
 #: gui/base/ContactList.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/Tooltips.py
+#: gui/gtkui/Tooltips.py gui/qt6ui/ContactList.py
 msgid "Blocked"
 msgstr "บล็อค"
 
@@ -176,7 +176,7 @@ msgstr "คุณแน่ใจแล้วที่จะลบกลุ่ม
 msgid "Could not check for updates. Try again later."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/Dialog.py
+#: gui/base/Handler.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
 msgstr ""
 
@@ -239,11 +239,12 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/MucRoomBrowser.py plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py gui/qt6ui/Login.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/qt6ui/Dialog.py
 #: plugins/nowplaying/plugin.py
 msgid "Save"
 msgstr "บันทึก"
@@ -265,7 +266,8 @@ msgid "Sounds.plist not found"
 msgstr "ไม่พบ Sounds.plist"
 
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
+#: gui/qt6ui/Placeholders.py
 msgid "Close"
 msgstr "ปิด"
 
@@ -316,6 +318,7 @@ msgstr "ปิดเสียง"
 #: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
+#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "สถานะ"
 
@@ -323,7 +326,8 @@ msgstr "สถานะ"
 msgid "Unmute sounds"
 msgstr "เลิกปิดเสียง"
 
-#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Menus.py
 msgid "Change profile"
 msgstr "แก้ไขข้อมูลส่วนตัว"
 
@@ -364,7 +368,7 @@ msgid "Used"
 msgstr "ใช้แล้ว"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
 msgstr "คลิกที่นี่เพื่อตั้งรูปแทนตัวของคุณ"
 
@@ -413,7 +417,7 @@ msgstr "การสนทนาถึง"
 msgid "Contact information (%s)"
 msgstr "ข้อมูลผู้ติดต่อ (%s)"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
 msgstr "คัดลอกข้อมูลผู้ติดต่อ"
 
@@ -430,7 +434,7 @@ msgid "Image"
 msgstr "รูปภาพ"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py
 msgid "Information"
 msgstr "ข้อมูล"
 
@@ -462,7 +466,7 @@ msgstr "ชื่อเล่น"
 msgid "Nick history"
 msgstr "ประวัติชื่อเล่น"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
 msgid "No"
 msgstr "ไม่"
 
@@ -506,7 +510,7 @@ msgstr "มีข้อความมากเกินไปที่จะแ
 msgid "Web page"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
 msgid "Yes"
 msgstr "ใช่"
 
@@ -514,80 +518,82 @@ msgstr "ใช่"
 msgid "history"
 msgstr ""
 
-#: gui/gtkui/ContactList.py
+#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "No group"
 msgstr "ไม่มีกลุ่ม"
 
-#: gui/gtkui/ContactList.py
+#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
 msgid "Online"
 msgstr "ออนไลน์"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Block"
 msgstr "บล็อค"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy room address"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Copy to group"
 msgstr "คัดลอกไปยังกลุ่ม"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Email address"
 msgstr "อีเมล"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Join room"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Keep in contact list"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Move to group"
 msgstr "ย้ายไปยังกลุ่ม"
 
 #: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
 msgstr "ชื่อเล่น"
 
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Menus.py
 msgid "Personal message"
 msgstr "ข้อควา่มส่วนตัว"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Remove from contact list"
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Remove from group"
 msgstr "ลบออกจากกลุ่ม"
 
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py
+#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Menus.py
 msgid "Set alias"
 msgstr "ตั้งค่านามแฝง"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "This cannot be undone."
 msgstr ""
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "Unblock"
 msgstr "เลิกบล็อค"
 
-#: gui/gtkui/ContactMenu.py
+#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
 msgid "View information"
 msgstr "ดูข้อมูล"
 
@@ -735,7 +741,7 @@ msgstr "เลิกบล็อคผู้ติดต่อ"
 msgid "Critical"
 msgstr "สำคัญมาก"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Debug"
 msgstr "ดีบั๊ก"
 
@@ -751,7 +757,7 @@ msgstr "ตัวกรอง"
 msgid "Info"
 msgstr "ข้อมูล"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Warning"
 msgstr "คำเตือน"
 
@@ -763,7 +769,8 @@ msgstr ""
 " ได้เพิ่มคุณ\n"
 "คุณต้องการที่จะเพิ่ม เขา/เธอ ในรายการติดต่อหรือไม่?"
 
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py
 msgid "Account"
 msgstr "บัญชี"
 
@@ -775,11 +782,11 @@ msgstr "เพิ่มผู้ติดต่อ"
 msgid "Add emoticon"
 msgstr "เพิ่มสัญลักษณ์แสดงอารมณ์"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Add group"
 msgstr "เพิ่มกลุ่ม"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Add user"
 msgstr "เพิ่มผู้ใช้"
 
@@ -803,15 +810,15 @@ msgstr "ใหญ่ (50x50)"
 msgid "Change shortcut"
 msgstr "เปลี่ยนคีย์ลัด"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Choose file"
 msgstr "เลือกไฟล์"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Confirm"
 msgstr "ยืนยัน"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Contact alias"
 msgstr "นามแฝงของผู้ติดต่อ"
 
@@ -832,7 +839,7 @@ msgstr "ลบ"
 msgid "Delete the custom emoticon %s?"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
 msgstr ""
 
@@ -844,7 +851,7 @@ msgstr "แสดง'ถูกบล็อก'ถ้าผู้ติดต่�
 msgid "Empty shortcut"
 msgstr "ไม่มีคีย์ลัด"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Error!"
 msgstr "ผิดพลาด!"
 
@@ -852,7 +859,7 @@ msgstr "ผิดพลาด!"
 msgid "Example:"
 msgstr "ตัวอย่าง :"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Exception"
 msgstr "ขัอยกเว้น"
 
@@ -860,7 +867,7 @@ msgstr "ขัอยกเว้น"
 msgid "Give text a color (in hex)"
 msgstr "ให้สีของข้อความ(ในฐานสิบหก)"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Group"
 msgstr "กลุ่ม"
 
@@ -868,7 +875,7 @@ msgstr "กลุ่ม"
 msgid "Group Format Help"
 msgstr "วิธีการจัดรูปแบบกลุ่ม"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Group name"
 msgstr "ชื่อกลุ่ม"
 
@@ -876,7 +883,7 @@ msgstr "ชื่อกลุ่ม"
 msgid "Hide details"
 msgstr "ซ่อนรายละเอียด"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Host"
 msgstr "โอสต์"
 
@@ -904,11 +911,11 @@ msgstr "ทำให้ข้อความเอียง"
 msgid "Make text small"
 msgstr "ทำให้ข้อความเล็ก"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Message:"
 msgstr "ข้อความ:"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "New group name"
 msgstr "ชื่อกลุ่มใหม่"
 
@@ -920,23 +927,26 @@ msgstr "คีย์ลัดใหม่"
 msgid "Nick Format Help"
 msgstr "วิธีการจัดรูปแบบชื่อเล่น"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Nick:"
 msgstr "ชื่อเล่น:"
 
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py
+#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py
 msgid "Password"
 msgstr "รหัสผ่าน"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Port"
 msgstr "พอร์ต"
 
 #: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Placeholders.py gui/qt6ui/TrayIcon.py
 msgid "Preferences"
 msgstr "ปรับแต่ง"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
 msgstr "ออก"
 
@@ -944,15 +954,15 @@ msgstr "ออก"
 msgid "Remind me later"
 msgstr "เตือนฉันในภายหลัง"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Rename group"
 msgstr "เปลี่ยนชื่อกลุ่ม"
 
-#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py
 msgid "Room"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Save as"
 msgstr "บันทึกเป็น"
 
@@ -960,11 +970,11 @@ msgstr "บันทึกเป็น"
 msgid "Select color"
 msgstr "เลือกสี"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Server"
 msgstr "เซิร์ฟเวอร์"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Session:"
 msgstr "หน้าต่าง"
 
@@ -992,7 +1002,7 @@ msgstr "นี่คือตัวอย่างของข้อความ
 msgid "Total amount of contacts"
 msgstr "จำนวนทั้งหมดข้อผู้ติดต่อ"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
 msgstr "ใช้แบบ HTTP"
 
@@ -1000,23 +1010,23 @@ msgstr "ใช้แบบ HTTP"
 msgid "Use IPv6 connecion"
 msgstr "ใช้การเชื่อมต่อ IPv6"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use authentication"
 msgstr "เปิดใช้การตรวจสอบสิทธิ"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Use proxy"
 msgstr "ใช้พร็อกซี"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "User"
 msgstr "ชื่อผู้ใช้"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "User invitation"
 msgstr "การเชิญชวนผู้ใช้"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "room@conference.server"
 msgstr ""
 
@@ -1092,15 +1102,15 @@ msgstr ""
 msgid "No GIFs found"
 msgstr ""
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Rename"
 msgstr "เปลี่ยนชื่อ"
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Set as favorite"
 msgstr "ตั้งเป็นรายการโปรด"
 
-#: gui/gtkui/GroupMenu.py
+#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
 msgid "Unset as favorite"
 msgstr "เลิกตั้งเป็นรายการโปรด"
 
@@ -1150,7 +1160,7 @@ msgstr "เลือกขนาดของรูป"
 msgid "The widget that permits to resize an image added as avatar"
 msgstr "วิดเจ็ตที่อนุญาตให้ปรับขนาดภาพได้เพิ่มรูปแทนตัว"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
 msgstr "%s บริการที่เลือกไม่รองรับกับระบบของคุณ"
@@ -1163,85 +1173,85 @@ msgstr ""
 "<b>เชื่อมต่อผิดพลาด!\n"
 " </b>"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "Are you sure you want to delete the account %s ?"
 msgstr "คุณแน่ใจที่จะลบบัญชีผู้ใช้นี้ %s ?"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Auto-login"
 msgstr "เข้าระบบอัตโนมัติ"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Choose your network"
 msgstr "เลือกเครือข่าย"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Connect now"
 msgstr "เชื่อมต่อเดี๋ยวนี้"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Delete user"
 msgstr "ลบผู้ใช้"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Error while reading user config"
 msgstr "ระบบผิดพลาดขณะอ่านการตั้งค่าของผู้ใช้"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 #, python-format
 msgid "Reconnecting in %d seconds"
 msgstr "เชื่อมต่อใหม่ใน %d วินาที"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Remember me"
 msgstr "จำฉันไว้"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "Remember password"
 msgstr "จำรหัสผ่าน"
 
-#: gui/gtkui/Login.py
+#: gui/gtkui/Login.py gui/qt6ui/Login.py
 msgid "user or password fields are empty"
 msgstr "ช่องข้อมูลผู้ใช้หรือรหัสผ่านว่างอยู่"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Check for updates"
 msgstr "ตรวจสอบรายการอัพเดท"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
 msgstr "รวมกลุ่มผู้ติดต่อที่ออฟไลน์"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Join group chat..."
 msgstr ""
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Order by _group"
 msgstr "เรียงตามกลุ่ม"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Order by _status"
 msgstr "เรียงตามสถานะ"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _blocked contacts"
 msgstr "แสดงผู้ติดต่อที่ถูกบล็อค"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _empty groups"
 msgstr "แสดงกลุ่มว่าง"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show _offline contacts"
 msgstr "แสดงผู้ติดต่อที่ออฟไลน์"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Show..."
 msgstr "แสดง"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
 msgstr "เรียงผู้ติดต่อตามชื่อ"
 
@@ -1249,39 +1259,39 @@ msgstr "เรียงผู้ติดต่อตามชื่อ"
 msgid "_Account"
 msgstr "_บัญชี"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Actions"
 msgstr "การกระทำ"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Contact"
 msgstr "ผู้ติดต่อ"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_File"
 msgstr "ไฟล์"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Group"
 msgstr "_จัดกลุ่ม"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Help"
 msgstr "วิธีใช้"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Options"
 msgstr "ตัวเลือก"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Profile"
 msgstr "โ_พรไฟล์"
 
-#: gui/gtkui/MainMenu.py
+#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
 msgid "_Website"
 msgstr "เว็บไซต์"
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/Menus.py
 msgid "About"
 msgstr ""
 
@@ -1888,11 +1898,13 @@ msgstr "ล้างรายการค้นหา"
 msgid "Type to search..."
 msgstr "พิมพ์เพื่อค้นหา..."
 
-#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py
+#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/UserPanel.py
 msgid "Click here to change your status"
 msgstr "คลิกที่นี่เพื่อเปลี่ยนสถานะ"
 
-#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py
+#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
 msgid "Invisible"
 msgstr "ไม่แสดงตน"
 
@@ -1904,17 +1916,119 @@ msgstr "ปิดแท็บ (Ctrl+W)"
 msgid "A widget to display the conversation messages"
 msgstr "วิดเจ็ตที่แสดงข้อความการสนทนา"
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
 msgstr "คลิกที่นี่เพื่อส่งข้อความ"
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "คลิกที่นี่เพื่อตั้งชื่อเล่น"
 
-#: gui/gtkui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
 msgstr "ค้นหา (Ctrl+F)"
+
+#: gui/qt6ui/Dialog.py
+#, python-format
+msgid "About %s"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Accept checked"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Add"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Clear"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Credits"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Decide later"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "License"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "OK"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Open"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Reject all"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Room discovery is not available yet in this version."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid ""
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+#, python-format
+msgid "This window is not available yet in the Qt version of %s."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Translators"
+msgstr ""
+
+#: gui/qt6ui/Login.py
+msgid "Connect"
+msgstr ""
+
+#: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
+msgid "Disconnect"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Remove"
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+#, python-format
+msgid "%(what)s is not available yet in the Qt version of %(name)s."
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+msgid "Choosing your picture"
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+#, python-format
+msgid "Conversations are not available yet in the Qt version of %s."
+msgstr ""
+
+#: gui/qt6ui/Placeholders.py
+msgid "The debug window"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Show/Hide"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Shows an icon next to the clock"
+msgstr ""
+
+#: gui/qt6ui/TrayIcon.py
+msgid "Shows notifications as messages of the icon next to the clock"
+msgstr ""
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

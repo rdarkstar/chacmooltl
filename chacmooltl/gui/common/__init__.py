@@ -34,11 +34,14 @@ def import_and_register(category_name, cls):
         # libnotify en Windows); esa implementación simplemente no se usa
         return None
 
+import toolkit
+
 #FIXME: gi init the debugger and spam the console if a package isn't found
-from gui.gtkui import check_gtk3
-if check_gtk3():
-    import debugger
-    debugger.init(debuglevel=0)
+if not toolkit.is_qt():
+    from gui.gtkui import check_gtk3
+    if check_gtk3():
+        import debugger
+        debugger.init(debuglevel=0)
 
 def _prefer_indicator():
     '''el ícono moderno (AppIndicator) es el único que se ve en Wayland y en
@@ -53,14 +56,19 @@ def _prefer_indicator():
                           ('gnome', 'kde', 'unity', 'pantheon', 'budgie'))
 
 # la primera que se registra es la predeterminada
-if _prefer_indicator():
+if toolkit.is_qt():
+    # la interfaz de Qt registra su propio ícono y sus notificaciones; los
+    # de GTK no se pueden usar con ella
+    pass
+elif _prefer_indicator():
     import_and_register('tray icon', 'Indicator')
     import_and_register('tray icon', 'TrayIcon')
 else:
     import_and_register('tray icon', 'TrayIcon')
     import_and_register('tray icon', 'Indicator')
 import_and_register('tray icon', 'NoTrayIcon')
-import_and_register(('notificationGUI'), 'PyNotification')
-import_and_register(('notificationGUI'), 'GtkNotification')
+if not toolkit.is_qt():
+    import_and_register(('notificationGUI'), 'PyNotification')
+    import_and_register(('notificationGUI'), 'GtkNotification')
 import_and_register(('notificationImage'), 'ThemeNotificationImage')
 import_and_register('unity launcher', 'UnityLauncher')

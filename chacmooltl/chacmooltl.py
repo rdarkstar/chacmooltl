@@ -120,10 +120,15 @@ log = logging.getLogger('chacmooltl')
 import e3
 from e3 import dummy
 
-try:
-    from gui import gtkui
-except ImportError as exc:
-    print('Cannot import gtkui: %s' % str(exc))
+import toolkit
+if toolkit.is_qt():
+    # interfaz nueva en Qt 6 (en desarrollo): CHACMOOLTL_QT=1 ./chacmooltl
+    from gui import qt6ui
+else:
+    try:
+        from gui import gtkui
+    except ImportError as exc:
+        print('Cannot import gtkui: %s' % str(exc))
 
 try:
     from e3 import xmpp
