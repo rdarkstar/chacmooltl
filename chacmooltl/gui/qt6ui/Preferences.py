@@ -34,13 +34,6 @@ from . import utils
 
 log = logging.getLogger('qt6ui.Preferences')
 
-try:
-    from gui.gtkui.enchant_dicts import list_dicts
-except Exception:
-    def list_dicts():
-        return []
-
-
 class Page(QScrollArea):
     '''una página de Preferencias: filas de opciones una debajo de otra.
     Los nombres de propiedad son rutas con puntos desde la página, como en

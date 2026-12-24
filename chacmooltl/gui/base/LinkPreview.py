@@ -92,11 +92,11 @@ def find(text):
 def details_async(preview, callback):
     '''completa título y autor en otro hilo y llama callback(preview) en el
     hilo de la interfaz (de inmediato si ya se conocían)'''
-    from gi.repository import GLib
+    import mainloop
     global _executor
 
     if preview.ready or preview.provider is None:
-        GLib.idle_add(_deliver, callback, preview)
+        mainloop.idle_add(_deliver, callback, preview)
         return
 
     with _lock:
@@ -130,7 +130,7 @@ def details_async(preview, callback):
         for cb, item in waiting:
             item.title, item.author = title, author
             item.thumbnail = item.thumbnail or thumbnail
-            GLib.idle_add(_deliver, cb, item)
+            mainloop.idle_add(_deliver, cb, item)
 
     _executor.submit(work)
 
@@ -225,41 +225,11 @@ def config_dialog(session, title):
                   'Telegram). Without thumbnails only the title and the '
                   'author are shown. It applies to new messages.')
 
-    import toolkit
-    if toolkit.is_qt():
-        import extension
+    import extension
 
-        def save(value):
-            config.b_link_preview_thumbnail = value
+    def save(value):
+        config.b_link_preview_thumbnail = value
 
-        extension.get_default('dialog').option_check(
-            title, _('Show thumbnails in link previews'), hint_text,
-            config.get_or_set('b_link_preview_thumbnail', True), save)
-        return
-
-    from gi.repository import Gtk
-
-    dialog = Gtk.Dialog(title=title)
-    dialog.add_button(_('Cancel'), Gtk.ResponseType.CANCEL)
-    dialog.add_button(_('Save'), Gtk.ResponseType.OK)
-    dialog.set_default_response(Gtk.ResponseType.OK)
-    dialog.set_resizable(False)
-    box = dialog.get_content_area()
-    box.set_spacing(8)
-    box.set_border_width(12)
-
-    check = Gtk.CheckButton(label=_('Show thumbnails in link previews'))
-    check.set_active(config.get_or_set('b_link_preview_thumbnail', True))
-    box.pack_start(check, False, False, 0)
-
-    hint = Gtk.Label(label=hint_text)
-    hint.set_xalign(0)
-    hint.set_line_wrap(True)
-    hint.set_max_width_chars(48)
-    hint.set_opacity(0.7)
-    box.pack_start(hint, False, False, 0)
-
-    dialog.show_all()
-    if dialog.run() == Gtk.ResponseType.OK:
-        config.b_link_preview_thumbnail = check.get_active()
-    dialog.destroy()
+    extension.get_default('dialog').option_check(
+        title, _('Show thumbnails in link previews'), hint_text,
+        config.get_or_set('b_link_preview_thumbnail', True), save)

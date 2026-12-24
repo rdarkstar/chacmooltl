@@ -169,7 +169,7 @@ class Language(object):
                 language = language.split("_")[0]
 
             self._lang = language
-            # también para los textos propios de GTK (botones, diálogos)
+            # también para otras bibliotecas que leen LANGUAGE
             os.environ['LANGUAGE'] = language
 
             # gettext.translation() receives a _list_ of languages, so make it a list.

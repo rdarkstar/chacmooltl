@@ -3,7 +3,7 @@ import queue
 import random
 
 import e3
-import gobject
+import mainloop
 import time
 
 import logging
@@ -189,7 +189,7 @@ class Worker(e3.Worker):
         self.session.nick_change_succeed('dummy nick is dummy')
         self._fill_contact_list()
         self.session.contact_list_ready()
-        #gobject.timeout_add_seconds(4, self._late_contact_add)
+        #mainloop.timeout_add_seconds(4, self._late_contact_add)
         #memleak checks
         from e3.base.Event import Event
         #self.session.add_event(Event.EVENT_DISCONNECTED,
@@ -272,4 +272,4 @@ class Worker(e3.Worker):
         self.session.conv_message_send_succeed(cid, message)
         account = random.choice(list(self.session.contacts.contacts.keys()))
         e3.Logger.log_message(self.session, [account], message, True)
-        gobject.timeout_add_seconds(1, self._return_message, cid, account, message)
+        mainloop.timeout_add_seconds(1, self._return_message, cid, account, message)

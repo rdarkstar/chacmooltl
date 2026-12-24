@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 15:11-0600\n"
+"POT-Creation-Date: 2026-12-24 15:35-0600\n"
 "PO-Revision-Date: 2012-08-23 13:59+0000\n"
 "Last-Translator: Richard Somlói <ricsipontaz@gmail.com>\n"
 "Language-Team: Kárász András <karaszandris@egon.hu>\n"
@@ -34,7 +34,7 @@ msgstr "Rezgő figyelemfelkeltés elküldve!"
 msgid "Available"
 msgstr "Elérhető"
 
-#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
+#: e3/base/status.py gui/qt6ui/Preferences.py
 msgid "Away"
 msgstr "Nincs a gépnél"
 
@@ -42,11 +42,11 @@ msgstr "Nincs a gépnél"
 msgid "Busy"
 msgstr "Elfoglalt"
 
-#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
+#: e3/base/status.py gui/qt6ui/Preferences.py
 msgid "Idle"
 msgstr "Tétlen"
 
-#: e3/base/status.py gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
+#: e3/base/status.py gui/qt6ui/ContactList.py
 msgid "Offline"
 msgstr "Nem elérhető"
 
@@ -128,8 +128,7 @@ msgstr "Emoticons.plist nem található"
 msgid "could not remove"
 msgstr "nem távolítható el"
 
-#: gui/base/ContactList.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/Tooltips.py gui/qt6ui/ContactInformation.py
+#: gui/base/ContactList.py gui/qt6ui/ContactInformation.py
 #: gui/qt6ui/ContactList.py
 msgid "Blocked"
 msgstr "Tiltott"
@@ -179,7 +178,7 @@ msgstr "Biztosan el kívánja távolítani a következő csoportot: %s"
 msgid "Could not check for updates. Try again later."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
 msgstr ""
 
@@ -190,11 +189,11 @@ msgid ""
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
+#: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/Dialog.py
+#: gui/base/Handler.py
 msgid "No contact selected"
 msgstr "Nincs partner kiválasztva"
 
@@ -246,19 +245,6 @@ msgid ""
 "messages."
 msgstr ""
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/EmotesWindow.py gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
-msgid "Cancel"
-msgstr "Mégsem"
-
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
-#: plugins/nowplaying/plugin.py
-msgid "Save"
-msgstr "Mentés"
-
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
 msgstr ""
@@ -275,23 +261,6 @@ msgstr "több megjelenítése"
 msgid "Sounds.plist not found"
 msgstr "Sounds.plist nem található"
 
-#: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
-#: gui/qt6ui/Popups.py gui/qt6ui/Preferences.py
-msgid "Close"
-msgstr "Bezárás"
-
-#: gui/common/Indicator.py
-msgid "Modern tray icon"
-msgstr ""
-
-#: gui/common/Indicator.py
-msgid ""
-"Modern tray icon (AppIndicator / StatusNotifier). The one that GNOME, KDE "
-"and Wayland show. Click it to open the menu."
-msgstr ""
-
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
 msgstr ""
@@ -300,1668 +269,42 @@ msgstr ""
 msgid "No icon"
 msgstr ""
 
-#: gui/common/TrayIcon.py
-msgid "A menu with sessions' contacts"
-msgstr "Egy menü a munkamenet partnereivel"
-
-#: gui/common/TrayIcon.py
-msgid "Classic tray icon"
-msgstr ""
-
-#: gui/common/TrayIcon.py
-msgid "Contacts"
-msgstr "Partnerek"
-
-#: gui/common/TrayIcon.py
-msgid ""
-"GTK tray icon. Works on Windows and on Xfce, MATE and other X11 desktops; a "
-"click shows or hides the window. GNOME and Wayland do not show it."
-msgstr ""
-
-#: gui/common/TrayIcon.py
-msgid "Hide/Show Chac Mool TL"
-msgstr "Emesene elrejtése/megjelenítése"
-
-#: gui/common/TrayIcon.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Mute sounds"
-msgstr "Hang némítása"
-
-#: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
-#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
-#: gui/qt6ui/TrayIcon.py
-msgid "Status"
-msgstr "Állapot"
-
-#: gui/common/TrayIcon.py
-msgid "Unmute sounds"
-msgstr "Hangok visszahangosítása"
-
-#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Menus.py
-msgid "Change profile"
-msgstr "Profil változtatása"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Are you sure you want to remove all items?"
-msgstr "Biztos benne, hogy eltávolítja az összes elemet?"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Avatar chooser"
-msgstr "Profilkép választó"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Contact pictures"
-msgstr "Partner képek"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Current"
-msgstr "Jelenlegi"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "No picture"
-msgstr "Nincs kép"
-
-#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py
-msgid "No picture selected"
-msgstr "Nincs kép kijelölve"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Remove all"
-msgstr "Összes eltávolítása"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "System pictures"
-msgstr "Rendszerképek"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Used"
-msgstr "Használt"
-
-#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/gtkui/UserPanel.py gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
-msgid "Click here to set your avatar"
-msgstr "Kattintson ide a profilkép beállításához"
-
-#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/qt6ui/ConversationParts.py
-msgid "Click to see informations"
-msgstr "Kattintson az információk megtekintéséhez"
-
-#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
-msgid "Pictures and list of participants"
-msgstr ""
-
-#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
-msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
-msgstr ""
-
-#: gui/gtkui/ContactInfoRotate.py
-msgid "Pictures (they take turns in group chats)"
-msgstr ""
-
-#: gui/gtkui/ContactInfoRotate.py
-msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the picture of each participant in turn, every 5 seconds."
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Avatar history"
-msgstr "Profilkép változások"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Chat history"
-msgstr "Társalgási előzmények"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Chats from"
-msgstr "Társalgások ettől:"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Chats to"
-msgstr "Társalgások eddig:"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-#, python-format
-msgid "Contact information (%s)"
-msgstr "Partnerinformációk (%s)"
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
-msgid "Copy contact information"
-msgstr "Partnerinformációk másolása"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "E-Mail"
-msgstr "E-mail"
-
-#: gui/gtkui/ContactInformation.py
-msgid "Hide calendars"
-msgstr "Naptár elrejtése"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/EmotesWindow.py
-msgid "Image"
-msgstr "Kép"
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ContactInformation.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-msgid "Information"
-msgstr "Információ"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Loading chat history. Hang tight for a moment..."
-msgstr "A társalgási előzmény betöltése, kérem várjon…"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Max lines:"
-msgstr "Sorok maximális hossza:"
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
-msgid "Message"
-msgstr "Üzenet"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Message history"
-msgstr "Személyes üzenet előzmények"
-
-#: gui/gtkui/ContactInformation.py
-msgid "Next"
-msgstr "Következő"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Nick"
-msgstr "Becenév"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Nick history"
-msgstr "Becenév előzmények"
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
-msgid "No"
-msgstr "Nem"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "No chat history found"
-msgstr "Nem található társalgási előzmény"
-
-#: gui/gtkui/ContactInformation.py
-msgid "Previous"
-msgstr "Előző"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Save conversation history"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Search:"
-msgstr "Keresés:"
-
-#: gui/gtkui/ContactInformation.py
-msgid "Show calendars"
-msgstr "Naptár megjelenítése"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Spreadsheet (CSV)"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Status history"
-msgstr "Állapot előzmények"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Text"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Too many messages to display"
-msgstr "Túl sok a megjelenítendő üzenet"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Web page"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
-msgid "Yes"
-msgstr "Igen"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "history"
-msgstr ""
-
-#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
-msgid "No group"
-msgstr "Nincs csoport"
-
-#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
-msgid "Online"
-msgstr "Elérhető"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Block"
-msgstr "Tiltás"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Copy room address"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Copy to group"
-msgstr "Másolás csoportba"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Delete saved conversations"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-#, python-format
-msgid "Delete the conversations with %s saved on this computer?"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Email address"
-msgstr "E-mail cím"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Join room"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Keep in contact list"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Move to group"
-msgstr "Mozgatás csoportba"
-
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
-msgid "Nickname"
-msgstr "Becenév"
-
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Menus.py
-msgid "Personal message"
-msgstr "Személyes üzenet"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Remove from contact list"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Remove from group"
-msgstr "Eltávolítás a csoportból"
-
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Menus.py
-msgid "Set alias"
-msgstr "Álnév beállítás"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "This cannot be undone."
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Unblock"
-msgstr "Tiltás feloldása"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "View information"
-msgstr "Információk megtekintése"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "%s is typing..."
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Can't add, default emoticon"
-msgstr "Alap hangulatjel, nem adható hozzá"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Can't add, own emoticon"
-msgstr "Saját hangulatjel, nem adható hozzá"
-
-#: gui/gtkui/Conversation.py
-msgid "Choose custom emoticon's shortcut"
-msgstr "Egyéni hangulatjel gyorsbillentyű kiválasztása"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "Could not load older messages: %s"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "File transfer accepted by %s"
-msgstr "%s elfogadta a fájlátvitelt"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "File transfer canceled by %s"
-msgstr "%s megszakította a fájlátvitelt"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "File transfer completed!"
-msgstr "A fájlátvitel befejeződött!"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "File transfer rejected by %s"
-msgstr "%s elutasította a fájlátvitelt"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid ""
-"GIF search is disabled or has no API key. You can set it up in Preferences, "
-"General."
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Load older messages"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py gui/qt6ui/Conversation.py
-#: gui/qt6ui/GifPicker.py
-msgid "Loading..."
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Send"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Send the message"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/EmotesWindow.py
-msgid "Shortcut already in use"
-msgstr "A parancs már használatban van"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "There are no older messages"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "This room does not keep messages on the server"
-msgstr ""
-
-#: gui/gtkui/Conversation.py
-msgid "Type emoticon's shortcut: "
-msgstr "Hangulatjelhez tartozó gyorsbillentyű: "
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Block contact"
-msgstr "Partner letiltása"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Block/Unblock contact"
-msgstr "Partner tiltása/tiltás feloldása"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/TextBox.py
-msgid "Clean the conversation"
-msgstr "Üzenetek törlése"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Hide avatar"
-msgstr "Profilkép elrejtése"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Hide/Show avatar"
-msgstr "Profilképek elrejtése/mutatása"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Invite a buddy"
-msgstr "Partner meghívása"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Request attention"
-msgstr "Figyelemfelkeltés"
-
-#: gui/gtkui/ConversationToolbar.py gui/gtkui/Dialog.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-msgid "Select font"
-msgstr "Betűtípus"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Select font color"
-msgstr "Betűszín"
-
-#: gui/gtkui/ConversationToolbar.py gui/gtkui/GifPicker.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
-msgid "Send a GIF"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Send a file"
-msgstr "Fájlküldés"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Send an emoticon"
-msgstr "Hangulatjel küldése"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Show avatar"
-msgstr "Profilkép megjelenítése"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Unblock contact"
-msgstr "Partner tiltásának feloldása"
-
-#: gui/gtkui/DebugWindow.py
-msgid "Critical"
-msgstr "Kritikus hiba"
-
-#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/DebugWindow.py
-#: gui/qt6ui/Menus.py
-msgid "Debug"
-msgstr "Hibakeresés"
-
-#: gui/gtkui/DebugWindow.py
-msgid "Error"
-msgstr "Hiba"
-
-#: gui/gtkui/DebugWindow.py gui/qt6ui/DebugWindow.py
-msgid "Filter"
-msgstr "Szűrő"
-
-#: gui/gtkui/DebugWindow.py
-msgid "Info"
-msgstr "Információ"
-
-#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Warning"
-msgstr "Figyelem!"
-
-#: gui/gtkui/Dialog.py
-msgid ""
-" has added you.\n"
-"Do you want to add him/her to your contact list?"
-msgstr ""
-" felvette Önt a partnerei közé.\n"
-"Ön is felveszi őt a listájára?"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Login.py
-msgid "Account"
-msgstr "Fiók"
-
-#: gui/gtkui/Dialog.py
-msgid "Add contact"
-msgstr "Partner hozzáadása"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Add emoticon"
-msgstr "Hangulatjel hozzáadása"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Add group"
-msgstr "Csoport hozzáadása"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Add user"
-msgstr "Partner hozzáadása"
-
-#: gui/gtkui/Dialog.py
-msgid "Advanced"
-msgstr "Haladó"
-
-#: gui/gtkui/Dialog.py
-msgid "Alias if available, or nick if available or mail"
-msgstr "Ha lehetséges álnév, becenév vagy e-mail cím"
-
-#: gui/gtkui/Dialog.py
-msgid "All images"
-msgstr "Összes kép"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Big (50x50)"
-msgstr "Nagy (50x50)"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Change shortcut"
-msgstr "Gyorsbillentyű cseréje"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/EmotesWindow.py
-msgid "Choose file"
-msgstr "Fájl kiválasztása"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Confirm"
-msgstr "Megerősítés"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Contact alias"
-msgstr "Partner álneve"
-
-#: gui/gtkui/Dialog.py
-msgid "Contacts online"
-msgstr "Elérhető partnerek"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Could not add the emoticon: the file is not a valid image"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/qt6ui/EmotesWindow.py
-msgid "Delete"
-msgstr "Törlés"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-#, python-format
-msgid "Delete the custom emoticon %s?"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Discover rooms..."
-msgstr ""
-
-#: gui/gtkui/Dialog.py
-msgid "Displays 'Blocked' if a contact is blocked"
-msgstr "„Tiltott” címke megjelenítése, ha a partner tiltva van"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Empty shortcut"
-msgstr "Nincs gyorsbillentyű megadva"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Error!"
-msgstr "Hiba!"
-
-#: gui/gtkui/Dialog.py
-msgid "Example:"
-msgstr "Példa:"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Exception"
-msgstr "Kivétel"
-
-#: gui/gtkui/Dialog.py
-msgid "Give text a color (in hex)"
-msgstr "Betűszín megadása (hexben)"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Group"
-msgstr "Csoport"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
-msgid "Group Format Help"
-msgstr "Csoport formátum súgó"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Group name"
-msgstr "Csoport neve"
-
-#: gui/gtkui/Dialog.py
-msgid "Hide details"
-msgstr "Részletek elrejtése"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Host"
-msgstr "Gépnév"
-
-#: gui/gtkui/Dialog.py
-msgid "Image Chooser"
-msgstr "Képválasztó"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Invite friend"
-msgstr "Barát meghívása"
-
-#: gui/gtkui/Dialog.py
-msgid "Mail"
-msgstr "E-mail cím"
-
-#: gui/gtkui/Dialog.py
-msgid "Make text bold"
-msgstr "Félkövér szöveg"
-
-#: gui/gtkui/Dialog.py
-msgid "Make text italic"
-msgstr "Dőlt szöveg"
-
-#: gui/gtkui/Dialog.py
-msgid "Make text small"
-msgstr "Apró szöveg"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Message:"
-msgstr "Üzenet:"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "New group name"
-msgstr "Új csoportnév"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "New shortcut"
-msgstr "Új gyorsbillentyű"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
-msgid "Nick Format Help"
-msgstr "Becenév formátum súgó"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Nick:"
-msgstr "Becenév:"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Login.py
-msgid "Password"
-msgstr "Jelszó"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Port"
-msgstr "Port"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
-#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
-msgid "Preferences"
-msgstr "Tulajdonságok"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
-msgid "Quit"
-msgstr "Kilépés"
-
-#: gui/gtkui/Dialog.py
-msgid "Remind me later"
-msgstr "Emlékeztessen később"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Rename group"
-msgstr "Csoport átnevezése"
-
-#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/MucRoomBrowser.py
-msgid "Room"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Save as"
-msgstr "Mentés másként"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
-msgid "Select color"
-msgstr "Szín kiválasztása"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Server"
-msgstr "Kiszolgáló"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Session:"
-msgstr "Munkamenet:"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Shortcut"
-msgstr "Gyorsbillentyű"
-
-#: gui/gtkui/Dialog.py
-msgid "Show details"
-msgstr "Részletek megjelenítése"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Small (16x16)"
-msgstr "Kicsi (16x16)"
-
-#: gui/gtkui/Dialog.py
-msgid "The name of the group"
-msgstr "A csoport neve"
-
-#: gui/gtkui/Dialog.py
-msgid "This is a preview text!"
-msgstr "Ez egy bemutató szöveg!"
-
-#: gui/gtkui/Dialog.py
-msgid "Total amount of contacts"
-msgstr "Összes partner"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Use HTTP method"
-msgstr "HTTP eljárás használata"
-
-#: gui/gtkui/Dialog.py
-msgid "Use IPv6 connecion"
-msgstr "IPv6 kapcsolat használata"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Use authentication"
-msgstr "Hitelesítés használata"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Use proxy"
-msgstr "Proxy használata"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "User"
-msgstr "Felhasználó"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "User invitation"
-msgstr "Partner meghívása"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "room@conference.server"
-msgstr ""
-
-#: gui/gtkui/EmptyWidget.py
-msgid "Nothing (empty space)"
-msgstr ""
-
-#: gui/gtkui/EmptyWidget.py
-msgid ""
-"Shows nothing in this place. Plugins can put things here, for example the "
-"history of contact status changes."
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
-msgid "Installed"
-msgstr "Telepített"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
-#: gui/gtkui/Preferences.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/Preferences.py
-msgid "Name"
-msgstr "Név"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Accept transfer"
-msgstr "Átvitel elfogadása"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Average speed:"
-msgstr "Átlagos sebesség:"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Cancel transfer"
-msgstr "Átvitel visszavonása"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Close transfer"
-msgstr "Átvitel bezárása"
-
-#: gui/gtkui/FileTransferWidget.py
-msgid "Estimated time left:"
-msgstr "Becsült hátralévő idő:"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Open file"
-msgstr "Fájl megnyitása"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Open folder"
-msgstr "Mappa megnyitása"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Reject transfer"
-msgstr "Átvitel elutasítása"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Status:"
-msgstr "Állapot:"
-
-#: gui/gtkui/FileTransferWidget.py
-msgid "Time elapsed:"
-msgstr "Eltelt idő:"
-
-#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
-#, python-format
-msgid "Could not load GIFs: %s"
-msgstr ""
-
-#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
-msgid "Load more"
-msgstr ""
-
-#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
-msgid "No GIFs found"
-msgstr ""
-
-#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
-msgid "Rename"
-msgstr "Átnevezés"
-
-#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
-msgid "Set as favorite"
-msgstr "Beállítás kedvencnek"
-
-#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
-msgid "Unset as favorite"
-msgstr "Törlés a kedvencekből"
-
-#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
-msgid "Copy mail"
-msgstr "E-mail cím másolása"
-
-#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
-msgid "Copy nick"
-msgstr "Becenév másolása"
-
-#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
-msgid "Copy personal message"
-msgstr "Személyes üzenet másolása"
-
-#: gui/gtkui/IconView.py
-#, python-format
-msgid ""
-"Could not add picture:\n"
-" %s"
-msgstr ""
-"Nem sikerült a kép hozzáadása:\n"
-" %s"
-
-#: gui/gtkui/IconView.py
-msgid "Drag and drop to this IconView is not allowed."
-msgstr "A „fogd és ejts rá” módszer itt nem használható."
-
-#: gui/gtkui/IconView.py
-#, python-format
-msgid "image at %s could not be loaded"
-msgstr "A kép nem adható hozzá: %s"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "Draw a square to select an area"
-msgstr "Rajzoljon egy négyzetet a kiválasztott terület köré"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "Rotate"
-msgstr "Forgatás"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "Select area of image"
-msgstr "Jelölje ki a kép használni kívánt részét"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "The widget that permits to resize an image added as avatar"
-msgstr "Ablak amely lehetővé teszi a kép átméretezését profilképpé"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-#, python-format
-msgid "%s service is not supported on your system"
-msgstr "A következő szolgáltatás nem támogatott az Ön rendszerén: %s"
-
-#: gui/gtkui/Login.py
-msgid ""
-"<b>Connection error!\n"
-" </b>"
-msgstr ""
-"<b>Csatlakozási hiba!\n"
-" </b>"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-#, python-format
-msgid "Are you sure you want to delete the account %s ?"
-msgstr "Biztos benne hogy törölni szeretné a következő fiókot: %s"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Auto-login"
-msgstr "Automatikus bejelentkezés"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Choose your network"
-msgstr "Hálózat kiválasztása"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Connect now"
-msgstr "Csatlakozás most"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Delete user"
-msgstr "Felhasználónév törlése"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Error while reading user config"
-msgstr "Hiba a felhasználó beállításainak beolvasása közben"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-#, python-format
-msgid "Reconnecting in %d seconds"
-msgstr "Újracsatlakozás %d másodperc múlva"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Remember me"
-msgstr "Emlékezz rám"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Remember password"
-msgstr "Jelszó megjegyzése"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "user or password fields are empty"
-msgstr "a felhasználónév vagy a jelszó mező üres"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Check for updates"
-msgstr "Frissítések keresése"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "G_roup offline contacts"
-msgstr "_Nem elérhető partnerek csoportosítása"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Join group chat..."
-msgstr ""
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Order by _group"
-msgstr "_Csoportok szerint rendezze"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Order by _status"
-msgstr "_Állapot szerint rendezze"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show _blocked contacts"
-msgstr "_Tiltott partnerek megjelenítése"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show _empty groups"
-msgstr "_Üres csoportok megjelenítése"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show _offline contacts"
-msgstr "_Nem elérhető partnerek megjelenítése"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show..."
-msgstr "Megjelenítés…"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Sort contacts by _name"
-msgstr "_Partnerek név szerinti rendezése"
-
-#: gui/gtkui/MainMenu.py
-msgid "_Account"
-msgstr "_Fiók"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Actions"
-msgstr "_Műveletek"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Contact"
-msgstr "P_artnerek"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_File"
-msgstr "_Fájl"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Group"
-msgstr "_Csoport"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Help"
-msgstr "_Súgó"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Options"
-msgstr "_Beállítások"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Profile"
-msgstr "_Profil"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Website"
-msgstr "_Honlap"
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
-msgid "About"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
-msgid "Address"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Administrator"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Affiliation"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Banned"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Birthday"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Hidden by the room"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-#, python-format
-msgid "Information about %s"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Member"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Moderator"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "None"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Owner"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Participant"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Participants"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Private chat"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Role"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Visitor"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
-msgid "Website"
-msgstr "Honlap"
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-#, python-format
-msgid "%d rooms on %s"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-#, python-format
-msgid "%s has no public rooms"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Discover rooms"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Join"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/ContactInformation.py
-#: gui/qt6ui/MucRoomBrowser.py
-msgid "Search"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-#, python-format
-msgid "Searching rooms on %s..."
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Write a server and press Search"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Write the server to query"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "XMPP server to query:"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "server.org or conference.server.org"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-#, python-format
-msgid "%d saved messages deleted"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "API key:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Allow auto scroll in conversation"
-msgstr "Automatikus görgetés engedélyezése a társalgásnál"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Appearance"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Apply"
-msgstr "Alkalmaz"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "Szerző"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Automatic detection"
-msgstr "Automatikus kiválasztás"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Avatar on conversation left side"
-msgstr "Profilkép a társalgás baloldalán"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Behavior"
-msgstr "Viselkedés"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Bottom"
-msgstr "Lent"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Bottom right"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "Kategóriák"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Change my status when I am inactive"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Choose a Directory"
-msgstr "Mappa kiválasztása"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Contact list avatar size"
-msgstr "Partnerlista profilkép mérete"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Contact list:"
-msgstr "Partnerlista:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation Window"
-msgstr "Társalgási ablak"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation avatar size"
-msgstr "Társalgás profilkép mérete"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation history"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Could not set %1 as default extension for %2"
-msgstr "%1 nem adható meg alapértelmezett bővítménynek ehhez: %2"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Delete all conversations saved on this computer for this account?"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Delete all saved conversations..."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Deleting..."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "Leírás"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Disabled"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Emote theme"
-msgstr "Hangulatjel téma"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Enable escape hotkey to close tabs"
-msgstr "Az escape, mint lapbezáró gyorsbillentyű engedélyezése"
-
-#: gui/gtkui/Preferences.py
-#, python-format
-msgid ""
-"Enable spell check if available \n"
-"(requires %s)"
-msgstr ""
-"Helyesírás-ellenőrzés engedélyezése, ha elérhető: \n"
-"(%s szükséges hozzá)"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "Kiterjesztések"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "File transfers"
-msgstr "Fájlátvitel"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "GIFs"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "GIPHY (needs your own API key)"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "General"
-msgstr "Általános"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "General:"
-msgstr "Általános:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Group format"
-msgstr "Csoport formátum"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Icon next to the clock"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid ""
-"If unchecked, Enter adds a new line and messages are sent with the Send "
-"button or with Ctrl+Enter"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Image theme"
-msgstr "Képtéma"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Integrated mode"
-msgstr "Felület integráció"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Language"
-msgstr "Nyelv"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Layout"
-msgstr "Elrendezés"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Leave empty to use the included key"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Left"
-msgstr "Balra"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main Window"
-msgstr "Főablak"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Messages events:"
-msgstr "Üzenet események:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Multiple Conversations"
-msgstr "Beszélgetésenként külön ablak"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Mute notifications"
-msgstr "Értesítések némítása"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Mute sounds when the conversation has focus"
-msgstr "Hangok némítása, ha a társalgási ablaké a fókusz"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Nick format"
-msgstr "Becenév formátum"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notifications"
-msgstr "Értesítések"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify also when the conversation has focus"
-msgstr "Értesítés akkor is, ha a társalgási ablaké a fókusz"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify on contact offline"
-msgstr "Értesítsen, ha a partner kijelentkezik"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify on contact online"
-msgstr "Értesítsen, ha a partner bejelentkezik"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify on received message"
-msgstr "Értesítsen fogadott üzenet esetén"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify when a contact is typing"
-msgstr "Értesítés, ha egy partner üzenetet gépel"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify when a new version is available"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Only when available"
-msgstr "Csak ha elérhető"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Override incoming text color"
-msgstr "Bejövő üzenet betűszínének felülírása"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on contact offline"
-msgstr "Hang lejátszása, ha a partner kijelentkezik"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on contact online"
-msgstr "Hang lejátszása, ha a partner bejelentkezik"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on first received message"
-msgstr "Hang lejátszása az első fogadott üzenet esetén"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on nudge"
-msgstr "Hang lejátszása rezgő figyelemfelkeltés esetén"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on received message"
-msgstr "Hang lejátszása üzenet fogadás esetén"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on sent message"
-msgstr "Hang lejátszása üzenet küldés esetén"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Plugins"
-msgstr "Bővítmények"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Pop-up windows:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Position:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Reset"
-msgstr "Formázás visszaállítása"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Right"
-msgstr "Jobbra"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Save conversation history on this computer"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Save files to:"
-msgstr "Fájlok mentése ide:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Saved messages to show when opening a conversation"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Search GIFs with:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Seconds:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Select language:"
-msgstr "Nyelv kiválasztása:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "Kiválasztott"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sending messages"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show a Send button"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show avatars in taskbar instead of status icons"
-msgstr "Profilképek megjelenítése a tálcán az állapotikonok helyett"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show close button on tabs"
-msgstr "Bezárógomb megjelenítése a lapokon"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show conversation header"
-msgstr "Társalgás fejlécének megjelenítése"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show conversation toolbar"
-msgstr "Társalgási eszköztár megjelenítése"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show emoticons"
-msgstr "Hangulatjelek megjelenítése"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show me as"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show messages in colored bubbles"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show user panel"
-msgstr "Felhasználói panel megjelenítése"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show when the contact is typing"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Single Window"
-msgstr "Egyablakos mód"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Small conversation toolbar"
-msgstr "Kicsinyített társalgási eszköztár"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sort received files by sender"
-msgstr "Fogadott fájlok rendezése küldő alapján"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sound theme"
-msgstr "Hangtéma"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sounds"
-msgstr "Hangok"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Start minimized/iconified"
-msgstr "Minimalizált (ikon) indítás"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Tab position"
-msgstr "Lap helyzete"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Tabbed Conversations"
-msgstr "Társalgások lapokra bontása"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Theme"
-msgstr "Téma"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "This cannot be undone. Status and nick changes are kept."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "This desktop does not tell programs how long you have been inactive."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "This is how messages will look."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Top"
-msgstr "Fent"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Top right"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Try it"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Updates:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid ""
-"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "User panel:"
-msgstr "Felhasználói panel:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Users events:"
-msgstr "Felhasználói események:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Your API key"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "after"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "minutes"
-msgstr ""
-
-#: gui/gtkui/RenderersNew.py
-msgid "Shows names with their emoticons"
-msgstr ""
-
-#: gui/gtkui/SearchEntry.py
-msgid "Clear the search"
-msgstr "Keresés törlése"
-
-#: gui/gtkui/SearchEntry.py
-msgid "Type to search..."
-msgstr "Gépeljen a kereséshez…"
-
-#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py
-#: gui/qt6ui/UserPanel.py
-msgid "Click here to change your status"
-msgstr "Kattintson ide az állapot megváltoztatásához"
-
-#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py gui/qt6ui/MainWindow.py
-#: gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
-msgid "Invisible"
-msgstr "Láthatatlan"
-
-#: gui/gtkui/TabWidget.py
-msgid "Close Tab (Ctrl+W)"
-msgstr "Lap bezárása (Ctrl+W)"
-
-#: gui/gtkui/TextBox.py gui/qt6ui/TextBox.py
-msgid "A widget to display the conversation messages"
-msgstr "Egy felület a társalgás üzeneteinek megjelenítésére"
-
-#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
-msgid "Click here to set your message"
-msgstr "Kattintson ide a személyes üzenet megadásához"
-
-#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
-msgid "Click here to set your nick name"
-msgstr "Kattintson ide a becenév megadásához"
-
-#: gui/gtkui/UserPanel.py gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py
-#: gui/qt6ui/UserPanel.py
-msgid "Search (Ctrl+F)"
-msgstr "Keresés (Ctrl+F)"
-
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
 msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Are you sure you want to remove all items?"
+msgstr "Biztos benne, hogy eltávolítja az összes elemet?"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Avatar chooser"
+msgstr "Profilkép választó"
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
+#: gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py
+msgid "Cancel"
+msgstr "Mégsem"
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
+msgid "Choose file"
+msgstr "Fájl kiválasztása"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Contact pictures"
+msgstr "Partner képek"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Current"
+msgstr "Jelenlegi"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "No picture"
+msgstr "Nincs kép"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "No picture selected"
+msgstr "Nincs kép kijelölve"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
@@ -1972,6 +315,10 @@ msgid "Remove"
 msgstr ""
 
 #: gui/qt6ui/AvatarChooser.py
+msgid "Remove all"
+msgstr "Összes eltávolítása"
+
+#: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
 msgstr ""
 
@@ -1980,40 +327,456 @@ msgid "Size"
 msgstr ""
 
 #: gui/qt6ui/AvatarChooser.py
+msgid "System pictures"
+msgstr "Rendszerképek"
+
+#: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
 msgstr ""
 
+#: gui/qt6ui/AvatarChooser.py
+msgid "Used"
+msgstr "Használt"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Avatar history"
+msgstr "Profilkép változások"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Chat history"
+msgstr "Társalgási előzmények"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Chats from"
+msgstr "Társalgások ettől:"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Chats to"
+msgstr "Társalgások eddig:"
+
+#: gui/qt6ui/ContactInformation.py
+#, python-format
+msgid "Contact information (%s)"
+msgstr "Partnerinformációk (%s)"
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
+msgid "Copy contact information"
+msgstr "Partnerinformációk másolása"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "E-Mail"
+msgstr "E-mail"
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Dialog.py
+msgid "Information"
+msgstr "Információ"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Loading chat history. Hang tight for a moment..."
+msgstr "A társalgási előzmény betöltése, kérem várjon…"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Max lines:"
+msgstr "Sorok maximális hossza:"
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+msgid "Message"
+msgstr "Üzenet"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Message history"
+msgstr "Személyes üzenet előzmények"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Nick"
+msgstr "Becenév"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Nick history"
+msgstr "Becenév előzmények"
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+msgid "No"
+msgstr "Nem"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "No chat history found"
+msgstr "Nem található társalgási előzmény"
+
 #: gui/qt6ui/ContactInformation.py
 msgid "Refresh"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+msgid "Save"
+msgstr "Mentés"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Save conversation history"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/MucRoomBrowser.py
+msgid "Search"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Search:"
+msgstr "Keresés:"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Spreadsheet (CSV)"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/TrayIcon.py
+msgid "Status"
+msgstr "Állapot"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Status history"
+msgstr "Állapot előzmények"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Text"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Too many messages to display"
+msgstr "Túl sok a megjelenítendő üzenet"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Web page"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+msgid "Yes"
+msgstr "Igen"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "history"
+msgstr ""
+
+#: gui/qt6ui/ContactList.py
+msgid "No group"
+msgstr "Nincs csoport"
+
+#: gui/qt6ui/ContactList.py
+msgid "Online"
+msgstr "Elérhető"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "%d older messages loaded; scroll up to read them"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "%s is typing..."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Can't add, default emoticon"
+msgstr "Alap hangulatjel, nem adható hozzá"
+
+#: gui/qt6ui/Conversation.py
+msgid "Can't add, own emoticon"
+msgstr "Saját hangulatjel, nem adható hozzá"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "Could not load older messages: %s"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "File transfer accepted by %s"
+msgstr "%s elfogadta a fájlátvitelt"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "File transfer canceled by %s"
+msgstr "%s megszakította a fájlátvitelt"
+
+#: gui/qt6ui/Conversation.py
+msgid "File transfer completed!"
+msgstr "A fájlátvitel befejeződött!"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "File transfer rejected by %s"
+msgstr "%s elutasította a fájlátvitelt"
+
+#: gui/qt6ui/Conversation.py
+msgid ""
+"GIF search is disabled or has no API key. You can set it up in Preferences, "
+"General."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Load older messages"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+msgid "Loading..."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Send"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Send the message"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "There are no older messages"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "This room does not keep messages on the server"
 msgstr ""
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
 msgstr ""
 
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
+msgid "About"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Accept transfer"
+msgstr "Átvitel elfogadása"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
+msgid "Address"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Administrator"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Affiliation"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Average speed:"
+msgstr "Átlagos sebesség:"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Banned"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Birthday"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Block contact"
+msgstr "Partner letiltása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Block/Unblock contact"
+msgstr "Partner tiltása/tiltás feloldása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Cancel transfer"
+msgstr "Átvitel visszavonása"
+
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
 msgstr ""
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
+msgid "Clean the conversation"
+msgstr "Üzenetek törlése"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
+msgid "Click here to set your avatar"
+msgstr "Kattintson ide a profilkép beállításához"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Click to see informations"
+msgstr "Kattintson az információk megtekintéséhez"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/NiceBar.py gui/qt6ui/Popups.py gui/qt6ui/Preferences.py
+msgid "Close"
+msgstr "Bezárás"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Close transfer"
+msgstr "Átvitel bezárása"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Copy mail"
+msgstr "E-mail cím másolása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Copy nick"
+msgstr "Becenév másolása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Copy personal message"
+msgstr "Személyes üzenet másolása"
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Failed"
 msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Hidden by the room"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Hide avatar"
+msgstr "Profilkép elrejtése"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Hide/Show avatar"
+msgstr "Profilképek elrejtése/mutatása"
+
+#: gui/qt6ui/ConversationParts.py
+#, python-format
+msgid "Information about %s"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Invite a buddy"
+msgstr "Partner meghívása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Member"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Moderator"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+msgid "Name"
+msgstr "Név"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Nickname"
+msgstr "Becenév"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "None"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Open file"
+msgstr "Fájl megnyitása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Owner"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Participant"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Participants"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Pictures and list of participants"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Private chat"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Reject transfer"
+msgstr "Átvitel elutasítása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Request attention"
+msgstr "Figyelemfelkeltés"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Role"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
+msgid "Select font"
+msgstr "Betűtípus"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Select font color"
+msgstr "Betűszín"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
+msgid "Send a GIF"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Send a file"
+msgstr "Fájlküldés"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Send an emoticon"
+msgstr "Hangulatjel küldése"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Show avatar"
+msgstr "Profilkép megjelenítése"
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Status:"
+msgstr "Állapot:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Unblock contact"
+msgstr "Partner tiltásának feloldása"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Visitor"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
 msgstr ""
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+msgid "Website"
+msgstr "Honlap"
 
 #: gui/qt6ui/DebugWindow.py
 msgid "Copy"
 msgstr ""
+
+#: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
+msgid "Debug"
+msgstr "Hibakeresés"
+
+#: gui/qt6ui/DebugWindow.py
+msgid "Filter"
+msgstr "Szűrő"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
@@ -2024,9 +787,33 @@ msgstr ""
 msgid "Accept checked"
 msgstr ""
 
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
+msgid "Account"
+msgstr "Fiók"
+
+#: gui/qt6ui/Dialog.py
+msgid "Add group"
+msgstr "Csoport hozzáadása"
+
+#: gui/qt6ui/Dialog.py
+msgid "Add user"
+msgstr "Partner hozzáadása"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Change profile"
+msgstr "Profil változtatása"
+
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
 msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Confirm"
+msgstr "Megerősítés"
+
+#: gui/qt6ui/Dialog.py
+msgid "Contact alias"
+msgstr "Partner álneve"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
@@ -2037,16 +824,101 @@ msgid "Decide later"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
+msgid "Discover rooms..."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Error!"
+msgstr "Hiba!"
+
+#: gui/qt6ui/Dialog.py
+msgid "Exception"
+msgstr "Kivétel"
+
+#: gui/qt6ui/Dialog.py
+msgid "Group"
+msgstr "Csoport"
+
+#: gui/qt6ui/Dialog.py
+msgid "Group name"
+msgstr "Csoport neve"
+
+#: gui/qt6ui/Dialog.py
+msgid "Host"
+msgstr "Gépnév"
+
+#: gui/qt6ui/Dialog.py
+msgid "Invite friend"
+msgstr "Barát meghívása"
+
+#: gui/qt6ui/Dialog.py
 msgid "License"
 msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Message:"
+msgstr "Üzenet:"
+
+#: gui/qt6ui/Dialog.py
+msgid "New group name"
+msgstr "Új csoportnév"
+
+#: gui/qt6ui/Dialog.py
+msgid "Nick:"
+msgstr "Becenév:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Open"
 msgstr ""
 
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
+msgid "Password"
+msgstr "Jelszó"
+
+#: gui/qt6ui/Dialog.py
+msgid "Port"
+msgstr "Port"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
+msgid "Preferences"
+msgstr "Tulajdonságok"
+
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
 msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Rename group"
+msgstr "Csoport átnevezése"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
+msgid "Room"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Save as"
+msgstr "Mentés másként"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
+msgid "Search (Ctrl+F)"
+msgstr "Keresés (Ctrl+F)"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
+msgid "Select color"
+msgstr "Szín kiválasztása"
+
+#: gui/qt6ui/Dialog.py
+msgid "Server"
+msgstr "Kiszolgáló"
+
+#: gui/qt6ui/Dialog.py
+msgid "Session:"
+msgstr "Munkamenet:"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Set alias"
+msgstr "Álnév beállítás"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
@@ -2063,13 +935,379 @@ msgstr ""
 msgid "Translators"
 msgstr ""
 
+#: gui/qt6ui/Dialog.py
+msgid "Use HTTP method"
+msgstr "HTTP eljárás használata"
+
+#: gui/qt6ui/Dialog.py
+msgid "Use authentication"
+msgstr "Hitelesítés használata"
+
+#: gui/qt6ui/Dialog.py
+msgid "Use proxy"
+msgstr "Proxy használata"
+
+#: gui/qt6ui/Dialog.py
+msgid "User"
+msgstr "Felhasználó"
+
+#: gui/qt6ui/Dialog.py
+msgid "User invitation"
+msgstr "Partner meghívása"
+
+#: gui/qt6ui/Dialog.py
+msgid "Warning"
+msgstr "Figyelem!"
+
+#: gui/qt6ui/Dialog.py
+msgid "room@conference.server"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Add emoticon"
+msgstr "Hangulatjel hozzáadása"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Big (50x50)"
+msgstr "Nagy (50x50)"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Change shortcut"
+msgstr "Gyorsbillentyű cseréje"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Could not add the emoticon: the file is not a valid image"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Delete"
+msgstr "Törlés"
+
+#: gui/qt6ui/EmotesWindow.py
+#, python-format
+msgid "Delete the custom emoticon %s?"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Empty shortcut"
+msgstr "Nincs gyorsbillentyű megadva"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Image"
+msgstr "Kép"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "New shortcut"
+msgstr "Új gyorsbillentyű"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Shortcut"
+msgstr "Gyorsbillentyű"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Shortcut already in use"
+msgstr "A parancs már használatban van"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Small (16x16)"
+msgstr "Kicsi (16x16)"
+
+#: gui/qt6ui/GifPicker.py
+#, python-format
+msgid "Could not load GIFs: %s"
+msgstr ""
+
+#: gui/qt6ui/GifPicker.py
+msgid "Load more"
+msgstr ""
+
+#: gui/qt6ui/GifPicker.py
+msgid "No GIFs found"
+msgstr ""
+
+#: gui/qt6ui/Login.py
+#, python-format
+msgid "%s service is not supported on your system"
+msgstr "A következő szolgáltatás nem támogatott az Ön rendszerén: %s"
+
+#: gui/qt6ui/Login.py
+#, python-format
+msgid "Are you sure you want to delete the account %s ?"
+msgstr "Biztos benne hogy törölni szeretné a következő fiókot: %s"
+
+#: gui/qt6ui/Login.py
+msgid "Auto-login"
+msgstr "Automatikus bejelentkezés"
+
+#: gui/qt6ui/Login.py
+msgid "Choose your network"
+msgstr "Hálózat kiválasztása"
+
 #: gui/qt6ui/Login.py
 msgid "Connect"
+msgstr ""
+
+#: gui/qt6ui/Login.py
+msgid "Connect now"
+msgstr "Csatlakozás most"
+
+#: gui/qt6ui/Login.py
+msgid "Delete user"
+msgstr "Felhasználónév törlése"
+
+#: gui/qt6ui/Login.py
+msgid "Error while reading user config"
+msgstr "Hiba a felhasználó beállításainak beolvasása közben"
+
+#: gui/qt6ui/Login.py
+#, python-format
+msgid "Reconnecting in %d seconds"
+msgstr "Újracsatlakozás %d másodperc múlva"
+
+#: gui/qt6ui/Login.py
+msgid "Remember me"
+msgstr "Emlékezz rám"
+
+#: gui/qt6ui/Login.py
+msgid "Remember password"
+msgstr "Jelszó megjegyzése"
+
+#: gui/qt6ui/Login.py
+msgid "user or password fields are empty"
+msgstr "a felhasználónév vagy a jelszó mező üres"
+
+#: gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
+msgid "Click here to change your status"
+msgstr "Kattintson ide az állapot megváltoztatásához"
+
+#: gui/qt6ui/MainWindow.py gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
+msgid "Invisible"
+msgstr "Láthatatlan"
+
+#: gui/qt6ui/Menus.py
+msgid "Block"
+msgstr "Tiltás"
+
+#: gui/qt6ui/Menus.py
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+#: gui/qt6ui/Menus.py
+msgid "Copy room address"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Copy to group"
+msgstr "Másolás csoportba"
+
+#: gui/qt6ui/Menus.py
+msgid "Delete saved conversations"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+#, python-format
+msgid "Delete the conversations with %s saved on this computer?"
 msgstr ""
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
 msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Email address"
+msgstr "E-mail cím"
+
+#: gui/qt6ui/Menus.py
+msgid "G_roup offline contacts"
+msgstr "_Nem elérhető partnerek csoportosítása"
+
+#: gui/qt6ui/Menus.py
+msgid "Join group chat..."
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Join room"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Keep in contact list"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Move to group"
+msgstr "Mozgatás csoportba"
+
+#: gui/qt6ui/Menus.py
+msgid "Order by _group"
+msgstr "_Csoportok szerint rendezze"
+
+#: gui/qt6ui/Menus.py
+msgid "Order by _status"
+msgstr "_Állapot szerint rendezze"
+
+#: gui/qt6ui/Menus.py
+msgid "Personal message"
+msgstr "Személyes üzenet"
+
+#: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
+msgid "Quit"
+msgstr "Kilépés"
+
+#: gui/qt6ui/Menus.py
+msgid "Remove from contact list"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Remove from group"
+msgstr "Eltávolítás a csoportból"
+
+#: gui/qt6ui/Menus.py
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: gui/qt6ui/Menus.py
+msgid "Set as favorite"
+msgstr "Beállítás kedvencnek"
+
+#: gui/qt6ui/Menus.py
+msgid "Show _blocked contacts"
+msgstr "_Tiltott partnerek megjelenítése"
+
+#: gui/qt6ui/Menus.py
+msgid "Show _empty groups"
+msgstr "_Üres csoportok megjelenítése"
+
+#: gui/qt6ui/Menus.py
+msgid "Show _offline contacts"
+msgstr "_Nem elérhető partnerek megjelenítése"
+
+#: gui/qt6ui/Menus.py
+msgid "Show..."
+msgstr "Megjelenítés…"
+
+#: gui/qt6ui/Menus.py
+msgid "Sort contacts by _name"
+msgstr "_Partnerek név szerinti rendezése"
+
+#: gui/qt6ui/Menus.py
+msgid "This cannot be undone."
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Unblock"
+msgstr "Tiltás feloldása"
+
+#: gui/qt6ui/Menus.py
+msgid "Unset as favorite"
+msgstr "Törlés a kedvencekből"
+
+#: gui/qt6ui/Menus.py
+msgid "View information"
+msgstr "Információk megtekintése"
+
+#: gui/qt6ui/Menus.py
+msgid "_Actions"
+msgstr "_Műveletek"
+
+#: gui/qt6ui/Menus.py
+msgid "_Contact"
+msgstr "P_artnerek"
+
+#: gui/qt6ui/Menus.py
+msgid "_File"
+msgstr "_Fájl"
+
+#: gui/qt6ui/Menus.py
+msgid "_Group"
+msgstr "_Csoport"
+
+#: gui/qt6ui/Menus.py
+msgid "_Help"
+msgstr "_Súgó"
+
+#: gui/qt6ui/Menus.py
+msgid "_Options"
+msgstr "_Beállítások"
+
+#: gui/qt6ui/Menus.py
+msgid "_Profile"
+msgstr "_Profil"
+
+#: gui/qt6ui/Menus.py
+msgid "_Website"
+msgstr "_Honlap"
+
+#: gui/qt6ui/MucRoomBrowser.py
+#, python-format
+msgid "%d rooms on %s"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+#, python-format
+msgid "%s has no public rooms"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Discover rooms"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Join"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+#, python-format
+msgid "Searching rooms on %s..."
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Write a server and press Search"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Write the server to query"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "XMPP server to query:"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "server.org or conference.server.org"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+#, python-format
+msgid "%d saved messages deleted"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "API key:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Allow auto scroll in conversation"
+msgstr "Automatikus görgetés engedélyezése a társalgásnál"
+
+#: gui/qt6ui/Preferences.py
+msgid "Also send with Enter (Shift+Enter: new line)"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Appearance"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Apply"
+msgstr "Alkalmaz"
+
+#: gui/qt6ui/Preferences.py
+msgid "Author"
+msgstr "Szerző"
+
+#: gui/qt6ui/Preferences.py
+msgid "Automatic detection"
+msgstr "Automatikus kiválasztás"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
@@ -2080,8 +1318,449 @@ msgid ""
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
+msgid "Avatar on conversation left side"
+msgstr "Profilkép a társalgás baloldalán"
+
+#: gui/qt6ui/Preferences.py
+msgid "Behavior"
+msgstr "Viselkedés"
+
+#: gui/qt6ui/Preferences.py
+msgid "Bottom"
+msgstr "Lent"
+
+#: gui/qt6ui/Preferences.py
+msgid "Bottom right"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: gui/qt6ui/Preferences.py
+msgid "Change my status when I am inactive"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Choose a Directory"
+msgstr "Mappa kiválasztása"
+
+#: gui/qt6ui/Preferences.py
+msgid "Contact list avatar size"
+msgstr "Partnerlista profilkép mérete"
+
+#: gui/qt6ui/Preferences.py
+msgid "Contact list:"
+msgstr "Partnerlista:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation Window"
+msgstr "Társalgási ablak"
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation avatar size"
+msgstr "Társalgás profilkép mérete"
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation history"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation window: below the messages"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation window: pictures"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Delete all conversations saved on this computer for this account?"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Delete all saved conversations..."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Deleting..."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Description"
+msgstr "Leírás"
+
+#: gui/qt6ui/Preferences.py
+msgid "Disabled"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Emote theme"
+msgstr "Hangulatjel téma"
+
+#: gui/qt6ui/Preferences.py
+msgid "Enable escape hotkey to close tabs"
+msgstr "Az escape, mint lapbezáró gyorsbillentyű engedélyezése"
+
+#: gui/qt6ui/Preferences.py
+msgid "Extensions"
+msgstr "Kiterjesztések"
+
+#: gui/qt6ui/Preferences.py
+msgid "File transfers"
+msgstr "Fájlátvitel"
+
+#: gui/qt6ui/Preferences.py
+msgid "GIFs"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "GIPHY (needs your own API key)"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "General"
+msgstr "Általános"
+
+#: gui/qt6ui/Preferences.py
+msgid "General:"
+msgstr "Általános:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Group format"
+msgstr "Csoport formátum"
+
+#: gui/qt6ui/Preferences.py
+msgid "Icon next to the clock"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"If unchecked, Enter adds a new line and messages are sent with the Send "
+"button or with Ctrl+Enter"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Image theme"
+msgstr "Képtéma"
+
+#: gui/qt6ui/Preferences.py
+msgid "Integrated mode"
+msgstr "Felület integráció"
+
+#: gui/qt6ui/Preferences.py
+msgid "Language"
+msgstr "Nyelv"
+
+#: gui/qt6ui/Preferences.py
+msgid "Layout"
+msgstr "Elrendezés"
+
+#: gui/qt6ui/Preferences.py
+msgid "Leave empty to use the included key"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Left"
+msgstr "Balra"
+
+#: gui/qt6ui/Preferences.py
+msgid "Main Window"
+msgstr "Főablak"
+
+#: gui/qt6ui/Preferences.py
+msgid "Main window: below the contact list"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Main window: below the menu"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Main window: below your picture and name"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Messages events:"
+msgstr "Üzenet események:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Multiple Conversations"
+msgstr "Beszélgetésenként külön ablak"
+
+#: gui/qt6ui/Preferences.py
+msgid "Mute notifications"
+msgstr "Értesítések némítása"
+
+#: gui/qt6ui/Preferences.py
+msgid "Mute sounds"
+msgstr "Hang némítása"
+
+#: gui/qt6ui/Preferences.py
+msgid "Mute sounds when the conversation has focus"
+msgstr "Hangok némítása, ha a társalgási ablaké a fókusz"
+
+#: gui/qt6ui/Preferences.py
+msgid "Nick format"
+msgstr "Becenév formátum"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notifications"
+msgstr "Értesítések"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify also when the conversation has focus"
+msgstr "Értesítés akkor is, ha a társalgási ablaké a fókusz"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify on contact offline"
+msgstr "Értesítsen, ha a partner kijelentkezik"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify on contact online"
+msgstr "Értesítsen, ha a partner bejelentkezik"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify on received message"
+msgstr "Értesítsen fogadott üzenet esetén"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify when a contact is typing"
+msgstr "Értesítés, ha egy partner üzenetet gépel"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify when a new version is available"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Only when available"
+msgstr "Csak ha elérhető"
+
+#: gui/qt6ui/Preferences.py
+msgid "Override incoming text color"
+msgstr "Bejövő üzenet betűszínének felülírása"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on contact offline"
+msgstr "Hang lejátszása, ha a partner kijelentkezik"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on contact online"
+msgstr "Hang lejátszása, ha a partner bejelentkezik"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on first received message"
+msgstr "Hang lejátszása az első fogadott üzenet esetén"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on nudge"
+msgstr "Hang lejátszása rezgő figyelemfelkeltés esetén"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on received message"
+msgstr "Hang lejátszása üzenet fogadás esetén"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on sent message"
+msgstr "Hang lejátszása üzenet küldés esetén"
+
+#: gui/qt6ui/Preferences.py
+msgid "Plugins"
+msgstr "Bővítmények"
+
+#: gui/qt6ui/Preferences.py
+msgid "Pop-up windows:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Position:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Reset"
+msgstr "Formázás visszaállítása"
+
+#: gui/qt6ui/Preferences.py
+msgid "Right"
+msgstr "Jobbra"
+
+#: gui/qt6ui/Preferences.py
+msgid "Save conversation history on this computer"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Save files to:"
+msgstr "Fájlok mentése ide:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Saved messages to show when opening a conversation"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Search GIFs with:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Seconds:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Select language:"
+msgstr "Nyelv kiválasztása:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Selected"
+msgstr "Kiválasztott"
+
+#: gui/qt6ui/Preferences.py
+msgid "Sending messages"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show GIFs and images sent as links inside the conversation"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show a Send button"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show avatars in taskbar instead of status icons"
+msgstr "Profilképek megjelenítése a tálcán az állapotikonok helyett"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show close button on tabs"
+msgstr "Bezárógomb megjelenítése a lapokon"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show conversation header"
+msgstr "Társalgás fejlécének megjelenítése"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show conversation toolbar"
+msgstr "Társalgási eszköztár megjelenítése"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show emoticons"
+msgstr "Hangulatjelek megjelenítése"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show me as"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show messages in colored bubbles"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show user panel"
+msgstr "Felhasználói panel megjelenítése"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show when the contact is typing"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Single Window"
+msgstr "Egyablakos mód"
+
+#: gui/qt6ui/Preferences.py
+msgid "Small conversation toolbar"
+msgstr "Kicsinyített társalgási eszköztár"
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"Some parts of Chac Mool have more than one version; here you choose which "
+"one to use. Plugins can add more options."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Sort received files by sender"
+msgstr "Fogadott fájlok rendezése küldő alapján"
+
+#: gui/qt6ui/Preferences.py
+msgid "Sound theme"
+msgstr "Hangtéma"
+
+#: gui/qt6ui/Preferences.py
+msgid "Sounds"
+msgstr "Hangok"
+
+#: gui/qt6ui/Preferences.py
+msgid "Start minimized/iconified"
+msgstr "Minimalizált (ikon) indítás"
+
+#: gui/qt6ui/Preferences.py
+msgid "Tab position"
+msgstr "Lap helyzete"
+
+#: gui/qt6ui/Preferences.py
+msgid "Tabbed Conversations"
+msgstr "Társalgások lapokra bontása"
+
+#: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
 msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Theme"
+msgstr "Téma"
+
+#: gui/qt6ui/Preferences.py
+msgid "This cannot be undone. Status and nick changes are kept."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "This desktop does not tell programs how long you have been inactive."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "This is how messages will look."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Top"
+msgstr "Fent"
+
+#: gui/qt6ui/Preferences.py
+msgid "Top right"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Try it"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Updates:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "User panel:"
+msgstr "Felhasználói panel:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Users events:"
+msgstr "Felhasználói események:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Your API key"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "after"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "minutes"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "A widget to display the conversation messages"
+msgstr "Egy felület a társalgás üzeneteinek megjelenítésére"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
@@ -2098,6 +1777,14 @@ msgstr ""
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
 msgstr ""
+
+#: gui/qt6ui/UserPanel.py
+msgid "Click here to set your message"
+msgstr "Kattintson ide a személyes üzenet megadásához"
+
+#: gui/qt6ui/UserPanel.py
+msgid "Click here to set your nick name"
+msgstr "Kattintson ide a becenév megadásához"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

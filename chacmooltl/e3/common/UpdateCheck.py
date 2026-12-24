@@ -17,7 +17,7 @@ import sys
 import threading
 import logging
 
-import glib
+import mainloop
 
 log = logging.getLogger('e3.common.UpdateCheck')
 
@@ -95,7 +95,7 @@ def check(current_version, callback):
             return
         if version and is_newer(version, current_version):
             log.info('new version available: %s', version)
-            glib.idle_add(callback, version, url)
+            mainloop.idle_add(callback, version, url)
         else:
             log.debug('up to date (%s, latest %s)', current_version, version)
 

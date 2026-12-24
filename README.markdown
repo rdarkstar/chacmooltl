@@ -9,7 +9,7 @@ estados, avatares, mensajes personales y emoticonos.
 Está basado en [Chac Mool Messenger](https://github.com/rdarkstar/ChacMool),
 el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 [emesene](https://github.com/emesene/emesene) (2008–2014), portado a
-**Python 3** y **GTK3**. Se conserva todo su historial y el reconocimiento a
+**Python 3** y ahora con interfaz en **Qt 6**. Se conserva todo su historial y el reconocimiento a
 sus autores (ver [Créditos](#créditos--credits)); el código sigue bajo la
 misma licencia GPL.
 
@@ -23,9 +23,12 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
 ## Desde el código: requisitos (Ubuntu / Debian)
 
 ```bash
-sudo apt install python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 \
-    python3-requests python3-pyasn1 python3-pyasn1-modules python3-slixmpp
+sudo apt install python3 python3-requests python3-pyasn1 \
+    python3-pyasn1-modules python3-slixmpp libxcb-cursor0
+pip install --user --break-system-packages PySide6-Essentials
 ```
+
+Opcional, para sonidos con GStreamer: `python3-gi gir1.2-gstreamer-1.0`.
 
 ## Desde el código: descargar y abrir
 
@@ -47,7 +50,7 @@ personal messages and emoticons.
 It is based on [Chac Mool Messenger](https://github.com/rdarkstar/ChacMool),
 the Escargot (MSN) and XMPP client, which in turn continues the development
 of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
-**Python 3** and **GTK3**. Its full history and credit to its authors are
+**Python 3** and now with a **Qt 6** interface. Its full history and credit to its authors are
 kept; the code remains under the same GPL license.
 
 > **Status:** in development, there is no usable release yet. The MSN
@@ -73,5 +76,4 @@ Licencia / License: GNU GPL v3 o posterior / or later.
 
 ## Bibliotecas incluidas / Embedded libraries
 
-* [pygtkcompat](https://gitlab.gnome.org/GNOME/pygobject) (copia local / local copy, LGPL)
 * [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (solo en los paquetes .deb, Flatpak y de Windows / only in the .deb, Flatpak and Windows packages, MIT)

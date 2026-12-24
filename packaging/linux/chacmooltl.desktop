@@ -10,6 +10,6 @@ Icon=chacmooltl
 Terminal=false
 StartupNotify=true
 StartupWMClass=chacmooltl
-Categories=Network;InstantMessaging;GTK;
+Categories=Network;InstantMessaging;Qt;
 Keywords=chat;messenger;telegram;
 Keywords[es]=chat;mensajería;mensajero;telegram;

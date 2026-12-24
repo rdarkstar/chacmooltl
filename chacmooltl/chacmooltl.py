@@ -83,24 +83,7 @@ language_management = get_language_manager()
 language_management.install_default_translation()
 import extension
 
-if not 'USE_GTK2' in os.environ:
-    try:
-        # nombre del programa antes de que arranque GTK: de ahí sale la
-        # clase de las ventanas (WM_CLASS), que los paneles y docks usan
-        # para asociarlas con chacmool.desktop
-        from gi.repository import GLib
-        # en Flatpak el .desktop se llama como el id de la aplicación
-        # (io.github.rdarkstar.ChacMoolTL); en Wayland así se asocia el ícono
-        GLib.set_prgname(os.environ.get('FLATPAK_ID') or 'chacmooltl')
-    except Exception:
-        pass
-    try:
-        import pygicompat
-    except ImportError:
-        print("error: pygi compat not found")
-        pass
-
-import glib
+import mainloop
 import shutil
 import signal
 import time
@@ -120,15 +103,7 @@ log = logging.getLogger('chacmooltl')
 import e3
 from e3 import dummy
 
-import toolkit
-if toolkit.is_qt():
-    # interfaz nueva en Qt 6 (en desarrollo): CHACMOOLTL_QT=1 ./chacmooltl
-    from gui import qt6ui
-else:
-    try:
-        from gui import gtkui
-    except ImportError as exc:
-        print('Cannot import gtkui: %s' % str(exc))
+from gui import qt6ui
 
 try:
     from e3 import xmpp
@@ -177,13 +152,13 @@ class Controller(object):
 
         if hasattr(signal, 'SIGINT'):
             signal.signal(signal.SIGINT,
-                lambda * args: glib.idle_add(self.kill))
+                lambda * args: mainloop.idle_add(self.kill))
         if hasattr(signal, 'SIGTERM'):
             signal.signal(signal.SIGTERM,
-                lambda * args: glib.idle_add(self.kill))
+                lambda * args: mainloop.idle_add(self.kill))
         if hasattr(signal, 'SIGHUP'):
             signal.signal(signal.SIGHUP,
-                lambda * args: glib.idle_add(self.kill))
+                lambda * args: mainloop.idle_add(self.kill))
 
     def _setup(self):
         '''register core extensions'''
@@ -248,12 +223,9 @@ class Controller(object):
         #needed to check for autologin
         self.emesene_is_running = False
         try:
-            if os.name == 'posix':
-                from SingleInstance import SingleInstancePosix as SingleInstance
-            else:
-                from SingleInstance import SingleInstanceWin32 as SingleInstance
+            from SingleInstance import SingleInstance
 
-            self.single_instance = SingleInstance()
+            self.single_instance = SingleInstance(self._show_from_elsewhere)
             if self.single_instance.emesene_is_running():
                 self.emesene_is_running = True
                 # try to show the instance that's already running
@@ -266,6 +238,11 @@ class Controller(object):
 
         if options.minimized:
             self.minimize = True
+
+    def _show_from_elsewhere(self):
+        '''otra copia del programa pidió mostrar la ventana'''
+        if self.window is not None:
+            self.window.present()
 
     def start(self, account=None):
         '''the entry point to the class'''

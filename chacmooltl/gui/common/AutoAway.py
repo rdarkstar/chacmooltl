@@ -14,7 +14,7 @@ Preferencias:
 import logging
 import time
 
-from gi.repository import GLib
+import mainloop
 
 import e3
 from e3.common import idletime
@@ -48,11 +48,11 @@ class AutoAway(object):
         self.applied_at = 0
         self._timer = None
         if self.idle.available:
-            self._timer = GLib.timeout_add_seconds(CHECK_SECONDS, self._check)
+            self._timer = mainloop.timeout_add_seconds(CHECK_SECONDS, self._check)
 
     def stop(self):
         if self._timer is not None:
-            GLib.source_remove(self._timer)
+            mainloop.source_remove(self._timer)
             self._timer = None
 
     def _check(self):

@@ -114,7 +114,7 @@ class ActionsHandler(object):
                 continue
             recent.append((str(room), str(nick)))
 
-        # interfaz con diálogo propio (GTK): sala con lista de recientes
+        # interfaz con diálogo propio: sala con lista de recientes
         # y apodo en una sola ventana
         if hasattr(self.dialog, 'join_room'):
             def on_join_response(response, room='', nick=''):
@@ -258,13 +258,10 @@ class HelpHandler(object):
                          daemon=True).start()
 
     def _check_update(self):
-        from gi.repository import GLib
+        import mainloop
 
         def show(func, *args):
-            def run():
-                func(*args)
-                return False
-            GLib.idle_add(run)
+            mainloop.call_soon(func, *args)
 
         try:
             import requests

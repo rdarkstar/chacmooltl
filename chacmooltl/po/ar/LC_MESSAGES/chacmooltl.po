@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 15:11-0600\n"
+"POT-Creation-Date: 2026-12-24 15:35-0600\n"
 "PO-Revision-Date: 2012-03-15 21:47+0000\n"
 "Last-Translator: Omar Al bader <oaalbader@gmail.com>\n"
 "Language-Team: Arabic\n"
@@ -32,7 +32,7 @@ msgstr "لقد قمت بإرسال تنبيه"
 msgid "Available"
 msgstr "موجود"
 
-#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
+#: e3/base/status.py gui/qt6ui/Preferences.py
 msgid "Away"
 msgstr "غائب"
 
@@ -40,11 +40,11 @@ msgstr "غائب"
 msgid "Busy"
 msgstr "مشغول"
 
-#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
+#: e3/base/status.py gui/qt6ui/Preferences.py
 msgid "Idle"
 msgstr "خامل"
 
-#: e3/base/status.py gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
+#: e3/base/status.py gui/qt6ui/ContactList.py
 msgid "Offline"
 msgstr "غير متصل"
 
@@ -126,8 +126,7 @@ msgstr "Emoticons.plist غير موجود"
 msgid "could not remove"
 msgstr "لا يمكن الحذف"
 
-#: gui/base/ContactList.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/Tooltips.py gui/qt6ui/ContactInformation.py
+#: gui/base/ContactList.py gui/qt6ui/ContactInformation.py
 #: gui/qt6ui/ContactList.py
 msgid "Blocked"
 msgstr "محظور"
@@ -177,7 +176,7 @@ msgstr "هل تريد فعلا حذف المجموعة %s ؟"
 msgid "Could not check for updates. Try again later."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
 msgstr ""
 
@@ -188,11 +187,11 @@ msgid ""
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
+#: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/Dialog.py
+#: gui/base/Handler.py
 msgid "No contact selected"
 msgstr "لا توجد جهة إتصال مختارة"
 
@@ -257,19 +256,6 @@ msgid ""
 "messages."
 msgstr ""
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/EmotesWindow.py gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py
-#: plugins/nowplaying/plugin.py
-msgid "Cancel"
-msgstr "إلغاء"
-
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
-#: plugins/nowplaying/plugin.py
-msgid "Save"
-msgstr "حفظ"
-
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
 msgstr ""
@@ -286,23 +272,6 @@ msgstr "إظهار المزيد"
 msgid "Sounds.plist not found"
 msgstr "Sounds.plist غير موجود"
 
-#: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
-#: gui/qt6ui/Popups.py gui/qt6ui/Preferences.py
-msgid "Close"
-msgstr "إغلاق"
-
-#: gui/common/Indicator.py
-msgid "Modern tray icon"
-msgstr ""
-
-#: gui/common/Indicator.py
-msgid ""
-"Modern tray icon (AppIndicator / StatusNotifier). The one that GNOME, KDE "
-"and Wayland show. Click it to open the menu."
-msgstr ""
-
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
 msgstr ""
@@ -311,1666 +280,42 @@ msgstr ""
 msgid "No icon"
 msgstr ""
 
-#: gui/common/TrayIcon.py
-msgid "A menu with sessions' contacts"
-msgstr "قائمة بجلسات الاتصال"
-
-#: gui/common/TrayIcon.py
-msgid "Classic tray icon"
-msgstr ""
-
-#: gui/common/TrayIcon.py
-msgid "Contacts"
-msgstr "جهات الاتصال"
-
-#: gui/common/TrayIcon.py
-msgid ""
-"GTK tray icon. Works on Windows and on Xfce, MATE and other X11 desktops; a "
-"click shows or hides the window. GNOME and Wayland do not show it."
-msgstr ""
-
-#: gui/common/TrayIcon.py
-msgid "Hide/Show Chac Mool TL"
-msgstr "عرض/إخفاء Chac Mool TL"
-
-#: gui/common/TrayIcon.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Mute sounds"
-msgstr "كتم الصوت"
-
-#: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
-#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
-#: gui/qt6ui/TrayIcon.py
-msgid "Status"
-msgstr "الحالة"
-
-#: gui/common/TrayIcon.py
-msgid "Unmute sounds"
-msgstr "لا تكتم الصوت"
-
-#: gui/gtkui/AccountMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Menus.py
-msgid "Change profile"
-msgstr "تعديل الحساب الشخصي"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Are you sure you want to remove all items?"
-msgstr "أمتأكّد من حذف كل العناصر؟"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Avatar chooser"
-msgstr "مختار الصورة الشخصية"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Contact pictures"
-msgstr "صور المراسلين"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Current"
-msgstr "الحاليّ"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "No picture"
-msgstr "لا يوجد صورة"
-
-#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py
-msgid "No picture selected"
-msgstr "لم يتم اختيار صورة"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Remove all"
-msgstr "حذف الكل"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "System pictures"
-msgstr "صور النظام"
-
-#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
-msgid "Used"
-msgstr "مُستخدَم"
-
-#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/gtkui/UserPanel.py gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
-msgid "Click here to set your avatar"
-msgstr "اضغط هنا لتستعمل صورة شخصية"
-
-#: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/qt6ui/ConversationParts.py
-msgid "Click to see informations"
-msgstr "اضغط هنا لمشاهدة المعلومات"
-
-#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
-msgid "Pictures and list of participants"
-msgstr ""
-
-#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
-msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
-msgstr ""
-
-#: gui/gtkui/ContactInfoRotate.py
-msgid "Pictures (they take turns in group chats)"
-msgstr ""
-
-#: gui/gtkui/ContactInfoRotate.py
-msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the picture of each participant in turn, every 5 seconds."
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Avatar history"
-msgstr "تاريخ الصورة الشخصية"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Chat history"
-msgstr "أرشيف المحادثات"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Chats from"
-msgstr "نموذج المحادثة"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Chats to"
-msgstr "محادثات إلى"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-#, python-format
-msgid "Contact information (%s)"
-msgstr "معلومات المراسل(%s)"
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
-msgid "Copy contact information"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "E-Mail"
-msgstr "البريد الإلكتروني"
-
-#: gui/gtkui/ContactInformation.py
-msgid "Hide calendars"
-msgstr "إخفاء الرزنامة"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/EmotesWindow.py
-msgid "Image"
-msgstr "صورة"
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ContactInformation.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-msgid "Information"
-msgstr "معلومات"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Loading chat history. Hang tight for a moment..."
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Max lines:"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
-msgid "Message"
-msgstr "رسالة"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Message history"
-msgstr "أرشيف الرسائل"
-
-#: gui/gtkui/ContactInformation.py
-msgid "Next"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Nick"
-msgstr "اللقب"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Nick history"
-msgstr "أرشيف االلقب"
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
-msgid "No"
-msgstr "لا"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "No chat history found"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py
-msgid "Previous"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Save conversation history"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Search:"
-msgstr "بحث:"
-
-#: gui/gtkui/ContactInformation.py
-msgid "Show calendars"
-msgstr "إظهار الرزنامة"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Spreadsheet (CSV)"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Status history"
-msgstr "أرشيف الحالة"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Text"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Too many messages to display"
-msgstr "هناك الكثير من الرسائل لعرضها"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "Web page"
-msgstr ""
-
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
-msgid "Yes"
-msgstr "نعم"
-
-#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
-msgid "history"
-msgstr ""
-
-#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
-msgid "No group"
-msgstr "لا مجموعة"
-
-#: gui/gtkui/ContactList.py gui/qt6ui/ContactList.py
-msgid "Online"
-msgstr "متصل"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Block"
-msgstr "حظر"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Copy room address"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Copy to group"
-msgstr "نسخ إلى المجموعة"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Delete saved conversations"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-#, python-format
-msgid "Delete the conversations with %s saved on this computer?"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Email address"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Join room"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Keep in contact list"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Move to group"
-msgstr "نقل إلى المجموعة"
-
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
-msgid "Nickname"
-msgstr "الاسم المستعار"
-
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Menus.py
-msgid "Personal message"
-msgstr "رسالة شخصية"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Remove from contact list"
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Remove from group"
-msgstr "حذف من المجموعة"
-
-#: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Menus.py
-msgid "Set alias"
-msgstr "تعيين اللقب"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "This cannot be undone."
-msgstr ""
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "Unblock"
-msgstr "إلغاء الحظر"
-
-#: gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
-msgid "View information"
-msgstr "مشاهدة المعلومات"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "%s is typing..."
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Can't add, default emoticon"
-msgstr "لا يمكن الاضافة, ابتسامة افتراضية"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Can't add, own emoticon"
-msgstr "لا يمكن الاضافة, ابتسامتك الخاصه"
-
-#: gui/gtkui/Conversation.py
-msgid "Choose custom emoticon's shortcut"
-msgstr "اختار اختصار للابتسامة المهيئة"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "Could not load older messages: %s"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "File transfer accepted by %s"
-msgstr "تم قبول نقل الملف من %s"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "File transfer canceled by %s"
-msgstr "تم الغاء النقل بواسطة %s"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "File transfer completed!"
-msgstr "انتهاء نقل الملف"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-#, python-format
-msgid "File transfer rejected by %s"
-msgstr "تم رفض نقل الملف من %s"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid ""
-"GIF search is disabled or has no API key. You can set it up in Preferences, "
-"General."
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Load older messages"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py gui/qt6ui/Conversation.py
-#: gui/qt6ui/GifPicker.py
-msgid "Loading..."
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Send"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "Send the message"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/EmotesWindow.py
-msgid "Shortcut already in use"
-msgstr "الإختصار مستخدم حاليا"
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "There are no older messages"
-msgstr ""
-
-#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
-msgid "This room does not keep messages on the server"
-msgstr ""
-
-#: gui/gtkui/Conversation.py
-msgid "Type emoticon's shortcut: "
-msgstr "اكتب اختصار للابتسامة "
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Block contact"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Block/Unblock contact"
-msgstr "حظر\\إلغاء حظر عن المتصل"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/TextBox.py
-msgid "Clean the conversation"
-msgstr "مسح المحادثة"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Hide avatar"
-msgstr "إخفاء الصورة الشخصية"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Hide/Show avatar"
-msgstr "اخفي\\أظهر الصورة الرمزية"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Invite a buddy"
-msgstr "دعوة شخص"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Request attention"
-msgstr "طلب الانتباه"
-
-#: gui/gtkui/ConversationToolbar.py gui/gtkui/Dialog.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-msgid "Select font"
-msgstr "إختيار خط"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Select font color"
-msgstr "اختيار لون الخط"
-
-#: gui/gtkui/ConversationToolbar.py gui/gtkui/GifPicker.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
-msgid "Send a GIF"
-msgstr ""
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Send a file"
-msgstr "إرسال ملف"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Send an emoticon"
-msgstr "إرسال صورة تعبيرية"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Show avatar"
-msgstr "إظهار الصورة الشخصية"
-
-#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
-msgid "Unblock contact"
-msgstr ""
-
-#: gui/gtkui/DebugWindow.py
-msgid "Critical"
-msgstr ""
-
-#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/DebugWindow.py
-#: gui/qt6ui/Menus.py
-msgid "Debug"
-msgstr "تنقيح"
-
-#: gui/gtkui/DebugWindow.py
-msgid "Error"
-msgstr ""
-
-#: gui/gtkui/DebugWindow.py gui/qt6ui/DebugWindow.py
-msgid "Filter"
-msgstr ""
-
-#: gui/gtkui/DebugWindow.py
-msgid "Info"
-msgstr ""
-
-#: gui/gtkui/DebugWindow.py gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Warning"
-msgstr "تحذير"
-
-#: gui/gtkui/Dialog.py
-msgid ""
-" has added you.\n"
-"Do you want to add him/her to your contact list?"
-msgstr ""
-" قام بإضافتك.\n"
-"هل ترغب بإضافته إلى قائمتك؟"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Login.py
-msgid "Account"
-msgstr "الحساب"
-
-#: gui/gtkui/Dialog.py
-msgid "Add contact"
-msgstr "إضافة جهة إتصال"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Add emoticon"
-msgstr "اضافة تعبير"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Add group"
-msgstr "إضافة مجموعة"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Add user"
-msgstr "إضافة مستخدم"
-
-#: gui/gtkui/Dialog.py
-msgid "Advanced"
-msgstr "متقدِم"
-
-#: gui/gtkui/Dialog.py
-msgid "Alias if available, or nick if available or mail"
-msgstr "الاسم المستعار اذا موجود , او اللقب اذا موجود او العنوان"
-
-#: gui/gtkui/Dialog.py
-msgid "All images"
-msgstr "جميع الصور"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Big (50x50)"
-msgstr "كبير (50x50)"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Change shortcut"
-msgstr "تغيير الإختصار"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/EmotesWindow.py
-msgid "Choose file"
-msgstr "إختيار الملفّ"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Confirm"
-msgstr "تأكيد"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Contact alias"
-msgstr "كنية جهة الإتصال"
-
-#: gui/gtkui/Dialog.py
-msgid "Contacts online"
-msgstr "جهات الاتصال المتصلة"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Could not add the emoticon: the file is not a valid image"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/qt6ui/EmotesWindow.py
-msgid "Delete"
-msgstr "حذف"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-#, python-format
-msgid "Delete the custom emoticon %s?"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Discover rooms..."
-msgstr ""
-
-#: gui/gtkui/Dialog.py
-msgid "Displays 'Blocked' if a contact is blocked"
-msgstr "بعرض محظور اذا المتصل محظور"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Empty shortcut"
-msgstr "إختصار متاح"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Error!"
-msgstr "خطأ!"
-
-#: gui/gtkui/Dialog.py
-msgid "Example:"
-msgstr "مثال"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Exception"
-msgstr "إستثناء"
-
-#: gui/gtkui/Dialog.py
-msgid "Give text a color (in hex)"
-msgstr "اعطاء الخط لون (ست عشري)"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Group"
-msgstr "مجموعة"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
-msgid "Group Format Help"
-msgstr "مساعدة في بنية المجموعة"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Group name"
-msgstr "اسم المجموعة"
-
-#: gui/gtkui/Dialog.py
-msgid "Hide details"
-msgstr "إخفاء التفاصيل"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Host"
-msgstr "المضيف"
-
-#: gui/gtkui/Dialog.py
-msgid "Image Chooser"
-msgstr "مختار الصورة"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Invite friend"
-msgstr "دعوة صديق"
-
-#: gui/gtkui/Dialog.py
-msgid "Mail"
-msgstr "بريد"
-
-#: gui/gtkui/Dialog.py
-msgid "Make text bold"
-msgstr "الخط عريض"
-
-#: gui/gtkui/Dialog.py
-msgid "Make text italic"
-msgstr "الخط مائل"
-
-#: gui/gtkui/Dialog.py
-msgid "Make text small"
-msgstr "الخط صغير"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Message:"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "New group name"
-msgstr "اسم جديد للمجموعة"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "New shortcut"
-msgstr "إختصار جديد"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Preferences.py
-msgid "Nick Format Help"
-msgstr "مساعده في بنية اللقب"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Nick:"
-msgstr "اللقب:"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Login.py
-msgid "Password"
-msgstr "كلمة المرور"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Port"
-msgstr "منفذ"
-
-#: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
-#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
-msgid "Preferences"
-msgstr "التفضيلات"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
-msgid "Quit"
-msgstr ""
-
-#: gui/gtkui/Dialog.py
-msgid "Remind me later"
-msgstr "ذكّرني لاحقاً"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Rename group"
-msgstr "إعادة تسمية المجموعة"
-
-#: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/MucRoomBrowser.py
-msgid "Room"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Save as"
-msgstr "حفظ باسم"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
-msgid "Select color"
-msgstr "اختر لون"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Server"
-msgstr "خادم"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Session:"
-msgstr "الجلسة:"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Shortcut"
-msgstr "إختصار"
-
-#: gui/gtkui/Dialog.py
-msgid "Show details"
-msgstr "عرض التفاصيل"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
-msgid "Small (16x16)"
-msgstr "صغير (16x16)"
-
-#: gui/gtkui/Dialog.py
-msgid "The name of the group"
-msgstr "اسم المجموعة"
-
-#: gui/gtkui/Dialog.py
-msgid "This is a preview text!"
-msgstr "هذا عرض للنص"
-
-#: gui/gtkui/Dialog.py
-msgid "Total amount of contacts"
-msgstr "العدد الكلي لجهات الاتصال"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Use HTTP method"
-msgstr "استخدام طريقة HTTP"
-
-#: gui/gtkui/Dialog.py
-msgid "Use IPv6 connecion"
-msgstr ""
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Use authentication"
-msgstr "استخدام المصادقة"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "Use proxy"
-msgstr "إستعمل الوكيل"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "User"
-msgstr "المستخدم"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "User invitation"
-msgstr "دعوة مستخدم"
-
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
-msgid "room@conference.server"
-msgstr ""
-
-#: gui/gtkui/EmptyWidget.py
-msgid "Nothing (empty space)"
-msgstr ""
-
-#: gui/gtkui/EmptyWidget.py
-msgid ""
-"Shows nothing in this place. Plugins can put things here, for example the "
-"history of contact status changes."
-msgstr ""
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/PluginWindow.py
-msgid "Installed"
-msgstr "مثبَّت"
-
-#: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
-#: gui/gtkui/Preferences.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/Preferences.py
-msgid "Name"
-msgstr "الإسم"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Accept transfer"
-msgstr "وافق علي النقل"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Average speed:"
-msgstr "معدّل السرعة:"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Cancel transfer"
-msgstr "الغاء النقل"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Close transfer"
-msgstr "اغلق النقل"
-
-#: gui/gtkui/FileTransferWidget.py
-msgid "Estimated time left:"
-msgstr "تقديرا للوقت المتبقي :"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Open file"
-msgstr "فتح ملف"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Open folder"
-msgstr "فتح مجلّد"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Reject transfer"
-msgstr "رفض النقل"
-
-#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
-msgid "Status:"
-msgstr "الحالة:"
-
-#: gui/gtkui/FileTransferWidget.py
-msgid "Time elapsed:"
-msgstr "الزمن المنقضي:"
-
-#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
-#, python-format
-msgid "Could not load GIFs: %s"
-msgstr ""
-
-#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
-msgid "Load more"
-msgstr ""
-
-#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
-msgid "No GIFs found"
-msgstr ""
-
-#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
-msgid "Rename"
-msgstr "إعادة تسمية"
-
-#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
-msgid "Set as favorite"
-msgstr "اختيار كمفضل"
-
-#: gui/gtkui/GroupMenu.py gui/qt6ui/Menus.py
-msgid "Unset as favorite"
-msgstr "إلغاء تعيين كمفضل"
-
-#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
-msgid "Copy mail"
-msgstr ""
-
-#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
-msgid "Copy nick"
-msgstr ""
-
-#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
-msgid "Copy personal message"
-msgstr ""
-
-#: gui/gtkui/IconView.py
-#, python-format
-msgid ""
-"Could not add picture:\n"
-" %s"
-msgstr ""
-"لم يتمكّن من إضافة صورة:\n"
-" %s"
-
-#: gui/gtkui/IconView.py
-msgid "Drag and drop to this IconView is not allowed."
-msgstr "السحب و الافلات لهذه الرمز غير مسموح"
-
-#: gui/gtkui/IconView.py
-#, python-format
-msgid "image at %s could not be loaded"
-msgstr "الصورة في %s لا يمكن تحميلها"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "Draw a square to select an area"
-msgstr "ارسم مربعا لتحديد المساحة"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "Rotate"
-msgstr "تدوير"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "Select area of image"
-msgstr "اختار منطقة من الصورة"
-
-#: gui/gtkui/ImageAreaSelectorNew.py
-msgid "The widget that permits to resize an image added as avatar"
-msgstr "إضافة للسماح بتغيير حجم الصورة التي تم إضافتها كصورة شخصية"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-#, python-format
-msgid "%s service is not supported on your system"
-msgstr ""
-
-#: gui/gtkui/Login.py
-msgid ""
-"<b>Connection error!\n"
-" </b>"
-msgstr ""
-"<b>خطأ في الاتصال\n"
-"</b>"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-#, python-format
-msgid "Are you sure you want to delete the account %s ?"
-msgstr "أتريد حذف الحساب %s ؟"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Auto-login"
-msgstr "الدخول تلقائياً"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Choose your network"
-msgstr "اختيار الشبكة"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Connect now"
-msgstr "اتصل الان"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Delete user"
-msgstr "حذف مستخدم"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Error while reading user config"
-msgstr "خطأ في قراءة تكوين المستخدم"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-#, python-format
-msgid "Reconnecting in %d seconds"
-msgstr "اعادة الأتصال في %d ثواني"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Remember me"
-msgstr "تذكّرني"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "Remember password"
-msgstr "تذكر كلمة السر"
-
-#: gui/gtkui/Login.py gui/qt6ui/Login.py
-msgid "user or password fields are empty"
-msgstr "اسم المستخدم أو كلمة المرور فارغة"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Check for updates"
-msgstr "البحث عن تحديثات"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "G_roup offline contacts"
-msgstr "م_جموعة المتصلين الغير موجودين"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Join group chat..."
-msgstr ""
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Order by _group"
-msgstr "ترتيب حسب ال_مجموعة"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Order by _status"
-msgstr "ترتيب حسب ال_حالة"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show _blocked contacts"
-msgstr "اظهار المتصلين _المحظورين"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show _empty groups"
-msgstr "إظهار المجموعات ال_فارغة"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show _offline contacts"
-msgstr "اظهار_المتصلين الغير موجودين"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Show..."
-msgstr "إظهار..."
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "Sort contacts by _name"
-msgstr ""
-
-#: gui/gtkui/MainMenu.py
-msgid "_Account"
-msgstr "_الحساب"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Actions"
-msgstr "_إجراءات"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Contact"
-msgstr "_جهة إتصال"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_File"
-msgstr "_ملف"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Group"
-msgstr "_مجموعة"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Help"
-msgstr "_مساعدة"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Options"
-msgstr "_خيارات"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Profile"
-msgstr "الملف الشخصي"
-
-#: gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
-msgid "_Website"
-msgstr "_الموقع الالكترونى"
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
-msgid "About"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
-msgid "Address"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Administrator"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Affiliation"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Banned"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Birthday"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Hidden by the room"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-#, python-format
-msgid "Information about %s"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Member"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Moderator"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "None"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Owner"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Participant"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Participants"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Private chat"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Role"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
-msgid "Visitor"
-msgstr ""
-
-#: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
-msgid "Website"
-msgstr "الموقع الإلكتروني"
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-#, python-format
-msgid "%d rooms on %s"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-#, python-format
-msgid "%s has no public rooms"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Discover rooms"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Join"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/ContactInformation.py
-#: gui/qt6ui/MucRoomBrowser.py
-msgid "Search"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-#, python-format
-msgid "Searching rooms on %s..."
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Write a server and press Search"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "Write the server to query"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "XMPP server to query:"
-msgstr ""
-
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
-msgid "server.org or conference.server.org"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-#, python-format
-msgid "%d saved messages deleted"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "API key:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Allow auto scroll in conversation"
-msgstr "تنزيل اوتوماتي في المحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Appearance"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Apply"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "المؤلف"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Automatic detection"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Avatar on conversation left side"
-msgstr "الافاتار في المنطقة اليسرى في المحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Behavior"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Bottom"
-msgstr "الأسفل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Bottom right"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "الأقسام"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Change my status when I am inactive"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Choose a Directory"
-msgstr "إاختر مجلداً"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Contact list avatar size"
-msgstr "حجم صورة الاتصال"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Contact list:"
-msgstr "قائمة الاتصالات"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation Window"
-msgstr "نافذة المحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation avatar size"
-msgstr "حجم صورة المحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation history"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Could not set %1 as default extension for %2"
-msgstr "لا يمكن تعيين %1 كامتداد افتراضي لـ %2"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Delete all conversations saved on this computer for this account?"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Delete all saved conversations..."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Deleting..."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "الوصف"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Disabled"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Emote theme"
-msgstr "سمة التعبير"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Enable escape hotkey to close tabs"
-msgstr "تمكين زر الهروب لإغلاق الألسنة"
-
-#: gui/gtkui/Preferences.py
-#, python-format
-msgid ""
-"Enable spell check if available \n"
-"(requires %s)"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "الإضافات"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "File transfers"
-msgstr "نقل الملفات"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "GIFs"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "GIPHY (needs your own API key)"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "General"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "General:"
-msgstr "عام"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Group format"
-msgstr "تنسيق المجموعة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Icon next to the clock"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid ""
-"If unchecked, Enter adds a new line and messages are sent with the Send "
-"button or with Ctrl+Enter"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Image theme"
-msgstr "سمة الصورة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Integrated mode"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Language"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Layout"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Leave empty to use the included key"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Left"
-msgstr "يسار"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main Window"
-msgstr "النافذة الرئيسية"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Messages events:"
-msgstr "أحداث الرسائل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Multiple Conversations"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Mute notifications"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Mute sounds when the conversation has focus"
-msgstr "كتم الأصوات أثناء المحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Nick format"
-msgstr "تنسيق الاسم المستعار"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notifications"
-msgstr "التنبيهات"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify also when the conversation has focus"
-msgstr "التنبه أيضا عندما تكون المحادثة نشطة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify on contact offline"
-msgstr "تنبيه عند تغيير الحالة إلى غير متصل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify on contact online"
-msgstr "تنبيه عند تغيير الحالة إلى متصل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify on received message"
-msgstr "تنبيه عند وصول رسالة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify when a contact is typing"
-msgstr "التنبيه عند قيام شخص ما بالكتابة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Notify when a new version is available"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Only when available"
-msgstr "فقط عندما يكون متاحا"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Override incoming text color"
-msgstr "تجاوز لون خط الرسالة الواردة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on contact offline"
-msgstr "إصدار صوت عند تغيير الحالة إلى غير متصل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on contact online"
-msgstr "إصدار صوت عند تغيير الحالة إلى متصل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on first received message"
-msgstr "إصدار صوت عند وصول أول رسالة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on nudge"
-msgstr "إصدار صوت عند وصول تنبيه"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on received message"
-msgstr "إصدار صوت عند وصول رسالة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Play sound on sent message"
-msgstr "أصدار صوت عند إرسال رسالة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Plugins"
-msgstr "الملحقات"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Pop-up windows:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Position:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Reset"
-msgstr "أعد الضبط"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Right"
-msgstr "يمين"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Save conversation history on this computer"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Save files to:"
-msgstr "حفظ الملفات إلى:"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Saved messages to show when opening a conversation"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Search GIFs with:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Seconds:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Select language:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "محدد"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sending messages"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show a Send button"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show avatars in taskbar instead of status icons"
-msgstr "إظهار صورة المتصل عوضا عن الايقونة الافتراضية"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show close button on tabs"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show conversation header"
-msgstr "عرض رأس المحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show conversation toolbar"
-msgstr "عرض شريط الادوات للمحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show emoticons"
-msgstr "عرض التعبيرات"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show me as"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show messages in colored bubbles"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show user panel"
-msgstr "عرض لوحة المستخدم"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Show when the contact is typing"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Single Window"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Small conversation toolbar"
-msgstr "شريط ادوات صغير للمحادثة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sort received files by sender"
-msgstr "ترتيب الملفات المستلمة عن طريق المرسل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sound theme"
-msgstr "سمة الصوت"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Sounds"
-msgstr "الأصوات"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Start minimized/iconified"
-msgstr "بدء مصغر/ايكوني"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Tab position"
-msgstr "مكان اللسان"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Tabbed Conversations"
-msgstr "المحادثات ضمن ألسنة"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Theme"
-msgstr "المظهر الخارجي / استايل"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "This cannot be undone. Status and nick changes are kept."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "This desktop does not tell programs how long you have been inactive."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "This is how messages will look."
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Top"
-msgstr "الأعلى"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Top right"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Try it"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Updates:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid ""
-"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "User panel:"
-msgstr "لوحة المستخدم"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Users events:"
-msgstr "أحداث المستخدمين"
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "Your API key"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "after"
-msgstr ""
-
-#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
-msgid "minutes"
-msgstr ""
-
-#: gui/gtkui/RenderersNew.py
-msgid "Shows names with their emoticons"
-msgstr ""
-
-#: gui/gtkui/SearchEntry.py
-msgid "Clear the search"
-msgstr ""
-
-#: gui/gtkui/SearchEntry.py
-msgid "Type to search..."
-msgstr ""
-
-#: gui/gtkui/StatusCombo.py gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py
-#: gui/qt6ui/UserPanel.py
-msgid "Click here to change your status"
-msgstr "انقر هنا لتغيير وضعيتك"
-
-#: gui/gtkui/StatusCombo.py gui/gtkui/StatusMenu.py gui/qt6ui/MainWindow.py
-#: gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
-msgid "Invisible"
-msgstr "متخفّي"
-
-#: gui/gtkui/TabWidget.py
-msgid "Close Tab (Ctrl+W)"
-msgstr "إغلاق اللسان  (Ctrl+W)"
-
-#: gui/gtkui/TextBox.py gui/qt6ui/TextBox.py
-msgid "A widget to display the conversation messages"
-msgstr "إضافة لعرض رسائل المحادثة"
-
-#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
-msgid "Click here to set your message"
-msgstr "اضغط هنا لتعيين رسالتك"
-
-#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
-msgid "Click here to set your nick name"
-msgstr "انقر هنا لتعيين كنيتك"
-
-#: gui/gtkui/UserPanel.py gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py
-#: gui/qt6ui/UserPanel.py
-msgid "Search (Ctrl+F)"
-msgstr "بحث (Ctrl+F)"
-
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
 msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Are you sure you want to remove all items?"
+msgstr "أمتأكّد من حذف كل العناصر؟"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Avatar chooser"
+msgstr "مختار الصورة الشخصية"
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
+#: gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
+msgid "Choose file"
+msgstr "إختيار الملفّ"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Contact pictures"
+msgstr "صور المراسلين"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Current"
+msgstr "الحاليّ"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "No picture"
+msgstr "لا يوجد صورة"
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "No picture selected"
+msgstr "لم يتم اختيار صورة"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
@@ -1981,6 +326,10 @@ msgid "Remove"
 msgstr ""
 
 #: gui/qt6ui/AvatarChooser.py
+msgid "Remove all"
+msgstr "حذف الكل"
+
+#: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
 msgstr ""
 
@@ -1989,23 +338,304 @@ msgid "Size"
 msgstr ""
 
 #: gui/qt6ui/AvatarChooser.py
+msgid "System pictures"
+msgstr "صور النظام"
+
+#: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Used"
+msgstr "مُستخدَم"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Avatar history"
+msgstr "تاريخ الصورة الشخصية"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Chat history"
+msgstr "أرشيف المحادثات"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Chats from"
+msgstr "نموذج المحادثة"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Chats to"
+msgstr "محادثات إلى"
+
+#: gui/qt6ui/ContactInformation.py
+#, python-format
+msgid "Contact information (%s)"
+msgstr "معلومات المراسل(%s)"
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
+msgid "Copy contact information"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py
+msgid "E-Mail"
+msgstr "البريد الإلكتروني"
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Dialog.py
+msgid "Information"
+msgstr "معلومات"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Loading chat history. Hang tight for a moment..."
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Max lines:"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+msgid "Message"
+msgstr "رسالة"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Message history"
+msgstr "أرشيف الرسائل"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Nick"
+msgstr "اللقب"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Nick history"
+msgstr "أرشيف االلقب"
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+msgid "No"
+msgstr "لا"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "No chat history found"
 msgstr ""
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Refresh"
 msgstr ""
 
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+msgid "Save"
+msgstr "حفظ"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Save conversation history"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/MucRoomBrowser.py
+msgid "Search"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Search:"
+msgstr "بحث:"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Spreadsheet (CSV)"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/TrayIcon.py
+msgid "Status"
+msgstr "الحالة"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Status history"
+msgstr "أرشيف الحالة"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Text"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Too many messages to display"
+msgstr "هناك الكثير من الرسائل لعرضها"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "Web page"
+msgstr ""
+
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+msgid "Yes"
+msgstr "نعم"
+
+#: gui/qt6ui/ContactInformation.py
+msgid "history"
+msgstr ""
+
+#: gui/qt6ui/ContactList.py
+msgid "No group"
+msgstr "لا مجموعة"
+
+#: gui/qt6ui/ContactList.py
+msgid "Online"
+msgstr "متصل"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "%d older messages loaded; scroll up to read them"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "%s is typing..."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Can't add, default emoticon"
+msgstr "لا يمكن الاضافة, ابتسامة افتراضية"
+
+#: gui/qt6ui/Conversation.py
+msgid "Can't add, own emoticon"
+msgstr "لا يمكن الاضافة, ابتسامتك الخاصه"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "Could not load older messages: %s"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "File transfer accepted by %s"
+msgstr "تم قبول نقل الملف من %s"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "File transfer canceled by %s"
+msgstr "تم الغاء النقل بواسطة %s"
+
+#: gui/qt6ui/Conversation.py
+msgid "File transfer completed!"
+msgstr "انتهاء نقل الملف"
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "File transfer rejected by %s"
+msgstr "تم رفض نقل الملف من %s"
+
+#: gui/qt6ui/Conversation.py
+msgid ""
+"GIF search is disabled or has no API key. You can set it up in Preferences, "
+"General."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Load older messages"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+msgid "Loading..."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Send"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Send the message"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "There are no older messages"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "This room does not keep messages on the server"
+msgstr ""
+
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
 msgstr ""
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
+msgid "About"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Accept transfer"
+msgstr "وافق علي النقل"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
+msgid "Address"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Administrator"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Affiliation"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Average speed:"
+msgstr "معدّل السرعة:"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Banned"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Birthday"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Block contact"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Block/Unblock contact"
+msgstr "حظر\\إلغاء حظر عن المتصل"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Cancel transfer"
+msgstr "الغاء النقل"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
 msgstr ""
 
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
+msgid "Clean the conversation"
+msgstr "مسح المحادثة"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
+msgid "Click here to set your avatar"
+msgstr "اضغط هنا لتستعمل صورة شخصية"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Click to see informations"
+msgstr "اضغط هنا لمشاهدة المعلومات"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/NiceBar.py gui/qt6ui/Popups.py gui/qt6ui/Preferences.py
+msgid "Close"
+msgstr "إغلاق"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Close transfer"
+msgstr "اغلق النقل"
+
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Copy mail"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Copy nick"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Copy personal message"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
@@ -2013,15 +643,150 @@ msgid "Failed"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Hidden by the room"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Hide avatar"
+msgstr "إخفاء الصورة الشخصية"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Hide/Show avatar"
+msgstr "اخفي\\أظهر الصورة الرمزية"
+
+#: gui/qt6ui/ConversationParts.py
+#, python-format
+msgid "Information about %s"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Invite a buddy"
+msgstr "دعوة شخص"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Member"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Moderator"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+msgid "Name"
+msgstr "الإسم"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Nickname"
+msgstr "الاسم المستعار"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "None"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Open file"
+msgstr "فتح ملف"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Open folder"
+msgstr "فتح مجلّد"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Owner"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Participant"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Participants"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Pictures and list of participants"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Private chat"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Reject transfer"
+msgstr "رفض النقل"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Request attention"
+msgstr "طلب الانتباه"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Role"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
+msgid "Select font"
+msgstr "إختيار خط"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Select font color"
+msgstr "اختيار لون الخط"
+
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
+msgid "Send a GIF"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Send a file"
+msgstr "إرسال ملف"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Send an emoticon"
+msgstr "إرسال صورة تعبيرية"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Show avatar"
+msgstr "إظهار الصورة الشخصية"
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Status:"
+msgstr "الحالة:"
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Unblock contact"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Visitor"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
 msgstr ""
 
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
 #: gui/qt6ui/DebugWindow.py
 msgid "Copy"
+msgstr ""
+
+#: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
+msgid "Debug"
+msgstr "تنقيح"
+
+#: gui/qt6ui/DebugWindow.py
+msgid "Filter"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
@@ -2033,9 +798,33 @@ msgstr ""
 msgid "Accept checked"
 msgstr ""
 
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
+msgid "Account"
+msgstr "الحساب"
+
+#: gui/qt6ui/Dialog.py
+msgid "Add group"
+msgstr "إضافة مجموعة"
+
+#: gui/qt6ui/Dialog.py
+msgid "Add user"
+msgstr "إضافة مستخدم"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Change profile"
+msgstr "تعديل الحساب الشخصي"
+
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
 msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Confirm"
+msgstr "تأكيد"
+
+#: gui/qt6ui/Dialog.py
+msgid "Contact alias"
+msgstr "كنية جهة الإتصال"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
@@ -2046,16 +835,101 @@ msgid "Decide later"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
+msgid "Discover rooms..."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Error!"
+msgstr "خطأ!"
+
+#: gui/qt6ui/Dialog.py
+msgid "Exception"
+msgstr "إستثناء"
+
+#: gui/qt6ui/Dialog.py
+msgid "Group"
+msgstr "مجموعة"
+
+#: gui/qt6ui/Dialog.py
+msgid "Group name"
+msgstr "اسم المجموعة"
+
+#: gui/qt6ui/Dialog.py
+msgid "Host"
+msgstr "المضيف"
+
+#: gui/qt6ui/Dialog.py
+msgid "Invite friend"
+msgstr "دعوة صديق"
+
+#: gui/qt6ui/Dialog.py
 msgid "License"
 msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Message:"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "New group name"
+msgstr "اسم جديد للمجموعة"
+
+#: gui/qt6ui/Dialog.py
+msgid "Nick:"
+msgstr "اللقب:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Open"
 msgstr ""
 
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: gui/qt6ui/Dialog.py
+msgid "Port"
+msgstr "منفذ"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
+msgid "Preferences"
+msgstr "التفضيلات"
+
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
 msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Rename group"
+msgstr "إعادة تسمية المجموعة"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
+msgid "Room"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Save as"
+msgstr "حفظ باسم"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
+msgid "Search (Ctrl+F)"
+msgstr "بحث (Ctrl+F)"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
+msgid "Select color"
+msgstr "اختر لون"
+
+#: gui/qt6ui/Dialog.py
+msgid "Server"
+msgstr "خادم"
+
+#: gui/qt6ui/Dialog.py
+msgid "Session:"
+msgstr "الجلسة:"
+
+#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Set alias"
+msgstr "تعيين اللقب"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
@@ -2072,12 +946,378 @@ msgstr ""
 msgid "Translators"
 msgstr ""
 
+#: gui/qt6ui/Dialog.py
+msgid "Use HTTP method"
+msgstr "استخدام طريقة HTTP"
+
+#: gui/qt6ui/Dialog.py
+msgid "Use authentication"
+msgstr "استخدام المصادقة"
+
+#: gui/qt6ui/Dialog.py
+msgid "Use proxy"
+msgstr "إستعمل الوكيل"
+
+#: gui/qt6ui/Dialog.py
+msgid "User"
+msgstr "المستخدم"
+
+#: gui/qt6ui/Dialog.py
+msgid "User invitation"
+msgstr "دعوة مستخدم"
+
+#: gui/qt6ui/Dialog.py
+msgid "Warning"
+msgstr "تحذير"
+
+#: gui/qt6ui/Dialog.py
+msgid "room@conference.server"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Add emoticon"
+msgstr "اضافة تعبير"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Big (50x50)"
+msgstr "كبير (50x50)"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Change shortcut"
+msgstr "تغيير الإختصار"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Could not add the emoticon: the file is not a valid image"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Delete"
+msgstr "حذف"
+
+#: gui/qt6ui/EmotesWindow.py
+#, python-format
+msgid "Delete the custom emoticon %s?"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Empty shortcut"
+msgstr "إختصار متاح"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Image"
+msgstr "صورة"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "New shortcut"
+msgstr "إختصار جديد"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Shortcut"
+msgstr "إختصار"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Shortcut already in use"
+msgstr "الإختصار مستخدم حاليا"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Small (16x16)"
+msgstr "صغير (16x16)"
+
+#: gui/qt6ui/GifPicker.py
+#, python-format
+msgid "Could not load GIFs: %s"
+msgstr ""
+
+#: gui/qt6ui/GifPicker.py
+msgid "Load more"
+msgstr ""
+
+#: gui/qt6ui/GifPicker.py
+msgid "No GIFs found"
+msgstr ""
+
+#: gui/qt6ui/Login.py
+#, python-format
+msgid "%s service is not supported on your system"
+msgstr ""
+
+#: gui/qt6ui/Login.py
+#, python-format
+msgid "Are you sure you want to delete the account %s ?"
+msgstr "أتريد حذف الحساب %s ؟"
+
+#: gui/qt6ui/Login.py
+msgid "Auto-login"
+msgstr "الدخول تلقائياً"
+
+#: gui/qt6ui/Login.py
+msgid "Choose your network"
+msgstr "اختيار الشبكة"
+
 #: gui/qt6ui/Login.py
 msgid "Connect"
 msgstr ""
 
+#: gui/qt6ui/Login.py
+msgid "Connect now"
+msgstr "اتصل الان"
+
+#: gui/qt6ui/Login.py
+msgid "Delete user"
+msgstr "حذف مستخدم"
+
+#: gui/qt6ui/Login.py
+msgid "Error while reading user config"
+msgstr "خطأ في قراءة تكوين المستخدم"
+
+#: gui/qt6ui/Login.py
+#, python-format
+msgid "Reconnecting in %d seconds"
+msgstr "اعادة الأتصال في %d ثواني"
+
+#: gui/qt6ui/Login.py
+msgid "Remember me"
+msgstr "تذكّرني"
+
+#: gui/qt6ui/Login.py
+msgid "Remember password"
+msgstr "تذكر كلمة السر"
+
+#: gui/qt6ui/Login.py
+msgid "user or password fields are empty"
+msgstr "اسم المستخدم أو كلمة المرور فارغة"
+
+#: gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
+msgid "Click here to change your status"
+msgstr "انقر هنا لتغيير وضعيتك"
+
+#: gui/qt6ui/MainWindow.py gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
+msgid "Invisible"
+msgstr "متخفّي"
+
+#: gui/qt6ui/Menus.py
+msgid "Block"
+msgstr "حظر"
+
+#: gui/qt6ui/Menus.py
+msgid "Check for updates"
+msgstr "البحث عن تحديثات"
+
+#: gui/qt6ui/Menus.py
+msgid "Copy room address"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Copy to group"
+msgstr "نسخ إلى المجموعة"
+
+#: gui/qt6ui/Menus.py
+msgid "Delete saved conversations"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+#, python-format
+msgid "Delete the conversations with %s saved on this computer?"
+msgstr ""
+
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Email address"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "G_roup offline contacts"
+msgstr "م_جموعة المتصلين الغير موجودين"
+
+#: gui/qt6ui/Menus.py
+msgid "Join group chat..."
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Join room"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Keep in contact list"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Move to group"
+msgstr "نقل إلى المجموعة"
+
+#: gui/qt6ui/Menus.py
+msgid "Order by _group"
+msgstr "ترتيب حسب ال_مجموعة"
+
+#: gui/qt6ui/Menus.py
+msgid "Order by _status"
+msgstr "ترتيب حسب ال_حالة"
+
+#: gui/qt6ui/Menus.py
+msgid "Personal message"
+msgstr "رسالة شخصية"
+
+#: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
+msgid "Quit"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Remove from contact list"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Remove from group"
+msgstr "حذف من المجموعة"
+
+#: gui/qt6ui/Menus.py
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+#: gui/qt6ui/Menus.py
+msgid "Set as favorite"
+msgstr "اختيار كمفضل"
+
+#: gui/qt6ui/Menus.py
+msgid "Show _blocked contacts"
+msgstr "اظهار المتصلين _المحظورين"
+
+#: gui/qt6ui/Menus.py
+msgid "Show _empty groups"
+msgstr "إظهار المجموعات ال_فارغة"
+
+#: gui/qt6ui/Menus.py
+msgid "Show _offline contacts"
+msgstr "اظهار_المتصلين الغير موجودين"
+
+#: gui/qt6ui/Menus.py
+msgid "Show..."
+msgstr "إظهار..."
+
+#: gui/qt6ui/Menus.py
+msgid "Sort contacts by _name"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "This cannot be undone."
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Unblock"
+msgstr "إلغاء الحظر"
+
+#: gui/qt6ui/Menus.py
+msgid "Unset as favorite"
+msgstr "إلغاء تعيين كمفضل"
+
+#: gui/qt6ui/Menus.py
+msgid "View information"
+msgstr "مشاهدة المعلومات"
+
+#: gui/qt6ui/Menus.py
+msgid "_Actions"
+msgstr "_إجراءات"
+
+#: gui/qt6ui/Menus.py
+msgid "_Contact"
+msgstr "_جهة إتصال"
+
+#: gui/qt6ui/Menus.py
+msgid "_File"
+msgstr "_ملف"
+
+#: gui/qt6ui/Menus.py
+msgid "_Group"
+msgstr "_مجموعة"
+
+#: gui/qt6ui/Menus.py
+msgid "_Help"
+msgstr "_مساعدة"
+
+#: gui/qt6ui/Menus.py
+msgid "_Options"
+msgstr "_خيارات"
+
+#: gui/qt6ui/Menus.py
+msgid "_Profile"
+msgstr "الملف الشخصي"
+
+#: gui/qt6ui/Menus.py
+msgid "_Website"
+msgstr "_الموقع الالكترونى"
+
+#: gui/qt6ui/MucRoomBrowser.py
+#, python-format
+msgid "%d rooms on %s"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+#, python-format
+msgid "%s has no public rooms"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Discover rooms"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Join"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+#, python-format
+msgid "Searching rooms on %s..."
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Write a server and press Search"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "Write the server to query"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "XMPP server to query:"
+msgstr ""
+
+#: gui/qt6ui/MucRoomBrowser.py
+msgid "server.org or conference.server.org"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+#, python-format
+msgid "%d saved messages deleted"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "API key:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Allow auto scroll in conversation"
+msgstr "تنزيل اوتوماتي في المحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Also send with Enter (Shift+Enter: new line)"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Appearance"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Apply"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Author"
+msgstr "المؤلف"
+
+#: gui/qt6ui/Preferences.py
+msgid "Automatic detection"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
@@ -2089,8 +1329,449 @@ msgid ""
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
+msgid "Avatar on conversation left side"
+msgstr "الافاتار في المنطقة اليسرى في المحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Behavior"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Bottom"
+msgstr "الأسفل"
+
+#: gui/qt6ui/Preferences.py
+msgid "Bottom right"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Categories"
+msgstr "الأقسام"
+
+#: gui/qt6ui/Preferences.py
+msgid "Change my status when I am inactive"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Choose a Directory"
+msgstr "إاختر مجلداً"
+
+#: gui/qt6ui/Preferences.py
+msgid "Contact list avatar size"
+msgstr "حجم صورة الاتصال"
+
+#: gui/qt6ui/Preferences.py
+msgid "Contact list:"
+msgstr "قائمة الاتصالات"
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation Window"
+msgstr "نافذة المحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation avatar size"
+msgstr "حجم صورة المحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation history"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation window: below the messages"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Conversation window: pictures"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Delete all conversations saved on this computer for this account?"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Delete all saved conversations..."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Deleting..."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Description"
+msgstr "الوصف"
+
+#: gui/qt6ui/Preferences.py
+msgid "Disabled"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Emote theme"
+msgstr "سمة التعبير"
+
+#: gui/qt6ui/Preferences.py
+msgid "Enable escape hotkey to close tabs"
+msgstr "تمكين زر الهروب لإغلاق الألسنة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Extensions"
+msgstr "الإضافات"
+
+#: gui/qt6ui/Preferences.py
+msgid "File transfers"
+msgstr "نقل الملفات"
+
+#: gui/qt6ui/Preferences.py
+msgid "GIFs"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "GIPHY (needs your own API key)"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "General"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "General:"
+msgstr "عام"
+
+#: gui/qt6ui/Preferences.py
+msgid "Group format"
+msgstr "تنسيق المجموعة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Icon next to the clock"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"If unchecked, Enter adds a new line and messages are sent with the Send "
+"button or with Ctrl+Enter"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Image theme"
+msgstr "سمة الصورة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Integrated mode"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Language"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Layout"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Leave empty to use the included key"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Left"
+msgstr "يسار"
+
+#: gui/qt6ui/Preferences.py
+msgid "Main Window"
+msgstr "النافذة الرئيسية"
+
+#: gui/qt6ui/Preferences.py
+msgid "Main window: below the contact list"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Main window: below the menu"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Main window: below your picture and name"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Messages events:"
+msgstr "أحداث الرسائل"
+
+#: gui/qt6ui/Preferences.py
+msgid "Multiple Conversations"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Mute notifications"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Mute sounds"
+msgstr "كتم الصوت"
+
+#: gui/qt6ui/Preferences.py
+msgid "Mute sounds when the conversation has focus"
+msgstr "كتم الأصوات أثناء المحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Nick format"
+msgstr "تنسيق الاسم المستعار"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notifications"
+msgstr "التنبيهات"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify also when the conversation has focus"
+msgstr "التنبه أيضا عندما تكون المحادثة نشطة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify on contact offline"
+msgstr "تنبيه عند تغيير الحالة إلى غير متصل"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify on contact online"
+msgstr "تنبيه عند تغيير الحالة إلى متصل"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify on received message"
+msgstr "تنبيه عند وصول رسالة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify when a contact is typing"
+msgstr "التنبيه عند قيام شخص ما بالكتابة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Notify when a new version is available"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Only when available"
+msgstr "فقط عندما يكون متاحا"
+
+#: gui/qt6ui/Preferences.py
+msgid "Override incoming text color"
+msgstr "تجاوز لون خط الرسالة الواردة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on contact offline"
+msgstr "إصدار صوت عند تغيير الحالة إلى غير متصل"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on contact online"
+msgstr "إصدار صوت عند تغيير الحالة إلى متصل"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on first received message"
+msgstr "إصدار صوت عند وصول أول رسالة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on nudge"
+msgstr "إصدار صوت عند وصول تنبيه"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on received message"
+msgstr "إصدار صوت عند وصول رسالة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Play sound on sent message"
+msgstr "أصدار صوت عند إرسال رسالة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Plugins"
+msgstr "الملحقات"
+
+#: gui/qt6ui/Preferences.py
+msgid "Pop-up windows:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Position:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Reset"
+msgstr "أعد الضبط"
+
+#: gui/qt6ui/Preferences.py
+msgid "Right"
+msgstr "يمين"
+
+#: gui/qt6ui/Preferences.py
+msgid "Save conversation history on this computer"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Save files to:"
+msgstr "حفظ الملفات إلى:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Saved messages to show when opening a conversation"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Search GIFs with:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Seconds:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Select language:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Selected"
+msgstr "محدد"
+
+#: gui/qt6ui/Preferences.py
+msgid "Sending messages"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show GIFs and images sent as links inside the conversation"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show a Send button"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show avatars in taskbar instead of status icons"
+msgstr "إظهار صورة المتصل عوضا عن الايقونة الافتراضية"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show close button on tabs"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show conversation header"
+msgstr "عرض رأس المحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show conversation toolbar"
+msgstr "عرض شريط الادوات للمحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show emoticons"
+msgstr "عرض التعبيرات"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show me as"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show messages in colored bubbles"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Show user panel"
+msgstr "عرض لوحة المستخدم"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show when the contact is typing"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Single Window"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Small conversation toolbar"
+msgstr "شريط ادوات صغير للمحادثة"
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"Some parts of Chac Mool have more than one version; here you choose which "
+"one to use. Plugins can add more options."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Sort received files by sender"
+msgstr "ترتيب الملفات المستلمة عن طريق المرسل"
+
+#: gui/qt6ui/Preferences.py
+msgid "Sound theme"
+msgstr "سمة الصوت"
+
+#: gui/qt6ui/Preferences.py
+msgid "Sounds"
+msgstr "الأصوات"
+
+#: gui/qt6ui/Preferences.py
+msgid "Start minimized/iconified"
+msgstr "بدء مصغر/ايكوني"
+
+#: gui/qt6ui/Preferences.py
+msgid "Tab position"
+msgstr "مكان اللسان"
+
+#: gui/qt6ui/Preferences.py
+msgid "Tabbed Conversations"
+msgstr "المحادثات ضمن ألسنة"
+
+#: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
 msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Theme"
+msgstr "المظهر الخارجي / استايل"
+
+#: gui/qt6ui/Preferences.py
+msgid "This cannot be undone. Status and nick changes are kept."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "This desktop does not tell programs how long you have been inactive."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "This is how messages will look."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Top"
+msgstr "الأعلى"
+
+#: gui/qt6ui/Preferences.py
+msgid "Top right"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Try it"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Updates:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "User panel:"
+msgstr "لوحة المستخدم"
+
+#: gui/qt6ui/Preferences.py
+msgid "Users events:"
+msgstr "أحداث المستخدمين"
+
+#: gui/qt6ui/Preferences.py
+msgid "Your API key"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "after"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "minutes"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "A widget to display the conversation messages"
+msgstr "إضافة لعرض رسائل المحادثة"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
@@ -2107,6 +1788,14 @@ msgstr ""
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
 msgstr ""
+
+#: gui/qt6ui/UserPanel.py
+msgid "Click here to set your message"
+msgstr "اضغط هنا لتعيين رسالتك"
+
+#: gui/qt6ui/UserPanel.py
+msgid "Click here to set your nick name"
+msgstr "انقر هنا لتعيين كنيتك"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

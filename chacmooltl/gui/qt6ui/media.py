@@ -12,9 +12,10 @@ import collections
 import logging
 from concurrent.futures import ThreadPoolExecutor
 
-from PySide6.QtCore import QObject, Signal, Qt, QByteArray, QBuffer, \
-    QIODevice, QCoreApplication
+from PySide6.QtCore import QByteArray, QBuffer, QIODevice
 from PySide6.QtGui import QImage, QImageReader
+
+import mainloop
 
 log = logging.getLogger('qt6ui.media')
 
@@ -23,44 +24,15 @@ MAX_MEDIA_BYTES = 8 * 1024 * 1024   # no se descargan imágenes más grandes
 MEDIA_CACHE = 40                    # imágenes recientes guardadas en memoria
 
 
-class _Invoker(QObject):
-    '''ejecuta funciones en el hilo de la interfaz (la señal se encola)'''
-    call = Signal(object)
-
-    def __init__(self):
-        QObject.__init__(self)
-        self.call.connect(self._run, Qt.QueuedConnection)
-
-    def _run(self, func):
-        try:
-            func()
-        except Exception:
-            log.exception('callback failed')
-
-
-_invoker = None
-
-
 def in_main_thread(func, *args):
     '''llama func(*args) en el hilo de la interfaz (se puede usar desde
     cualquier hilo)'''
-    global _invoker
-    if _invoker is None:
-        invoker = _Invoker()
-        # si se crea desde otro hilo quedaría atado a él y las llamadas
-        # nunca llegarían: siempre se pasa al hilo de la interfaz
-        app = QCoreApplication.instance()
-        if app is not None and invoker.thread() is not app.thread():
-            invoker.moveToThread(app.thread())
-        _invoker = invoker
-    _invoker.call.emit(lambda: func(*args))
+    mainloop.call_soon(func, *args)
 
 
 def init():
     '''crea el auxiliar de in_main_thread desde el hilo de la interfaz'''
-    global _invoker
-    if _invoker is None:
-        _invoker = _Invoker()
+    mainloop.init()
 
 
 def download(url):

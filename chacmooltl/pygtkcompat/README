@@ -1,5 +1,0 @@
-Copia de pygtkcompat tomada de PyGObject 3.50.0 (https://pypi.org/project/PyGObject/3.50.0/),
-licencia LGPL 2.1 o posterior (ver COPYING.LGPL). PyGObject lo eliminó en
-versiones posteriores; emesene lo necesita para su interfaz estilo GTK2.
-Cambios locales: se quitó el aviso de obsoleto en enable() y gtk.keysyms
-se implementa con Gdk.KEY_* (gi.overrides.keysyms ya no existe).

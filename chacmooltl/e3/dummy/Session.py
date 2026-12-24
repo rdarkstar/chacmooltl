@@ -1,7 +1,6 @@
 from .Worker import Worker
 import e3
 import extension
-import gobject
 
 class Session(e3.Session):
     '''a specialization of e3.Session'''

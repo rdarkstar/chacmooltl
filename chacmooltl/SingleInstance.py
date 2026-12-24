@@ -1,139 +1,94 @@
-#!/usr/bin/env python
 # -*- coding: utf-8 -*-
-
-#    This file is part of emesene.
+#    This file is part of Chac Mool TL.
 #
-#    emesene is free software; you can redistribute it and/or modify
+#    Chac Mool TL is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
 #    the Free Software Foundation; either version 3 of the License, or
 #    (at your option) any later version.
-#
-#    emesene is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU General Public License for more details.
-#
-#    You should have received a copy of the GNU General Public License
-#    along with emesene; if not, write to the Free Software
-#    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+'''que solo haya un Chac Mool TL abierto por usuario.
 
-import os
-import tempfile
+Usa QLocalServer de Qt (un socket local en Linux, una tubería con nombre
+en Windows). El primero que abre crea el servidor; los siguientes se
+conectan, le piden que muestre su ventana y se cierran.'''
+
 import getpass
+import logging
+
+from PySide6.QtNetwork import QLocalServer, QLocalSocket
+
+log = logging.getLogger('SingleInstance')
+
+TIMEOUT_MS = 1000
 
 
-class SingleInstancePosix:
-    def __init__(self):
+def _server_name():
+    try:
+        user = getpass.getuser()
+    except Exception:
+        user = 'user'
+    return 'chacmooltl-' + (''.join(c for c in user if c.isalnum()) or 'user')
 
-        self._bus_name = 'io.github.rdarkstar.ChacMoolTL'
-        self._object_path = '/io/github/rdarkstar/ChacMoolTL'
 
-        self.have_dbus = False
-        self.dbus = None
+class SingleInstance(object):
 
-        try:
-            import dbus, dbus.service
-            self.have_dbus = True
-        except ImportError:
-            self.have_dbus = False
-
-        if self.have_dbus:
-            try:
-                import dbus.glib
-                from dbus.mainloop.glib import DBusGMainLoop
-                DBusGMainLoop(set_as_default=True)
-                self.have_dbus = True
-                self.dbus = dbus
-            except dbus.DBusException as error:
-                self.have_dbus = False
-                print('Unable to use D-Bus: %s' % str(error))
-
-        self.lock_file_name = os.path.normpath(tempfile.gettempdir() +
-                            '/chacmooltl-' + getpass.getuser() + '.lock')
-        self.lock_file = None
+    def __init__(self, on_show=None):
+        self.name = _server_name()
+        self.on_show = on_show   # se llama cuando otra copia pide mostrarse
+        self.server = None
+        self._clients = []
 
     def emesene_is_running(self):
-        '''Checks if emesene is already running'''
-        if self.have_dbus:
-            try:
-                bus = self.dbus.SessionBus()
-                return bus.name_has_owner(self._bus_name)
-            except self.dbus.DBusException:
-                pass
-
-        import fcntl
-        self.lock_file = open(self.lock_file_name, 'w')
-        try:
-            fcntl.lockf(self.lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except IOError:
+        '''True si ya hay otra copia abierta; si no, esta se queda con el
+        servidor para avisar a las siguientes'''
+        socket = QLocalSocket()
+        socket.connectToServer(self.name)
+        if socket.waitForConnected(TIMEOUT_MS):
+            socket.disconnectFromServer()
             return True
-        return False
-
-    def show(self):
-        ''' tries to bring to front the instance of emesene
-        that is already running'''
-        if not self.have_dbus:
-            # Is there a no dbus way to do this?
-            return
-        try:
-            emesene_bus = self.dbus.SessionBus()
-            emesene_object = emesene_bus.get_object(self._bus_name, self._object_path)
-            emesene_object.show_window()
-        except self.dbus.DBusException as error:
-            print("%s" % error)
-
-
-class SingleInstanceWin32:
-    def __init__(self):
-        self.lock_file_name = os.path.normpath(tempfile.gettempdir() +
-                            '/chacmooltl-' + getpass.getuser() + '.lock')
-        self.lock_file = None
-
-    def emesene_is_running(self):
-        '''Checks if emesene is already running'''
-        try:
-            # if file already exists, we try to remove it
-            # (in case a previous execution was interrupted)
-            if os.path.exists(self.lock_file_name):
-                os.unlink(self.lock_file_name)
-            self.lock_file = os.open(self.lock_file_name,
-                os.O_CREAT | os.O_EXCL | os.O_RDWR)
-        except OSError as error:
-            if error.errno == 13:
-                return True
-            print(error.errno)
+        # nadie contestó: si quedó un socket viejo de una copia que se cerró
+        # mal, se borra antes de crear el nuestro
+        QLocalServer.removeServer(self.name)
+        self.server = QLocalServer()
+        self.server.setSocketOptions(QLocalServer.UserAccessOption)
+        if not self.server.listen(self.name):
+            log.warning('could not create the single instance server: %s',
+                        self.server.errorString())
+            self.server = None
             return False
+        self.server.newConnection.connect(self._on_connection)
         return False
 
     def show(self):
-        ''' tries to bring to front the instance of emesene
-        that is already running'''
-        try:
-            # import win32api
-            import win32con
-            import win32gui
-        except ImportError:
-            print("Can't import win32")
+        '''pide a la copia que ya está abierta que muestre su ventana'''
+        socket = QLocalSocket()
+        socket.connectToServer(self.name)
+        if not socket.waitForConnected(TIMEOUT_MS):
             return
+        socket.write(b'show\n')
+        socket.waitForBytesWritten(TIMEOUT_MS)
+        socket.disconnectFromServer()
 
-        def window_enumeration_handler(hwnd, result_list):
-            '''Pass to win32gui.EnumWindows() to generate list of window handle, window text tuples.'''
-            result_list.append((hwnd, win32gui.GetWindowText(hwnd)))
+    def _on_connection(self):
+        while self.server is not None and self.server.hasPendingConnections():
+            client = self.server.nextPendingConnection()
+            self._clients.append(client)
+            client.readyRead.connect(lambda c=client: self._on_read(c))
+            client.disconnected.connect(lambda c=client: self._forget(c))
 
-        window_text = "Chac Mool"
-        top_windows = []
-        win32gui.EnumWindows(window_enumeration_handler, top_windows)
-        print(len(top_windows))
-        for window in top_windows:
-            if window[1] and window_text.lower() in window[1].lower():
-                print(window[1])
-                win32gui.ShowWindow(window[0], win32con.SW_SHOW)
-                win32gui.SetForegroundWindow(window[0])
+    def _on_read(self, client):
+        data = bytes(client.readAll())
+        if b'show' in data and self.on_show is not None:
+            try:
+                self.on_show()
+            except Exception:
+                log.exception('could not show the window')
 
-    def __del__(self):
-        '''Be sure that the file will be closed and deleted'''
-        '''This is a must in windows'''
-        if os.name == 'nt':
-            if hasattr(self, 'lock_file'):
-                os.close(self.lock_file)
-                os.unlink(self.lock_file_name)
+    def _forget(self, client):
+        if client in self._clients:
+            self._clients.remove(client)
+        client.deleteLater()
+
+    def close(self):
+        if self.server is not None:
+            self.server.close()
+            self.server = None

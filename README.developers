@@ -2,7 +2,7 @@ Chac Mool TL - notas para desarrolladores
 ==============================================
 
 Chac Mool TL es un cliente de Telegram basado en Chac Mool Messenger
-(fork de emesene 2 portado a Python 3 y GTK3). Por ahora conecta solo a
+(fork de emesene 2 portado a Python 3; interfaz en Qt 6). Por ahora conecta solo a
 XMPP con slixmpp; la conexión con Telegram está en desarrollo.
 Las instrucciones para usuarios (dependencias, descarga) están en
 README.markdown; aquí va lo necesario para trabajar en el código.
@@ -21,8 +21,8 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     -m, --minimized   empezar minimizado
     --version         muestra la versión y sale
 
-  -X faulthandler hace que Python imprima dónde se trabó si GTK truena
-  (segmentation fault).
+  -X faulthandler hace que Python imprima dónde se trabó si Qt u otra
+  biblioteca en C truena (segmentation fault).
 
   El registro oculta contraseñas y tokens de inicio de sesión (filtro en
   debugger.py), pero con -vv conviene revisarlo antes de compartirlo.
@@ -30,55 +30,59 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
 * Dependencias para desarrollar (Debian / Ubuntu)
 
-    sudo apt install python3 python3-gi python3-gi-cairo python3-cairo \
-        python3-dbus python3-requests \
-        gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
+    sudo apt install python3 python3-requests python3-pyasn1 \
+        python3-pyasn1-modules libxcb-cursor0
+    pip install --user --break-system-packages PySide6-Essentials
     pip install slixmpp==1.8.5   (o el paquete python3-slixmpp de la
                                   distribución, si es la 1.8)
 
+  Ubuntu 24.04 no trae PySide6 empaquetado; por eso va con pip.
 
-* Interfaz en Qt 6 (en desarrollo)
+  Opcionales en Linux (si faltan, solo se desactiva esa función):
+    python3-gi + gir1.2-gstreamer-1.0   sonidos con GStreamer (si no,
+                                        usa pw-play, paplay o aplay)
+    python3-gi                          inactividad en GNOME/Wayland y
+                                        "Lo que escucho" (MPRIS)
+    python3-dbus                        contador en el lanzador de Unity
+                                        y la API externa por D-Bus
+  Ninguna de ellas lleva GTK.
 
-  La interfaz se está pasando de GTK 3 a Qt 6 (PySide6) por fases. Mientras
-  tanto conviven las dos: GTK sigue siendo la predeterminada y la de Qt se
-  abre con
+  CHACMOOLTL_DUMMY=1 ./chacmooltl muestra el servicio de prueba sin red.
 
-    CHACMOOLTL_QT=1 ./chacmooltl            (CHACMOOLTL_DUMMY=1 para el
-                                            servicio de prueba sin red)
 
-  Para instalar PySide6 (Ubuntu 24.04 no lo trae empaquetado):
+* Interfaz (Qt 6)
 
-    sudo apt install libxcb-cursor0
-    pip install --user --break-system-packages PySide6-Essentials
+  La interfaz es Qt 6 con PySide6, en chacmooltl/gui/qt6ui/. La de GTK 3
+  heredada de emesene se pasó a Qt por fases y luego se quitó:
 
-  El código está en chacmooltl/gui/qt6ui/ y registra las mismas categorías
-  de extensiones que gui/gtkui/ ('window frame', 'login window',
-  'contact list', 'dialog'...), así que chacmooltl.py, gui/base y e3 no
-  cambian. Lo que todavía no está hecho en Qt está en Placeholders.py
-  (avisa en lugar de fallar).
+    Fase 1: arranque, inicio de sesión, lista de contactos, panel de la
+             cuenta, menús, estado, búsqueda, diálogos, ícono junto al
+             reloj.
+    Fase 2: conversación (visor con burbujas, imágenes y vistas previas,
+             cuadro de texto, barra, emoticonos, GIF, zumbido,
+             "escribiendo..."), pestañas y salas.
+    Fase 3: Preferencias, temas, extensiones, complementos, foto de la
+             cuenta con recorte y ventana de depuración.
+    Fase 4: transferencias de archivos, ventanas emergentes propias
+             (Popups.py), información de contacto, descubrir salas XMPP
+             y emoticonos personalizados.
+    Fase 5: se quitó gui/gtkui/, pygtkcompat y pygicompat; GTK y
+             PyGObject ya no son necesarios.
 
-    Fase 1 (hecha): arranque, inicio de sesión, lista de contactos, panel
-             de la cuenta, menús, estado, búsqueda, diálogos básicos,
-             ícono junto al reloj.
-    Fase 2 (hecha): conversación (visor con burbujas, imágenes y vistas
-             previas, cuadro de texto, barra, emoticonos, GIF, zumbido,
-             "escribiendo..."), pestañas y salas (participantes,
-             mensajes anteriores).
-    Fase 3 (hecha): Preferencias (todas las páginas), temas, extensiones,
-             complementos (con sus ventanas de configuración), foto de
-             la cuenta con recorte y ventana de depuración.
-    Fase 4 (hecha): barra de transferencias de archivos, ventanas
-             emergentes propias (gui/qt6ui/Popups.py, con posición y
-             duración en Preferencias > Notificaciones), información
-             de contacto con historiales, descubrir salas XMPP y
-             emoticonos personalizados (agregar, cambiar atajo, borrar
-             y agregar uno recibido desde el menú del visor).
-    Al final: quitar gui/gtkui/ y la dependencia de GTK.
+  gui/qt6ui/ registra las categorías de extensiones de la interfaz
+  ('window frame', 'login window', 'contact list', 'dialog'...);
+  chacmooltl.py, gui/base y e3 solo hablan con ellas por extension.
 
-  Complementos con ventanas propias: si llevan interfaz, revisan
-  toolkit.is_qt() y usan la de Qt (p. ej. contact_status_history_combo
-  tiene HistoryStatusComboQt.py) o los diálogos sencillos del diálogo de
-  Qt (option_check, option_text_choice).
+  Bucle principal: mainloop.py da idle_add, timeout_add,
+  timeout_add_seconds y source_remove (como GLib) sobre el de Qt. Se
+  pueden llamar desde cualquier hilo y la función corre en el de la
+  interfaz; las de idle_add, en el orden en que se pidieron. Para pasar
+  algo de un hilo a la ventana: mainloop.call_soon(func, *args) (o
+  media.in_main_thread dentro de gui/qt6ui).
+
+  Complementos con ventanas propias: usan los diálogos de
+  extension.get_default('dialog') (option_check, option_text_choice...)
+  o widgets de Qt (p. ej. contact_status_history_combo).
 
   Nota para clases que mezclan una de Qt con una de gui.base: la de
   gui.base va primero (class Login(gui.LoginBase, LoginBaseUI)); si no,
@@ -104,15 +108,15 @@ README.markdown; aquí va lo necesario para trabajar en el código.
                        historial XEP-0313)
       cache/           caché de avatares y emoticones
       common/          utilidades (MessageFormatter: formato y hora)
-    toolkit.py         qué interfaz se usa (GTK o Qt, ver arriba)
+    mainloop.py        idle_add / timeout_add sobre Qt (ver arriba)
+    SingleInstance.py  una sola copia abierta (QLocalServer)
     gui/
       base/            lógica de interfaz independiente del toolkit
                        (Conversation, Handler, temas)
-      gtkui/           interfaz GTK3 (ventanas, diálogos, visores
-                       TextBox.py: el visor de la conversación)
-      qt6ui/           interfaz Qt 6 (en desarrollo, ver arriba)
-    pygicompat.py      capa de compatibilidad gtk/gobject sobre
-                       PyGObject (permite el código heredado de PyGTK)
+      common/          ícono vacío, imágenes de notificación, ausente
+                       automático, lanzador de Unity
+      qt6ui/           la interfaz Qt 6 (TextBox.py: el visor de la
+                       conversación)
     plugins/           complementos
     themes/            imágenes, emoticones y sonidos
                        Aquí está todo el catálogo: el programa ya no

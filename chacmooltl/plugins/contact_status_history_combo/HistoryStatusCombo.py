@@ -1,97 +1,56 @@
 # -*- coding: utf-8 -*-
-
-#    This file is part of emesene.
+#    This file is part of Chac Mool TL.
 #
-#    emesene is free software; you can redistribute it and/or modify
+#    Chac Mool TL is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
 #    the Free Software Foundation; either version 3 of the License, or
 #    (at your option) any later version.
-#
-#    emesene is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU General Public License for more details.
-#
-#    You should have received a copy of the GNU General Public License
-#    along with emesene; if not, write to the Free Software
-#    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-'''module to define the HistoryStatusCombo class, used by plugin.py'''
+'''HistoryStatusCombo para la interfaz de Qt'''
 
-import gtk
-import gobject
+from time import strftime, localtime
 
-import e3
-import gui
-from gui.gtkui import utils
-from time import *
+from PySide6.QtWidgets import QComboBox
+
+from gui.qt6ui import utils
 
 MAX_ROWS = 200
 
-class HistoryStatusCombo(gtk.ComboBox):
-    """a widget to show a list with the history of online/offline events of every contact with a timestamp."""
+
+class HistoryStatusCombo(QComboBox):
+    '''lista con las conexiones y desconexiones de los contactos, con la
+    hora'''
     NAME = 'Contact History Status Combo'
-    DESCRIPTION = 'Show a list with the history of online/offline events of every contact with a timestamp.'
+    DESCRIPTION = 'Show a list with the history of online/offline events ' \
+                  'of every contact with a timestamp.'
     AUTHOR = 'Jose Rostagno'
     WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self, main_window):
-        """constructor"""
-        self.model = gtk.ListStore(gobject.TYPE_STRING, gtk.gdk.Pixbuf, \
-                      gobject.TYPE_INT, gobject.TYPE_STRING)
-
-        gtk.ComboBox.__init__(self)
-        self.set_model(self.model)
+        QComboBox.__init__(self)
         self.session = main_window.session
-        self.status = None
-
-        status_timespan_cell = gtk.CellRendererText()
-        status_pixbuf_cell = gtk.CellRendererPixbuf()
-        status_text_cell = gtk.CellRendererText()
-        self.pack_start(status_timespan_cell, False)
-        self.pack_start(status_pixbuf_cell, False)
-        self.pack_start(status_text_cell, False)
-        status_pixbuf_cell.set_property('xalign', 0.0)
-        status_pixbuf_cell.set_property('xpad', 5)
-        status_text_cell.set_property('xalign', 0.0)
-        status_text_cell.set_property('xpad', 5)
-        status_text_cell.set_property('width', 158)
-        self.add_attribute(status_timespan_cell, 'text', 0)
-        self.add_attribute(status_pixbuf_cell, 'pixbuf', 1)
-        self.add_attribute(status_text_cell, 'text', 3)
-        self.set_resize_mode(0)
-        self.set_wrap_width(1)
-        self.set_active(0)
-
         self.session.signals.contact_attr_changed.subscribe(
+            self._on_contact_change_something)
+        self.destroyed.connect(self._unsubscribe)
+
+    def _unsubscribe(self, *args):
+        try:
+            self.session.signals.contact_attr_changed.unsubscribe(
                 self._on_contact_change_something)
+        except Exception:
+            pass
 
-    def _on_contact_change_something(self, *args):
-        """
-        update the menu when contacts change something
-        """
-        if len(args) == 3:
-            account, type_change, value_change = args
-        elif len(args) == 4:
-            account, type_change, value_change, do_notify = args
-
-        if type_change == 'status':
-            contact =  self.session.contacts.get(account)
-            if not contact:
-                return
-            time = strftime('[%H:%M:%S]', localtime())
-            stat = e3.status.STATUS[contact.status]
-            status = gui.theme.image_theme.status_icons[contact.status]
-            pixbuf = utils.safe_gtk_pixbuf_load(status)
-
-            pixbuf.scale_simple(20, 20, gtk.gdk.INTERP_BILINEAR)
-            display_name = contact.display_name
-            self.model.prepend([time, pixbuf, contact.status, display_name])
-            # solo las últimas MAX_ROWS entradas
-            while len(self.model) > MAX_ROWS:
-                self.model.remove(self.model.get_iter(len(self.model) - 1))
-            self.set_active(0)
-
-    def __del__(self):
-        self.session.signals.contact_attr_changed.unsubscribe(
-                self._on_contact_change_something)
-
+    def _on_contact_change_something(self, account, type_change, *args):
+        if type_change != 'status':
+            return
+        contact = self.session.contacts.get(account)
+        if not contact:
+            return
+        try:
+            self.insertItem(0, utils.status_icon(contact.status),
+                            '%s  %s' % (strftime('[%H:%M:%S]', localtime()),
+                                        contact.display_name))
+            while self.count() > MAX_ROWS:
+                self.removeItem(self.count() - 1)
+            self.setCurrentIndex(0)
+        except RuntimeError:
+            self._unsubscribe()

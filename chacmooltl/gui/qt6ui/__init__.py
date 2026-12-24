@@ -16,13 +16,13 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 '''Interfaz de Chac Mool TL en Qt 6 (PySide6).
 
-Registra en el sistema de extensiones las mismas categorías que la interfaz
-de GTK ('window frame', 'login window', 'main window', 'contact list',
-'dialog'...), así que el resto del programa (chacmooltl.py, gui/base, e3)
-no sabe cuál de las dos está en uso.
+Registra en el sistema de extensiones las categorías de la interfaz
+('window frame', 'login window', 'main window', 'contact list',
+'dialog'...); el resto del programa (chacmooltl.py, gui/base, e3) solo
+habla con ellas por medio de extension.
 
-En Linux Qt usa el bucle de eventos de GLib, así que las llamadas a
-GLib.idle_add / timeout_add del núcleo siguen funcionando igual.
+El núcleo programa sus llamadas con mainloop.py (idle_add, timeout_add),
+que funciona sobre el bucle de eventos de Qt en cualquier sistema.
 '''
 
 import logging
@@ -66,6 +66,13 @@ def qt_main(Controller):
     controller = Controller()
     controller.start()
     extension.set_default('quit', quit_app)
+    # Qt no le devuelve el control a Python mientras espera eventos: sin
+    # este reloj, Ctrl+C (SIGINT) o SIGTERM no se atenderían hasta que
+    # pasara algo en la ventana
+    from PySide6.QtCore import QTimer
+    wake = QTimer()
+    wake.timeout.connect(lambda: None)
+    wake.start(500)
     app.exec()
 
 

@@ -18,21 +18,7 @@
 
 from .NetworkManagerHelperDummy import DummyNetworkChecker
 
-try_dbus = True
 try:
-    from .NetworkManagerHelperGio import GioNetworkChecker
-    try_dbus = False
+    from .NetworkManagerHelperQt import QtNetworkChecker
 except ImportError:
     pass
-
-if try_dbus:
-    try:
-        from .NetworkManagerHelperDBus import DBusNetworkChecker
-    except ImportError:
-        pass
-
-try:
-    from .NetworkManagerHelperWin32 import Win32NetworkChecker as NetworkChecker
-except ImportError:
-    pass
-

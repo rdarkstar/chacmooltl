@@ -18,7 +18,7 @@
 
 import queue
 import threading
-import glib
+import mainloop
 
 from .Signal import Signal
 
@@ -42,7 +42,7 @@ class Signals(threading.Thread):
         '''convert Event object on the queue to gui.Signal'''
         while not self._stop_requested:
             event = self.event_queue.get()
-            glib.idle_add(self.process, event)
+            mainloop.idle_add(self.process, event)
 
     def process(self, event):
         '''process events'''

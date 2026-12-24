@@ -19,7 +19,6 @@
 import os
 import subprocess
 import e3
-import gobject
 
 try:
     from . import sound_gst
@@ -58,15 +57,20 @@ class SoundPlayer(object):
         elif IS_MAC:
             self._play = self.mac_play
         elif os.name == 'posix':
+            self._play = self.dummy_play
             if HAVE_GSTREAMER:
-                self.gst_player = sound_gst.GstPlayer()
-                self._play = self.gstreamer_play
-            elif is_on_path('play'):
-                self._play = self.play_play
-            elif is_on_path('aplay'):
-                self._play = self.aplay_play
-            else:
-                self._play = self.dummy_play
+                try:
+                    self.gst_player = sound_gst.GstPlayer()
+                    self._play = self.gstreamer_play
+                except Exception as ex:
+                    print('GStreamer not usable: %s' % ex)
+            if self._play == self.dummy_play:
+                # PipeWire, PulseAudio, SoX o ALSA, el primero que haya
+                for command in ('pw-play', 'paplay', 'play', 'aplay'):
+                    if is_on_path(command):
+                        self._command = command
+                        self._play = self.command_play
+                        break
         else:
             self._play = self.dummy_play
 
@@ -95,10 +99,6 @@ class SoundPlayer(object):
     def gstreamer_play(self, path):
         self.gst_player.play(path)
 
-    def aplay_play(self, path):
-        subprocess.Popen(['aplay', path],
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-
-    def play_play(self, path):
-        subprocess.Popen(['play', path],
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    def command_play(self, path):
+        subprocess.Popen([self._command, path], stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -17,54 +17,30 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import os
-import gobject
 
-#check for gi
-def is_gi():
-    return hasattr(gobject, '_introspection_module')
-
-if is_gi():
+# GStreamer por PyGObject (opcional): sin él, Sounds usa otro reproductor
+try:
     import gi
-    try:
-        gi.require_version('Gst', '1.0')
-        from gi.repository import Gst
-    except (ValueError, ImportError) as ex:
-        # sin GStreamer (p. ej. Windows): Sounds usa otro reproductor
-        raise ImportError('GStreamer not available: %s' % ex)
+    gi.require_version('Gst', '1.0')
+    from gi.repository import Gst
+except (ValueError, ImportError) as ex:
+    raise ImportError('GStreamer not available: %s' % ex)
 
-    class GstPlayer(object):
-        def __init__(self):
-            Gst.init(None)
-            self.gst_player = Gst.ElementFactory.make("playbin", "player")
-            bus = self.gst_player.get_bus()
-            bus.enable_sync_message_emission()
-            bus.add_signal_watch()
-            bus.connect('message::eos', self.gst_on_message, self.gst_player)
 
-        def gst_on_message(self, bus, message, player):
-            player.set_state(Gst.State.NULL)
+class GstPlayer(object):
+    def __init__(self):
+        Gst.init(None)
+        self.gst_player = Gst.ElementFactory.make("playbin", "player")
+        if self.gst_player is None:
+            raise ImportError('GStreamer playbin not available')
+        bus = self.gst_player.get_bus()
+        bus.enable_sync_message_emission()
+        bus.add_signal_watch()
+        bus.connect('message::eos', self.gst_on_message, self.gst_player)
 
-        def play(self, path):
-            self.gst_player.set_property('uri', "file://"+os.path.abspath(path))
-            self.gst_player.set_state(Gst.State.PLAYING)
-else:
-    #XXX: use old static bindings
-    import pygst
-    import gst
+    def gst_on_message(self, bus, message, player):
+        player.set_state(Gst.State.NULL)
 
-    class GstPlayer(object):
-        def __init__(self):
-            self.gst_player = gst.element_factory_make("playbin", "player")
-            bus = self.gst_player.get_bus()
-            bus.enable_sync_message_emission()
-            bus.add_signal_watch()
-            bus.connect('message', self.gst_on_message, self.gst_player)
-
-        def gst_on_message(self, bus, message, player):
-            if message.type == gst.MESSAGE_EOS:
-                player.set_state(gst.STATE_NULL)
-
-        def play(self, path):
-            self.gst_player.set_property('uri', "file://"+os.path.abspath(path))
-            self.gst_player.set_state(gst.STATE_PLAYING)
-
+    def play(self, path):
+        self.gst_player.set_property('uri', "file://"+os.path.abspath(path))
+        self.gst_player.set_state(Gst.State.PLAYING)

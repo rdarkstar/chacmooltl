@@ -8,7 +8,7 @@ Your personal message comes back when the music stops.'''
 import logging
 import threading
 
-from gi.repository import GLib
+import mainloop
 
 from plugin_base import PluginBase
 
@@ -82,7 +82,7 @@ class Plugin(PluginBase):
                 tracks = []
             if stop.is_set():
                 break
-            GLib.idle_add(self._update, tracks, stop)
+            mainloop.idle_add(self._update, tracks, stop)
             stop.wait(POLL_SECONDS)
 
     def _update(self, tracks, stop):
@@ -141,47 +141,7 @@ class Plugin(PluginBase):
             config.s_nowplaying_player = value.lower()
             self.misses = MISSES_BEFORE_CLEAR  # aplicar en la próxima vuelta
 
-        import toolkit
-        if toolkit.is_qt():
-            import extension
-            extension.get_default('dialog').option_text_choice(
-                _('What I\'m listening to'), _('Player to watch:'),
-                [auto] + players_found, current or auto, hint_text, save)
-            return
-
-        from gi.repository import Gtk
-
-        dialog = Gtk.Dialog(title=_('What I\'m listening to'))
-        dialog.add_button(_('Cancel'), Gtk.ResponseType.CANCEL)
-        dialog.add_button(_('Save'), Gtk.ResponseType.OK)
-        dialog.set_default_response(Gtk.ResponseType.OK)
-        dialog.set_resizable(False)
-
-        box = dialog.get_content_area()
-        box.set_spacing(8)
-        box.set_border_width(12)
-
-        label = Gtk.Label(label=_('Player to watch:'))
-        label.set_xalign(0)
-        box.pack_start(label, False, False, 0)
-
-        combo = Gtk.ComboBoxText.new_with_entry()
-        for name in [auto] + players_found:
-            combo.append_text(name)
-        entry = combo.get_child()
-        entry.set_activates_default(True)
-        entry.set_text(current or auto)
-        box.pack_start(combo, False, False, 0)
-
-        hint = Gtk.Label()
-        hint.set_xalign(0)
-        hint.set_line_wrap(True)
-        hint.set_max_width_chars(48)
-        hint.set_text(hint_text)
-        box.pack_start(hint, False, False, 0)
-
-        dialog.show_all()
-        response = dialog.run()
-        if response == Gtk.ResponseType.OK:
-            save(entry.get_text().strip())
-        dialog.destroy()
+        import extension
+        extension.get_default('dialog').option_text_choice(
+            _('What I\'m listening to'), _('Player to watch:'),
+            [auto] + players_found, current or auto, hint_text, save)

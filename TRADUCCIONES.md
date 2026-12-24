@@ -25,7 +25,7 @@ por frase, sin instalar nada. Los cambios llegan al repositorio como
 Las frases de la interfaz se escriben **en inglés** y dentro de `_()`:
 
 ```python
-label = Gtk.Label(label=_('Show a Send button'))
+label = QLabel(_('Show a Send button'))
 ```
 
 Con datos variables, usa `%s` y deja la frase completa dentro de `_()`:
