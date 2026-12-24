@@ -28,8 +28,6 @@ from gui.gtkui import check_gtk3
 from . import utils
 from . import RichBuffer
 
-from gui.base import Plus
-
 import logging
 log = logging.getLogger('gtkui.Textbox')
 
@@ -553,13 +551,13 @@ class OutputText(gui.base.OutputText, TextBox):
     def add_message(self, msg, scroll):
         bubble = None
         if msg.type == "status":
-            msg.message = Plus.msnplus_strip(msg.message)
+            msg.message = msg.message
             text = self.formatter.format_information(msg.message)
         else:
-            msg.alias = Plus.msnplus_strip(msg.alias)
+            msg.alias = msg.alias
             if isinstance(msg.display_name, list):
                 msg.display_name = msg.display_name[0] if msg.display_name else ''
-                msg.display_name = Plus.msnplus_strip(str(msg.display_name))
+                msg.display_name = str(msg.display_name)
             text = self.formatter.format(msg)
             if self.config.get_or_set('b_conversation_bubbles', True):
                 bubble = BUBBLE_IN if msg.incoming else BUBBLE_OUT

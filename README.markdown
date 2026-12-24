@@ -13,9 +13,9 @@ el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 sus autores (ver [Créditos](#créditos--credits)); el código sigue bajo la
 misma licencia GPL.
 
-> **Estado:** en desarrollo, todavía no hay versión para usar. Por ahora el
-> código es el de Chac Mool Messenger con nombre e identidades propias; la
-> conexión con Telegram es el siguiente paso.
+> **Estado:** en desarrollo, todavía no hay versión para usar. Ya no incluye
+> el protocolo de MSN (Escargot); por ahora se conecta solo a XMPP, para
+> probar la interfaz mientras se hace la conexión con Telegram.
 
 Chac Mool TL se instala aparte de Chac Mool Messenger y no comparte con él
 cuentas ni configuración: se pueden usar los dos al mismo tiempo.
@@ -24,7 +24,7 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
 
 ```bash
 sudo apt install python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 \
-    python3-requests python3-pyasn1 python3-pyasn1-modules python3-pycryptodome
+    python3-requests python3-pyasn1 python3-pyasn1-modules python3-slixmpp
 ```
 
 ## Desde el código: descargar y abrir
@@ -50,9 +50,9 @@ of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
 **Python 3** and **GTK3**. Its full history and credit to its authors are
 kept; the code remains under the same GPL license.
 
-> **Status:** in development, there is no usable release yet. For now the
-> code is Chac Mool Messenger's with its own name and identities; connecting
-> to Telegram is the next step.
+> **Status:** in development, there is no usable release yet. The MSN
+> (Escargot) protocol has been removed; for now it only connects to XMPP, to
+> test the interface while the Telegram connection is built.
 
 Chac Mool TL installs separately from Chac Mool Messenger and shares no
 accounts or settings with it: both can be used at the same time.
@@ -73,6 +73,5 @@ Licencia / License: GNU GPL v3 o posterior / or later.
 
 ## Bibliotecas incluidas / Embedded libraries
 
-* [papyon](https://github.com/emesene/papyon) (MSN, portada a Python 3 / ported to Python 3)
 * [pygtkcompat](https://gitlab.gnome.org/GNOME/pygobject) (copia local / local copy, LGPL)
 * [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (solo en los paquetes .deb, Flatpak y de Windows / only in the .deb, Flatpak and Windows packages, MIT)

@@ -24,7 +24,6 @@ import extension
 import e3
 import gui
 from . import MarkupParser
-from . import Plus
 from . import ConversationStatus
 
 from e3.common.RingBuffer import RingBuffer
@@ -352,8 +351,6 @@ class Conversation(object):
             # this can happen sometimes (e.g. when you're invisible. see #1297)
             self.members.remove(self.session.account.account)
 
-        #TODO add plus support for nick to the tab label!
-        # We now strip Plus tags when we cut the nickname
         members_nick = []
         i = 0
         for account in self.members:
@@ -363,7 +360,7 @@ class Conversation(object):
             if contact is None or contact.nick is None:
                 nick = account
             elif len(contact.nick) > 20 and i != len(self.members):
-                nick = Plus.msnplus_strip(contact.nick)[:20] + '...'
+                nick = contact.nick[:20] + '...'
             else:
                 nick = contact.nick
 
@@ -623,8 +620,7 @@ class Conversation(object):
             text = _('Group chat')
         elif len(self.members) == 1:
             contact = self.session.contacts.safe_get(self.members[0])
-            # pestaña y título de la ventana: sin códigos de MSN Plus
-            text = Plus.msnplus_strip(contact.display_name)
+            text = contact.display_name
         else:
             log.debug('unknown state on Conversation._get_text')
             text = '(?)'

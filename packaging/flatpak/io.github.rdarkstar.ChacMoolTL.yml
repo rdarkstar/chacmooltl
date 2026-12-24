@@ -38,7 +38,7 @@ modules:
     build-commands:
       - pip3 install --no-index --no-deps --no-build-isolation --find-links="file://${PWD}"
         --prefix=${FLATPAK_DEST} requests certifi idna urllib3 charset_normalizer
-        pyasn1 pyasn1_modules pycryptodome
+        pyasn1 pyasn1_modules
     sources:
       - type: file
         url: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
@@ -61,14 +61,6 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/47/8d/d529b5d697919ba8c11ad626e835d4039be708a35b0d22de83a269a6682c/pyasn1_modules-0.4.2-py3-none-any.whl
         sha256: 29253a9207ce32b64c3ac6600edc75368f98473906e8fd1043bd6b5b1de2c14a
-      - type: file
-        only-arches: [x86_64]
-        url: https://files.pythonhosted.org/packages/a0/3f/e6a6b5d261746378a9267af50463d6aa01f88f88c98bedfd404c94eb7ec6/pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-        sha256: 93619c3117a8f14ea1267b427e465d152a66c89c3d3c643262070c05b2855aae
-      - type: file
-        only-arches: [aarch64]
-        url: https://files.pythonhosted.org/packages/06/bd/944bf1725d028a8d1c14b5ba2d3692117fc65dee2af806eca7fdc35feafb/pycryptodome-3.24.1-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
-        sha256: 5cac508283b5a1126945816613748a92395fbcdc70044b2c0cf2151caac5cdc9
 
   # slixmpp (XMPP): la misma versión que el .deb, copia propia solo en Python
   - name: slixmpp

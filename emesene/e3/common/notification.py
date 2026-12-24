@@ -51,18 +51,12 @@ class Notification():
                 self._on_user_typing)
             self.session.signals.contact_attr_changed.subscribe(
                 self._on_contact_attr_changed)
-            self.session.signals.mail_received.subscribe(
-                self._on_mail_received)
             self.session.signals.filetransfer_completed.subscribe(
                 self._on_filetransfer_completed)
             self.session.signals.filetransfer_canceled.subscribe(
                 self._on_filetransfer_canceled)
             self.session.signals.filetransfer_invitation.subscribe(
                 self._on_filetransfer_invitation)
-            self.session.signals.endpoint_added.subscribe(
-                self._on_endpoint_added)
-            self.session.signals.endpoint_updated.subscribe(
-                self._on_endpoint_updated)
 
         extension.subscribe(self._on_notification_gui_changed, 'notificationGUI')
         if self.session:
@@ -74,7 +68,7 @@ class Notification():
         self.last_online = None
 
     def _pick_notifier(self):
-        '''las ventanas emergentes de Chac Mool (estilo MSN) si están
+        '''las ventanas emergentes propias de Chac Mool TL si están
         activadas en Preferencias; si no, el sistema de notificaciones
         elegido en Extensiones'''
         config = self.session.config if self.session else None
@@ -134,18 +128,12 @@ class Notification():
                 self._on_user_typing)
             self.session.signals.contact_attr_changed.unsubscribe(
                 self._on_contact_attr_changed)
-            self.session.signals.mail_received.unsubscribe(
-                self._on_mail_received)
             self.session.signals.filetransfer_completed.unsubscribe(
                 self._on_filetransfer_completed)
             self.session.signals.filetransfer_canceled.unsubscribe(
                 self._on_filetransfer_canceled)
             self.session.signals.filetransfer_invitation.unsubscribe(
                 self._on_filetransfer_invitation)
-            self.session.signals.endpoint_added.unsubscribe(
-                self._on_endpoint_added)
-            self.session.signals.endpoint_updated.unsubscribe(
-                self._on_endpoint_updated)
         extension.unsubscribe(self._on_notification_gui_changed, 'notificationGUI')
         extension.unsubscribe(self._on_notification_image_changed, 'notificationImage')
 
@@ -173,13 +161,6 @@ class Notification():
             contact = self.session.contacts.get(account)
             self._notify(contact, contact.nick, _("is typing a message"), account)
 
-    def _on_mail_received(self, message):
-        ''' called when a new mail is received '''
-        uri = self.picture_factory('notification-message-email', 'mail-received')
-        self.notifier(_("New mail from %s") % (message.address),
-                      message._subject, uri, 'mail-received', None,
-                      message.address)
-
     def _on_message(self, cid, account, msgobj, cedict={}):
         """
         This is called when a new message arrives to a user.
@@ -201,7 +182,6 @@ class Notification():
 
         if self.session.config.b_notify_receive_message and check:
             if msgobj.type == Message.TYPE_NUDGE:
-                # TODO: unplus contact.nick, so we don't display weird tags
                 text = _('%s just sent you a nudge!') % (msgobj.display_name,)
             else:
                 text = msgobj.body
@@ -268,28 +248,6 @@ class Notification():
                 sound = gui.theme.sound_theme.sound_offline
 
             self._notify(contact, contact.nick, text, contact.account, sound)
-
-    def _on_endpoint_added(self, ep_id, ep_name):
-        '''called when endpoints added'''
-        if self.session.config.b_notify_endpoint_added:
-            title = _('Notification')
-            if ep_name:
-                text = _('You have signed in from another location: %s') % \
-                    ep_name
-            else:
-                text = _('You have signed in from another location')
-            tooltip = ""
-            sound = None
-            self._notify("logo", title, text, tooltip, sound)
-
-    def _on_endpoint_updated(self, ep_id, ep_name):
-        '''called when endpoints updated'''
-        if self.session.config.b_notify_endpoint_updated:
-            title = _('Notification')
-            text = _('Information of another signed in location has been changed')
-            tooltip = ""
-            sound = None
-            self._notify("logo", title, text, tooltip, sound)
 
     def _notify(self, contact, title, text, tooltip, sound=None):
         """

@@ -152,13 +152,11 @@ def setup():
     extension.category_register('contact list', ContactList.ContactList)
     if not check_gtk3():
         extension.category_register('avatar renderer', Renderers.AvatarRenderer)
-        extension.category_register('nick renderer', Renderers.CellRendererPlus)
-        extension.register('nick renderer', Renderers.CellRendererNoPlus)
+        extension.category_register('nick renderer', Renderers.CellRendererNick)
         extension.register('smiley label', Renderers.SmileyLabel)
     else:
         extension.category_register('avatar renderer', RenderersNew.AvatarRenderer)
-        extension.category_register('nick renderer', RenderersNew.CellRendererPlus)
-        extension.register('nick renderer', RenderersNew.CellRendererNoPlus)
+        extension.category_register('nick renderer', RenderersNew.CellRendererNick)
         extension.register('smiley label', RenderersNew.SmileyLabel)
 
     extension.category_register('user panel', UserPanel.UserPanel)

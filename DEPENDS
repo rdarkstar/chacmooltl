@@ -8,8 +8,6 @@ NOTE: Packagers might want to set recommended packages as hard dependencies
  * python-gst0.10 (optional, recommended) (not with gtk3 ui)
 
 === Network Libraries ===
- * python-papyon (built-in)
- * python-crypto
  * python-openssl (>= 0.6) 
  * python-farstream (optional, UNUSED)
  * python-gupnp-igd (optional)

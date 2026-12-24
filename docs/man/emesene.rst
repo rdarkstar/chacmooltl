@@ -4,7 +4,7 @@ emesene 2
 emesene 2 is an instant messaging client written in Python using GTK.
 
 emesene 2 tries to be a simple but feature complete program that allows to chat
-using MSN and Jabber/XMPP based networks.
+using Jabber/XMPP based networks (Telegram support is in development).
 
 From it's roots emesene 2 provides a UI that is easy to use by users coming
 from Windows Live Messenger but doing special focus on consistency and

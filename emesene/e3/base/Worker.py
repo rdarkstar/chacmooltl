@@ -56,7 +56,6 @@ EVENTS = (\
  'conv group started'    , 'conv group ended'     ,
  'conv message'          , 'conv first action'    ,
  'conv message send succeed'  , 'conv message send failed',
- 'oim received',       'oims data received',
  'filetransfer invitation', 'filetransfer completed',
  'filetransfer rejected', 'filetransfer canceled',
  'filetransfer accepted', 'filetransfer progress',
@@ -70,10 +69,7 @@ EVENTS = (\
  'profile set succeed'  , 'profile set failed',
  'media received' , 'message read',
  'contact added you', 'user typing',
- 'mail received', 'mail count changed',
- 'broken profile', 'close', 'social request',
- 'gui message', 'endpoint added', 'endpoint removed',
- 'endpoint updated',
+ 'close', 'gui message',
  # chat de grupo (XMPP MUC)
  'muc occupants changed', 'muc occupant info',
  'muc rooms discovered', 'muc older messages',
@@ -98,10 +94,7 @@ ACTIONS = (\
  'call invite', 'call accept',
  'call cancel', 'call reject',
  'p2p invite'       , 'p2p accept',
- 'p2p cancel'       , 'media send', # media send if got Wink and audio clips
- 'send oim',
- 'disconnect other endpoints', 'disconnect endpoint',
- 'set endpoint name',
+ 'p2p cancel'       ,
  'join room', 'leave room', 'send group message', 'change room nick',
  'muc occupant info', 'muc discover rooms', 'conversation history',
  'muc load older', 'muc request avatar', 'muc keep room')
@@ -157,7 +150,6 @@ class Worker(threading.Thread):
         dah[Action.ACTION_CONV_INVITE] = \
             self._handle_action_conv_invite
         dah[Action.ACTION_SEND_MESSAGE] = self._handle_action_send_message
-        dah[Action.ACTION_SEND_OIM] = self._handle_action_send_oim
         dah[Action.ACTION_QUIT] = self._handle_action_quit
 
         # p2p actions (unused!)
@@ -174,10 +166,6 @@ class Worker(threading.Thread):
         dah[Action.ACTION_CALL_ACCEPT] = self._handle_action_call_accept
         dah[Action.ACTION_CALL_REJECT] = self._handle_action_call_reject
         dah[Action.ACTION_CALL_CANCEL] = self._handle_action_call_cancel
-        # papylib specific
-        dah[Action.ACTION_DISCONNECT_OTHER_ENDPOINTS] = self._handle_action_disconnect_other_endpoints
-        dah[Action.ACTION_DISCONNECT_ENDPOINT] = self._handle_action_disconnect_endpoint
-        dah[Action.ACTION_SET_ENDPOINT_NAME] = self._handle_action_set_endpoint_name
         # group chat actions (XMPP MUC)
         dah[Action.ACTION_JOIN_ROOM] = self._handle_action_join_room
         dah[Action.ACTION_LEAVE_ROOM] = self._handle_action_leave_room
@@ -386,14 +374,7 @@ class Worker(threading.Thread):
 
     def _handle_action_send_message(self, cid, message):
         '''handle Action.ACTION_SEND_MESSAGE
-        cid is the conversation id, message is a MsnMessage object
-        '''
-        pass
-
-    def _handle_action_send_oim(self, cid, dest, message):
-        '''handle Action.ACTION_SEND_OIM
-        cid is the conversation id, message is a string
-        dest is the oim receiver account
+        cid is the conversation id, message is an e3.Message object
         '''
         pass
 
@@ -446,14 +427,6 @@ class Worker(threading.Thread):
     def _handle_action_call_cancel(self, c):
         pass
 
-    def _handle_action_disconnect_other_endpoints(self):
-        pass
-
-    def _handle_action_disconnect_endpoint(self, ep_id):
-        pass
-
-    def _handle_action_set_endpoint_name(self, ep_name):
-        pass
     # room handlers
     def _handle_action_join_room(self, room, nick):
         '''handle Action.ACTION_JOIN_ROOM'''

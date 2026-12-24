@@ -20,7 +20,6 @@ import e3
 import gtk
 import gui
 from . import utils
-from gui.base import Plus
 
 class ContactMenu(gtk.Menu):
     """
@@ -246,14 +245,14 @@ class ContactMenu(gtk.Menu):
 
         if contact:
             clipboard = gtk.clipboard_get(gtk.gdk.SELECTION_CLIPBOARD)
-            clipboard.set_text(Plus.msnplus_strip(contact.nick))
+            clipboard.set_text(contact.nick)
 
     def on_copy_message_to_clipboard(self):
         contact = self.handler.contact_list.get_contact_selected()
 
         if contact:
             clipboard = gtk.clipboard_get(gtk.gdk.SELECTION_CLIPBOARD)
-            clipboard.set_text(Plus.msnplus_strip(contact.message))
+            clipboard.set_text(contact.message)
 
     def update_submenus(self):
         for i in self.move_groups_submenu.get_children():
@@ -271,7 +270,7 @@ class ContactMenu(gtk.Menu):
 
         if all_groups:
             all_groups = sorted(list(all_groups.items()),
-                             key = lambda x: Plus.msnplus_strip(x[1].name).lower())
+                             key = lambda x: x[1].name.lower())
 
         for key, group in all_groups:
             if key not in contact_groups:

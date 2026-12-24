@@ -1,8 +1,9 @@
 Chac Mool TL - notas para desarrolladores
 ==============================================
 
-Chac Mool TL es un fork de emesene 2 portado a Python 3 y GTK3.
-Conecta a Escargot (MSN) con papylib/papyon y a XMPP con slixmpp.
+Chac Mool TL es un cliente de Telegram basado en Chac Mool Messenger
+(fork de emesene 2 portado a Python 3 y GTK3). Por ahora conecta solo a
+XMPP con slixmpp; la conexión con Telegram está en desarrollo.
 Las instrucciones para usuarios (dependencias, descarga) están en
 README.markdown; aquí va lo necesario para trabajar en el código.
 
@@ -23,9 +24,6 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   -X faulthandler hace que Python imprima dónde se trabó si GTK truena
   (segmentation fault).
 
-  Variable de entorno EMESENE_DEBUG_P2P=1: registro detallado solo de
-  transferencias P2P de Escargot (avatares, emoticones, archivos).
-
   El registro oculta contraseñas y tokens de inicio de sesión (filtro en
   debugger.py), pero con -vv conviene revisarlo antes de compartirlo.
 
@@ -33,7 +31,7 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 * Dependencias para desarrollar (Debian / Ubuntu)
 
     sudo apt install python3 python3-gi python3-gi-cairo python3-cairo \
-        python3-dbus python3-pycryptodome python3-requests \
+        python3-dbus python3-requests \
         gir1.2-gtk-3.0 gir1.2-notify-0.7 gir1.2-gstreamer-1.0
     pip install slixmpp==1.8.5   (o el paquete python3-slixmpp de la
                                   distribución, si es la 1.8)
@@ -60,7 +58,6 @@ README.markdown; aquí va lo necesario para trabajar en el código.
       xmpp/            XMPP con slixmpp: Worker.py, Session.py,
                        muc.py (salas), history.py (copias XEP-0280 e
                        historial XEP-0313)
-      papylib/         Escargot (MSN) con papyon
       cache/           caché de avatares y emoticones
       common/          utilidades (MessageFormatter: formato y hora)
     gui/

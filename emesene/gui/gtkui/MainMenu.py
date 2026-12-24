@@ -77,53 +77,6 @@ class MainMenu(gtk.MenuBar):
     def remove_subscriptions(self):
         self.file_menu.remove_subscriptions()
 
-class EndPointsMenu(gtk.Menu):
-    """
-    A widget that contains all the endpoints
-    """
-    def __init__(self, handler, session):
-        """
-        constructor
-
-        handler -- e3common.Handler.FileHandler
-        """
-        gtk.Menu.__init__(self)
-        self.handler = handler
-        self.session = session
-
-        self.ep_dict = {}
-        ep_item = gtk.MenuItem(_('All other endpoints'))
-        ep_item.connect('activate',
-                lambda *args : self.handler.on_disconnect_endpoint_selected(""))
-        self.append(ep_item)
-        self.append(gtk.SeparatorMenuItem())
-
-        self.session.signals.endpoint_added.subscribe(self.endpoint_added)
-        self.session.signals.endpoint_removed.subscribe(self.endpoint_removed)
-        self.session.signals.endpoint_updated.subscribe(self.endpoint_updated)
-
-    def endpoint_added(self, ep_id, ep_name):
-        ep_item = gtk.MenuItem(ep_name)
-        ep_item.connect('activate',
-            lambda *args: self.handler.on_disconnect_endpoint_selected(ep_id))
-        ep_item.show()
-        self.append(ep_item)
-        self.ep_dict[ep_id] = ep_item
-
-    def endpoint_removed(self, ep_id):
-        if ep_id in self.ep_dict:
-            self.ep_dict[ep_id].hide()
-            del self.ep_dict[ep_id]
-
-    def endpoint_updated(self, ep_id, ep_name):
-        if ep_id in self.ep_dict:
-            self.ep_dict[ep_id].set_label(ep_name)
-
-    def remove_subscriptions(self):
-        self.session.signals.endpoint_added.unsubscribe(self.endpoint_added)
-        self.session.signals.endpoint_removed.unsubscribe(self.endpoint_removed)
-        self.session.signals.endpoint_updated.unsubscribe(self.endpoint_updated)
-
 class FileMenu(gtk.Menu):
     """
     A widget that represents the File popup menu located on the main menu
@@ -138,8 +91,6 @@ class FileMenu(gtk.Menu):
         gtk.Menu.__init__(self)
         self.session = session
 
-        self.ep_dict = {}
-
         if session and session.session_has_service(e3.Session.SERVICE_STATUS):
             StatusMenu = extension.get_default('menu status')
             status = gtk.ImageMenuItem(_('Status'))
@@ -148,19 +99,6 @@ class FileMenu(gtk.Menu):
             status_menu = StatusMenu(handler.on_status_selected)
             status.set_submenu(status_menu)
             self.append(status)
-
-        if session and session.session_has_service(e3.Session.SERVICE_ENDPOINTS):
-            self.ep = gtk.MenuItem(_('Disconnect endpoints'))
-            self.ep_menu = EndPointsMenu(handler, session)
-            self.ep.set_submenu(self.ep_menu)
-            self.append(self.ep)
-            # set ep_menu hide by default and ignore show_all when init
-            self.ep_menu.show_all()
-            self.ep.hide()
-            self.ep.set_no_show_all(True)
-
-            self.session.signals.endpoint_added.subscribe(self.ep_menu_display)
-            self.session.signals.endpoint_removed.subscribe(self.ep_menu_display)
 
         self.disconnect = gtk.ImageMenuItem(gtk.STOCK_DISCONNECT)
         self.disconnect.connect('activate',
@@ -189,22 +127,8 @@ class FileMenu(gtk.Menu):
                     'activate', accel_group, gtk.keysyms.D,
                     gtk.gdk.CONTROL_MASK, gtk.ACCEL_VISIBLE)
 
-    def ep_menu_display(self, ep_id, ep_name=None):
-        '''called when signal changed'''
-        if self.ep_menu:
-            # only added signal with valid name
-            if ep_name is not None:
-                self.ep_dict[ep_id] = True
-            elif ep_id in self.ep_dict:
-                del self.ep_dict[ep_id]
-            self.ep.set_visible(len(self.ep_dict) > 0)
-
     def remove_subscriptions(self):
-        if self.session and self.session.session_has_service(e3.Session.SERVICE_ENDPOINTS):
-            self.ep_menu.remove_subscriptions()
-
-            self.session.signals.endpoint_added.unsubscribe(self.ep_menu_display)
-            self.session.signals.endpoint_removed.unsubscribe(self.ep_menu_display)
+        pass
 
 class ActionsMenu(gtk.Menu):
     """
@@ -247,7 +171,7 @@ class ActionsMenu(gtk.Menu):
         self.append(myaccount)
 
         # --- Unirse a sala (XMPP MUC) ---
-        # solo con cuentas que tienen chats de grupo (XMPP); Escargot no
+        # solo con cuentas que tienen chats de grupo (XMPP)
         if callable(getattr(session, 'join_room', None)):
             self.append(gtk.SeparatorMenuItem())
             join_room = gtk.ImageMenuItem(_('Join group chat...'))

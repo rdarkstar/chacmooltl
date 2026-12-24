@@ -23,8 +23,6 @@ import sys
 import gtk
 import pango
 import gobject
-
-from gui.base import Plus
 from gui.base import MarkupParser
 import extension
 from .AvatarManager import AvatarManager
@@ -41,7 +39,7 @@ class CellRendererFunction(gtk.GenericCellRenderer):
     __gproperties__ = {
             'markup': (gobject.TYPE_STRING,
                 "text",
-                "text we'll display (even with plus markup!)",
+                "text we'll display",
                 '', #default value
                 gobject.PARAM_READWRITE),
             'ellipsize': (gobject.TYPE_BOOLEAN,
@@ -143,64 +141,24 @@ class CellRendererFunction(gtk.GenericCellRenderer):
         self._cached_layout = {}
         widget.queue_resize()
 
-plus_or_noplus = 1 # 1 means plus, 0 means noplus
-
-def plus_text_parse(item):
-    '''parse plus in the contact list'''
-    global plus_or_noplus
-    # get a plain string with objects
-    if plus_or_noplus:
-        try:
-            item = Plus.msnplus_parse(item)
-        except Exception as error: # We really want to catch all exceptions
-            log.exception("Text: '%s' made the parser go crazy, stripping. Error: %s" % (
-                      item, error))
-            try:
-                item = Plus.msnplus_strip(item)
-            except Exception as error: # We really want to catch all exceptions
-                log.exception("Even stripping plus markup doesn't help. Error: %s" % error)
-    else:
-        item = Plus.msnplus_strip(item)
-    return item
-
-def msnplus_to_list(text):
+def markup_to_list(text):
     '''parse text and return a list of strings and gtk.gdk.Pixbufs'''
-    text = plus_text_parse(text)
     text = MarkupParser.replace_markup(text)
     text_list = MarkupParser.replace_emoticons(text)
     return text_list
 
-class CellRendererPlus(CellRendererFunction):
-    '''Nick renderer that parse the MSN+ markup, showing colors, gradients and
-    effects'''
+class CellRendererNick(CellRendererFunction):
+    '''Nick renderer: the name with its emoticons'''
 
-    NAME = 'Cell Renderer Plus'
-    DESCRIPTION = _('Parse MSN+ markup, showing colors, gradients and effects')
+    NAME = 'Cell Renderer Nick'
+    DESCRIPTION = _('Shows names with their emoticons')
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self):
-        global plus_or_noplus
-        plus_or_noplus = 1
-        CellRendererFunction.__init__(self, msnplus_to_list)
+        CellRendererFunction.__init__(self, markup_to_list)
 
-extension.implements(CellRendererPlus, 'nick renderer')
-
-class CellRendererNoPlus(CellRendererFunction):
-    '''Nick renderer that "strip" MSN+ markup, not showing any effect/color,
-    but improving the readability'''
-
-    NAME = 'Cell Renderer No Plus'
-    DESCRIPTION = _('Strip MSN+ markup, not showing any effect/color, but improving the readability')
-    AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
-
-    def __init__(self):
-        global plus_or_noplus
-        plus_or_noplus = 0
-        CellRendererFunction.__init__(self, msnplus_to_list)
-
-extension.implements(CellRendererNoPlus, 'nick renderer')
+extension.implements(CellRendererNick, 'nick renderer')
 
 class SmileyLayout(pango.Layout):
     '''a pango layout to draw smilies'''
@@ -250,7 +208,7 @@ class SmileyLayout(pango.Layout):
 
     def set_markup(self, markup):
         ''' Same as set_text() '''
-        markup = msnplus_to_list(markup)
+        markup = markup_to_list(markup)
         self.set_element_list(markup)
 
     def set_width(self, width):
@@ -572,7 +530,7 @@ class SmileyLabel(gtk.Label):
         self.queue_resize()
 
     def set_markup(self, text=['']):
-        markup = msnplus_to_list(text)
+        markup = markup_to_list(text)
         self.markup = text
         self.set_text(markup)
 

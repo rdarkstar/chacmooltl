@@ -109,36 +109,6 @@ class MainWindow(gtk.VBox, gui.MainWindowBase):
             widget.show()
         return widget
 
-    def _on_mail_count_changed(self, count):
-        self.panel.set_mail_count(count)
-
-    def _on_social_request(self, conn_url):
-        def set_token_fallback(response, data, token_url):
-            '''callback used as fallback when webkit isn't avariable'''
-            if response == gtk.RESPONSE_OK:
-                token_url = None
-            self.session.set_social_token(token_url)
-
-        dialog = extension.get_default('dialog')
-
-        use_fallback = (gui.gtkui.WEBKITERROR or sys.platform == 'darwin' or
-                        #FIXME: remove this check when webkit works on windows 7
-                        (sys.platform == 'win32' and sys.getwindowsversion()[0] > 6))
-
-        if not use_fallback:
-            dialog.web_window(_("Connect Emesene and Facebook"),
-                              conn_url, self.session.set_social_token)
-        else:
-            #Fallback method
-            #Open a browser and ask user to copy the access token
-            gui.base.Desktop.open(conn_url)
-            w = dialog.entry_window("Url:", "", set_token_fallback, "Facebook Integration", None)
-            lbl = dialog.window_add_label_vbox(w,
-                  _("Please login into facebook and copy the url opened in your browser here"))
-            lbl.set_selectable(False)
-            w.vbox.reorder_child(lbl, 0)
-            w.show()
-
     def _on_show_userpanel_changed(self, value):
         '''callback called when config.b_show_userpanel changes'''
         if value:

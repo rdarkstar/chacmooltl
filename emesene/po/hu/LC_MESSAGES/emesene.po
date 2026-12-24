@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
-"Report-Msgid-Bugs-To: https://github.com/rdarkstar/ChacMool/issues\n"
-"POT-Creation-Date: 2026-12-23 14:16-0600\n"
+"Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
+"POT-Creation-Date: 2026-12-24 12:58-0600\n"
 "PO-Revision-Date: 2012-08-23 13:59+0000\n"
 "Last-Translator: Richard Somlói <ricsipontaz@gmail.com>\n"
 "Language-Team: Kárász András <karaszandris@egon.hu>\n"
@@ -63,28 +63,6 @@ msgid "File transfer successful"
 msgstr "A fájlátvitel sikeresen befejeződött"
 
 #: e3/common/notification.py
-msgid "Information of another signed in location has been changed"
-msgstr "A más helyről történt bejelentkezések információja megváltozott"
-
-#: e3/common/notification.py
-#, python-format
-msgid "New mail from %s"
-msgstr "Új e-mail érkezett, a küldő: %s"
-
-#: e3/common/notification.py
-msgid "Notification"
-msgstr "Értesítés"
-
-#: e3/common/notification.py
-msgid "You have signed in from another location"
-msgstr "Már bejelentkezett egy másik helyről"
-
-#: e3/common/notification.py
-#, python-format
-msgid "You have signed in from another location: %s"
-msgstr ""
-
-#: e3/common/notification.py
 msgid "is offline"
 msgstr "nem elérhető"
 
@@ -95,26 +73,6 @@ msgstr "elérhető"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "üzenetet gépel"
-
-#: e3/papylib/PapyEvents.py
-msgid "Authentication failure"
-msgstr "Hitelesítési hiba"
-
-#: e3/papylib/PapyEvents.py
-msgid "Logged in from another location"
-msgstr "Egy másik helyről bejelentkezett"
-
-#: e3/papylib/PapyEvents.py
-msgid "Network error"
-msgstr "Hálózati hiba"
-
-#: e3/papylib/PapyEvents.py
-msgid "Protocol error"
-msgstr "Protokollhiba"
-
-#: e3/papylib/PapyEvents.py
-msgid "Server down"
-msgstr "A kiszolgáló nem elérhető"
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -299,7 +257,7 @@ msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: gui/gtkui/NickFormat.py plugins/nowplaying/plugin.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Mégsem"
 
@@ -583,7 +541,7 @@ msgstr ""
 msgid "Status history"
 msgstr "Állapot előzmények"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/NickFormat.py
+#: gui/gtkui/ContactInformation.py
 msgid "Text"
 msgstr ""
 
@@ -924,7 +882,7 @@ msgstr "Elérhető partnerek"
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr ""
 
-#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/gtkui/Preferences.py
+#: gui/gtkui/Dialog.py gui/gtkui/IconView.py
 msgid "Delete"
 msgstr "Törlés"
 
@@ -1116,40 +1074,6 @@ msgstr "Felhasználó"
 #: gui/gtkui/Dialog.py
 msgid "User invitation"
 msgstr "Partner meghívása"
-
-#: gui/gtkui/Dialog.py
-msgid "You have a broken profile"
-msgstr "Problémák adódtak a profiljával"
-
-#: gui/gtkui/Dialog.py
-msgid ""
-"Your live profile seems to be broken,\n"
-"which will cause you to experience issues\n"
-"with your display name, picture\n"
-"and/or personal message.\n"
-"\n"
-"You can fix it now by re-uploading\n"
-"your profile picture on the\n"
-"Live Messenger website that will open,\n"
-"or you can choose to fix it later.\n"
-"To fix your profile, emesene must be closed.\n"
-"Clicking Yes will close emesene.\n"
-"\n"
-"Do you want to fix your profile now?"
-msgstr ""
-"Úgy tűnik a Live profilja nem működik megfelelően,\n"
-"ennek hatására problémákat tapasztalhat\n"
-"a nevével, profilképével és/vagy\n"
-"a személyes üzenetével.\n"
-"\n"
-"Ez megoldható, ha frissíti a profilképét\n"
-"a Live Messenger most megnyíló honlapján,\n"
-"de választhatja a hiba későbbi megoldásának\n"
-"lehetőségét is. A hiba megoldásához be kell\n"
-"zárni az emesene-t, ehhez válassza az Igen \n"
-"lehetőséget.\n"
-"\n"
-"Szeretné megoldani a problémát most?"
 
 #: gui/gtkui/Dialog.py
 msgid "room@conference.server"
@@ -1377,16 +1301,8 @@ msgid "user or password fields are empty"
 msgstr "a felhasználónév vagy a jelszó mező üres"
 
 #: gui/gtkui/MainMenu.py
-msgid "All other endpoints"
-msgstr "Minden más bejelentkezési hely"
-
-#: gui/gtkui/MainMenu.py
 msgid "Check for updates"
 msgstr "Frissítések keresése"
-
-#: gui/gtkui/MainMenu.py
-msgid "Disconnect endpoints"
-msgstr "Lekapcsolódás a többi helyről"
 
 #: gui/gtkui/MainMenu.py
 msgid "G_roup offline contacts"
@@ -1459,16 +1375,6 @@ msgstr "_Profil"
 #: gui/gtkui/MainMenu.py
 msgid "_Website"
 msgstr "_Honlap"
-
-#: gui/gtkui/MainWindow.py
-msgid "Connect Emesene and Facebook"
-msgstr "Az Emesene és a Facebook összekapcsolása"
-
-#: gui/gtkui/MainWindow.py
-msgid "Please login into facebook and copy the url opened in your browser here"
-msgstr ""
-"Kérjük jelentkezzen be a Facebookra, majd másolja ide a böngészőben "
-"megjelenő hivatkozást"
 
 #: gui/gtkui/MucOccupants.py
 msgid "About"
@@ -1586,106 +1492,14 @@ msgstr ""
 msgid "server.org or conference.server.org"
 msgstr ""
 
-#: gui/gtkui/NickFormat.py
-msgid "Accept"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Background"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Bold"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose a color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose the start color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose the start color and then the end color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Color of:"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Format my nick"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Gradient"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Italic"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "More colors..."
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Now choose the end color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Preview"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Remove format"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid ""
-"Select part of your nick and choose a style or a color. With nothing "
-"selected, it applies to the whole nick."
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Strikethrough"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Underline"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid ""
-"Your contacts with Chac Mool or with Messenger + MSN Plus see the colors; "
-"other programs show the codes as they are."
-msgstr ""
-
 #: gui/gtkui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "<b>WARNING: The information provided below may be inaccurate.</b>"
-msgstr "<b>Figyelem: Az alábbi információk pontatlanok lehetnek.</b>"
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"<b>WARNING: This will reset your facebook token.\n"
-"emesene will ask you to login into facebook on next login</b>"
-msgstr ""
-"<b>VIGYÁZAT: Ennek hatására a következő bejelentkezésnél\n"
-"ismételten meg kell adnia a bejelentkezéshez szükséges adatokat</b>"
-
-#: gui/gtkui/Preferences.py
 msgid "API key:"
 msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Add to contacts"
-msgstr "Partner hozzáadása"
 
 #: gui/gtkui/Preferences.py
 msgid "Adium theme"
@@ -1698,10 +1512,6 @@ msgstr "Adium téma változat"
 #: gui/gtkui/Preferences.py
 msgid "Allow auto scroll in conversation"
 msgstr "Automatikus görgetés engedélyezése a társalgásnál"
-
-#: gui/gtkui/Preferences.py
-msgid "Allow list:"
-msgstr "Engedélyezett:"
 
 #: gui/gtkui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
@@ -1720,11 +1530,6 @@ msgid "Apply"
 msgstr "Alkalmaz"
 
 #: gui/gtkui/Preferences.py
-#, python-format
-msgid "Are you sure you want to delete %s from your authorized contacts?"
-msgstr "Biztos benne, hogy törölni szeretné %s nevű partnerét?"
-
-#: gui/gtkui/Preferences.py
 msgid "Author"
 msgstr "Szerző"
 
@@ -1733,28 +1538,12 @@ msgid "Automatic detection"
 msgstr "Automatikus kiválasztás"
 
 #: gui/gtkui/Preferences.py
-msgid "Automatically check Facebook mail"
-msgstr "Facebook levelek automatikus ellenőrzése"
-
-#: gui/gtkui/Preferences.py
-msgid "Automatically download Facebook status"
-msgstr "Facebook állapotok automatikus letöltése"
-
-#: gui/gtkui/Preferences.py
-msgid "Automatically download profile photo"
-msgstr "Profilkép automatikus letöltése"
-
-#: gui/gtkui/Preferences.py
 msgid "Avatar on conversation left side"
 msgstr "Profilkép a társalgás baloldalán"
 
 #: gui/gtkui/Preferences.py
 msgid "Behavior"
 msgstr "Viselkedés"
-
-#: gui/gtkui/Preferences.py
-msgid "Block list:"
-msgstr "Tiltott:"
 
 #: gui/gtkui/Preferences.py
 msgid "Bottom"
@@ -1775,12 +1564,6 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Choose a Directory"
 msgstr "Mappa kiválasztása"
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"Codes like [b]bold[/b] or [c=4]color[/c] in nicknames. Turned off, the codes "
-"are removed and only the text is shown."
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Contact list avatar size"
@@ -1835,18 +1618,8 @@ msgid "Disabled"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Disconnect other endpoints when logging in"
-msgstr ""
-"Bejelentkezés esetén bontsa a kapcsolatot a más helyen történt "
-"bejelentkezésekkel"
-
-#: gui/gtkui/Preferences.py
 msgid "Emote theme"
 msgstr "Hangulatjel téma"
-
-#: gui/gtkui/Preferences.py
-msgid "Enable Facebook integration"
-msgstr "Facebook integráció engedélyezése"
 
 #: gui/gtkui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
@@ -1862,24 +1635,8 @@ msgstr ""
 "(%s szükséges hozzá)"
 
 #: gui/gtkui/Preferences.py
-msgid "Endpoint name"
-msgstr "Bejelentkezési hely neve"
-
-#: gui/gtkui/Preferences.py
-msgid "Escargot Messenger"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Extensions"
 msgstr "Kiterjesztések"
-
-#: gui/gtkui/Preferences.py
-msgid "Facebook"
-msgstr "Facebook"
-
-#: gui/gtkui/Preferences.py
-msgid "Facebook Integration:"
-msgstr "Facebook integráció:"
 
 #: gui/gtkui/Preferences.py
 msgid "File transfers"
@@ -1920,22 +1677,12 @@ msgid ""
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid ""
-"If you have problems with your nickname, message or picture, open the "
-"Escargot website and sign in with your account. Then restart Chac Mool."
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Image theme"
 msgstr "Képtéma"
 
 #: gui/gtkui/Preferences.py
 msgid "Integrated mode"
 msgstr "Felület integráció"
-
-#: gui/gtkui/Preferences.py
-msgid "Keep-alive conversations"
-msgstr "Társalgások életben tartása"
 
 #: gui/gtkui/Preferences.py
 msgid "Language"
@@ -1974,14 +1721,6 @@ msgid "Messages events:"
 msgstr "Üzenet események:"
 
 #: gui/gtkui/Preferences.py
-msgid "Move to allow list"
-msgstr "Áthelyezés az engedélyezettek közé"
-
-#: gui/gtkui/Preferences.py
-msgid "Move to block list"
-msgstr "Áthelyezés a tiltottak közé"
-
-#: gui/gtkui/Preferences.py
 msgid "Multiple Conversations"
 msgstr "Beszélgetésenként külön ablak"
 
@@ -1992,10 +1731,6 @@ msgstr "Értesítések némítása"
 #: gui/gtkui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
 msgstr "Hangok némítása, ha a társalgási ablaké a fókusz"
-
-#: gui/gtkui/Preferences.py
-msgid "Name for this endpoint"
-msgstr "Ennek a bejelentkezési helynek a neve"
 
 #: gui/gtkui/Preferences.py
 msgid "Nick format"
@@ -2030,25 +1765,12 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Notify when information of signed in location is changed"
-msgstr ""
-"Értesítés, ha a más helyről történő bejelentkezések információja megváltozik"
-
-#: gui/gtkui/Preferences.py
-msgid "Notify when signed in from another location"
-msgstr "Értesítés, ha másik helyről történik bejelentkezés"
-
-#: gui/gtkui/Preferences.py
 msgid "OS X Integration:"
 msgstr "OS X integráció:"
 
 #: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Csak ha elérhető"
-
-#: gui/gtkui/Preferences.py
-msgid "Open escargot.chat website"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Override incoming text color"
@@ -2087,14 +1809,6 @@ msgid "Position:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Publish Facebook status"
-msgstr "Facebook állapot publikálása"
-
-#: gui/gtkui/Preferences.py
-msgid "Red contacts are not in your contact list."
-msgstr "A pirossal jelzett partnerek nem szerepelnek a partnerlistáján."
-
-#: gui/gtkui/Preferences.py
 msgid ""
 "Requires WebKit2GTK. On Debian or Ubuntu install it with: sudo apt install "
 "gir1.2-webkit2-4.1"
@@ -2103,10 +1817,6 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Reset"
 msgstr "Formázás visszaállítása"
-
-#: gui/gtkui/Preferences.py
-msgid "Reset Facebook settings"
-msgstr "Facebook beállítások visszaállítása"
 
 #: gui/gtkui/Preferences.py
 msgid "Right"
@@ -2133,10 +1843,6 @@ msgid "Seconds:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Security events:"
-msgstr "Biztonsági események:"
-
-#: gui/gtkui/Preferences.py
 msgid "Select language:"
 msgstr "Nyelv kiválasztása:"
 
@@ -2150,10 +1856,6 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Show MSN Plus colors and formatting in names"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -2280,7 +1982,7 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid ""
-"Use Chac Mool pop-ups (Messenger style) instead of the system notifications"
+"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -2306,10 +2008,6 @@ msgid "Weekly check for plugins/themes updates on startup"
 msgstr "Bővítmények/Témák frissítéseinek ellenőrzése hetente induláskor."
 
 #: gui/gtkui/Preferences.py
-msgid "Yellow contacts don't have you in their contact list."
-msgstr "A sárgával jelzett partnereknek nem szerepel a partnerlistáján."
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2322,16 +2020,8 @@ msgid "minutes"
 msgstr ""
 
 #: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
-msgid "Parse MSN+ markup, showing colors, gradients and effects"
-msgstr "Az MSN+ jelöléseinek megjelenítése (színek, átmentek, effektek)"
-
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
-msgid ""
-"Strip MSN+ markup, not showing any effect/color, but improving the "
-"readability"
+msgid "Shows names with their emoticons"
 msgstr ""
-"Az MSN+ jelöléseinek kikapcsolása (nincsenek színek, átmentek, effektek, de "
-"olvashatóbb)"
 
 #: gui/gtkui/SearchEntry.py
 msgid "Clear the search"
@@ -2358,20 +2048,12 @@ msgid "A widget to display the conversation messages"
 msgstr "Egy felület a társalgás üzeneteinek megjelenítésére"
 
 #: gui/gtkui/UserPanel.py
-msgid "Click here to access your mail"
-msgstr "Kattintson ide levelei eléréséhez"
-
-#: gui/gtkui/UserPanel.py
 msgid "Click here to set your message"
 msgstr "Kattintson ide a személyes üzenet megadásához"
 
 #: gui/gtkui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Kattintson ide a becenév megadásához"
-
-#: gui/gtkui/UserPanel.py
-msgid "Format my nick (MSN Plus colors and styles)"
-msgstr ""
 
 #: gui/gtkui/UserPanel.py
 msgid "Search (Ctrl+F)"

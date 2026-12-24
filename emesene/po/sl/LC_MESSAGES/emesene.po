@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
-"Report-Msgid-Bugs-To: https://github.com/rdarkstar/ChacMool/issues\n"
-"POT-Creation-Date: 2026-12-23 14:16-0600\n"
+"Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
+"POT-Creation-Date: 2026-12-24 12:58-0600\n"
 "PO-Revision-Date: 2012-09-12 12:20+0000\n"
 "Last-Translator: Damir Jerovsek <Unknown>\n"
 "Language-Team: Slovenian <sl@li.org>\n"
@@ -61,28 +61,6 @@ msgid "File transfer successful"
 msgstr "Datoteka uspešno prenesena"
 
 #: e3/common/notification.py
-msgid "Information of another signed in location has been changed"
-msgstr "Podatek o drugem prijavljenem mestu se je spremenil"
-
-#: e3/common/notification.py
-#, python-format
-msgid "New mail from %s"
-msgstr "Nova pošta od %s"
-
-#: e3/common/notification.py
-msgid "Notification"
-msgstr "Obvestilo"
-
-#: e3/common/notification.py
-msgid "You have signed in from another location"
-msgstr "Prijavili ste se z drugega mesta"
-
-#: e3/common/notification.py
-#, python-format
-msgid "You have signed in from another location: %s"
-msgstr ""
-
-#: e3/common/notification.py
 msgid "is offline"
 msgstr "je nedosegljiv"
 
@@ -93,26 +71,6 @@ msgstr "je dosegljiv"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "piše sporočilo"
-
-#: e3/papylib/PapyEvents.py
-msgid "Authentication failure"
-msgstr "Overitev je spodletela"
-
-#: e3/papylib/PapyEvents.py
-msgid "Logged in from another location"
-msgstr "Prijava z drugega mesta"
-
-#: e3/papylib/PapyEvents.py
-msgid "Network error"
-msgstr "Napaka omrežja"
-
-#: e3/papylib/PapyEvents.py
-msgid "Protocol error"
-msgstr "Napaka protokola"
-
-#: e3/papylib/PapyEvents.py
-msgid "Server down"
-msgstr "Strežnik ne deluje"
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -291,7 +249,7 @@ msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: gui/gtkui/NickFormat.py plugins/nowplaying/plugin.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -574,7 +532,7 @@ msgstr ""
 msgid "Status history"
 msgstr "Zgodovina stanja"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/NickFormat.py
+#: gui/gtkui/ContactInformation.py
 msgid "Text"
 msgstr ""
 
@@ -915,7 +873,7 @@ msgstr "Dosegljivi stiki"
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr ""
 
-#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/gtkui/Preferences.py
+#: gui/gtkui/Dialog.py gui/gtkui/IconView.py
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -1107,27 +1065,6 @@ msgstr "Uporabnik"
 #: gui/gtkui/Dialog.py
 msgid "User invitation"
 msgstr "Povabilo uporabnika"
-
-#: gui/gtkui/Dialog.py
-msgid "You have a broken profile"
-msgstr "Imate pokvarjen profil"
-
-#: gui/gtkui/Dialog.py
-msgid ""
-"Your live profile seems to be broken,\n"
-"which will cause you to experience issues\n"
-"with your display name, picture\n"
-"and/or personal message.\n"
-"\n"
-"You can fix it now by re-uploading\n"
-"your profile picture on the\n"
-"Live Messenger website that will open,\n"
-"or you can choose to fix it later.\n"
-"To fix your profile, emesene must be closed.\n"
-"Clicking Yes will close emesene.\n"
-"\n"
-"Do you want to fix your profile now?"
-msgstr ""
 
 #: gui/gtkui/Dialog.py
 msgid "room@conference.server"
@@ -1356,16 +1293,8 @@ msgid "user or password fields are empty"
 msgstr "polje uporabniškega imena ali gesla je prazno"
 
 #: gui/gtkui/MainMenu.py
-msgid "All other endpoints"
-msgstr ""
-
-#: gui/gtkui/MainMenu.py
 msgid "Check for updates"
 msgstr "Preveri za posodobitve"
-
-#: gui/gtkui/MainMenu.py
-msgid "Disconnect endpoints"
-msgstr ""
 
 #: gui/gtkui/MainMenu.py
 msgid "G_roup offline contacts"
@@ -1438,15 +1367,6 @@ msgstr "_Profil"
 #: gui/gtkui/MainMenu.py
 msgid "_Website"
 msgstr "_Spletišče"
-
-#: gui/gtkui/MainWindow.py
-msgid "Connect Emesene and Facebook"
-msgstr "Poveže Emesene In Facebook"
-
-#: gui/gtkui/MainWindow.py
-msgid "Please login into facebook and copy the url opened in your browser here"
-msgstr ""
-"Prijavite se na Facebook in kopirajte url, ki je odprt tukaj v brskalniku"
 
 #: gui/gtkui/MucOccupants.py
 msgid "About"
@@ -1564,103 +1484,13 @@ msgstr ""
 msgid "server.org or conference.server.org"
 msgstr ""
 
-#: gui/gtkui/NickFormat.py
-msgid "Accept"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Background"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Bold"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose a color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose the start color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose the start color and then the end color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Color of:"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Format my nick"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Gradient"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Italic"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "More colors..."
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Now choose the end color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Preview"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Remove format"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid ""
-"Select part of your nick and choose a style or a color. With nothing "
-"selected, it applies to the whole nick."
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Strikethrough"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Underline"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid ""
-"Your contacts with Chac Mool or with Messenger + MSN Plus see the colors; "
-"other programs show the codes as they are."
-msgstr ""
-
 #: gui/gtkui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "<b>WARNING: The information provided below may be inaccurate.</b>"
-msgstr "<b>OPOZORILO: Podatki, ki so podani spodaj, morda niso točni.</b>"
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"<b>WARNING: This will reset your facebook token.\n"
-"emesene will ask you to login into facebook on next login</b>"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "API key:"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Add to contacts"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -1674,10 +1504,6 @@ msgstr "Različica adium teme"
 #: gui/gtkui/Preferences.py
 msgid "Allow auto scroll in conversation"
 msgstr "Dovoli samodejno drsenje pri pogovoru"
-
-#: gui/gtkui/Preferences.py
-msgid "Allow list:"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
@@ -1696,11 +1522,6 @@ msgid "Apply"
 msgstr "Uporabi"
 
 #: gui/gtkui/Preferences.py
-#, python-format
-msgid "Are you sure you want to delete %s from your authorized contacts?"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Author"
 msgstr "Avtor"
 
@@ -1709,28 +1530,12 @@ msgid "Automatic detection"
 msgstr "Samodejno zaznavanje"
 
 #: gui/gtkui/Preferences.py
-msgid "Automatically check Facebook mail"
-msgstr "Samodejno preveri pošto za Facebook"
-
-#: gui/gtkui/Preferences.py
-msgid "Automatically download Facebook status"
-msgstr "Samodejno prejmi stanje Facebooka"
-
-#: gui/gtkui/Preferences.py
-msgid "Automatically download profile photo"
-msgstr "Samodejno prejmi fotografijo profila"
-
-#: gui/gtkui/Preferences.py
 msgid "Avatar on conversation left side"
 msgstr "Podoba na levi strani pogovora"
 
 #: gui/gtkui/Preferences.py
 msgid "Behavior"
 msgstr "Vedenje"
-
-#: gui/gtkui/Preferences.py
-msgid "Block list:"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Bottom"
@@ -1751,12 +1556,6 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Choose a Directory"
 msgstr "Izberite imenik"
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"Codes like [b]bold[/b] or [c=4]color[/c] in nicknames. Turned off, the codes "
-"are removed and only the text is shown."
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Contact list avatar size"
@@ -1811,16 +1610,8 @@ msgid "Disabled"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Disconnect other endpoints when logging in"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Emote theme"
 msgstr "Tema ikonske podobe"
-
-#: gui/gtkui/Preferences.py
-msgid "Enable Facebook integration"
-msgstr "Omogoči podporo za Facebook"
 
 #: gui/gtkui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
@@ -1836,24 +1627,8 @@ msgstr ""
 "(zahteva %s)"
 
 #: gui/gtkui/Preferences.py
-msgid "Endpoint name"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Escargot Messenger"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Extensions"
 msgstr "Razširitve"
-
-#: gui/gtkui/Preferences.py
-msgid "Facebook"
-msgstr "Facebook"
-
-#: gui/gtkui/Preferences.py
-msgid "Facebook Integration:"
-msgstr "Podpora Facebook:"
 
 #: gui/gtkui/Preferences.py
 msgid "File transfers"
@@ -1894,21 +1669,11 @@ msgid ""
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid ""
-"If you have problems with your nickname, message or picture, open the "
-"Escargot website and sign in with your account. Then restart Chac Mool."
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Image theme"
 msgstr "Tema slike"
 
 #: gui/gtkui/Preferences.py
 msgid "Integrated mode"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Keep-alive conversations"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -1948,14 +1713,6 @@ msgid "Messages events:"
 msgstr "Sporočila dogodkov:"
 
 #: gui/gtkui/Preferences.py
-msgid "Move to allow list"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Move to block list"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Multiple Conversations"
 msgstr ""
 
@@ -1965,10 +1722,6 @@ msgstr "Utišaj obvestila"
 
 #: gui/gtkui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Name for this endpoint"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -2004,24 +1757,12 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Notify when information of signed in location is changed"
-msgstr "Obvesti, kadar se podatek o prijavi z mesta spremeni"
-
-#: gui/gtkui/Preferences.py
-msgid "Notify when signed in from another location"
-msgstr "Obvesti, kadar je prijava z drugega mesta"
-
-#: gui/gtkui/Preferences.py
 msgid "OS X Integration:"
 msgstr "Podpora OS X:"
 
 #: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Samo ko je na voljo"
-
-#: gui/gtkui/Preferences.py
-msgid "Open escargot.chat website"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Override incoming text color"
@@ -2060,14 +1801,6 @@ msgid "Position:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Publish Facebook status"
-msgstr "Objavi stanje s Facebooka"
-
-#: gui/gtkui/Preferences.py
-msgid "Red contacts are not in your contact list."
-msgstr "Rdečih stikov ni na vašem seznamu stikov."
-
-#: gui/gtkui/Preferences.py
 msgid ""
 "Requires WebKit2GTK. On Debian or Ubuntu install it with: sudo apt install "
 "gir1.2-webkit2-4.1"
@@ -2076,10 +1809,6 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Reset"
 msgstr "Ponastavi"
-
-#: gui/gtkui/Preferences.py
-msgid "Reset Facebook settings"
-msgstr "Ponastavi nastavitve Facebooka"
 
 #: gui/gtkui/Preferences.py
 msgid "Right"
@@ -2106,10 +1835,6 @@ msgid "Seconds:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Security events:"
-msgstr "Dogodki varnosti:"
-
-#: gui/gtkui/Preferences.py
 msgid "Select language:"
 msgstr ""
 
@@ -2123,10 +1848,6 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Show MSN Plus colors and formatting in names"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -2253,7 +1974,7 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid ""
-"Use Chac Mool pop-ups (Messenger style) instead of the system notifications"
+"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -2279,10 +2000,6 @@ msgid "Weekly check for plugins/themes updates on startup"
 msgstr "Tedensko preveri za posodobitve vstavkov/tem ob zagonu"
 
 #: gui/gtkui/Preferences.py
-msgid "Yellow contacts don't have you in their contact list."
-msgstr "Rumeni stiki vas nimajo svojih seznamih stikov."
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2295,13 +2012,7 @@ msgid "minutes"
 msgstr ""
 
 #: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
-msgid "Parse MSN+ markup, showing colors, gradients and effects"
-msgstr ""
-
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
-msgid ""
-"Strip MSN+ markup, not showing any effect/color, but improving the "
-"readability"
+msgid "Shows names with their emoticons"
 msgstr ""
 
 #: gui/gtkui/SearchEntry.py
@@ -2329,20 +2040,12 @@ msgid "A widget to display the conversation messages"
 msgstr "Gradnik za prikaz sporočil pogovora"
 
 #: gui/gtkui/UserPanel.py
-msgid "Click here to access your mail"
-msgstr "Kliknite tukaj za dostop do vaše pošte"
-
-#: gui/gtkui/UserPanel.py
 msgid "Click here to set your message"
 msgstr "Kliknite tukaj za nastavitev vašega sporočila"
 
 #: gui/gtkui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Kliknite tukaj za nastavljanje vašega vzdevka"
-
-#: gui/gtkui/UserPanel.py
-msgid "Format my nick (MSN Plus colors and styles)"
-msgstr ""
 
 #: gui/gtkui/UserPanel.py
 msgid "Search (Ctrl+F)"

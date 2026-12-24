@@ -184,7 +184,7 @@ class ConversationToolbar(gtk.Toolbar):
         self.emotes.connect('clicked',
             lambda *args: self.handler.on_emotes_selected())
 
-        # GIF animados (los "winks" de ahora), buscados en KLIPY u otro
+        # GIF animados, buscados en KLIPY u otro
         # servicio configurado en Preferencias
         gif_label = gtk.Label()
         gif_label.set_markup('<b>GIF</b>')

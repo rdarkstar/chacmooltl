@@ -46,8 +46,6 @@ if check_gtk3():
 import pynotify
 if not pynotify.init("emesene"):
     raise ImportError
-
-from gui.base import Plus
 import gui.gtkui.utils as utils
 
 NAME = 'PyNotification'
@@ -62,7 +60,7 @@ def PyNotification(title, text, picture_path=None, const=None,
         if title is None:
             title = ""
 
-        title = Plus.msnplus_strip(title)
+        title = title
     notification = pynotify.Notification(title, text, picture_path)
     pix = utils.safe_gtk_pixbuf_load(picture_path[7:], (96, 96))
     if pix is not None:

@@ -148,7 +148,7 @@ def _deliver(callback, preview):
 
 TITLE_MAX = 200
 AUTHOR_MAX = 80
-USER_AGENT = 'ChacMool-Messenger (link preview)'
+USER_AGENT = 'ChacMoolTL (link preview)'
 TIMEOUT = 10
 MAX_PAGE = 512 * 1024
 

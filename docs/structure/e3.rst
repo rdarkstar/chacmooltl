@@ -111,16 +111,3 @@ jabber
 A wrapper around the xmpppy module to work with the e3 API to support the jabber
 protocol (Gtalk, Jabber, Facebook chat etc).
 
-msn
-~~~
-
-The first implementation of the MSN protocol for e3, this version is a little
-behind papyon but is useful as a fall-back and also as a reference
-implementation for e3 since it doesn't wrap any other library, it's the only
-pure e3 based real protocol implementation.
-
-papylib
-~~~~~~~
-
-A wrapper around the papyon module to work with the e3 API to support the MSN
-protocol.

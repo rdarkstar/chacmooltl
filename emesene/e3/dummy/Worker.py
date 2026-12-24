@@ -51,59 +51,21 @@ class Worker(e3.Worker):
         self._add_contact('you@emesene.org', 'I\'m on emesene code!',
                 e3.status.OFFLINE, '', True)
 
-        self._add_contact('one@hotmail.com', '- [b][c=48]Pαrκ¡[/c=30][/b]',
+        # apodos raros: Unicode, emoticonos y caracteres que hay que escapar
+        self._add_contact('one@example.com', '- Pαrκ¡ -',
                 e3.status.BUSY, '', False)
-        self._add_contact('two@hotmail.com',
-                '[c=46]-๑๑test_test๑๑-[/c=2]', e3.status.BUSY, '', False)
-        self._add_contact('three@hotmail.com',
-                '[c=29]•°o.Orandom εïз stuff O.o°•[/c=36]·$28',
+        self._add_contact('two@example.com', '-๑๑test_test๑๑-',
                 e3.status.BUSY, '', False)
-        self._add_contact('four@hotmail.com',
-                '[c=48][b]hy[/b][/c=11] ·#·$3,3\'_·$#fcfcfc,#fcfcfc\'_·$4,4\'_·0·$28',
+        self._add_contact('three@example.com', '•°o.O random εïз stuff O.o°•',
+                e3.status.BUSY, '', False)
+        self._add_contact('four@example.com', '<b>no soy negrita</b> & co.',
                 e3.status.ONLINE, '', False)
-        self._add_contact('five@hotmail.com',
-                '·&·#·$9X.|̲̅·$10X·$9̲̅·$10x·$9̲̅·$10x·$9̲̅·$10x·$9̲̅·$10x·$9̲̅|·$10·#',
-                e3.status.BUSY, '', False)
-        self._add_contact('six@hotmail.com', '[c=46][u][b]xafd! [/b][/u][/c]',
-                e3.status.BUSY, '', False)
-        self._add_contact('seven@hotmail.com',
-                '[c=5]((_...sdsdf..._))..)_<(_))(°.°)(...][/c=48][u][/u]',
-                e3.status.BUSY, '', False)
-        self._add_contact('eight@hotmail.com',
-                '[i][B][C=12]☆[/C=0][C=0]☆[/C=12][c=12]☆[/c=0] (W) [C=12]Bellamezz[/c=49] (F) [c=0]☆[/c=0][c=12]☆[/c=12][c=0]☆[/c=0][/B][/i]',
+        self._add_contact('five@example.com', '[corchetes] [b]tal cual[/b]',
                 e3.status.AWAY, '', False)
-        self._add_contact('nine@hotmail.com',
-                '[b](*) ... [c=12]Ricky[/c=33] ...(*)[/b]',
+        self._add_contact('six@example.com', '"):) (H) ;) \')',
                 e3.status.BUSY, '', False)
-        self._add_contact('ten@hotmail.com',
-                '<:o)[c=yellow]Yellow:DYellow[/c][c=red]Red[c=blue]Blue:)Blue[c=green]Green[/c][/c][/c]',
-                e3.status.BUSY, '', False)
-        self._add_contact('eleven@hotmail.com',
-                '·$,32·$59«·$,41·$50«·$,50·$41«·$,59·$32«·$,66·$23«·$32,1« :: nube ::»·$,66·$23»·$,59·$32»·$,50·$41»·$,41·$50»·$,32·$59»·0 ·$0',
-                e3.status.AWAY, '', False)
-        self._add_contact('twelve@hotmail.com',
-                '·$4Red·$11Aqua·$6,8PurpleOnYellow·$14GrayOnYellow·0Black·$9Lime',
-                e3.status.BUSY, '', False)
-        self._add_contact('thirteen@hotmail.com',
-                '[c=7][b][I am][/c=yellow][/b][c=70][/c=89][c=89] so [A]wesome that [I] only use invalid tags [/c]',
-                e3.status.ONLINE, '', False,
-                '[ I am ] so [ A ]wesome that [ I ] only use invalid tags ')
-        self._add_contact('fourteen@hotmail.com',
-                '")&apos;:)(H);)&quot;\')',
-                e3.status.BUSY, '', False,
-                '\")&apos;(emo)(emo)(emo)&quot;\')')
-        self._add_contact('fifteen@hotmail.com',
-                '1:)2;)3\')4(><)5;)6:)7',
-                e3.status.BUSY, '', False,
-                '1(emo)2(emo)3\')4(><)5(emo)6(emo)7')
-        self._add_contact('sixteen@hotmail.com',
-                '[C=80][i][b][I][/b]Single i[/i][/c=30][b][/C]Single /C[/B]',
-                e3.status.OFFLINE, '', False,
-                '[ i ]Single i[ /C ]Single /C')
-        self._add_contact('seventeen@hotmail.com',
-                '[/c][c=48][c=12][b]Colorful nickname[/b][/c=50]',
-                e3.status.OFFLINE, '', False,
-                '[ /c ][ c=48 ]Colorful nickname')
+        self._add_contact('seven@example.com', '1:)2;)3\')4(><)5;)6:)7',
+                e3.status.OFFLINE, '', False)
 
         self._add_group('ninjas')
         self._add_group('pirätes')
@@ -126,22 +88,13 @@ class Worker(e3.Worker):
         self._add_contact_to_group('boyska@emesene.org', 'ninjas')
         self._add_contact_to_group('Faith_Nahn@emesene.org', 'code quiz ninjas')
 
-        self._add_contact_to_group('one@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('two@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('three@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('four@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('five@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('six@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('seven@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('eight@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('nine@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('ten@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('eleven@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('twelve@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('thirteen@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('fourteen@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('fifteen@hotmail.com', 'strange nicks')
-        self._add_contact_to_group('sixteen@hotmail.com', 'strange nicks')
+        self._add_contact_to_group('one@example.com', 'strange nicks')
+        self._add_contact_to_group('two@example.com', 'strange nicks')
+        self._add_contact_to_group('three@example.com', 'strange nicks')
+        self._add_contact_to_group('four@example.com', 'strange nicks')
+        self._add_contact_to_group('five@example.com', 'strange nicks')
+        self._add_contact_to_group('six@example.com', 'strange nicks')
+        self._add_contact_to_group('seven@example.com', 'strange nicks')
 
         #test pending contact dialog
         #self._add_pending_contacts()

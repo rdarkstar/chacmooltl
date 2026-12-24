@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-'''Show what you are listening to (♫ Artist - Song), like MSN did.
+'''Show what you are listening to (♫ Artist - Song), like the classic
+messengers did.
 
-Escargot gets it as the MSN "current media" (the music note next to the
-personal message); XMPP gets it as a User Tune (XEP-0118), which Gajim and
-other clients show. Your personal message comes back when the music stops.'''
+XMPP gets it as a User Tune (XEP-0118), which Gajim and other clients show.
+Your personal message comes back when the music stops.'''
 
 import logging
 import threading

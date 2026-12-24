@@ -114,7 +114,7 @@ class AvatarManager(object):
 
     def add_new_avatar_from_toolkit_pix(self, toolkit_pix):
         ''' add a new picture into the avatar cache '''
-        fd, fn = tempfile.mkstemp(prefix='emsnpic')
+        fd, fn = tempfile.mkstemp(prefix='chacmooltl-pic')
         PictureHandler = extension.get_default('picture handler')
         pix = PictureHandler.from_toolkit(toolkit_pix)
         pix.save(fn)

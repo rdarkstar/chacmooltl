@@ -56,8 +56,6 @@ class Session(e3.Session):
     def __init__(self, id_=None, account=None):
         '''constructor'''
         e3.Session.__init__(self, id_, account)
-        # lo consultan las preferencias de la interfaz
-        self._is_facebook = False
 
     def login(self, account, password, status, proxy, host, port,
               use_http=False, use_ipv6=False):

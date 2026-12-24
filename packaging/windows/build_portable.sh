@@ -77,7 +77,7 @@ for mo in "$PREFIX"/share/locale/*/LC_MESSAGES/{gtk30,gtk30-properties,glib20}.m
     cp "$mo" "$OUT/$rel"
 done
 
-# certificados (conexiones TLS de XMPP y Escargot) y fontconfig
+# certificados (conexiones TLS) y fontconfig
 mkdir -p "$OUT/etc/ssl/certs"
 cert=""
 certifi="$(python -c 'import certifi; print(certifi.where())' 2>/dev/null || true)"
@@ -208,7 +208,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk, Gdk, GdkPixbuf, Pango
 print("GTK", Gtk.get_major_version(), Gtk.get_minor_version())
-import cairo, ssl, sqlite3, slixmpp, Crypto, requests
+import cairo, ssl, sqlite3, slixmpp, requests
 print("slixmpp", slixmpp.__version__, "| ssl", ssl.OPENSSL_VERSION)
 '
 )

@@ -9,7 +9,7 @@
 #
 #    See the file COPYING for details.
 
-'''Ventanas emergentes de Chac Mool, al estilo de las del MSN Messenger.
+'''Ventanas emergentes de Chac Mool TL, al estilo de los mensajeros clásicos.
 
 Funcionan igual en Windows y en Linux (no dependen de las notificaciones
 del sistema):
@@ -31,15 +31,13 @@ import logging
 
 import cairo
 from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, Pango
-
-from gui.base import Plus
 import Info
 
 log = logging.getLogger('gui.common.GtkNotification')
 
 NAME = 'GtkNotification'
-DESCRIPTION = 'Chac Mool pop-up notifications (MSN Messenger style)'
-AUTHOR = 'arielj, Chac Mool Messenger'
+DESCRIPTION = 'Chac Mool TL pop-up notifications (classic messenger style)'
+AUTHOR = 'arielj, Chac Mool Messenger, Chac Mool TL'
 WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
 WIDTH = 300
@@ -98,8 +96,8 @@ def GtkNotification(title, text, picture_path=None, const=None,
     de notificación del programa)'''
     title = title or ''
     if const == 'message-im':
-        title = Plus.msnplus_strip(title)
-    text = Plus.msnplus_strip(text or '')
+        title = title
+    text = text or ''
 
     # el mismo contacto otra vez: se agrega a su ventana
     for toast in _visible:

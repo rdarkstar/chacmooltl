@@ -23,7 +23,6 @@ import glib
 import e3
 import gui
 import extension
-from gui.base import Plus
 
 class ConversationManager(gtk.Notebook, gui.ConversationManager):
     '''the main conversation, it only contains other widgets'''
@@ -244,7 +243,7 @@ class ConversationManager(gtk.Notebook, gui.ConversationManager):
             win = self.get_parent() # gtk.Window, not a nice hack.
             if win is None or self.session.config.b_single_window:
                 return
-            win.set_title(Plus.msnplus_strip(text))
+            win.set_title(text)
             win.set_icon(icon)
 
     def present(self, conversation, b_single_window=False):

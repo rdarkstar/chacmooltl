@@ -155,7 +155,7 @@ class Worker(e3.Worker):
     # utilidades
 
     def _resource(self):
-        '''recurso XMPP: "Chac Mool Messenger.xxxx". El sufijo se elige al
+        '''recurso XMPP: "Chac Mool TL.xxxx". El sufijo se elige al
         azar una vez y se guarda en la configuración de la cuenta, así es
         el mismo en cada conexión pero distinto en cada equipo (dos
         conexiones con el mismo recurso se desconectarían entre sí).'''

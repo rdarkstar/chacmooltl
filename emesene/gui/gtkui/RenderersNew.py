@@ -21,8 +21,6 @@
 
 from gi.repository import Gtk, GObject, GdkPixbuf
 from gi.repository import Pango
-
-from gui.base import Plus
 from gui.base import MarkupParser
 import extension
 from .AvatarManager import AvatarManager
@@ -40,7 +38,7 @@ inherited by extensions.
     __gproperties__ = {
             'markup': (GObject.TYPE_STRING,
                 "text",
-                "text we'll display (even with plus markup!)",
+                "text we'll display",
                 '', #default value
                 GObject.PARAM_READWRITE),
             'ellipsize': (GObject.TYPE_BOOLEAN,
@@ -52,10 +50,9 @@ inherited by extensions.
 
     property_names = list(__gproperties__.keys())
 
-    def __init__(self, is_plus):
+    def __init__(self):
         Gtk.CellRenderer.__init__(self)
         self.__dict__['markup'] = ''
-        self.is_plus = is_plus
 
         #caching
         self._lines_width = {}
@@ -220,60 +217,35 @@ inherited by extensions.
             else:
                 log.error("unhandled type %s" % type(i))
 
-    def _prepare_markup(self, markup, is_plus=True):
-        if is_plus:
-            text = Plus.msnplus_parse(markup)
-        else:
-            text = Plus.msnplus_strip(markup)
-
-        text = MarkupParser.replace_markup(text)
+    def _prepare_markup(self, markup):
+        text = MarkupParser.replace_markup(markup)
         text_list = MarkupParser.replace_emoticons(text)
         return text_list
 
     def update_markup(self):
         '''Gets the Pango layout used in the cell in a TreeView widget.'''
         try:
-            decorated_markup = self._prepare_markup(self.markup, self.is_plus)
+            decorated_markup = self._prepare_markup(self.markup)
         except Exception as error: #We really want to catch all exceptions
-            log.info("Text: '%s' made the parser go crazy, striping. Error: %s" % (
+            log.info("Text: '%s' could not be parsed, shown as is. Error: %s" % (
                     self.markup, error))
-            try:
-                decorated_markup = self._prepare_markup(self.markup, False)
-            except Exception as error: #We really want to catch all exceptions
-                log.info("Even stripping plus markup doesn't help. Error: %s" % error)
-                decorated_markup = self.markup
+            decorated_markup = self.markup
 
         return decorated_markup
 
 
-class CellRendererPlus(CellRendererFunction):
-    '''Nick renderer that parse the MSN+ markup, showing colors, gradients and
-    effects'''
+class CellRendererNick(CellRendererFunction):
+    '''Nick renderer: the name with its emoticons'''
 
-    NAME = 'Cell Renderer Plus'
-    DESCRIPTION = _('Parse MSN+ markup, showing colors, gradients and effects')
+    NAME = 'Cell Renderer Nick'
+    DESCRIPTION = _('Shows names with their emoticons')
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
     def __init__(self):
-        CellRendererFunction.__init__(self, True)
+        CellRendererFunction.__init__(self)
 
-extension.implements(CellRendererPlus, 'nick renderer')
-
-
-class CellRendererNoPlus(CellRendererFunction):
-    '''Nick renderer that "strip" MSN+ markup, not showing any effect/color,
-    but improving the readability'''
-
-    NAME = 'Cell Renderer No Plus'
-    DESCRIPTION = _('Strip MSN+ markup, not showing any effect/color, but improving the readability')
-    AUTHOR = 'Mariano Guerra'
-    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
-
-    def __init__(self):
-        CellRendererFunction.__init__(self, False)
-
-extension.implements(CellRendererNoPlus, 'nick renderer')
+extension.implements(CellRendererNick, 'nick renderer')
 
 class SmileyLabel(Gtk.CellView):
 

@@ -932,19 +932,16 @@ class Dialog(object):
         if service == 'gtalk':
             box.attach(c_use_ipv6, 0, 2, 2, 3)
         box.attach(c_use_http, 0, 2, 3, 4)
-        # TODO: FIXME: Temporary hack for 2.0 release.
-        # msn (papylib) automagically gets system proxies
-        if service != 'msn':
-            box.attach(c_use_proxy, 0, 2, 4, 5)
-            box.attach(l_host, 0, 1, 5, 6)
-            box.attach(t_proxy_host, 1, 2, 5, 6)
-            box.attach(l_port, 0, 1, 6, 7)
-            box.attach(t_proxy_port, 1, 2, 6, 7)
-            box.attach(c_use_auth, 0, 2, 7, 8)
-            box.attach(l_user, 0, 1, 8, 9)
-            box.attach(t_user, 1, 2, 8, 9)
-            box.attach(l_passwd, 0, 1, 9, 10)
-            box.attach(t_passwd, 1, 2, 9, 10)
+        box.attach(c_use_proxy, 0, 2, 4, 5)
+        box.attach(l_host, 0, 1, 5, 6)
+        box.attach(t_proxy_host, 1, 2, 5, 6)
+        box.attach(l_port, 0, 1, 6, 7)
+        box.attach(t_proxy_port, 1, 2, 6, 7)
+        box.attach(c_use_auth, 0, 2, 7, 8)
+        box.attach(l_user, 0, 1, 8, 9)
+        box.attach(t_user, 1, 2, 8, 9)
+        box.attach(l_passwd, 0, 1, 9, 10)
+        box.attach(t_passwd, 1, 2, 9, 10)
 
         def response_cb(response):
             '''called on any response (close, accept, cancel) if accept
@@ -1126,36 +1123,6 @@ class Dialog(object):
         dialog = WebWindow(title, url, callback)
         dialog.show_all()
         return dialog
-
-    @classmethod
-    def broken_profile(cls, close_cb, profile_url):
-        '''a dialog that asks you to fix your profile'''
-        message = _('''\
-Your live profile seems to be broken,
-which will cause you to experience issues
-with your display name, picture
-and/or personal message.
-
-You can fix it now by re-uploading
-your profile picture on the
-Live Messenger website that will open,
-or you can choose to fix it later.
-To fix your profile, emesene must be closed.
-Clicking Yes will close emesene.
-
-Do you want to fix your profile now?''')
-        def fix_profile(button, close_cb):
-            gui.base.Desktop.open(profile_url)
-            close_cb()
-
-        window = cls.common_window(message, gtk.STOCK_DIALOG_WARNING,
-            None, _("You have a broken profile"))
-        cls.add_button(window, gtk.STOCK_CANCEL, stock.CANCEL, None,
-            cls.default_cb)
-        cls.add_button(window, gtk.STOCK_YES, stock.YES, fix_profile,
-            cls.default_cb, close_cb)
-
-        window.show()
 
 class ImageChooser(gtk.Window):
     '''a class to select images'''

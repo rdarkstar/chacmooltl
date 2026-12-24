@@ -82,13 +82,6 @@ class HideSecrets(logging.Filter):
         # XMPP: registro de cuenta o cambio de contraseña (XEP-0077)
         (re.compile(r'(<password\b[^>]*>)[^<]*(</password>)', re.I),
          r'\1%s\2'),
-        # MSN: contraseña y tokens de seguridad en las peticiones SOAP
-        (re.compile(r'(<wsse:Password>).*?(</wsse:Password>)', re.S),
-         r'\1%s\2'),
-        (re.compile(r'(<wsse:BinarySecurityToken\b[^>]*>).*?'
-                    r'(</wsse:BinarySecurityToken>)', re.S), r'\1%s\2'),
-        # MSN: boletos de sesión (t=...&p=...) en comandos y cabeceras
-        (re.compile(r'(\bt=)[^&\s"\'<]+(&p=)[^\s"\'<]*'), r'\1%s\2%s'),
     ]
 
     def filter(self, record):
@@ -124,19 +117,6 @@ def init(debuglevel=0):
     if _console_handler is not None:
         _console_handler.setLevel(levels[min(debuglevel, 2)])
         return
-
-    import os
-    if os.environ.get('EMESENE_DEBUG_P2P'):
-        # registro detallado solo de transferencias P2P (avatares,
-        # emoticonos, archivos); no incluye tokens de sesión
-        p2p_handler = logging.StreamHandler()
-        p2p_handler.setFormatter(logging.Formatter(
-            '[%(asctime)s P2P %(name)s] %(message)s', '%H:%M:%S'))
-        p2p_handler.setLevel(logging.DEBUG)
-        p2p_handler.addFilter(lambda record: record.levelno < logging.WARNING)
-        p2p_handler.addFilter(_hide_secrets)
-        for name in ('papyon.msnp2p', 'papyon.p2p', 'msnp2p:transport'):
-            logging.getLogger(name).addHandler(p2p_handler)
 
     console_handler = logging.StreamHandler()
     _console_handler = console_handler

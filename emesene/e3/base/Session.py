@@ -37,16 +37,12 @@ class Session(object):
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
-    CAPABILITIES = list(range(12))
-
-    # True si el servicio muestra los códigos de MSN Plus del apodo como
-    # colores y estilos (Escargot). En los demás se quitan al guardarlo.
-    MSNPLUS_NICK = False
+    CAPABILITIES = list(range(11))
 
     (SERVICE_CONTACT_MANAGING, SERVICE_CONTACT_ALIAS, SERVICE_CONTACT_BLOCK,
      SERVICE_CONTACT_INVITE, SERVICE_GROUP_MANAGING, SERVICE_FILETRANSFER,
      SERVICE_CALLS, SERVICE_PROFILE_PICTURE, SERVICE_STATUS, SERVICE_CONTACT_NICK,
-     SERVICE_CONTACT_PM, SERVICE_ENDPOINTS) = CAPABILITIES
+     SERVICE_CONTACT_PM) = CAPABILITIES
 
     def __init__(self, id_=None, account=None):
         self.id_ = id_
@@ -178,17 +174,6 @@ class Session(object):
             for cat_name, ext_id in self.config.d_extensions.items():
                 extension.set_default_by_id(cat_name, ext_id)
 
-    def start_mail_client(self):
-        pass
-
-    def stop_mail_client(self):
-        pass
-
-    def get_mail_url(self):
-        '''return the mail url for the service.
-        if mail isn't supported returns None'''
-        return None
-
     def load_config(self):
         '''load the config of the session'''
         # load the global configuration
@@ -278,18 +263,11 @@ class Session(object):
         '''rename the group identified by gid with the new name'''
         self.add_action(Action.ACTION_RENAME_GROUP, (gid, name))
 
-    def set_endpoint_name(self, ep_name):
-        '''set the endpoint name of the session'''
-        self.add_action(Action.ACTION_SET_ENDPOINT_NAME, (ep_name,))
-
     def set_nick(self, nick):
         '''set the nick of the session'''
-        if not self.MSNPLUS_NICK:
-            # en XMPP los contactos verían los corchetes tal cual
-            from e3.common import msnplus
-            nick = msnplus.strip(nick).strip()
-            if not nick:
-                return
+        nick = nick.strip()
+        if not nick:
+            return
         self.add_action(Action.ACTION_SET_NICK, (nick,))
 
     def set_message(self, message):
@@ -314,12 +292,6 @@ class Session(object):
     def send_message(self, cid, text, style=None):
         '''send a common message'''
         raise NotImplementedError('Not implemented')
-
-    def set_social_token(self, raw_token):
-        '''store the social service token.
-        raw_token is the raw uri to be processed internally'''
-        #XXX: override to add support
-        pass
 
     def session_has_service(self, service):
         '''returns True if some service is supported, False otherwise'''

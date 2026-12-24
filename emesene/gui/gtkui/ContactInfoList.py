@@ -200,8 +200,7 @@ class ContactInfoList(gtk.VBox):
             contact = self.session.contacts.safe_get(member)
             picture = contact.picture or gui.theme.image_theme.user
             # el nick renderer espera marcado de Pango (& < > escapados, si
-            # no el nombre sale cortado); él mismo interpreta o quita los
-            # códigos de MSN Plus según la opción elegida
+            # no el nombre sale cortado)
             nick = contact.display_name or contact.nick or contact.account
             contact_data = (utils.safe_gtk_pixbuf_load(picture, (15, 15)),
               contact, GLib.markup_escape_text(nick), utils.safe_gtk_pixbuf_load(

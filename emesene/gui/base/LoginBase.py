@@ -27,8 +27,17 @@ import gui
 import logging
 log = logging.getLogger('gui.base.Conversation')
 
+def default_service():
+    '''(nombre, datos) del primer servicio de la sesión predeterminada'''
+    session = extension.get_default('session')
+    services = getattr(session, 'SERVICES', None) or {}
+    for name, data in services.items():
+        return name, data
+    return '', {}
+
+
 def service_label(service):
-    '''nombre de un servicio para mostrar ("msn" -> "Escargot (MSNP)")'''
+    '''nombre de un servicio para mostrar ("jabber" -> "XMPP (Jabber)")'''
     for ext in extension.get_extensions('session').values():
         data = getattr(ext, 'SERVICES', {}).get(service)
         if data is not None:
@@ -60,7 +69,7 @@ class LoginBase(object):
         self.server_port = None
         self.account_uuid = str(uuid.uuid4())
 
-        self.config.get_or_set('service', 'msn')
+        self.config.get_or_set('service', default_service()[0])
         self.remembers = self.config.get_or_set('d_remembers', {})
         self.config.get_or_set('d_user_service', {})
         self.status = self.config.get_or_set('d_status', {})
@@ -81,7 +90,8 @@ class LoginBase(object):
                     continue
                 account_and_service = \
                     _account + '|' + \
-                    self.config.d_user_service.get(_account, 'msn')
+                    self.config.d_user_service.get(_account,
+                                                   default_service()[0])
                 if _account == account:
                     self.config.last_logged_account = account_and_service
                     account = account_and_service
@@ -116,13 +126,17 @@ class LoginBase(object):
                     self.server_port = ext.SERVICES[self.config.service]['port']
                     found = True
             if not found:
-                self.config.service = 'msn'
-                self.server_host = 'ds.escargot.nina.chat'
-                self.server_port = '1863'
+                self._use_default_service()
         else:
-            self.config.service = 'msn'
-            self.server_host = 'ds.escargot.nina.chat'
-            self.server_port = '1863'
+            self._use_default_service()
+
+    def _use_default_service(self):
+        '''el primer servicio de la sesión predeterminada (también si la
+        configuración guardada nombra uno que ya no existe)'''
+        name, data = default_service()
+        self.config.service = name
+        self.server_host = data.get('host')
+        self.server_port = data.get('port')
 
     def check_and_set_uuid(self, account_and_service):
         '''set uuid for current account'''
@@ -226,7 +240,7 @@ class LoginBase(object):
 
         if account in self.accounts:
             service = self.config.d_user_service.get(
-                            account.rpartition('|')[0], 'msn')
+                            account.rpartition('|')[0], default_service()[0])
         else:
             service = self.config.service
 
@@ -255,9 +269,10 @@ class LoginBase(object):
 
     def _on_preferences_open(self, account, callback):
         '''called when the user clicks the preference button'''
-        service = self.config.get_or_set('service', 'msn')
+        service = self.config.get_or_set('service', default_service()[0])
         if account in self.accounts:
-            service = self.config.d_user_service.get(account, 'msn')
+            service = self.config.d_user_service.get(account,
+                                                     default_service()[0])
 
         ext = self.service2id[service][1]
         extension.get_default('dialog').login_preferences(service, ext,

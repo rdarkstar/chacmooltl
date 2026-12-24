@@ -46,7 +46,6 @@ import gtk
 import gobject
 
 import gui
-from gui.base import Plus
 from . import utils
 
 log = logging.getLogger('gtkui.AdiumTextBox')
@@ -398,7 +397,7 @@ class OutputText(gui.base.OutputText, gtk.Frame):
         items = []
         for msg in msgs:
             if msg.type == "status":
-                msg.message = Plus.msnplus_strip(msg.message)
+                msg.message = msg.message
             _add_media_html(msg)
             self._fill_preview(_add_preview_html(msg, self._thumbnails()))
             items.append(self.view.theme.format_html(msg))
@@ -423,7 +422,7 @@ class OutputText(gui.base.OutputText, gtk.Frame):
 
     def add_message(self, msg, scroll):
         if msg.type == "status":
-            msg.message = Plus.msnplus_strip(msg.message)
+            msg.message = msg.message
         _add_media_html(msg)
         pending = _add_preview_html(msg, self._thumbnails())
         self.view.add_message(msg, self.config.b_allow_auto_scroll)

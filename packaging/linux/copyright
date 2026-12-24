@@ -9,11 +9,6 @@ Copyright: 2006-2013 emesene contributors
 License: GPL-3+
  See /usr/share/common-licenses/GPL-3 and the CONTRIBUTORS file.
 
-Files: usr/share/chacmooltl/e3/papylib/papyon/*
-Copyright: 2005-2010 papyon contributors
-License: GPL-2+
- See /usr/share/common-licenses/GPL-2.
-
 Files: usr/share/chacmooltl/vendor/slixmpp/*
 Copyright: 2010-2023 Nathanael C. Fritz, Lance J.T. Stout and slixmpp contributors
 License: MIT

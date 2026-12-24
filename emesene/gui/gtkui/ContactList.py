@@ -28,7 +28,6 @@ import extension
 import logging
 
 from . import Tooltips
-from gui.base import Plus
 from e3.py3compat import cmp
 
 log = logging.getLogger('gtkui.ContactList')
@@ -859,14 +858,14 @@ class ContactList(gui.ContactList, gtk.TreeView):
 
         if self.order_by_status or self.order_by_group:
             if self.order_by_name or rst_status == 0:
-                return cmp(Plus.msnplus_strip(contact1.display_name).lower(),
-                           Plus.msnplus_strip(contact2.display_name).lower())
+                return cmp(contact1.display_name.lower(),
+                           contact2.display_name.lower())
             return rst_status
 
         if len(contact1.groups) == 0:
             if len(contact2.groups) == 0:
-                return cmp(Plus.msnplus_strip(contact1.display_name).lower(),
-                           Plus.msnplus_strip(contact2.display_name).lower())
+                return cmp(contact1.display_name.lower(),
+                           contact2.display_name.lower())
             else:
                 return -1
         elif len(contact2.groups) == 0:
@@ -892,17 +891,11 @@ class ContactList(gui.ContactList, gtk.TreeView):
             display_name = self.get_contact_selected().display_name
 
             if selection.get_target() == 'text/html':
-                display_name = Plus.msnplus_parse(display_name)
-
-                for x in range(len(display_name)):
-                    if isinstance(display_name[x], dict):
-                        display_name[x] = '<img src="file://%s" alt="%s">' %\
-                                (display_name[x]["src"], display_name[x]["alt"])
-
                 selection.set(selection.get_target(),
-                    8, '{0} &lt;<a href="mailto:{1}">{1}</a>&gt;'.format(''.join(display_name), account))
+                    8, '{0} &lt;<a href="mailto:{1}">{1}</a>&gt;'.format(
+                        self.escaper(display_name), self.escaper(account)))
             elif selection.get_target() == 'text/plain':
-                selection.set(selection.get_target(), 8, '%s <%s>' % (Plus.msnplus_strip(display_name), account))
+                selection.set(selection.get_target(), 8, '%s <%s>' % (display_name, account))
             elif selection.get_target() == 'emesene-invite':
                 selection.set(selection.get_target(), 8, '%s' % (account))
 

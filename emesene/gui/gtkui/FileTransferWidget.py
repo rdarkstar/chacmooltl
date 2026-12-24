@@ -289,7 +289,7 @@ class FileTransferTooltip(gtk.Window):
                 pixbuf = gtk.gdk.pixbuf_new_from_file(gui.theme.image_theme.transfer_success) #sometime happens -.-
         else:
             pixbuf = gtk.gdk.pixbuf_new_from_file(gui.theme.image_theme.transfer_success)
-        #amsn sends a big. black preview? :S
+        # some clients send a big, black preview
         if pixbuf:
             if pixbuf.get_height() <= 96 and pixbuf.get_width() <= 96:
                 self.image.set_from_pixbuf(pixbuf)

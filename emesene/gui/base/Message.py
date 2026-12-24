@@ -22,25 +22,13 @@ import os
 import e3
 import gui
 
-def _plain_name(name):
-    '''name sin códigos de MSN Plus'''
-    if not isinstance(name, str) or not name:
-        return name
-    try:
-        from gui.base import Plus
-        return Plus.msnplus_strip(name)
-    except Exception:
-        from e3.common import msnplus
-        return msnplus.strip(name)
-
-
 class Message(object):
     '''a class that represents a message to be used by the adium themes
     '''
 
     def __init__(self, incoming, first, sender, display_name, 
                  alias, image_path, status_path, message, status,
-                 service='MSN', classes='', direction='ltr', 
+                 service='', classes='', direction='ltr', 
                  timestamp=None, msgtype=None, msgstyle=None):
         '''constructor, see
         http://trac.adium.im/wiki/CreatingMessageStyles for more information
@@ -49,10 +37,8 @@ class Message(object):
         self.incoming       = incoming
         self.first          = first
         self.sender         = sender
-        # el nombre antes de cada mensaje va como texto simple: sin los
-        # códigos de MSN Plus ([c=4], [b]...) que en la lista sí se pintan
-        self.display_name   = _plain_name(display_name)
-        self.alias          = _plain_name(alias)
+        self.display_name   = display_name
+        self.alias          = alias
         self.image_path     = image_path
         self.status_path    = status_path
         self.message        = message

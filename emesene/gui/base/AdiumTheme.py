@@ -28,7 +28,6 @@ from e3.common.MessageFormatter import short_time, day_prefix
 
 from . import parsers
 from . import MarkupParser
-from . import Plus
 
 DISPLAY_NAME_LIMIT = 25
 
@@ -211,8 +210,8 @@ class AdiumTheme(MetaData):
     def _replace(self, template, msg):
         '''replace the variables on template for the values on msg
         '''
-        msg.alias = Plus.msnplus_strip(msg.alias)
-        msg.display_name = Plus.msnplus_strip(msg.display_name)
+        msg.alias = msg.alias
+        msg.display_name = msg.display_name
 
         if(len(msg.alias) > DISPLAY_NAME_LIMIT):
             msg.alias = msg.alias[0:DISPLAY_NAME_LIMIT] + "..."
@@ -303,8 +302,8 @@ class AdiumTheme(MetaData):
 
         template = template.replace("%@", variant_tag, 1)
 
-        target = Plus.msnplus_strip(target)
-        target_display = Plus.msnplus_strip(target_display)
+        target = target
+        target_display = target_display
 
         header = self.header
 

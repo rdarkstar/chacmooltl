@@ -91,7 +91,7 @@ def replace_markup(markup):
     return markup
 
 def close_tags(text1, text2=''):
-    '''make sure the plus and emesene tags are closed before an emoticon'''
+    '''make sure the emesene tags are closed before an emoticon'''
     ret1 = ret2 = ""
     opened = []
     if text1 != "":

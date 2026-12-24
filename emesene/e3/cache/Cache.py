@@ -46,8 +46,8 @@ def get_file_hash(file_like_obj):
     return get_file_digest(file_like_obj).hex()
 
 def _as_bytes(data):
-    '''papyon entrega datos binarios como str latin-1 (un carácter por
-    byte); los archivos y los hash necesitan bytes.'''
+    '''datos binarios que lleguen como str latin-1 (un carácter por
+    byte) a bytes; los archivos y los hash necesitan bytes.'''
     if isinstance(data, str):
         return data.encode('latin-1')
     return data

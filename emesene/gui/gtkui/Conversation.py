@@ -78,7 +78,7 @@ class Conversation(gtk.VBox, gui.Conversation):
 
         # ¿Es una sala MUC (o un privado desde una sala)? Se le pregunta a
         # la sesión, que sabe a qué salas nos unimos. Los protocolos sin
-        # salas (MSN) no tienen is_muc_conversation y quedan en False.
+        # salas no tienen is_muc_conversation y quedan en False.
         is_muc = False
         is_muc_conversation = getattr(session, 'is_muc_conversation', None)
         if self.members and is_muc_conversation is not None:
@@ -413,7 +413,7 @@ class Conversation(gtk.VBox, gui.Conversation):
     # ------------------------------------------------------------------
     # historial local: al abrir una conversación con alguien, mostrar los
     # últimos mensajes guardados en este equipo (para protocolos que no
-    # guardan las conversaciones en el servidor, como Escargot)
+    # guardan las conversaciones en el servidor)
 
     def load_local_history(self, limit):
         '''pide al historial local los últimos limit mensajes con el
@@ -779,8 +779,7 @@ class Conversation(gtk.VBox, gui.Conversation):
         if contact is not None:
             name = contact.alias or contact.display_name or account
         try:
-            from gui.base import Plus
-            name = Plus.msnplus_strip(name)
+            name = name
         except Exception:
             pass
         self.typing_label.set_markup('<i><small>%s</small></i>' %

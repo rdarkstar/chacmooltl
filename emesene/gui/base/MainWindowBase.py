@@ -34,9 +34,6 @@ class MainWindowBase(object):
         self.session = session
         self.on_new_conversation = on_new_conversation
 
-        self.session.signals.mail_count_changed.subscribe(self._on_mail_count_changed)
-        self.session.signals.social_request.subscribe(self._on_social_request)
-        self.session.signals.broken_profile.subscribe(self._on_broken_profile)
 
         self.session.config.subscribe(self._on_show_userpanel_changed,
             'b_show_userpanel')
@@ -69,11 +66,6 @@ class MainWindowBase(object):
             self.below_panel = self._replace_widget(
                     self.below_panel, new_extension, 3)
 
-    def on_mail_click(self):
-        url = self.session.get_mail_url()
-        if url:
-            Desktop.open(url)
-
     def on_new_conversation_requested(self, account):
         '''Slot called when the user doubleclicks
         an entry in the contact list'''
@@ -82,27 +74,11 @@ class MainWindowBase(object):
         #this calls the e3 Handler
         self.session.new_conversation(account, cid)
 
-    def _on_mail_count_changed(self, count):
-        '''update ui widget with new email count'''
-        pass
-
-    def _on_social_request(self, conn_url):
-        pass
-
-    def _on_broken_profile(self, profile_url):
-        '''called when a person has a broken profile'''
-        dialog = extension.get_default('dialog')
-        dialog.broken_profile(self.session.close, profile_url)
-
     def _on_show_userpanel_changed(self, value):
         pass
 
     def unsubscribe_signals(self):
         '''callback called when the disconnect option is selected'''
-        self.session.signals.mail_count_changed.unsubscribe(
-            self._on_mail_count_changed)
-        self.session.signals.broken_profile.unsubscribe(self._on_broken_profile)
-        self.session.signals.social_request.unsubscribe(self._on_social_request)
 
         #extension changes
         extension.unsubscribe(self._on_below_userlist_changed, "below userlist")

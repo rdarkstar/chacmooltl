@@ -1,6 +1,6 @@
 {
     "name": "nowplaying",
-    "description": "Lo que escucho / What I'm listening to: muestra ♫ Artista - Canción a tus contactos mientras suena la música (Spotify, navegador, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). Escargot y XMPP.",
+    "description": "Lo que escucho / What I'm listening to: muestra ♫ Artista - Canción a tus contactos mientras suena la música (Spotify, navegador, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP.",
     "configurable": true,
     "version": "1.0"
 }

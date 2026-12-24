@@ -24,7 +24,7 @@ from e3.py3compat import cmp
 class ContactList(object):
     '''an abstract class that defines the api that the contact list should
     have'''
-    NICK_TPL = '[$DISPLAY_NAME][$NL][$small][C=c10ud][$MESSAGE][/C][$/small]'
+    NICK_TPL = '[$DISPLAY_NAME][$NL][$small][$COLOR=#696969][$MESSAGE][$/COLOR][$/small]'
 
     GROUP_TPL = '[$b][$NAME] ([$ONLINE_COUNT]/[$TOTAL_COUNT])[$/b]'
 

@@ -35,8 +35,6 @@ import gui
 import Info
 import gui.gtkui.utils as utils
 import gui.gtkui.StatusMenu as StatusMenu
-
-from gui import Plus
 from .NumerableTrayIcon import NumerableTrayIcon
 from e3.py3compat import cmp
 
@@ -317,8 +315,8 @@ class ContactsMenu(gtk.Menu):
         constructor
         """
         def strip_nick(contact1, contact2):
-            return cmp(Plus.msnplus_strip(contact1.nick).lower(),
-                       Plus.msnplus_strip(contact2.nick).lower())
+            return cmp(contact1.nick.lower(),
+                       contact2.nick.lower())
 
         gtk.Menu.__init__(self)
         self.handler = handler
@@ -338,7 +336,7 @@ class ContactsMenu(gtk.Menu):
         appends a contact to our submenu
         """
         item = gtk.ImageMenuItem()
-        item.set_label(gui.Plus.msnplus_strip(contact.nick))
+        item.set_label(contact.nick)
         pict = self.__get_contact_pixbuf_or_default(contact.picture)
         item.set_image(pict)
         item.connect('activate', self._on_contact_clicked)

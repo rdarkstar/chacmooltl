@@ -119,8 +119,12 @@ class TextField(gtk.VBox):
     def _set_text(self, value):
         '''set the value of text'''
         self._text = value
-        self.label.set_markup(
-            gobject.markup_escape_text(self._text or self.empty_text))
+        if self._text:
+            self.label.set_markup(gobject.markup_escape_text(self._text))
+        else:
+            # texto de ayuda («Pulse aquí para...») en cursiva
+            self.label.set_markup(
+                '<i>%s</i>' % gobject.markup_escape_text(self.empty_text))
         self.entry.set_text(self._text)
 
     text = property(fget=_get_text, fset=_set_text)

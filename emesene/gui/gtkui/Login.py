@@ -23,7 +23,7 @@ import sys
 
 import e3
 import gui
-from gui.base.LoginBase import service_label
+from gui.base.LoginBase import service_label, default_service
 from . import utils
 import extension
 from . import StatusButton
@@ -421,7 +421,8 @@ class Login(LoginBaseUI, gui.LoginBase):
 
         self.remember_account.set_sensitive(True)
 
-        service = self.config.d_user_service.get(account, 'msn')
+        service = self.config.d_user_service.get(
+            account, default_service()[0])
 
         if not from_preferences:
             self.session_combo.set_active(

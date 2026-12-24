@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 '''Cambia el estado a Ausente (o Inactivo) cuando el usuario lleva un rato
-sin usar el teclado ni el ratón, y lo regresa al volver, como MSN.
+sin usar el teclado ni el ratón, y lo regresa al volver, como los
+mensajeros clásicos.
 
 Solo actúa si el estado es Conectado; si el usuario cambia su estado a mano
 mientras tanto, ya no lo regresa.

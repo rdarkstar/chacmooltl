@@ -20,7 +20,7 @@ Este paquete no está firmado digitalmente: Windows puede mostrar
 aplicaciones de Windows 11, puede bloquear partes del programa.
 
 Privacidad: el programa no envía datos a nadie salvo a los servicios que
-tú usas (tu servidor de Escargot o XMPP y, si buscas GIF, KLIPY). Detalles
+tú usas (tu servidor XMPP y, si buscas GIF, KLIPY). Detalles
 en PRIVACY.md.
 
 Diferencias con la versión de Linux:

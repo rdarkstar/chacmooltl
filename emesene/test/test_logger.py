@@ -34,7 +34,7 @@ class LoggerTestCase(unittest.TestCase):
         return self.build_account("3", "dx@emesene.org",
             nick="kiace", message="XD")
 
-    def build_account(self, cid, account="foo@hotmail.com",
+    def build_account(self, cid, account="foo@example.com",
             status=e3.status.ONLINE, nick="Foo!", message="oh hai!", path="",
             id_account=None):
         return e3.Logger.Account(cid, id_account, account, status, nick, message, path)

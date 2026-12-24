@@ -61,37 +61,15 @@ class UserPanel(gtk.VBox):
         self.status.set_tooltip_text(_('Click here to change your status'))
         self.status.set_status(session.contacts.me.status)
 
-        # formato de MSN Plus para el apodo: solo en Escargot (en XMPP los
-        # contactos verían los códigos y además se quitan al guardarlo)
-        self.nick_format = None
-        if getattr(session, 'MSNPLUS_NICK', False):
-            self.nick_format = gtk.Button()
-            label = gtk.Label()
-            label.set_markup('<b><span foreground="#E00000">A</span>'
-                             '<span foreground="#009300">a</span>'
-                             '<span foreground="#0000FC">A</span></b>')
-            self.nick_format.add(label)
-            self.nick_format.set_relief(gtk.RELIEF_NONE)
-            self.nick_format.set_tooltip_text(
-                _('Format my nick (MSN Plus colors and styles)'))
-            self.nick_format.connect('clicked', self._on_nick_format_clicked)
-
         self.search = gtk.ToggleButton()
         self.search.set_tooltip_text(_('Search (Ctrl+F)'))
         self.search.set_image(gtk.image_new_from_stock(gtk.STOCK_FIND,
             gtk.ICON_SIZE_MENU))
         self.search.set_relief(gtk.RELIEF_NONE)
 
-        self.mail = gtk.Button(label="(0)")
-        self.mail.set_tooltip_text(_('Click here to access your mail'))
-        self.mail.get_settings().set_property( "gtk-button-images", True )
-        self.mail.set_image(gtk.image_new_from_file(gui.theme.image_theme.mailbox))
-        self.mail.set_relief(gtk.RELIEF_NONE)
-        self.mail.connect('clicked', lambda *args : main_window.on_mail_click())
-
         empty_message_text = _("Click here to set your message")
         self.message = TextField.TextField(session.contacts.me.message,
-            '[I]' + empty_message_text + '[/I]',
+            empty_message_text,
             True)
         self.message.set_tooltip_text(empty_message_text)
         self.message.connect('text-changed', self._on_message_changed)
@@ -104,9 +82,6 @@ class UserPanel(gtk.VBox):
         vbox = gtk.VBox()
         nick_hbox = gtk.HBox()
         nick_hbox.pack_start(self.nick, True, True)
-        if self.nick_format:
-            nick_hbox.pack_start(self.nick_format, False)
-        nick_hbox.pack_start(self.mail, False)
         nick_hbox.pack_start(self.search, False)
 
         # enable this code and you'll get a nice button which fires a signal
@@ -162,13 +137,8 @@ class UserPanel(gtk.VBox):
             self.status.hide()
 
         self.search.show()
-        if self.nick_format:
-            self.nick_format.show_all()
         if self.userpanel_button:
             self.userpanel_button.show()
-        # el botón de correo contaba los correos de Hotmail; ni Escargot ni
-        # XMPP tienen eso, así que ya no se muestra
-        self.mail.hide()
         self.toolbar.show()
 
     def show_all(self):
@@ -182,8 +152,6 @@ class UserPanel(gtk.VBox):
         self.message.enabled = value
         self.status.set_sensitive(value)
         self.search.set_sensitive(value)
-        if self.nick_format:
-            self.nick_format.set_sensitive(value)
         if self.userpanel_button:
             self.userpanel_button.set_sensitive(value)
         self._enabled = value
@@ -241,20 +209,6 @@ class UserPanel(gtk.VBox):
         av_chooser.set_modal(True)
         av_chooser.show()
 
-    def _on_nick_format_clicked(self, button):
-        '''abre la ventana para dar formato al apodo'''
-        from . import NickFormat
-
-        def on_accept(nick):
-            if nick != self.session.contacts.me.nick:
-                self.session.set_nick(nick)
-
-        parent = self.get_toplevel()
-        if not isinstance(parent, gtk.Window):
-            parent = None
-        NickFormat.NickFormatDialog(self.session.contacts.me.nick, on_accept,
-                                    parent)
-
     def _on_nick_changed(self, textfield, old_text, new_text):
         '''method called when the nick is changed'''
         self.session.set_nick(new_text)
@@ -262,13 +216,6 @@ class UserPanel(gtk.VBox):
     def _on_message_changed(self, textfield, old_text, new_text):
         '''method called when the nick is changed'''
         self.session.set_message(new_text)
-
-    def _on_show_mail_inbox_changed(self, value):
-        '''callback called when config.b_show_mail_inbox changes'''
-        self.mail.hide()  # ya no hay buzón que contar
-
-    def set_mail_count(self, count):
-        self.mail.set_label("(%d)" % count)
 
     def _add_subscriptions(self):
         '''subscribe all signals'''
@@ -290,8 +237,6 @@ class UserPanel(gtk.VBox):
             self.on_profile_update_succeed)
         self.session.signals.profile_set_succeed.subscribe(
             self.on_profile_update_succeed)
-        self.session.config.subscribe(self._on_show_mail_inbox_changed,
-            'b_show_mail_inbox')
 
         extension.subscribe(
             self._on_userpanel_button_changed, "userpanel button")
@@ -315,8 +260,6 @@ class UserPanel(gtk.VBox):
             self.on_profile_update_succeed)
         self.session.signals.profile_set_succeed.unsubscribe(
             self.on_profile_update_succeed)
-        self.session.config.unsubscribe(self._on_show_mail_inbox_changed,
-            'b_show_mail_inbox')
 
         extension.unsubscribe(
             self._on_userpanel_button_changed, "userpanel button")

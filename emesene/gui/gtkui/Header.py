@@ -19,7 +19,6 @@
 import gtk
 import extension
 from . import utils
-from gui.base import Plus
 import gui
 
 class Header(gtk.HBox):
@@ -82,7 +81,7 @@ class Header(gtk.HBox):
         nick_list = []
         for member in self.members:
             contact = self.session.contacts.safe_get(member)
-            nick_list.append(Plus.msnplus_strip(contact.nick))
+            nick_list.append(contact.nick)
 
         clipboard = gtk.clipboard_get(gtk.gdk.SELECTION_CLIPBOARD)
         clipboard.set_text(', '.join(nick_list))
@@ -91,7 +90,7 @@ class Header(gtk.HBox):
         pm_list = []
         for member in self.members:
             contact = self.session.contacts.safe_get(member)
-            pm_list.append(Plus.msnplus_strip(contact.message))
+            pm_list.append(contact.message)
 
         clipboard = gtk.clipboard_get(gtk.gdk.SELECTION_CLIPBOARD)
         clipboard.set_text(', '.join(pm_list))

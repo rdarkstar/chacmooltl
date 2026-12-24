@@ -57,7 +57,7 @@ class YouTubeProvider(object):
         response = requests.get(OEMBED, timeout=TIMEOUT, params={
             'url': 'https://www.youtube.com/watch?v=' + video_id,
             'format': 'json'},
-            headers={'User-Agent': 'ChacMool-Messenger'})
+            headers={'User-Agent': 'ChacMoolTL'})
         if response.status_code in (401, 403, 404):
             # privado, eliminado o con la inserción desactivada
             log.info('youtube %s: %s', video_id, response.status_code)

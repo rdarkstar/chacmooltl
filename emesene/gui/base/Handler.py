@@ -76,8 +76,6 @@ class FileHandler(object):
         else:
             self.session.close(True)
 
-    def on_disconnect_endpoint_selected(self, ep_id):
-        self.session.disconnect_endpoint(ep_id)
 
 class ActionsHandler(object):
     '''this handler contains all the handlers needed to handle the actions
@@ -271,7 +269,7 @@ class HelpHandler(object):
         try:
             import requests
             response = requests.get(RELEASES_API, timeout=15,
-                                    headers={'User-Agent': 'ChacMool-Messenger'})
+                                    headers={'User-Agent': 'ChacMoolTL'})
             response.raise_for_status()
             release = response.json()
             remote = release.get('tag_name', '').lstrip('vV')

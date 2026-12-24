@@ -26,7 +26,6 @@ from glib import timeout_add, source_remove
 import xml.sax.saxutils
 
 from gui.gtkui import check_gtk3
-from gui.base import Plus
 
 class Tooltips(gtk.Window):
     ''' Class that implements the tooltips shown in the user list '''
@@ -141,8 +140,8 @@ class Tooltips(gtk.Window):
         ''' shows the tooltip of an e3.Contact '''
         self.tag = -1
 
-        text = xml.sax.saxutils.escape(Plus.msnplus_strip(obj.display_name))
-        message = Plus.msnplus_strip(obj.message) \
+        text = xml.sax.saxutils.escape(obj.display_name)
+        message = obj.message \
                     if obj.media == '' else obj.media
         text += '\n<span size="small">' \
                 + xml.sax.saxutils.escape(message) + '</span>'

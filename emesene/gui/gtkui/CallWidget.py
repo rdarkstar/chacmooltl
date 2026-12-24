@@ -40,7 +40,7 @@ class CallWindow(gtk.Window):
         self.add(vbox)
         self.movie_window_other = gtk.DrawingArea()
         self.movie_window_self = gtk.DrawingArea()
-        developer_ads = gtk.Label("If you want to send your audio/video, just fix emesene/e3/papylib/PapyConference.py and add a nice gui to it.")
+        developer_ads = gtk.Label("Audio and video calls are not available yet.")
         developer_ads.set_line_wrap(True)
         vbox.pack_start(developer_ads, False)
         vbox.pack_start(self.movie_window_other)

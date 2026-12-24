@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
-"Report-Msgid-Bugs-To: https://github.com/rdarkstar/ChacMool/issues\n"
-"POT-Creation-Date: 2026-12-23 14:16-0600\n"
+"Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
+"POT-Creation-Date: 2026-12-24 12:58-0600\n"
 "PO-Revision-Date: 2012-08-28 13:40+0000\n"
 "Last-Translator: Josh F <josh.fradley@gmail.com>\n"
 "Language-Team: English (United Kingdom) <en_GB@li.org>\n"
@@ -61,28 +61,6 @@ msgid "File transfer successful"
 msgstr "File transfer successful"
 
 #: e3/common/notification.py
-msgid "Information of another signed in location has been changed"
-msgstr "Information about another signed in location has been changed"
-
-#: e3/common/notification.py
-#, python-format
-msgid "New mail from %s"
-msgstr "New mail from %s"
-
-#: e3/common/notification.py
-msgid "Notification"
-msgstr "Notification"
-
-#: e3/common/notification.py
-msgid "You have signed in from another location"
-msgstr "You have signed in from another location"
-
-#: e3/common/notification.py
-#, python-format
-msgid "You have signed in from another location: %s"
-msgstr ""
-
-#: e3/common/notification.py
 msgid "is offline"
 msgstr "is offline"
 
@@ -93,26 +71,6 @@ msgstr "is online"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "is typing a message"
-
-#: e3/papylib/PapyEvents.py
-msgid "Authentication failure"
-msgstr "Authentication failure"
-
-#: e3/papylib/PapyEvents.py
-msgid "Logged in from another location"
-msgstr "Logged in from another location"
-
-#: e3/papylib/PapyEvents.py
-msgid "Network error"
-msgstr "Network error"
-
-#: e3/papylib/PapyEvents.py
-msgid "Protocol error"
-msgstr "Protocol error"
-
-#: e3/papylib/PapyEvents.py
-msgid "Server down"
-msgstr "Server is down"
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -292,7 +250,7 @@ msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/MucRoomBrowser.py
-#: gui/gtkui/NickFormat.py plugins/nowplaying/plugin.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -575,7 +533,7 @@ msgstr ""
 msgid "Status history"
 msgstr "Status history"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/NickFormat.py
+#: gui/gtkui/ContactInformation.py
 msgid "Text"
 msgstr ""
 
@@ -916,7 +874,7 @@ msgstr "Contacts online"
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr ""
 
-#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/gtkui/Preferences.py
+#: gui/gtkui/Dialog.py gui/gtkui/IconView.py
 msgid "Delete"
 msgstr "Delete"
 
@@ -1108,40 +1066,6 @@ msgstr "User"
 #: gui/gtkui/Dialog.py
 msgid "User invitation"
 msgstr "User invitation"
-
-#: gui/gtkui/Dialog.py
-msgid "You have a broken profile"
-msgstr "Your profile appears to be broken"
-
-#: gui/gtkui/Dialog.py
-msgid ""
-"Your live profile seems to be broken,\n"
-"which will cause you to experience issues\n"
-"with your display name, picture\n"
-"and/or personal message.\n"
-"\n"
-"You can fix it now by re-uploading\n"
-"your profile picture on the\n"
-"Live Messenger website that will open,\n"
-"or you can choose to fix it later.\n"
-"To fix your profile, emesene must be closed.\n"
-"Clicking Yes will close emesene.\n"
-"\n"
-"Do you want to fix your profile now?"
-msgstr ""
-"Your live profile seems to be broken,\n"
-"which will cause you to experience issues\n"
-"with your display name, picture\n"
-"and/or personal message.\n"
-"\n"
-"You can fix it by re-uploading\n"
-"your profile picture on the\n"
-"Live Messenger website that will open,\n"
-"or you can choose to fix it later.\n"
-"To fix your profile, emesene must be closed.\n"
-"Clicking Yes will close emesene.\n"
-"\n"
-"Do you want to fix your profile now?"
 
 #: gui/gtkui/Dialog.py
 msgid "room@conference.server"
@@ -1367,16 +1291,8 @@ msgid "user or password fields are empty"
 msgstr "User or password fields are empty"
 
 #: gui/gtkui/MainMenu.py
-msgid "All other endpoints"
-msgstr "All other endpoints"
-
-#: gui/gtkui/MainMenu.py
 msgid "Check for updates"
 msgstr "Check for updates"
-
-#: gui/gtkui/MainMenu.py
-msgid "Disconnect endpoints"
-msgstr "Disconnect endpoints"
 
 #: gui/gtkui/MainMenu.py
 msgid "G_roup offline contacts"
@@ -1449,15 +1365,6 @@ msgstr "_Profile"
 #: gui/gtkui/MainMenu.py
 msgid "_Website"
 msgstr "_Website"
-
-#: gui/gtkui/MainWindow.py
-msgid "Connect Emesene and Facebook"
-msgstr "Connect Emesene and Facebook"
-
-#: gui/gtkui/MainWindow.py
-msgid "Please login into facebook and copy the url opened in your browser here"
-msgstr ""
-"Please login into facebook and copy the url opened in your browser here"
 
 #: gui/gtkui/MucOccupants.py
 msgid "About"
@@ -1575,106 +1482,14 @@ msgstr ""
 msgid "server.org or conference.server.org"
 msgstr ""
 
-#: gui/gtkui/NickFormat.py
-msgid "Accept"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Background"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Bold"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose a color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose the start color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Choose the start color and then the end color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Color of:"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Format my nick"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Gradient"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Italic"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "More colors..."
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Now choose the end color"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Preview"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Remove format"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid ""
-"Select part of your nick and choose a style or a color. With nothing "
-"selected, it applies to the whole nick."
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Strikethrough"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid "Underline"
-msgstr ""
-
-#: gui/gtkui/NickFormat.py
-msgid ""
-"Your contacts with Chac Mool or with Messenger + MSN Plus see the colors; "
-"other programs show the codes as they are."
-msgstr ""
-
 #: gui/gtkui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "<b>WARNING: The information provided below may be inaccurate.</b>"
-msgstr "<b>WARNING: The information provided below may be inaccurate.</b>"
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"<b>WARNING: This will reset your facebook token.\n"
-"emesene will ask you to login into facebook on next login</b>"
-msgstr ""
-"<b>WARNING: This will reset your facebook token.\n"
-"emesene will ask you to login into facebook on next login</b>"
-
-#: gui/gtkui/Preferences.py
 msgid "API key:"
 msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Add to contacts"
-msgstr "Add to contacts"
 
 #: gui/gtkui/Preferences.py
 msgid "Adium theme"
@@ -1687,10 +1502,6 @@ msgstr "Adium theme variant"
 #: gui/gtkui/Preferences.py
 msgid "Allow auto scroll in conversation"
 msgstr "Allow auto-scroll in the conversation window"
-
-#: gui/gtkui/Preferences.py
-msgid "Allow list:"
-msgstr "Allow list:"
 
 #: gui/gtkui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
@@ -1709,11 +1520,6 @@ msgid "Apply"
 msgstr "Apply"
 
 #: gui/gtkui/Preferences.py
-#, python-format
-msgid "Are you sure you want to delete %s from your authorized contacts?"
-msgstr "Are you sure you want to delete %s from your authorised contacts?"
-
-#: gui/gtkui/Preferences.py
 msgid "Author"
 msgstr "Author"
 
@@ -1722,28 +1528,12 @@ msgid "Automatic detection"
 msgstr "Automatic detection"
 
 #: gui/gtkui/Preferences.py
-msgid "Automatically check Facebook mail"
-msgstr "Automatically check Facebook mail"
-
-#: gui/gtkui/Preferences.py
-msgid "Automatically download Facebook status"
-msgstr "Automatically download Facebook status"
-
-#: gui/gtkui/Preferences.py
-msgid "Automatically download profile photo"
-msgstr "Automatically download profile photo"
-
-#: gui/gtkui/Preferences.py
 msgid "Avatar on conversation left side"
 msgstr "Avatar on left side of conversation"
 
 #: gui/gtkui/Preferences.py
 msgid "Behavior"
 msgstr "Behavior"
-
-#: gui/gtkui/Preferences.py
-msgid "Block list:"
-msgstr "Block list:"
 
 #: gui/gtkui/Preferences.py
 msgid "Bottom"
@@ -1764,12 +1554,6 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Choose a Directory"
 msgstr "Choose a Directory"
-
-#: gui/gtkui/Preferences.py
-msgid ""
-"Codes like [b]bold[/b] or [c=4]color[/c] in nicknames. Turned off, the codes "
-"are removed and only the text is shown."
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Contact list avatar size"
@@ -1824,16 +1608,8 @@ msgid "Disabled"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Disconnect other endpoints when logging in"
-msgstr "Disconnect other endpoints when logging in"
-
-#: gui/gtkui/Preferences.py
 msgid "Emote theme"
 msgstr "Emote theme"
-
-#: gui/gtkui/Preferences.py
-msgid "Enable Facebook integration"
-msgstr "Enable Facebook integration"
 
 #: gui/gtkui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
@@ -1849,24 +1625,8 @@ msgstr ""
 "(requires %s)"
 
 #: gui/gtkui/Preferences.py
-msgid "Endpoint name"
-msgstr "Endpoint name"
-
-#: gui/gtkui/Preferences.py
-msgid "Escargot Messenger"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Extensions"
 msgstr "Extensions"
-
-#: gui/gtkui/Preferences.py
-msgid "Facebook"
-msgstr "Facebook"
-
-#: gui/gtkui/Preferences.py
-msgid "Facebook Integration:"
-msgstr "Facebook Integration:"
 
 #: gui/gtkui/Preferences.py
 msgid "File transfers"
@@ -1907,22 +1667,12 @@ msgid ""
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid ""
-"If you have problems with your nickname, message or picture, open the "
-"Escargot website and sign in with your account. Then restart Chac Mool."
-msgstr ""
-
-#: gui/gtkui/Preferences.py
 msgid "Image theme"
 msgstr "Image theme"
 
 #: gui/gtkui/Preferences.py
 msgid "Integrated mode"
 msgstr "Integrated mode"
-
-#: gui/gtkui/Preferences.py
-msgid "Keep-alive conversations"
-msgstr "Keep-alive conversations"
 
 #: gui/gtkui/Preferences.py
 msgid "Language"
@@ -1961,14 +1711,6 @@ msgid "Messages events:"
 msgstr "Message events:"
 
 #: gui/gtkui/Preferences.py
-msgid "Move to allow list"
-msgstr "Move to allow list"
-
-#: gui/gtkui/Preferences.py
-msgid "Move to block list"
-msgstr "Move to block list"
-
-#: gui/gtkui/Preferences.py
 msgid "Multiple Conversations"
 msgstr "Multiple Conversations"
 
@@ -1979,10 +1721,6 @@ msgstr "Mute notifications"
 #: gui/gtkui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
 msgstr "Mute sounds when the conversation has focus"
-
-#: gui/gtkui/Preferences.py
-msgid "Name for this endpoint"
-msgstr "Name for this endpoint"
 
 #: gui/gtkui/Preferences.py
 msgid "Nick format"
@@ -2017,24 +1755,12 @@ msgid "Notify when a new version is available"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Notify when information of signed in location is changed"
-msgstr "Notify when signed in location information is changed"
-
-#: gui/gtkui/Preferences.py
-msgid "Notify when signed in from another location"
-msgstr "Notify when signed in from another location"
-
-#: gui/gtkui/Preferences.py
 msgid "OS X Integration:"
 msgstr "OS X Integration:"
 
 #: gui/gtkui/Preferences.py
 msgid "Only when available"
 msgstr "Only when available"
-
-#: gui/gtkui/Preferences.py
-msgid "Open escargot.chat website"
-msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Override incoming text color"
@@ -2073,14 +1799,6 @@ msgid "Position:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Publish Facebook status"
-msgstr "Publish Facebook status"
-
-#: gui/gtkui/Preferences.py
-msgid "Red contacts are not in your contact list."
-msgstr "Contacts in red are not in your contact list."
-
-#: gui/gtkui/Preferences.py
 msgid ""
 "Requires WebKit2GTK. On Debian or Ubuntu install it with: sudo apt install "
 "gir1.2-webkit2-4.1"
@@ -2089,10 +1807,6 @@ msgstr ""
 #: gui/gtkui/Preferences.py
 msgid "Reset"
 msgstr "Reset"
-
-#: gui/gtkui/Preferences.py
-msgid "Reset Facebook settings"
-msgstr "Reset Facebook settings"
 
 #: gui/gtkui/Preferences.py
 msgid "Right"
@@ -2119,10 +1833,6 @@ msgid "Seconds:"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
-msgid "Security events:"
-msgstr "Security events:"
-
-#: gui/gtkui/Preferences.py
 msgid "Select language:"
 msgstr "Select language:"
 
@@ -2136,10 +1846,6 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
-
-#: gui/gtkui/Preferences.py
-msgid "Show MSN Plus colors and formatting in names"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -2266,7 +1972,7 @@ msgstr ""
 
 #: gui/gtkui/Preferences.py
 msgid ""
-"Use Chac Mool pop-ups (Messenger style) instead of the system notifications"
+"Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
 
 #: gui/gtkui/Preferences.py
@@ -2292,10 +1998,6 @@ msgid "Weekly check for plugins/themes updates on startup"
 msgstr "Weekly check for plugins/themes updates on startup"
 
 #: gui/gtkui/Preferences.py
-msgid "Yellow contacts don't have you in their contact list."
-msgstr "Contacts in yellow don't have you in their contact list."
-
-#: gui/gtkui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
@@ -2308,16 +2010,8 @@ msgid "minutes"
 msgstr ""
 
 #: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
-msgid "Parse MSN+ markup, showing colors, gradients and effects"
-msgstr "Parse MSN+ markup, showing colours, gradients and effects"
-
-#: gui/gtkui/Renderers.py gui/gtkui/RenderersNew.py
-msgid ""
-"Strip MSN+ markup, not showing any effect/color, but improving the "
-"readability"
+msgid "Shows names with their emoticons"
 msgstr ""
-"Strip MSN+ markup, not showing any effect/colour, but improving the "
-"readability"
 
 #: gui/gtkui/SearchEntry.py
 msgid "Clear the search"
@@ -2344,20 +2038,12 @@ msgid "A widget to display the conversation messages"
 msgstr "A widget to display the conversation messages"
 
 #: gui/gtkui/UserPanel.py
-msgid "Click here to access your mail"
-msgstr "Click here to access your mail"
-
-#: gui/gtkui/UserPanel.py
 msgid "Click here to set your message"
 msgstr "Click here to set your message"
 
 #: gui/gtkui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Click here to set your nickname"
-
-#: gui/gtkui/UserPanel.py
-msgid "Format my nick (MSN Plus colors and styles)"
-msgstr ""
 
 #: gui/gtkui/UserPanel.py
 msgid "Search (Ctrl+F)"

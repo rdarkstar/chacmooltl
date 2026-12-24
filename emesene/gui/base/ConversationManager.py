@@ -281,7 +281,7 @@ class ConversationManager(object):
             request_history(members[0], cid)
         elif members and len(members) == 1 and \
                 self.session.config.get_or_set('b_log_enabled', True):
-            # sin historial en el servidor (p. ej. Escargot): el guardado
+            # sin historial en el servidor: el guardado
             # en este equipo
             load_local = getattr(conversation, 'load_local_history', None)
             limit = self.session.config.get_or_set('i_local_history', 20)

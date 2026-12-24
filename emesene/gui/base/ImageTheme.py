@@ -56,7 +56,6 @@ class ImageTheme(MetaData):
         self.blocked_overlay_big= None
         self.transfer_success   = None
         self.transfer_unsuccess = None
-        self.service_msn        = None
         self.service_jabber     = None
         self.service_facebook   = None
         self.service_gtalk      = None
@@ -108,7 +107,6 @@ class ImageTheme(MetaData):
         self.blocked_overlay_big = self.get_image(path, "blocked-overlay-big.png")
         self.transfer_success = self.get_image(path, "transfer_success.png")
         self.transfer_unsuccess = self.get_image(path, "transfer_unsuccess.png")
-        self.service_msn = self.get_image(path, "msn.png")
         self.service_jabber = self.get_image(path, "jabber.png")
         self.service_facebook = self.get_image(path, "facebook.png")
         self.service_gtalk = self.get_image(path, "gtalk.png")

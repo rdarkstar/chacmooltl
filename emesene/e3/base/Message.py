@@ -17,7 +17,7 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 class Message(object):
-    '''a class that represent a msn message'''
+    '''a class that represents a message'''
     (TYPE_MESSAGE, TYPE_TYPING, TYPE_NUDGE, TYPE_P2P, TYPE_UNK,
      TYPE_FLNMSG, TYPE_OLDMSG, TYPE_INFO, TYPE_PICTURE) = list(range(9))
 
@@ -149,7 +149,7 @@ class Color(object):
         #rrggbb, rrggbb, #rgb, rgb'''
 
         if hex_str.startswith('#'):
-            if hex_str == '#0': #some MSN clients define black as simply '#0'
+            if hex_str == '#0': #some clients define black as simply '#0'
                 hex_str = '#000000'
 
             if len(hex_str) not in (4, 7):

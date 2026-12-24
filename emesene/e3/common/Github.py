@@ -37,7 +37,7 @@ TIMEOUT = 20
 API_GITHUB_FETCHTREE = "https://api.github.com/repos/%s/%s/git/trees/%s?recursive=1"
 RAW_GITHUB = "https://raw.githubusercontent.com/%s/%s/%s/%s"
 
-HEADERS = {'User-Agent': 'ChacMool-Messenger'}
+HEADERS = {'User-Agent': 'ChacMoolTL'}
 
 
 class Github(object):

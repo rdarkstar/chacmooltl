@@ -138,12 +138,6 @@ except ImportError as exc:
     xmpp = None
     print('Errors occurred while importing xmpp backend: %s' % str(exc))
 
-try:
-    from e3 import papylib
-except ImportError as exc:
-    papylib = None
-    print('Errors occurred while importing msn backend: %s' % str(exc))
-
 from e3.common.pluginmanager import get_pluginmanager
 import interfaces
 import gui
@@ -205,10 +199,6 @@ class Controller(object):
         if xmpp is not None:
             extension.register('session', xmpp.Session)
             extension.set_default('session', xmpp.Session)
-
-        if papylib is not None:
-            extension.register('session', papylib.Session)
-            extension.set_default('session', papylib.Session)
 
         #external API stuff
         self.dbus_ext = extension.get_and_instantiate('external api')
@@ -407,7 +397,6 @@ class Controller(object):
                 conv_manager.close_all()
 
         if self.session:
-            self.session.stop_mail_client()
             self.session.quit()
             self._save_application_language()
             self.session.save_extensions_config()
@@ -649,7 +638,6 @@ class Controller(object):
 
         self.check_for_updates()
 
-        self.session.start_mail_client()
         self.logged_in = True
         self.network_checker.set_new_session(self.session)
 
@@ -688,8 +676,6 @@ class Controller(object):
         self.session.config.get_or_set('b_play_contact_offline', True)
 
         self.session.config.get_or_set('b_mute_notification', False)
-        self.session.config.get_or_set('b_notify_endpoint_added', True)
-        self.session.config.get_or_set('b_notify_endpoint_updated', False)
         self.session.config.get_or_set('b_notify_contact_online', True)
         self.session.config.get_or_set('b_notify_contact_offline', True)
         self.session.config.get_or_set('b_notify_receive_message', True)
@@ -698,7 +684,6 @@ class Controller(object):
         self.session.config.get_or_set('b_notify_only_when_available', True)
 
         self.session.config.get_or_set('b_show_userpanel', True)
-        self.session.config.get_or_set('b_show_mail_inbox', False)
         self.session.config.get_or_set('b_show_emoticons', True)
         self.session.config.get_or_set('b_conversation_bubbles', True)
         self.session.config.get_or_set('b_adium_hw_acceleration', True)

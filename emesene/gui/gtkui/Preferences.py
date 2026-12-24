@@ -194,8 +194,6 @@ class Preferences(gtk.Window):
         self.sound.remove_subscriptions()
         self.notifications_page.remove_subscriptions()
         self.general.remove_subscriptions()
-        if hasattr(self, 'msn_papylib'):
-            self.msn_papylib.privacy.remove_subscriptions()
 
     def remove_from_list(self, icon, text, page):
 
@@ -231,44 +229,6 @@ class Preferences(gtk.Window):
             # we can remove that field in LIST
             self.listStore.append([self.render_icon(i['stock_id'],
                              gtk.ICON_SIZE_LARGE_TOOLBAR), i['text']])
-
-        msn_in_list = False
-        fb_in_list = False
-        for pair in self.LIST:
-            msn_in_list = msn_in_list or pair['text'] == _('Escargot Messenger')
-            fb_in_list = fb_in_list or pair['text'] == _('Facebook')
-
-        if 'msn' in self.session.SERVICES:
-        # only when session is papylib.
-            if not msn_in_list:
-                self.LIST.append({'stock_id' : gtk.STOCK_NETWORK,
-                                 'text' : _('Escargot Messenger')})
-                self.listStore.append([self.render_icon(gtk.STOCK_NETWORK,
-                                      gtk.ICON_SIZE_LARGE_TOOLBAR),
-                                      _('Escargot Messenger')])
-            self.msn_papylib = MSNPapylib(self.session)
-            self.msn_papylib_page = self.msn_papylib
-            self.page_dict.append(self.msn_papylib_page)
-        elif msn_in_list:
-            self.LIST.remove({'stock_id' : gtk.STOCK_NETWORK,
-                         'text' : _('Escargot Messenger')})
-            self.__refresh_list()
-
-        if 'facebook' in self.session.SERVICES and self.session._is_facebook:
-        # only when session is papylib.
-            if not fb_in_list:
-                self.LIST.append({'stock_id' : gtk.STOCK_NETWORK,
-                                 'text' : _('Facebook')})
-                self.listStore.append([self.render_icon(gtk.STOCK_NETWORK,
-                                      gtk.ICON_SIZE_LARGE_TOOLBAR),
-                                      _('Facebook')])
-            self.facebook = Facebook(self.session)
-            self.facebook_page = self.facebook
-            self.page_dict.append(self.facebook_page)
-        elif fb_in_list:
-            self.LIST.remove({'stock_id' : gtk.STOCK_NETWORK,
-                         'text' : _('Facebook')})
-            self.__refresh_list()
 
         for i in range(len(self.page_dict)):
             self.notebook.append_page(self.page_dict[i])
@@ -349,16 +309,6 @@ class SwitchRow(_Gtk.Box):
 
     def set_label(self, text):
         self.label.set_text(text)
-
-
-def _papylib_endpoint_default():
-    '''«Chac Mool (nombre del equipo)»: el botón de restablecer del nombre
-    de la ubicación vuelve a este valor'''
-    try:
-        from e3.papylib.Session import default_endpoint_name
-        return default_endpoint_name()
-    except Exception:
-        return 'Chac Mool'
 
 
 class BaseTable(gtk.Table):
@@ -717,16 +667,6 @@ class MainWindow(BaseTable):
                                   ContactList.GROUP_TPL, _('Group Format Help'),
                                   has_apply=True)
 
-        # antes era "nick renderer" en la pestaña Extensiones
-        plus = SwitchRow(
-            _('Show MSN Plus colors and formatting in names'))
-        plus.set_tooltip_text(_('Codes like [b]bold[/b] or [c=4]color[/c] '
-                                'in nicknames. Turned off, the codes are '
-                                'removed and only the text is shown.'))
-        plus.set_active(self._msnplus_in_use())
-        plus.connect('toggled', self._on_msnplus_toggled)
-        self.append_row(plus, None)
-
         # aviso de versión nueva (no en la Microsoft Store ni en Flatpak:
         # ahí las actualizaciones llegan solas)
         from e3.common import UpdateCheck
@@ -761,33 +701,6 @@ class MainWindow(BaseTable):
 
 
         self.show_all()
-
-    @staticmethod
-    def _nick_renderers():
-        '''(con formato de MSN Plus, sin formato)'''
-        plus = no_plus = None
-        for ext in (extension.get_extensions('nick renderer') or {}).values():
-            if ext.__name__ == 'CellRendererPlus':
-                plus = ext
-            elif ext.__name__ == 'CellRendererNoPlus':
-                no_plus = ext
-        return plus, no_plus
-
-    def _msnplus_in_use(self):
-        plus, _no_plus = self._nick_renderers()
-        return plus is not None and \
-            extension.get_default('nick renderer') is plus
-
-    def _on_msnplus_toggled(self, check):
-        plus, no_plus = self._nick_renderers()
-        cls = plus if check.get_active() else no_plus
-        if cls is None:
-            return
-        identifier = extension._get_class_name(cls)
-        extension.set_default_by_id('nick renderer', identifier)
-        if self.session.config.d_extensions is None:
-            self.session.config.d_extensions = {}
-        self.session.config.d_extensions['nick renderer'] = identifier
 
 class ConversationWindow(BaseTable):
     """the panel to display/modify the config related to the gui
@@ -1034,13 +947,6 @@ class Notification(BaseTable):
             'session.config.b_notify_typing'))
         self.array.append(self.append_check(_('Notify also when the conversation has focus'),
             'session.config.b_notify_when_focussed'))
-        if self.session and self.session.session_has_service(e3.Session.SERVICE_ENDPOINTS):
-            self.append_markup('<b>'+_('Security events:')+'</b>')
-            self.array.append(self.append_check(_('Notify when signed in from another location'),
-                'session.config.b_notify_endpoint_added'))
-            self.array.append(self.append_check(_('Notify when information of signed in location is changed'),
-                'session.config.b_notify_endpoint_updated'))
-
         self._add_popup_settings()
 
         self._on_mute_notification_changed(self.session.config.b_mute_notification)
@@ -1051,7 +957,7 @@ class Notification(BaseTable):
         self.show_all()
 
     def _add_popup_settings(self):
-        '''ventanas emergentes de Chac Mool (estilo MSN)'''
+        '''ventanas emergentes propias de Chac Mool TL'''
         config = self.session.config
         config.get_or_set('b_chacmool_popups', os.name == 'nt')
         config.get_or_set('s_popup_position', 'bottom-right')
@@ -1059,7 +965,7 @@ class Notification(BaseTable):
 
         self.append_markup('<b>'+_('Pop-up windows:')+'</b>')
         self.array.append(self.append_check(
-            _('Use Chac Mool pop-ups (Messenger style) instead of the '
+            _('Use Chac Mool TL pop-ups (classic style) instead of the '
               'system notifications'), 'session.config.b_chacmool_popups'))
 
         positions = [('bottom-right', _('Bottom right')),
@@ -1103,7 +1009,7 @@ class Notification(BaseTable):
         popup.configure(self.session.config)
         logo = gui.theme.image_theme.logo
         popup.GtkNotification(
-            'Chac Mool', _('This is how messages will look.'),
+            'Chac Mool TL', _('This is how messages will look.'),
             'file://' + logo if logo else None)
 
     def _on_mute_notification_changed(self, value):
@@ -1447,7 +1353,7 @@ class Extension(BaseTable):
         self.categories.set_active(0)
 
 class GeneralTab(BaseTable):
-    """ This panel contains some msn-papylib specific settings """
+    """ General settings: history, GIFs, links... """
 
     def __init__(self, session):
         """constructor
@@ -1751,397 +1657,3 @@ class GeneralTab(BaseTable):
             glib.idle_add(show)
 
         self.session.logger.delete_chats(None, done)
-
-class MSNPapylib(BaseTable):
-    """ This panel contains some msn-papylib specific settings """
-
-    def __init__(self, session):
-        """constructor
-        """
-        BaseTable.__init__(self, 1, 1)
-        self.set_border_width(5)
-        self.session = session
-
-        align_prin = gtk.Alignment(0.5, 0.5, 1, 1)
-        vbox = gtk.VBox(False, 5)
-        vbox.set_border_width(10)
-        align_prin.add(vbox)
-
-        c_keep = SwitchRow(_("Keep-alive conversations"))
-        c_keep.set_active(self.session.config.b_papylib_keepalive)
-        c_keep.connect('toggled', self._on_keepalive_toggled)
-        vbox.pack_start(c_keep, False, False)
-
-        c_ep = SwitchRow(_("Disconnect other endpoints when logging in"))
-        c_ep.set_active(self.session.config.b_papylib_disconnect_ep)
-        c_ep.connect('toggled', self._on_ep_toggled)
-        vbox.pack_start(c_ep, False, False)
-        s_entry = self.create_entry_default(_('Endpoint name'), 'epname',
-                                  'session.config.s_papylib_endpoint_name',
-                                  _papylib_endpoint_default(),
-                                  _('Name for this endpoint'),
-                                  has_help=False, has_apply=True)
-        self.session.config.subscribe(self._on_endpoint_name_changed,
-                                      's_papylib_endpoint_name')
-        vbox.pack_start(s_entry, False, False)
-
-        l_text = gtk.Label(_('If you have problems with your nickname, '
-                        'message or picture, open the Escargot website and '
-                        'sign in with your account. Then restart Chac Mool.'))
-        l_text.set_line_wrap(True)
-
-        vbox.pack_start(l_text, False, False)
-
-        hbox = gtk.HBox(False, 0)
-        align2 = gtk.Alignment(0.5, 0.5, 1, 1)
-        hbox.pack_start(align2, True, False)
-        button = gtk.Button(_('Open escargot.chat website'))
-        button.connect('clicked', self._on_live_profile_clicked)
-        align2.add(button)
-
-        vbox.pack_start(hbox, False, False)
-
-        self.attach(align_prin, 0, 1, 0, 1)
-
-        # lists to manage contacts
-        self.privacy = PrivacySettings(self.session)
-        vbox.pack_start(self.privacy, True, True)
-
-        self.show_all()
-
-    def _on_keepalive_toggled(self, widget):
-        ''' enable/disable conversation's keepalives in papyon '''
-        worker = self.session.get_worker()
-        worker.keepalive_conversations = widget.get_active()
-        self.session.config.b_papylib_keepalive = widget.get_active()
-
-    def _on_ep_toggled(self, widget):
-        ''' enable/disable conversation's keepalives in papyon '''
-        worker = self.session.get_worker()
-        worker.disconnect_ep = widget.get_active()
-        self.session.config.b_papylib_disconnect_ep = widget.get_active()
-
-    def _on_live_profile_clicked(self, arg):
-        ''' called when live profile button is clicked '''
-        profile_url = self.session.get_worker().profile_url
-        gui.base.Desktop.open(profile_url)
-
-    def _on_endpoint_name_changed(self, value):
-        self.session.set_endpoint_name(value)
-
-    def remove_subscriptions(self):
-        self.session.config.unsubscribe(self._on_endpoint_name_changed,
-                                        's_papylib_endpoint_name')
-
-class Facebook(BaseTable):
-    """ This panel contains some facebook specific settings """
-
-    def __init__(self, session):
-        """constructor
-        """
-        BaseTable.__init__(self, 1, 1)
-        self.set_border_width(5)
-        self.session = session
-
-        self.append_markup('<b>'+_('Facebook Integration:')+'</b>')
-        self.append_check(_('Enable Facebook integration'),
-                          'session.config.b_fb_enable_integration')
-        self.append_check(_('Automatically check Facebook mail'),
-                          'session.config.b_fb_mail_check')
-        self.append_check(_('Automatically download Facebook status'),
-                          'session.config.b_fb_status_download')
-        self.append_check(_('Publish Facebook status'),
-                          'session.config.b_fb_status_write')
-        self.append_check(_('Automatically download profile photo'),
-                          'session.config.b_fb_picture_download')
-
-        # box with help message
-        if hasattr(gtk, "InfoBar"):
-            eventBox = gtk.InfoBar()
-            eventBox.set_message_type(gtk.MESSAGE_INFO)
-            box = eventBox.get_content_area ()
-        else:
-            eventBox = gtk.EventBox()
-            eventBox.modify_bg(gtk.STATE_NORMAL, gtk.gdk.Color('#EDDE5C'))
-            # icon
-            box = gtk.HBox()
-            eventBox.add(box)
-
-        # icon
-        image = gtk.image_new_from_stock(gtk.STOCK_DIALOG_INFO,
-                                         gtk.ICON_SIZE_LARGE_TOOLBAR)
-        box.pack_start(image)
-
-        markup = '<span foreground="black"> %s </span>'
-        noticelabel = gtk.Label()
-        text = _("<b>WARNING: This will reset your facebook token."
-                 "\nemesene will ask you to login into facebook on"
-                 " next login</b>")
-        noticelabel.set_markup(markup % text)
-        box.pack_start(noticelabel)
-
-        self.append_row(eventBox, None)
-
-        self.add_button(_('Reset Facebook settings'), 0, 7,
-                self.reset_facebook_login, 0, 0)
-
-        self.show_all()
-
-    def reset_facebook_login(self, button):
-        '''Reset facebook integration settings'''
-        self.session.config.avatar_url = None
-        self.session.config.facebook_token = None
-
-class PrivacySettings(gtk.VBox):
-    ''' A panel to manage contacts for MSN '''
-
-    def __init__(self, session):
-        ''' constructor '''
-        gtk.VBox.__init__(self)
-        self.config = session.config
-        self.session = session
-
-        # box with help message
-        if hasattr(gtk, "InfoBar"):
-            eventBox = gtk.InfoBar()
-            eventBox.set_message_type(gtk.MESSAGE_INFO)
-            box = eventBox.get_content_area ()
-        else:
-            eventBox = gtk.EventBox()
-            eventBox.modify_bg(gtk.STATE_NORMAL, gtk.gdk.Color('#EDDE5C'))
-            # icon
-            box = gtk.HBox()
-            eventBox.add(box)
-        self.pack_start(eventBox, False, False)
-
-        # icon
-        image = gtk.image_new_from_stock(gtk.STOCK_DIALOG_INFO,
-                                         gtk.ICON_SIZE_LARGE_TOOLBAR)
-        box.pack_start(image)
-
-        # tooltip labels
-        labels_box = gtk.VBox()
-        markup = '<span foreground="black"> %s </span>'
-        firstLabel = gtk.Label()
-        text = _('Red contacts are not in your contact list.')
-        firstLabel.set_markup(markup % text)
-        secondLabel = gtk.Label()
-        text = _('Yellow contacts don\'t have you in their contact list.')
-        secondLabel.set_markup(markup % text)
-        l_warning = gtk.Label()
-        text = _("<b>WARNING: The information provided below "
-                 "may be inaccurate.</b>")
-
-        l_warning.set_markup(markup % text)
-
-        labels_box.pack_start(firstLabel)
-        labels_box.pack_start(secondLabel)
-        labels_box.pack_start(l_warning)
-        box.pack_start(labels_box)
-
-        hbox = gtk.HBox()
-        self.add(hbox)
-
-        # allow list
-        scroll1 = gtk.ScrolledWindow()
-        scroll1.set_policy(gtk.POLICY_NEVER, gtk.POLICY_AUTOMATIC)
-        scroll1.set_shadow_type(gtk.SHADOW_OUT)
-        hbox.add(scroll1)
-
-        self.allow_model = gtk.ListStore(str)
-        self.allow_model.set_sort_func(0, self._treesort_compare)
-        self.allow_view = gtk.TreeView(self.allow_model)
-        self.allow_view.connect("key-press-event", self._on_key_press)
-        self.allow_view.connect('button-press-event',
-                                self._on_right_click, self.allow_model)
-        self.allow_view.set_border_width(1)
-        scroll1.add(self.allow_view)
-
-        render1 = gtk.CellRendererText()
-        col1 = gtk.TreeViewColumn(_('Allow list:'), render1, text=0)
-        col1.set_sizing(gtk.TREE_VIEW_COLUMN_FIXED)
-        col1.set_cell_data_func(render1, self._render_lists)
-        self.allow_view.append_column(col1)
-
-        # buttons
-        vbox = gtk.VBox()
-        button1 = gtk.Button()
-        image1 = gtk.image_new_from_stock(gtk.STOCK_GO_BACK,
-                                          gtk.ICON_SIZE_BUTTON)
-        button1.set_image(image1)
-        button1.connect('clicked', self.unblock)
-        vbox.pack_start(button1, True, False)
-
-        button2 = gtk.Button()
-        image2 = gtk.image_new_from_stock(gtk.STOCK_GO_FORWARD,
-                                          gtk.ICON_SIZE_BUTTON)
-        button2.set_image(image2)
-        button2.connect('clicked', self.block)
-        vbox.pack_start(button2, True, False)
-
-        hbox.pack_start(vbox, False)
-
-        # block list
-        scroll2 = gtk.ScrolledWindow()
-        scroll2.set_policy(gtk.POLICY_NEVER, gtk.POLICY_AUTOMATIC)
-        scroll2.set_shadow_type(gtk.SHADOW_OUT)
-        hbox.add(scroll2)
-
-        self.block_model = gtk.ListStore(str)
-        # 0 as there are only 1 column
-        self.block_model.set_sort_func(0, self._treesort_compare)
-        self.block_view = gtk.TreeView(self.block_model)
-        self.block_view.connect("key-press-event", self._on_key_press)
-        self.block_view.connect('button-press-event',
-                                self._on_right_click, self.block_model)
-        scroll2.add(self.block_view)
-
-        render2 = gtk.CellRendererText()
-        col2 = gtk.TreeViewColumn(_('Block list:'), render2, text=0)
-        col2.set_sizing(gtk.TREE_VIEW_COLUMN_FIXED)
-        col2.set_cell_data_func(render2, self._render_lists)
-        self.block_view.append_column(col2)
-
-        # append contacts to the models
-        self._update_lists()
-
-        # subscribe to signals
-        self.session.signals.contact_add_succeed.subscribe(self._update_lists)
-        self.session.signals.contact_remove_succeed.subscribe(self._update_lists)
-        self.session.signals.contact_block_succeed.subscribe(self._update_lists)
-        self.session.signals.contact_unblock_succeed.subscribe(self._update_lists)
-        self.session.signals.contact_added_you.subscribe(self._update_lists)
-
-    def _treesort_compare(self, model, iter1, iter2, data=None):
-        data1 = model.get_value(iter1, 0).lower()
-        data2 = model.get_value(iter2, 0).lower()
-        return cmp(data1, data2)
-
-    def remove_subscriptions(self):
-        self.session.signals.contact_add_succeed.unsubscribe(self._update_lists)
-        self.session.signals.contact_remove_succeed.unsubscribe(self._update_lists)
-        self.session.signals.contact_block_succeed.unsubscribe(self._update_lists)
-        self.session.signals.contact_unblock_succeed.unsubscribe(self._update_lists)
-        self.session.signals.contact_added_you.unsubscribe(self._update_lists)
-
-    def _update_lists(self, contact=None):
-        ''' clears all the values of the models and fill them again '''
-        self.allow_model.clear()
-        self.block_model.clear()
-
-        for contact in self.session.get_allowed_contacts():
-            self.allow_model.append([contact])
-        self.allow_model.set_sort_column_id(0, gtk.SORT_ASCENDING)
-
-        for contact in self.session.get_blocked_contacts():
-            self.block_model.append([contact])
-        self.block_model.set_sort_column_id(0, gtk.SORT_ASCENDING)
-
-    def _on_right_click(self, view, event, model):
-        ''' shows a popup menu when a list is clicked '''
-        if event.button != 3:
-            return
-
-        # deselect the other view
-        if view is self.allow_view:
-            selection = self.block_view.get_selection()
-            selection.unselect_all()
-        else:
-            selection = self.allow_view.get_selection()
-            selection.unselect_all()
-
-        path = view.get_path_at_pos(int(event.x), int(event.y))
-        if not path:
-            selection = view.get_selection()
-            selection.unselect_all()
-            return
-
-        iter = model.get_iter(path[0])
-        contact = model.get_value(iter, 0)
-
-        menu = gtk.Menu()
-        item1 = gtk.MenuItem(_('Add to contacts'))
-        item1.connect('activate', lambda x: self.session.add_contact(contact))
-
-        # desactive this item if you already have the contact in your list
-        if self.session.is_forward(contact):
-            item1.set_sensitive(False)
-
-        if model is self.allow_model:
-            item2 = gtk.MenuItem(_('Move to block list'))
-            item2.connect('activate', lambda x: self.session.block(contact))
-        else:
-            item2 = gtk.MenuItem(_('Move to allow list'))
-            item2.connect('activate', lambda x: self.session.unblock(contact))
-
-        item3 = gtk.MenuItem(_('Delete'))
-        item3.connect('activate', self._delete_confirmation, iter, model)
-
-        # desactive these items if you don't have the contact in your list
-        if self.session.is_only_reverse(contact):
-            item3.set_sensitive(False)
-            # you can't block/unblock the contact either
-            item2.set_sensitive(False)
-
-        menu.append(item1)
-        menu.append(item2)
-        menu.append(item3)
-        menu.popup(None, None, None, event.button, event.time)
-        menu.show_all()
-
-    def block(self, button):
-        ''' blocks the selected contact '''
-        iter = self.allow_view.get_selection().get_selected()[1]
-        if not iter:
-            return
-
-        contact = self.allow_model.get_value(iter, 0)
-        self.session.block(contact)
-
-    def unblock(self, button):
-        ''' unblocks the selected contact '''
-        iter = self.block_view.get_selection().get_selected()[1]
-        if not iter:
-            return
-
-        contact = self.block_model.get_value(iter, 0)
-        self.session.unblock(contact)
-
-    def _render_lists(self, column, render, model, iter, *args):
-        ''' changes the cell background according to the contact condition '''
-        contact = model.get_value(iter, 0)
-
-        if self.session.is_only_reverse(contact):
-            render.set_property('background', '#DC1415') #red
-        elif self.session.is_only_forward(contact):
-            render.set_property('background', '#E7E711') #yellow
-        else:
-            render.set_property('background', None)
-
-    def _on_key_press(self, widget, event):
-        ''' handles the keyboard events '''
-        if widget is self.allow_view and \
-            event.keyval in [gtk.keysyms.Right, gtk.keysyms.Return]:
-
-            self.block(None)
-
-        elif widget is self.block_view and \
-            event.keyval in [gtk.keysyms.Left, gtk.keysyms.Return]:
-
-            self.unblock(None)
-
-    def _delete_confirmation(self, item, iter, model):
-        ''' shows a confirmation dialog before delete the contact '''
-        message = _('Are you sure you want to delete %s from your authorized contacts?') % \
-                    model.get_value(iter, 0)
-
-        dialog = extension.get_default('dialog')
-        dialog.yes_no(message, self._delete_response, iter, model)
-
-    def _delete_response(self, action, iter=None, model=None):
-        ''' called when the delete is confirmed '''
-        try:
-            if action == stock.YES:
-                self.session.remove_contact(model.get_value(iter, 0))
-        except TypeError:
-            pass
