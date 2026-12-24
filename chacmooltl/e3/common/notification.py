@@ -76,7 +76,8 @@ class Notification():
                 'b_chacmool_popups', os.name == 'nt'):
             exts = extension.get_extensions('notificationGUI') or {}
             for ext in exts.values():
-                if getattr(ext, '__name__', '') == 'GtkNotification':
+                if getattr(ext, '__name__', '') == 'GtkNotification' or \
+                        getattr(ext, 'IS_POPUP', False):
                     configure = getattr(ext, 'configure', None)
                     if configure is not None:
                         configure(config)

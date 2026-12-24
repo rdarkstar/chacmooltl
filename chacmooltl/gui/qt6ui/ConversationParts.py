@@ -521,27 +521,161 @@ class OccupantInfoWindow(QDialog):
         layout.addWidget(close, 0, Qt.AlignRight)
 
 
+def _size_text(size):
+    size = float(size or 0)
+    for unit in ('B', 'KB', 'MB', 'GB'):
+        if size < 1024 or unit == 'GB':
+            return ('%d %s' if unit == 'B' else '%.1f %s') % (size, unit)
+        size /= 1024
+
+
+class TransferWidget(QWidget):
+    """una transferencia: barra de progreso con el nombre del archivo y
+    botones para aceptar, rechazar, cancelar, abrir o cerrar"""
+
+    def __init__(self, bar, transfer):
+        QWidget.__init__(self)
+        from PySide6.QtWidgets import QProgressBar
+        self.bar = bar
+        self.transfer = transfer
+        self.handler = gui.base.FileTransferHandler(bar.session, transfer)
+        self.progress = QProgressBar()
+        self.progress.setRange(0, 1000)
+        self.progress.setTextVisible(True)
+        self.progress.setMinimumWidth(180)
+        self.progress.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.progress.customContextMenuRequested.connect(self._on_menu)
+        self.progress.mouseDoubleClickEvent = self._on_double_click
+        self.buttons = QHBoxLayout()
+        self.buttons.setSpacing(0)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(2)
+        layout.addWidget(self.progress, 1)
+        layout.addLayout(self.buttons)
+        self.update_progress()
+
+    def _button(self, standard, tooltip, callback):
+        button = QToolButton()
+        button.setAutoRaise(True)
+        button.setIcon(self.style().standardIcon(standard))
+        button.setToolTip(tooltip)
+        button.clicked.connect(callback)
+        self.buttons.addWidget(button)
+
+    def update_progress(self):
+        transfer = self.transfer
+        if transfer.state == transfer.RECEIVED:
+            fraction = 1.0
+        else:
+            fraction = transfer.get_fraction() or 0.0
+        self.progress.setValue(int(fraction * 1000))
+        self.progress.setFormat(transfer.filename)
+        tips = [transfer.filename, _size_text(transfer.size)]
+        states = {transfer.WAITING: _('Waiting'),
+                  transfer.TRANSFERRING: _('Transferring'),
+                  transfer.RECEIVED: _('Completed'),
+                  transfer.FAILED: _('Failed'),
+                  transfer.CANCELED: _('Canceled')}
+        tips.append(_('Status:') + ' ' + states.get(transfer.state, ''))
+        if transfer.state == transfer.TRANSFERRING:
+            try:
+                tips.append(_('Average speed:') + ' ' +
+                            _size_text(transfer.get_speed()) + '/s')
+            except Exception:
+                pass
+        self.progress.setToolTip('\n'.join(tips))
+        self._update_buttons()
+
+    def _update_buttons(self):
+        while self.buttons.count():
+            item = self.buttons.takeAt(0)
+            if item.widget() is not None:
+                item.widget().deleteLater()
+        transfer = self.transfer
+        state = transfer.state
+        incoming = transfer.sender != 'Me'
+        if state == transfer.WAITING and incoming:
+            self._button(QStyle.SP_DialogApplyButton, _('Accept transfer'),
+                         self.handler.accept)
+        if state in (transfer.WAITING, transfer.TRANSFERRING):
+            tip = _('Reject transfer') if state == transfer.WAITING and \
+                incoming else _('Cancel transfer')
+            self._button(QStyle.SP_DialogCancelButton, tip, self._on_cancel)
+        if state in (transfer.RECEIVED, transfer.FAILED):
+            self._button(QStyle.SP_DialogCloseButton, _('Close transfer'),
+                         self._on_close)
+        if state == transfer.CANCELED:
+            self._on_close()
+
+    def _on_double_click(self, event):
+        if self.transfer.state == self.transfer.RECEIVED:
+            self.handler.open()
+
+    def _on_menu(self, pos):
+        if self.transfer.state != self.transfer.RECEIVED:
+            return
+        menu = QMenu(self)
+        menu.addAction(_('Open file')).triggered.connect(self.handler.open)
+        menu.addAction(_('Open folder')).triggered.connect(
+            self.handler.opendir)
+        menu.exec(self.progress.mapToGlobal(pos))
+
+    def _on_cancel(self):
+        self.handler.cancel()
+        self._on_close()
+
+    def _on_close(self):
+        self.bar.remove_widget(self)
+
+
 class TransfersBar(QWidget):
-    '''transferencias de archivos de la conversación (la barra completa
-    llega en la fase 4; por ahora no muestra nada)'''
+    """las transferencias de archivos de la conversación, debajo de los
+    mensajes"""
 
     def __init__(self, session):
         QWidget.__init__(self)
         self.session = session
-        self.transfers = []
-        self.setFixedHeight(0)
+        self.transfers = {}
+        self.layout_ = QHBoxLayout(self)
+        self.layout_.setContentsMargins(0, 0, 0, 0)
+        self.layout_.addStretch(1)
+        self.hide()
 
     def add(self, transfer):
-        self.transfers.append(transfer)
+        widget = TransferWidget(self, transfer)
+        self.transfers[transfer] = widget
+        self.layout_.insertWidget(self.layout_.count() - 1, widget)
+        self.show()
+
+    def _refresh(self, transfer):
+        widget = self.transfers.get(transfer)
+        if widget is not None:
+            widget.update_progress()
 
     def accepted(self, transfer):
-        pass
+        widget = self.transfers.get(transfer)
+        if widget is not None:
+            widget.handler.accepted()
+            widget.update_progress()
 
     def update(self, transfer=None):
-        pass
+        if transfer is not None:
+            self._refresh(transfer)
 
     def finished(self, transfer):
-        pass
+        transfer.state = transfer.RECEIVED
+        self._refresh(transfer)
 
     def canceled(self, transfer):
-        pass
+        transfer.state = transfer.CANCELED
+        self._refresh(transfer)
+
+    def remove_widget(self, widget):
+        for transfer, other in list(self.transfers.items()):
+            if other is widget:
+                del self.transfers[transfer]
+        self.layout_.removeWidget(widget)
+        widget.deleteLater()
+        if not self.transfers:
+            self.hide()

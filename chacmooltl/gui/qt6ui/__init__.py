@@ -153,3 +153,5 @@ def setup():
     extension.register('tray icon', TrayIcon.TrayIcon)
     extension.set_default('tray icon', TrayIcon.TrayIcon)
     extension.category_register('notificationGUI', TrayIcon.notify)
+    from . import Popups
+    extension.register('notificationGUI', Popups.QtPopup)

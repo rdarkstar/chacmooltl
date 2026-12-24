@@ -8,12 +8,143 @@
 '''cuadro para elegir un emoticono'''
 
 import os
+import logging
+import tempfile
 
 from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QCursor
+from PySide6.QtGui import QCursor, QImage, QImageReader
 from PySide6.QtWidgets import (QFrame, QGridLayout, QToolButton,
                                QVBoxLayout, QScrollArea, QWidget,
-                               QApplication)
+                               QApplication, QPushButton, QMenu, QDialog,
+                               QFormLayout, QLineEdit, QComboBox,
+                               QHBoxLayout, QFileDialog, QLabel)
+
+import extension
+from gui.base import stock
+
+log = logging.getLogger('qt6ui.EmotesWindow')
+
+IMAGE_FILTER = 'Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)'
+
+
+def add_custom_emoticon(emcache, path, shortcut, max_size):
+    '''guarda la imagen path como emoticono personalizado con ese atajo;
+    si es más grande que max_size se reduce (los GIF animados con
+    ImageMagick, si está instalado). Lanza ValueError si no es imagen.'''
+    reader = QImageReader(path)
+    animated = reader.supportsAnimation() and reader.imageCount() > 1
+    image = reader.read()
+    if image.isNull():
+        raise ValueError('not an image')
+    width, height = image.width(), image.height()
+    if width <= max_size and height <= max_size:
+        return emcache.insert((shortcut, path))
+    ratio = float(max_size) / max(width, height)
+    width = max(1, int(width * ratio))
+    height = max(1, int(height * ratio))
+    fd, resized = tempfile.mkstemp(suffix='.gif' if animated else '.png')
+    os.close(fd)
+    try:
+        if not animated:
+            image.scaled(width, height, Qt.KeepAspectRatio,
+                         Qt.SmoothTransformation).save(resized, 'PNG')
+            source = resized
+        elif emcache.resize_with_imagemagick(path, resized, width, height):
+            source = resized
+        else:
+            source = path
+        return emcache.insert((shortcut, source))
+    finally:
+        try:
+            os.remove(resized)
+        except OSError:
+            pass
+
+
+class CustomEmoticonDialog(QDialog):
+    '''elegir la imagen y el atajo de un emoticono personalizado'''
+
+    def __init__(self, emcache, used_shortcuts, path='', shortcut='',
+                 parent=None):
+        QDialog.__init__(self, parent)
+        self.setWindowTitle(_('Add emoticon'))
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.emcache = emcache
+        self.used = set(used_shortcuts)
+        self.path = QLineEdit(path)
+        browse = QPushButton(_('Choose file'))
+        browse.clicked.connect(self._browse)
+        self.preview = QLabel()
+        self.preview.setFixedSize(54, 54)
+        self.preview.setAlignment(Qt.AlignCenter)
+        self.shortcut = QLineEdit(shortcut)
+        self.shortcut.setMaxLength(7)
+        self.size = QComboBox()
+        self.size.addItem(_('Small (16x16)'), 16)
+        self.size.addItem(_('Big (50x50)'), 50)
+        self.warning = QLabel('')
+        self.warning.setEnabled(False)
+        file_row = QHBoxLayout()
+        file_row.addWidget(self.path, 1)
+        file_row.addWidget(browse)
+        form = QFormLayout()
+        form.addRow(_('Image'), file_row)
+        form.addRow('', self.preview)
+        form.addRow(_('Shortcut'), self.shortcut)
+        form.addRow(_('Size'), self.size)
+        form.addRow('', self.warning)
+        cancel = QPushButton(_('Cancel'))
+        self.ok = QPushButton(_('OK'))
+        self.ok.setDefault(True)
+        cancel.clicked.connect(self.reject)
+        self.ok.clicked.connect(self._accept)
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        buttons.addWidget(cancel)
+        buttons.addWidget(self.ok)
+        layout = QVBoxLayout(self)
+        layout.addLayout(form)
+        layout.addLayout(buttons)
+        self.path.textChanged.connect(self._check)
+        self.shortcut.textChanged.connect(self._check)
+        self._check()
+
+    def _browse(self):
+        path, _filter = QFileDialog.getOpenFileName(
+            self, _('Choose file'), os.path.dirname(self.path.text()) or
+            os.path.expanduser('~'), IMAGE_FILTER)
+        if path:
+            self.path.setText(path)
+
+    def _check(self, *args):
+        path = self.path.text()
+        image = QImage(path) if os.path.isfile(path) else QImage()
+        if not image.isNull():
+            from PySide6.QtGui import QPixmap
+            self.preview.setPixmap(QPixmap.fromImage(image.scaled(
+                50, 50, Qt.KeepAspectRatio, Qt.SmoothTransformation)))
+        else:
+            self.preview.clear()
+        shortcut = self.shortcut.text().strip()
+        message = ''
+        if shortcut in self.used:
+            message = _('Shortcut already in use')
+        self.warning.setText(message)
+        self.ok.setEnabled(bool(shortcut) and not image.isNull() and
+                           not message)
+
+    def _accept(self):
+        try:
+            add_custom_emoticon(self.emcache, self.path.text(),
+                                self.shortcut.text().strip(),
+                                self.size.currentData())
+        except Exception as ex:
+            log.warning('could not add custom emoticon: %s', ex)
+            extension.get_default('dialog').error(
+                _('Could not add the emoticon: the file is not a valid '
+                  'image'))
+            return
+        self.accept()
 
 import gui
 
@@ -31,6 +162,8 @@ class EmotesWindow(QFrame):
         self._answered = False
         self.session = session
         emcache = session.caches.get_emoticon_cache(session.account.account)
+        self.emcache = emcache
+        self.shortcuts = []
 
         grid_widget = QWidget()
         grid = QGridLayout(grid_widget)
@@ -49,7 +182,9 @@ class EmotesWindow(QFrame):
         for shortcut, hash_ in emcache.list():
             items.append((shortcut, os.path.join(emcache.path, hash_)))
 
+        custom = set(shortcut for shortcut, _hash in emcache.list())
         for count, (shortcut, path) in enumerate(items):
+            self.shortcuts.append(shortcut)
             button = QToolButton()
             button.setAutoRaise(True)
             button.setIcon(utils.icon(path))
@@ -58,6 +193,11 @@ class EmotesWindow(QFrame):
             button.clicked.connect(
                 lambda checked=False, shortcut=shortcut:
                 self._on_selected(shortcut))
+            if shortcut in custom:
+                button.setContextMenuPolicy(Qt.CustomContextMenu)
+                button.customContextMenuRequested.connect(
+                    lambda pos, shortcut=shortcut, button=button:
+                    self._on_custom_menu(shortcut, button, pos))
             grid.addWidget(button, count // max_width, count % max_width)
 
         scroll = QScrollArea()
@@ -65,16 +205,74 @@ class EmotesWindow(QFrame):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        add = QPushButton(_('Add emoticon'))
+        add.clicked.connect(self._on_add)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setContentsMargins(0, 0, 0, 2)
         layout.addWidget(scroll)
+        layout.addWidget(add)
         hint = grid_widget.sizeHint()
-        self.resize(hint.width() + 20, min(hint.height() + 4, 320))
+        self.resize(hint.width() + 20,
+                    min(hint.height() + 4, 320) + add.sizeHint().height())
 
     def _on_selected(self, shortcut):
         self._answered = True
         self.close()
         self.emote_selected(shortcut)
+
+    def _on_add(self):
+        self._answered = True
+        self.close()
+        CustomEmoticonDialog(self.emcache, self.shortcuts).show()
+
+    def _on_custom_menu(self, shortcut, button, pos):
+        menu = QMenu(self)
+        title = menu.addAction(shortcut)
+        title.setEnabled(False)
+        menu.addAction(_('Change shortcut')).triggered.connect(
+            lambda: self._change_shortcut(shortcut))
+        menu.addAction(_('Delete')).triggered.connect(
+            lambda: self._delete(shortcut))
+        menu.exec(button.mapToGlobal(pos))
+
+    def _change_shortcut(self, shortcut):
+        self._answered = True
+        self.close()
+        emcache = self.emcache
+        cedict = emcache.parse()
+
+        def answer(response, old, text=''):
+            if response != stock.ACCEPT:
+                return
+            text = text.strip()
+            if not text:
+                extension.get_default('dialog').error(_('Empty shortcut'))
+                return
+            hash_ = cedict.get(old)
+            if hash_ is not None:
+                emcache.remove_entry(hash_)
+                emcache.add_entry(text, hash_)
+
+        window = extension.get_default('dialog').entry_window(
+            _('New shortcut'), shortcut, answer, _('Change shortcut'),
+            shortcut)
+        window.entry.setMaxLength(7)
+        window.show()
+
+    def _delete(self, shortcut):
+        self._answered = True
+        self.close()
+        emcache = self.emcache
+
+        def answer(response, *args):
+            if response != stock.YES:
+                return
+            hash_ = emcache.parse().get(shortcut)
+            if hash_ is not None:
+                emcache.remove(hash_)
+
+        extension.get_default('dialog').yes_no(
+            _('Delete the custom emoticon %s?') % shortcut, answer)
 
     def popup_at_cursor(self):
         '''lo muestra arriba del cursor, dentro de la pantalla'''

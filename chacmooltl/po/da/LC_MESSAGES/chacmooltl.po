@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 14:39-0600\n"
+"POT-Creation-Date: 2026-12-24 15:11-0600\n"
 "PO-Revision-Date: 2012-09-01 08:47+0000\n"
 "Last-Translator: computergeoffrey <Unknown>\n"
 "Language-Team: Danish <da@li.org>\n"
@@ -127,7 +127,8 @@ msgid "could not remove"
 msgstr "Kunne ikke fjerne"
 
 #: gui/base/ContactList.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/Tooltips.py gui/qt6ui/ContactList.py
+#: gui/gtkui/Tooltips.py gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/ContactList.py
 msgid "Blocked"
 msgstr "Blokeret"
 
@@ -242,11 +243,13 @@ msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
 #: gui/gtkui/MucRoomBrowser.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Login.py plugins/nowplaying/plugin.py
+#: gui/qt6ui/EmotesWindow.py gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Annullér"
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/qt6ui/Dialog.py
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: plugins/nowplaying/plugin.py
 msgid "Save"
 msgstr "Gem"
@@ -270,7 +273,7 @@ msgstr ""
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
 #: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/Popups.py gui/qt6ui/Preferences.py
 msgid "Close"
 msgstr "Afslut"
 
@@ -321,8 +324,9 @@ msgstr "Slå lyd fra"
 #: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Status"
 
@@ -401,32 +405,33 @@ msgid ""
 "it shows the picture of each participant in turn, every 5 seconds."
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
 msgstr "Billedehistorik"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Chat history"
 msgstr "Samtalehistorik"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Chats from"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Chats to"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 #, python-format
 msgid "Contact information (%s)"
 msgstr "Kontaktinformation (%s)"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "E-Mail"
 msgstr "E-Mail"
 
@@ -434,29 +439,30 @@ msgstr "E-Mail"
 msgid "Hide calendars"
 msgstr "Skjul kalendere"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/EmotesWindow.py
 msgid "Image"
 msgstr "Billede"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
 msgid "Information"
 msgstr "Information"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Loading chat history. Hang tight for a moment..."
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Max lines:"
 msgstr ""
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 msgid "Message"
 msgstr "Besked"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Message history"
 msgstr "Beskedhistorik"
 
@@ -464,19 +470,20 @@ msgstr "Beskedhistorik"
 msgid "Next"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Nick"
 msgstr "Kælenavn"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Nick history"
 msgstr "Historik for kælenavn"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "No"
 msgstr "Nej"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "No chat history found"
 msgstr ""
 
@@ -484,11 +491,11 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Search:"
 msgstr ""
 
@@ -496,31 +503,32 @@ msgstr ""
 msgid "Show calendars"
 msgstr "Vis kalendere"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Status history"
 msgstr "Statushistorik"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Text"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Web page"
 msgstr ""
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
 msgstr "Ja"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "history"
 msgstr ""
 
@@ -613,11 +621,11 @@ msgstr ""
 msgid "%s is typing..."
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Can't add, own emoticon"
 msgstr ""
 
@@ -672,7 +680,7 @@ msgstr ""
 msgid "Send the message"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/EmotesWindow.py
 msgid "Shortcut already in use"
 msgstr "Genvejen er allerede i brug"
 
@@ -789,7 +797,7 @@ msgstr "Konto"
 msgid "Add contact"
 msgstr "Tilføj kontakt"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
 msgstr ""
 
@@ -813,15 +821,16 @@ msgstr ""
 msgid "All images"
 msgstr "Alle billeder"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
 msgstr "Stor (50x50)"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Change shortcut"
 msgstr "Skift genvej"
 
 #: gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/EmotesWindow.py
 msgid "Choose file"
 msgstr "Vælg fil"
 
@@ -837,15 +846,15 @@ msgstr "Alias for kontaktperson"
 msgid "Contacts online"
 msgstr ""
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr ""
 
-#: gui/gtkui/Dialog.py gui/gtkui/IconView.py
+#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/qt6ui/EmotesWindow.py
 msgid "Delete"
 msgstr "Slet"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
 msgstr ""
@@ -858,7 +867,7 @@ msgstr ""
 msgid "Displays 'Blocked' if a contact is blocked"
 msgstr "Viser 'Blokeret' hvis en kontakt er blokeret"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
 msgstr "Tom genvej"
 
@@ -930,7 +939,7 @@ msgstr ""
 msgid "New group name"
 msgstr "Nyt gruppenavn"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "New shortcut"
 msgstr "Ny genvej"
 
@@ -970,6 +979,7 @@ msgid "Rename group"
 msgstr "Omdøb gruppe"
 
 #: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
 msgstr ""
 
@@ -989,7 +999,7 @@ msgstr "Server"
 msgid "Session:"
 msgstr "Session:"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
 msgstr "Genvej"
 
@@ -997,7 +1007,7 @@ msgstr "Genvej"
 msgid "Show details"
 msgstr "Vis detaljer"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Small (16x16)"
 msgstr "Lille (16x16)"
 
@@ -1061,19 +1071,19 @@ msgstr ""
 msgid "Name"
 msgstr "Navn"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
 msgstr "Accepter overførsel"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
 msgstr "Gennemsnitshastighed:"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Cancel transfer"
 msgstr "Annuller overførsel"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Close transfer"
 msgstr "Luk overførsel"
 
@@ -1081,19 +1091,19 @@ msgstr "Luk overførsel"
 msgid "Estimated time left:"
 msgstr "Anslået tid tilbage:"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Open file"
 msgstr "Åbn fil"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Open folder"
 msgstr "Åbn mappe"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
 msgstr ""
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Status:"
 msgstr "Status:"
 
@@ -1308,7 +1318,7 @@ msgid "About"
 msgstr ""
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
-#: gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
 msgstr ""
 
@@ -1378,46 +1388,47 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/MucRoomBrowser.py
 msgid "Search"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
 msgstr ""
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
 msgstr ""
 
@@ -1466,7 +1477,7 @@ msgstr ""
 msgid "Bottom"
 msgstr "Nederst"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Bottom right"
 msgstr ""
 
@@ -1711,11 +1722,11 @@ msgstr "Afspil lyd ved sendt meddelelse"
 msgid "Plugins"
 msgstr "Udvidelsesmoduler"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Position:"
 msgstr ""
 
@@ -1743,7 +1754,7 @@ msgstr ""
 msgid "Search GIFs with:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Seconds:"
 msgstr ""
 
@@ -1853,7 +1864,7 @@ msgstr ""
 msgid "This desktop does not tell programs how long you have been inactive."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
 msgstr ""
 
@@ -1861,11 +1872,11 @@ msgstr ""
 msgid "Top"
 msgstr "Øverst"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Top right"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Try it"
 msgstr ""
 
@@ -1873,7 +1884,7 @@ msgstr ""
 msgid "Updates:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
@@ -1945,7 +1956,7 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
 msgstr ""
 
@@ -1957,7 +1968,7 @@ msgstr ""
 msgid "Select the area of the picture"
 msgstr ""
 
-#: gui/qt6ui/AvatarChooser.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
 msgstr ""
 
@@ -1965,12 +1976,32 @@ msgstr ""
 msgid "The file is not a valid image"
 msgstr ""
 
-#: gui/qt6ui/Conversation.py
-msgid "Adding custom emoticons is not available yet in this version."
+#: gui/qt6ui/ContactInformation.py
+msgid "Refresh"
 msgstr ""
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Canceled"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Completed"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Failed"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Transferring"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Waiting"
 msgstr ""
 
 #: gui/qt6ui/DebugWindow.py
@@ -2011,10 +2042,6 @@ msgid "Reject all"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
-msgid "Room discovery is not available yet in this version."
-msgstr ""
-
-#: gui/qt6ui/Dialog.py
 msgid ""
 "These people added you to their contact list. Check the ones you want to add "
 "to yours:"
@@ -2047,6 +2074,10 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Add to my emoticons"
 msgstr ""
 
 #: gui/qt6ui/TrayIcon.py

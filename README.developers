@@ -67,8 +67,12 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     Fase 3 (hecha): Preferencias (todas las páginas), temas, extensiones,
              complementos (con sus ventanas de configuración), foto de
              la cuenta con recorte y ventana de depuración.
-    Fase 4: transferencias de archivos, notificaciones, información de
-             contacto, descubrir salas, emoticonos personalizados.
+    Fase 4 (hecha): barra de transferencias de archivos, ventanas
+             emergentes propias (gui/qt6ui/Popups.py, con posición y
+             duración en Preferencias > Notificaciones), información
+             de contacto con historiales, descubrir salas XMPP y
+             emoticonos personalizados (agregar, cambiar atajo, borrar
+             y agregar uno recibido desde el menú del visor).
     Al final: quitar gui/gtkui/ y la dependencia de GTK.
 
   Complementos con ventanas propias: si llevan interfaz, revisan

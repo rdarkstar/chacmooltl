@@ -359,11 +359,33 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         import gui.base.Desktop
         gui.base.Desktop.open(url.toString())
 
+    def _image_at(self, pos):
+        '''ruta de la imagen (emoticono) bajo el ratón, o None'''
+        cursor = self.cursorForPosition(pos)
+        for step in (0, 1):
+            probe = QTextCursor(cursor)
+            if step:
+                probe.movePosition(QTextCursor.NextCharacter)
+            fmt = probe.charFormat()
+            if fmt.isImageFormat():
+                name = fmt.toImageFormat().name()
+                if name.startswith('file://'):
+                    return utils.strip_file_uri(name)
+        return None
+
     def contextMenuEvent(self, event):
         menu = self.createStandardContextMenu(event.pos())
-        menu.addSeparator()
-        clean = menu.addAction(_('Clean the conversation'))
-        clean.triggered.connect(lambda: self.handler.on_clean_selected())
+        if self.handler is not None:
+            image = self._image_at(event.pos())
+            theme_path = os.path.abspath(gui.theme.emote_theme.path)
+            if image and not os.path.abspath(image).startswith(theme_path):
+                menu.addSeparator()
+                steal = menu.addAction(_('Add to my emoticons'))
+                steal.triggered.connect(
+                    lambda: self.handler.add_emoticon_selected(image))
+            menu.addSeparator()
+            clean = menu.addAction(_('Clean the conversation'))
+            clean.triggered.connect(lambda: self.handler.on_clean_selected())
         menu.exec(event.globalPos())
 
     def createMimeDataFromSelection(self):

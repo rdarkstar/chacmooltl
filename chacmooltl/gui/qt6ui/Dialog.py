@@ -399,8 +399,26 @@ class Dialog(object):
     @classmethod
     def discover_rooms(cls, session, default_server, on_room_chosen,
                        parent=None):
-        cls.information(_('Room discovery is not available yet in this '
-                          'version.'))
+        from .MucRoomBrowser import MucRoomBrowser
+        browser = MucRoomBrowser(session, default_server, on_room_chosen,
+                                 parent)
+        browser.start()
+        return browser
+
+    @classmethod
+    def contact_information_dialog(cls, session, account):
+        from .ContactInformation import ContactInformation
+        ContactInformation(session, account).show()
+
+    @classmethod
+    def select_image(cls, path, response_cb):
+        image, _filter = QFileDialog.getOpenFileName(
+            None, _('Choose file'), path or '',
+            'Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)')
+        if image:
+            response_cb(stock.ACCEPT, image)
+        else:
+            response_cb(stock.CANCEL, None)
 
     # --- archivos ---
 
@@ -696,6 +714,4 @@ class Dialog(object):
         cls.information(_('This window is not available yet in the Qt '
                           'version of %s.') % __import__('Info').EMESENE_NAME)
 
-    contact_information_dialog = _not_yet
-    select_image = _not_yet
     contactlist_format_help = _not_yet

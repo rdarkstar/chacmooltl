@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (QWidget, QHBoxLayout, QVBoxLayout, QLabel,
 import e3
 import e3.common
 import gui
+import Info
 import extension
 from gui.base import stock
 from Language import get_language_manager
@@ -593,8 +594,58 @@ class NotificationPage(_MutePage):
         add(_('Notify when a contact is typing'), 'b_notify_typing')
         add(_('Notify also when the conversation has focus'),
             'b_notify_when_focussed')
+        self._add_popup_settings()
         self._on_mute_changed(session.config.b_mute_notification)
         self.finish()
+
+
+def _popup_settings(page):
+    '''ventanas emergentes propias de Chac Mool TL'''
+    config = page.session.config
+    config.get_or_set('b_chacmool_popups', os.name == 'nt')
+    config.get_or_set('s_popup_position', 'bottom-right')
+    config.get_or_set('i_popup_seconds', 7)
+    page.append_markup('<b>%s</b>' % _('Pop-up windows:'))
+    page.dependent.append(page.append_check(
+        _('Use Chac Mool TL pop-ups (classic style) instead of the system '
+          'notifications'), 'session.config.b_chacmool_popups'))
+    positions = [('bottom-right', _('Bottom right')),
+                 ('top-right', _('Top right'))]
+    position = QComboBox()
+    for key, label in positions:
+        position.addItem(label, key)
+    position.setCurrentIndex(max(0, position.findData(
+        config.s_popup_position)))
+    position.currentIndexChanged.connect(
+        lambda i: setattr(config, 's_popup_position', position.itemData(i)))
+    seconds = QSpinBox()
+    seconds.setRange(2, 60)
+    seconds.setValue(int(config.i_popup_seconds))
+    seconds.valueChanged.connect(
+        lambda v: setattr(config, 'i_popup_seconds', int(v)))
+    test = QPushButton(_('Try it'))
+
+    def try_it():
+        from . import Popups
+        Popups.configure(config)
+        Popups.QtPopup(Info.EMESENE_NAME,
+                       _('This is how messages will look.'),
+                       gui.theme.image_theme.logo)
+    test.clicked.connect(try_it)
+    holder = QWidget()
+    row = QHBoxLayout(holder)
+    row.setContentsMargins(0, 0, 0, 0)
+    row.addWidget(QLabel(_('Position:')))
+    row.addWidget(position)
+    row.addWidget(QLabel(_('Seconds:')))
+    row.addWidget(seconds)
+    row.addStretch(1)
+    row.addWidget(test)
+    page.append_row(holder)
+    page.dependent.append(holder)
+
+
+NotificationPage._add_popup_settings = _popup_settings
 
 
 class ThemeList(QTabWidget):

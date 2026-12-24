@@ -333,9 +333,21 @@ class Conversation(gui.Conversation, QWidget):
         pass
 
     def steal_emoticon(self, uri):
-        extension.get_default('dialog').information(
-            _('Adding custom emoticons is not available yet in this '
-              'version.'))
+        '''agregar a los propios un emoticono personalizado recibido'''
+        path = utils.strip_file_uri(uri)
+        directory = os.path.dirname(path).lower()
+        emcache = self.session.caches.get_emoticon_cache(
+            self.session.account.account)
+        dialog = extension.get_default('dialog')
+        if directory.endswith(gui.theme.emote_theme.path.lower()):
+            dialog.information(_("Can't add, default emoticon"))
+        elif directory == emcache.path.lower():
+            dialog.information(_("Can't add, own emoticon"))
+        else:
+            from .EmotesWindow import CustomEmoticonDialog
+            used = [shortcut for shortcut, _hash in emcache.list()]
+            CustomEmoticonDialog(emcache, used, path, '',
+                                 self.window()).show()
 
     def get_preview(self, completepath):
         return None

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 14:39-0600\n"
+"POT-Creation-Date: 2026-12-24 15:11-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -132,7 +132,8 @@ msgid "could not remove"
 msgstr "no se pudo quitar"
 
 #: gui/base/ContactList.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/Tooltips.py gui/qt6ui/ContactList.py
+#: gui/gtkui/Tooltips.py gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/ContactList.py
 msgid "Blocked"
 msgstr "Bloqueado"
 
@@ -305,11 +306,13 @@ msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
 #: gui/gtkui/MucRoomBrowser.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/Login.py plugins/nowplaying/plugin.py
+#: gui/qt6ui/EmotesWindow.py gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py
+#: plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py gui/qt6ui/Dialog.py
+#: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: plugins/nowplaying/plugin.py
 msgid "Save"
 msgstr "Guardar"
@@ -333,7 +336,7 @@ msgstr "Sound.plist no encontrado"
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
 #: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/Popups.py gui/qt6ui/Preferences.py
 msgid "Close"
 msgstr "Cerrar"
 
@@ -389,8 +392,9 @@ msgstr "Silenciar sonidos"
 #: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Estado"
 
@@ -473,32 +477,33 @@ msgstr ""
 "Panel lateral con la imagen del contacto y la tuya. En las conversaciones de "
 "grupo muestra la imagen de cada participante por turnos, cada 5 segundos."
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
 msgstr "Historial de avatares"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Chat history"
 msgstr "Historial de conversaciones"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Chats from"
 msgstr "Conversaciones desde"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Chats to"
 msgstr "Conversaciones hasta"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 #, python-format
 msgid "Contact information (%s)"
 msgstr "Información del contacto (%s)"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py gui/qt6ui/Menus.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/ContactMenu.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
 msgstr "Copiar información de contacto"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "E-Mail"
 msgstr "Correo electrónico"
 
@@ -506,29 +511,30 @@ msgstr "Correo electrónico"
 msgid "Hide calendars"
 msgstr "Ocultar calendarios"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/EmotesWindow.py
 msgid "Image"
 msgstr "Imagen"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
 msgid "Information"
 msgstr "Información"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Loading chat history. Hang tight for a moment..."
 msgstr "Cargando historial de conversaciones. Espere un momento"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Max lines:"
 msgstr "Líneas"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 msgid "Message"
 msgstr "Mensaje"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Message history"
 msgstr "Historial de mensajes"
 
@@ -536,19 +542,20 @@ msgstr "Historial de mensajes"
 msgid "Next"
 msgstr "Siguiente"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Nick"
 msgstr "Apodo"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Nick history"
 msgstr "Historial de apodos"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "No"
 msgstr "No"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "No chat history found"
 msgstr "No se ha encontrado historial de conversaciones"
 
@@ -556,11 +563,11 @@ msgstr "No se ha encontrado historial de conversaciones"
 msgid "Previous"
 msgstr "Anterior"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
 msgstr "Guardar el historial de conversación"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Search:"
 msgstr "Buscar:"
 
@@ -568,31 +575,32 @@ msgstr "Buscar:"
 msgid "Show calendars"
 msgstr "Mostrar calendarios"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
 msgstr "Hoja de cálculo (CSV)"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Status history"
 msgstr "Historial de estados"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Text"
 msgstr "Texto"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
 msgstr "Demasiados mensajes para mostrar"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "Web page"
 msgstr "Página web"
 
-#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py gui/qt6ui/Dialog.py
+#: gui/gtkui/ContactInformation.py gui/gtkui/Tooltips.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
 msgstr "Sí"
 
-#: gui/gtkui/ContactInformation.py
+#: gui/gtkui/ContactInformation.py gui/qt6ui/ContactInformation.py
 msgid "history"
 msgstr "historial"
 
@@ -686,11 +694,11 @@ msgstr ""
 msgid "%s is typing..."
 msgstr "%s está escribiendo..."
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
 msgstr "No se pudo añadir, emoticono predeterminado"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Can't add, own emoticon"
 msgstr "No se pudo añadir, emoticono propio"
 
@@ -747,7 +755,7 @@ msgstr "Enviar"
 msgid "Send the message"
 msgstr "Enviar el mensaje"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/EmotesWindow.py
 msgid "Shortcut already in use"
 msgstr "El atajo ya está en uso"
 
@@ -864,7 +872,7 @@ msgstr "Cuenta"
 msgid "Add contact"
 msgstr "Añadir contacto"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
 msgstr "Añadir emoticono"
 
@@ -888,15 +896,16 @@ msgstr "Alias, apodo o correo; si están disponibles"
 msgid "All images"
 msgstr "Todas las imágenes"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
 msgstr "Grande (50x50)"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Change shortcut"
 msgstr "Cambiar atajo"
 
 #: gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/EmotesWindow.py
 msgid "Choose file"
 msgstr "Seleccione un archivo"
 
@@ -912,15 +921,15 @@ msgstr "Alias del contacto"
 msgid "Contacts online"
 msgstr "Contactos conectados"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr "No se pudo agregar el emoticono: el archivo no es una imagen válida"
 
-#: gui/gtkui/Dialog.py gui/gtkui/IconView.py
+#: gui/gtkui/Dialog.py gui/gtkui/IconView.py gui/qt6ui/EmotesWindow.py
 msgid "Delete"
 msgstr "Eliminar"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
 msgstr "¿Eliminar el emoticono personalizado %s?"
@@ -933,7 +942,7 @@ msgstr "Buscar salas…"
 msgid "Displays 'Blocked' if a contact is blocked"
 msgstr "Mostrar «Bloqueado» si un contacto está bloqueado"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
 msgstr "Atajo vacío"
 
@@ -1005,7 +1014,7 @@ msgstr "Mensaje:"
 msgid "New group name"
 msgstr "Nombre del nuevo grupo"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "New shortcut"
 msgstr "Nuevo atajo"
 
@@ -1045,6 +1054,7 @@ msgid "Rename group"
 msgstr "Renombrar grupo"
 
 #: gui/gtkui/Dialog.py gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
 msgstr "Sala"
 
@@ -1064,7 +1074,7 @@ msgstr "Servidor"
 msgid "Session:"
 msgstr "Sesión:"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
 msgstr "Atajo"
 
@@ -1072,7 +1082,7 @@ msgstr "Atajo"
 msgid "Show details"
 msgstr "Mostrar detalles"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Small (16x16)"
 msgstr "Pequeño (16x16)"
 
@@ -1138,19 +1148,19 @@ msgstr "Instalado"
 msgid "Name"
 msgstr "Nombre"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
 msgstr "Aceptar transeferencia"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
 msgstr "Velocidad media:"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Cancel transfer"
 msgstr "Cancelar transferencia"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Close transfer"
 msgstr "Cerrar transferencia"
 
@@ -1158,19 +1168,19 @@ msgstr "Cerrar transferencia"
 msgid "Estimated time left:"
 msgstr "Tiempo restante estimado:"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Open file"
 msgstr "Abrir archivo"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Open folder"
 msgstr "Abrir carpeta"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
 msgstr "Rechazar transferencia"
 
-#: gui/gtkui/FileTransferWidget.py
+#: gui/gtkui/FileTransferWidget.py gui/qt6ui/ConversationParts.py
 msgid "Status:"
 msgstr "Estado:"
 
@@ -1385,7 +1395,7 @@ msgid "About"
 msgstr "Acerca de"
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
-#: gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
 msgstr "Dirección"
 
@@ -1455,46 +1465,47 @@ msgstr "Visitante"
 msgid "Website"
 msgstr "Sitio web"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
 msgstr "%d salas en %s"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
 msgstr "%s no tiene salas públicas"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
 msgstr "Buscar salas"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
 msgstr "Entrar"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/MucRoomBrowser.py
 msgid "Search"
 msgstr "Buscar"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
 msgstr "Buscando salas en %s…"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
 msgstr "Escribe un servidor y pulsa Buscar"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
 msgstr "Escribe el servidor que quieres consultar"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
 msgstr "Servidor XMPP a consultar:"
 
-#: gui/gtkui/MucRoomBrowser.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
 msgstr "servidor.org o conference.servidor.org"
 
@@ -1543,7 +1554,7 @@ msgstr "Comportamiento"
 msgid "Bottom"
 msgstr "Abajo"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Bottom right"
 msgstr "Abajo a la derecha"
 
@@ -1793,11 +1804,11 @@ msgstr "Reproducir sonido al enviar un mensaje"
 msgid "Plugins"
 msgstr "Complementos"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
 msgstr "Ventanas emergentes:"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Position:"
 msgstr "Posición:"
 
@@ -1825,7 +1836,7 @@ msgstr "Mensajes guardados que se muestran al abrir una conversación"
 msgid "Search GIFs with:"
 msgstr "Buscar GIF con:"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Seconds:"
 msgstr "Segundos:"
 
@@ -1940,7 +1951,7 @@ msgid "This desktop does not tell programs how long you have been inactive."
 msgstr ""
 "Este escritorio no informa a los programas cuánto tiempo llevas inactivo."
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
 msgstr "Así se verán los mensajes."
 
@@ -1948,11 +1959,11 @@ msgstr "Así se verán los mensajes."
 msgid "Top"
 msgstr "Arriba"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Top right"
 msgstr "Arriba a la derecha"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Try it"
 msgstr "Probar"
 
@@ -1960,7 +1971,7 @@ msgstr "Probar"
 msgid "Updates:"
 msgstr "Actualizaciones:"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
@@ -2034,7 +2045,7 @@ msgstr "Buscar (Ctrl+F)"
 msgid "Add"
 msgstr "Agregar"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
 msgstr "Aceptar"
 
@@ -2046,7 +2057,7 @@ msgstr "Quitar"
 msgid "Select the area of the picture"
 msgstr "Selecciona la parte de la imagen"
 
-#: gui/qt6ui/AvatarChooser.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
 msgstr "Tamaño"
 
@@ -2054,14 +2065,33 @@ msgstr "Tamaño"
 msgid "The file is not a valid image"
 msgstr "El archivo no es una imagen válida"
 
-#: gui/qt6ui/Conversation.py
-msgid "Adding custom emoticons is not available yet in this version."
-msgstr ""
-"Agregar emoticonos personalizados todavía no está disponible en esta versión."
+#: gui/qt6ui/ContactInformation.py
+msgid "Refresh"
+msgstr "Actualizar"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
 msgstr "Conectando"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Canceled"
+msgstr "Cancelada"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Completed"
+msgstr "Completada"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Failed"
+msgstr "Falló"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Transferring"
+msgstr "Transfiriendo"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Waiting"
+msgstr "En espera"
 
 #: gui/qt6ui/DebugWindow.py
 msgid "Copy"
@@ -2099,10 +2129,6 @@ msgstr "Abrir"
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
 msgstr "Rechazar todas"
-
-#: gui/qt6ui/Dialog.py
-msgid "Room discovery is not available yet in this version."
-msgstr "Buscar salas todavía no está disponible en esta versión."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
@@ -2144,6 +2170,10 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
 msgstr "El idioma cambia la próxima vez que abras el programa."
+
+#: gui/qt6ui/TextBox.py
+msgid "Add to my emoticons"
+msgstr "Agregar a mis emoticonos"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
