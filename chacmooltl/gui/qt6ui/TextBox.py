@@ -1,0 +1,500 @@
+# -*- coding: utf-8 -*-
+#    This file is part of Chac Mool TL.
+#
+#    Chac Mool TL is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation; either version 3 of the License, or
+#    (at your option) any later version.
+'''el visor de los mensajes de la conversación y el cuadro para escribir'''
+
+import logging
+import os
+import re
+
+from PySide6.QtCore import Qt, QTimer, QUrl, QByteArray, QBuffer, \
+    QIODevice, QSize
+from PySide6.QtGui import (QTextDocument, QPalette, QColor, QFont, QMovie,
+                           QTextCursor, QImage)
+from PySide6.QtWidgets import QTextBrowser, QTextEdit, QFrame
+
+import gui
+from e3.common import MessageFormatter
+
+from . import utils
+from . import media
+
+log = logging.getLogger('qt6ui.TextBox')
+
+BUBBLE_SIDE = 56    # espacio libre del lado contrario, en píxeles
+MEDIA_MAX = 300     # tamaño máximo de GIF e imágenes en la conversación
+PREVIEW_TEXT_W = 240
+
+
+def _mix(color_a, color_b, amount):
+    '''color entre a y b (amount=0 → a, 1 → b)'''
+    return QColor(
+        int(color_a.red() + (color_b.red() - color_a.red()) * amount),
+        int(color_a.green() + (color_b.green() - color_a.green()) * amount),
+        int(color_a.blue() + (color_b.blue() - color_a.blue()) * amount))
+
+
+def _fit(width, height, size):
+    if width <= size and height <= size:
+        return width, height
+    scale = min(float(size) / width, float(size) / height)
+    return max(1, int(width * scale)), max(1, int(height * scale))
+
+
+def _cover(image, width, height):
+    '''recorta y escala la imagen para llenar width x height'''
+    scaled = image.scaled(width, height, Qt.KeepAspectRatioByExpanding,
+                          Qt.SmoothTransformation)
+    x = (scaled.width() - width) // 2
+    y = (scaled.height() - height) // 2
+    return scaled.copy(x, y, width, height)
+
+
+class _Entry(object):
+    '''un mensaje mostrado'''
+
+    def __init__(self, ident, kind, html):
+        self.ident = ident
+        self.kind = kind          # 'in', 'out' o 'info'
+        self.html = html
+        self.first = True
+        self.extra = []           # imagen, tarjeta de vista previa
+
+
+class OutputText(gui.base.OutputText, QTextBrowser):
+    '''muestra los mensajes en burbujas: los recibidos a la izquierda y los
+    enviados a la derecha, con los colores del tema'''
+    NAME = 'Output Text'
+    DESCRIPTION = _('A widget to display the conversation messages')
+    AUTHOR = 'Chac Mool TL'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
+
+    def __init__(self, config, handler):
+        QTextBrowser.__init__(self)
+        gui.base.OutputText.__init__(self, config)
+        self.handler = handler
+        self.formatter = MessageFormatter()
+        self.setOpenLinks(False)
+        self.setOpenExternalLinks(False)
+        self.anchorClicked.connect(self._on_anchor_clicked)
+        self.setFrameShape(QFrame.StyledPanel)
+        self.setContextMenuPolicy(Qt.DefaultContextMenu)
+
+        self._entries = []
+        self._next_id = 0
+        self._images = {}         # nombre -> QImage (cuadro actual)
+        self._movies = {}         # nombre -> (QMovie, QBuffer)
+        self._boundary = None
+        self._generation = 0
+        self._scroll_end = False
+        self._keep_anchor = None
+
+        self._render_timer = QTimer(self)
+        self._render_timer.setSingleShot(True)
+        self._render_timer.setInterval(20)
+        self._render_timer.timeout.connect(self._render)
+
+    # --- formato ---
+
+    def _colors(self):
+        palette = self.palette()
+        base = palette.color(QPalette.Base)
+        text = palette.color(QPalette.Text)
+        accent = palette.color(QPalette.Highlight)
+        return (_mix(base, text, 0.10).name(), _mix(base, accent, 0.28).name(),
+                _mix(base, text, 0.55).name())
+
+    def _make_entry(self, msg):
+        ident = self._next_id
+        self._next_id += 1
+        if msg.type == 'status':
+            html = self.formatter.format_information(msg.message)
+            entry = _Entry(ident, 'info', html)
+        else:
+            if isinstance(msg.display_name, list):
+                msg.display_name = str(msg.display_name[0]) \
+                    if msg.display_name else ''
+            html = self.formatter.format(msg)
+            kind = 'in' if msg.incoming else 'out'
+            if not self.config.get_or_set('b_conversation_bubbles', True):
+                kind = 'plain'
+            entry = _Entry(ident, kind, html)
+            entry.first = bool(msg.first)
+        # sin el salto de línea del final (deja una línea vacía)
+        entry.html = re.sub(r'(<br\s*/?>\s*)+(</div>)?\s*$', r'\2',
+                            entry.html.strip())
+        self._attach_media(entry, msg)
+        self._attach_preview(entry, msg)
+        return entry
+
+    def add_message(self, msg, scroll):
+        entry = self._make_entry(msg)
+        self._entries.append(entry)
+        self._schedule_render(scroll)
+
+    def prepend_messages(self, msgs):
+        '''pone mensajes más antiguos arriba sin perder lo que se leía'''
+        if not msgs:
+            return
+        old_first = self._entries[0].ident if self._entries else None
+        new = [self._make_entry(msg) for msg in msgs]
+        self._entries = new + self._entries
+        self._keep_anchor = old_first
+        self._schedule_render(False)
+
+    def clear(self, *args, **kwargs):
+        self._generation += 1
+        self._entries = []
+        self._boundary = None
+        for movie, buffer in self._movies.values():
+            movie.stop()
+        self._movies = {}
+        self._images = {}
+        gui.base.OutputText.clear(self)
+        QTextBrowser.clear(self)
+
+    def mark_boundary(self):
+        self._boundary = self._entries[-1].ident if self._entries else None
+
+    def scroll_to_boundary(self):
+        if self._boundary is not None:
+            self.scrollToAnchor('e%d' % self._boundary)
+        return False
+
+    def scroll_to_end(self):
+        bar = self.verticalScrollBar()
+        bar.setValue(bar.maximum())
+        return False
+
+    def scroll_to_start(self):
+        self.verticalScrollBar().setValue(0)
+
+    def update_p2p(self, account, _type, *what):
+        '''llegó un emoticono personalizado: redibujar'''
+        if _type == 'emoticon':
+            self._schedule_render(False)
+
+    # --- imágenes (GIF) y vistas previas de enlaces ---
+
+    def _attach_media(self, entry, msg):
+        url = getattr(msg, 'media_url', None)
+        if not url:
+            return
+        generation = self._generation
+        name = 'media-%d' % entry.ident
+
+        def loaded(data):
+            if generation != self._generation:
+                return
+            image = media.image_from_bytes(data)
+            if image is None:
+                return
+            width, height = _fit(image.width(), image.height(), MEDIA_MAX)
+            if media.is_animated(data):
+                self._start_movie(name, data, QSize(width, height))
+            else:
+                self._images[name] = image.scaled(
+                    width, height, Qt.KeepAspectRatio,
+                    Qt.SmoothTransformation)
+            entry.extra.append(
+                '<br><a href="%s"><img src="%s" width="%d" height="%d">'
+                '</a>' % (utils.escape(url), name, width, height))
+            self._schedule_render(self._at_end())
+
+        media.load_async(url, loaded)
+
+    def _start_movie(self, name, data, size):
+        buffer = QBuffer(self)
+        buffer.setData(QByteArray(data))
+        buffer.open(QIODevice.ReadOnly)
+        movie = QMovie(buffer, QByteArray(), self)
+        movie.setScaledSize(size)
+        movie.setCacheMode(QMovie.CacheAll)
+
+        def frame(*args):
+            image = movie.currentImage()
+            self._images[name] = image
+            self.document().addResource(QTextDocument.ImageResource,
+                                        QUrl(name), image)
+            self.viewport().update()
+
+        movie.frameChanged.connect(frame)
+        self._movies[name] = (movie, buffer)
+        movie.start()
+        frame()
+
+    def _attach_preview(self, entry, msg):
+        preview = getattr(msg, 'link_preview', None)
+        if preview is None:
+            return
+        from gui.base import LinkPreview
+        generation = self._generation
+        name = 'preview-%d' % entry.ident
+        show_thumbnail = self.config.get_or_set('b_link_preview_thumbnail',
+                                                True)
+
+        def insert(image):
+            if generation != self._generation:
+                return
+            if image is None and not preview.title:
+                return
+            entry.extra.append(self._preview_card(preview, name, image))
+            self._schedule_render(self._at_end())
+
+        def got_thumbnail(data):
+            image = media.image_from_bytes(data)
+            if image is not None:
+                width, height = preview.thumb_size
+                image = _cover(image, width, height)
+                self._images[name] = image
+            insert(image)
+
+        def got_details(_preview):
+            if not preview.thumbnail or not show_thumbnail:
+                insert(None)
+            else:
+                media.load_async(preview.thumbnail, got_thumbnail)
+
+        LinkPreview.details_async(preview, got_details)
+
+    def _preview_card(self, preview, name, image):
+        url = utils.escape(preview.url)
+        dim = self._colors()[2]
+        cells = []
+        if image is not None:
+            cells.append('<td valign="middle"><a href="%s"><img src="%s" '
+                         'width="%d" height="%d"></a></td>' % (
+                             url, name, image.width(), image.height()))
+        texts = []
+        if preview.title:
+            texts.append('<a href="%s" style="text-decoration: none">'
+                         '<b>%s</b></a>' % (url, utils.escape(preview.title)))
+        if preview.author:
+            texts.append('<span style="color: %s"><small>%s</small></span>' %
+                         (dim, utils.escape(preview.author)))
+        texts.append('<span style="color: %s"><small>\u25b6 %s</small>'
+                     '</span>' % (dim, utils.escape(preview.site)))
+        cells.append('<td valign="middle" width="%d">%s</td>' %
+                     (PREVIEW_TEXT_W, '<br>'.join(texts)))
+        return '<table cellspacing="0" cellpadding="4" style="border: 1px ' \
+               'solid %s; margin-top: 4px"><tr>%s</tr></table>' % (
+                   dim, ''.join(cells))
+
+    def loadResource(self, kind, url):
+        name = url.toString()
+        if name in self._images:
+            return self._images[name]
+        if url.scheme() == 'file':
+            image = QImage(url.toLocalFile())
+            if not image.isNull():
+                return image
+        return QTextBrowser.loadResource(self, kind, url)
+
+    # --- dibujo ---
+
+    def _at_end(self):
+        bar = self.verticalScrollBar()
+        return bar.value() >= bar.maximum() - 40
+
+    def _schedule_render(self, scroll):
+        if scroll:
+            self._scroll_end = True
+        self._render_timer.start()
+
+    def _render(self):
+        bar = self.verticalScrollBar()
+        to_end = self._scroll_end or self._at_end()
+        self._scroll_end = False
+        old_value = bar.value()
+        incoming, outgoing, dim = self._colors()
+
+        parts = []
+        last_kind = None
+        for entry in self._entries:
+            content = entry.html + ''.join(entry.extra)
+            anchor = '<a name="e%d"></a>' % entry.ident
+            if entry.kind == 'info':
+                parts.append('<p style="margin: 4px 8px; color: %s">%s%s'
+                             '</p>' % (dim, anchor, content))
+                last_kind = None
+                continue
+            if entry.kind == 'plain':
+                parts.append('<div style="margin: 2px 6px">%s%s</div>' %
+                             (anchor, content))
+                last_kind = None
+                continue
+            gap = 6 if (entry.first or entry.kind != last_kind) else 0
+            color = incoming if entry.kind == 'in' else outgoing
+            bubble = '<td bgcolor="%s">%s%s</td>' % (color, anchor, content)
+            spacer = '<td width="%d"></td>' % BUBBLE_SIDE
+            cells = bubble + spacer if entry.kind == 'in' else spacer + bubble
+            parts.append('<table width="100%%" cellspacing="0" '
+                         'cellpadding="6" style="margin-top: %dpx">'
+                         '<tr>%s</tr></table>' % (gap, cells))
+            last_kind = entry.kind
+
+        self.setHtml('<html><body>%s</body></html>' % ''.join(parts))
+        for name, image in self._images.items():
+            self.document().addResource(QTextDocument.ImageResource,
+                                        QUrl(name), image)
+
+        keep = self._keep_anchor
+        self._keep_anchor = None
+
+        def restore():
+            if keep is not None:
+                self.scrollToAnchor('e%d' % keep)
+            elif to_end:
+                self.scroll_to_end()
+            else:
+                bar.setValue(old_value)
+        restore()
+        QTimer.singleShot(0, restore)
+
+    def _on_anchor_clicked(self, url):
+        import gui.base.Desktop
+        gui.base.Desktop.open(url.toString())
+
+    def contextMenuEvent(self, event):
+        menu = self.createStandardContextMenu(event.pos())
+        menu.addSeparator()
+        clean = menu.addAction(_('Clean the conversation'))
+        clean.triggered.connect(lambda: self.handler.on_clean_selected())
+        menu.exec(event.globalPos())
+
+    def createMimeDataFromSelection(self):
+        '''al copiar, los emoticonos se vuelven su texto (":)")'''
+        data = QTextBrowser.createMimeDataFromSelection(self)
+        cursor = self.textCursor()
+        html = cursor.selection().toHtml()
+        html = re.sub(r'<img[^>]*?alt="([^"]*)"[^>]*>', r'\1', html)
+        doc = QTextDocument()
+        doc.setHtml(html)
+        data.setText(doc.toPlainText())
+        return data
+
+    def lock(self):
+        gui.base.OutputText.lock(self)
+
+    def unlock(self):
+        gui.base.OutputText.unlock(self)
+
+
+class InputText(QTextEdit):
+    '''el cuadro para escribir mensajes'''
+    NAME = 'Input Text'
+    DESCRIPTION = 'A widget to enter messages on the conversation'
+    AUTHOR = 'Chac Mool TL'
+    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
+
+    def __init__(self, session, on_send_message, on_cycle_history,
+                 on_files_dropped, send_typing_notification):
+        QTextEdit.__init__(self)
+        self.session = session
+        self.config = session.config
+        self.on_send_message = on_send_message
+        self.on_cycle_history = on_cycle_history
+        self.on_files_dropped = on_files_dropped
+        self.send_typing_notification = send_typing_notification
+        self.enter_sends = True
+        self.setAcceptRichText(False)
+        self.setTabChangesFocus(True)
+        self.setFrameShape(QFrame.NoFrame)
+        self._typing_timer = QTimer(self)
+        self._typing_timer.setSingleShot(True)
+        self._typing_timer.setInterval(3000)
+
+    def _get_text(self):
+        return self.toPlainText()
+
+    def _set_text(self, text):
+        self.setPlainText(text or '')
+        self.moveCursor(QTextCursor.End)
+
+    text = property(_get_text, _set_text)
+
+    def append(self, text):
+        '''agrega texto donde está el cursor'''
+        self.insertPlainText(text)
+
+    def set_enter_sends(self, enter_sends):
+        self.enter_sends = enter_sends
+
+    def send(self):
+        text = self.text
+        if text.strip() == '':
+            return
+        self.on_send_message(text)
+        self.text = ''
+
+    def grab_focus(self):
+        self.setFocus()
+
+    def set_sensitive(self, value):
+        self.setEnabled(bool(value))
+
+    def update_style(self, style):
+        '''la fuente y el color con que se escribe'''
+        if style is None:
+            return
+        font = QFont(style.font or self.font().family())
+        if style.size:
+            font.setPointSize(int(style.size))
+        font.setBold(bool(style.bold))
+        font.setItalic(bool(style.italic))
+        font.setUnderline(bool(style.underline))
+        font.setStrikeOut(bool(style.strike))
+        self.setFont(font)
+        try:
+            color = '#' + style.color.to_hex()
+            self.setStyleSheet('QTextEdit { color: %s; }' % color)
+        except Exception:
+            pass
+
+    def keyPressEvent(self, event):
+        key = event.key()
+        control = bool(event.modifiers() & Qt.ControlModifier)
+        if key in (Qt.Key_Return, Qt.Key_Enter):
+            if self.enter_sends:
+                send = not event.modifiers() & Qt.ShiftModifier
+            else:
+                send = control
+            if send:
+                self.send()
+                return
+            self.insertPlainText('\n')
+            return
+        if control and key in (Qt.Key_Up, Qt.Key_P):
+            self.on_cycle_history()
+            return
+        if control and key in (Qt.Key_Down, Qt.Key_N):
+            self.on_cycle_history(1)
+            return
+        QTextEdit.keyPressEvent(self, event)
+        if event.text() and not self._typing_timer.isActive():
+            self.send_typing_notification()
+            self._typing_timer.start()
+
+    # --- arrastrar archivos para enviarlos ---
+
+    def _files(self, mime):
+        if not mime.hasUrls():
+            return []
+        return [url.toLocalFile() for url in mime.urls()
+                if url.isLocalFile() and os.path.isfile(url.toLocalFile())]
+
+    def canInsertFromMimeData(self, source):
+        if self._files(source):
+            return True
+        return QTextEdit.canInsertFromMimeData(self, source)
+
+    def insertFromMimeData(self, source):
+        files = self._files(source)
+        if files and self.on_files_dropped is not None:
+            self.on_files_dropped(files)
+            return
+        QTextEdit.insertFromMimeData(self, source)

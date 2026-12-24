@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 14:07-0600\n"
+"POT-Creation-Date: 2026-12-24 14:24-0600\n"
 "PO-Revision-Date: 2012-09-02 20:32+0000\n"
 "Last-Translator: İbrahim Çelik <ibrahimcelik89@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -187,7 +187,7 @@ msgid ""
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/MucOccupants.py
+#: gui/base/Handler.py gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
 msgstr ""
 
@@ -291,8 +291,8 @@ msgid "Sounds.plist not found"
 msgstr "Sounds.plist bulunamadı"
 
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
-#: gui/qt6ui/Placeholders.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/NiceBar.py
 msgid "Close"
 msgstr "Kapat"
 
@@ -343,7 +343,8 @@ msgstr "Sesi kes"
 #: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Durum"
 
@@ -393,19 +394,20 @@ msgid "Used"
 msgstr "Kullanımda"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
 msgstr "Görüntü resminizi ayarlamak için tıklayın"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Click to see informations"
 msgstr "Bilgileri görmek için tıklayın"
 
-#: gui/gtkui/ContactInfoList.py
+#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
 msgstr ""
 
-#: gui/gtkui/ContactInfoList.py
+#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
 msgid ""
 "Side panel with the picture of the contact and yours. In group conversations "
 "it shows the list of participants with their status."
@@ -459,7 +461,7 @@ msgid "Image"
 msgstr "Görüntü"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
 msgid "Information"
 msgstr "Bilgi"
 
@@ -472,6 +474,7 @@ msgid "Max lines:"
 msgstr "En fazla satır:"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Message"
 msgstr "İleti"
 
@@ -589,7 +592,7 @@ msgid "Move to group"
 msgstr "Gruba taşı"
 
 #: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
 msgstr "Takma Ad"
 
@@ -622,12 +625,12 @@ msgstr "Engellemeyi Kaldır"
 msgid "View information"
 msgstr "Bilgileri göster"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
 msgstr ""
@@ -644,49 +647,50 @@ msgstr "Kendi ifâdeniz olduğu için eklenemiyor"
 msgid "Choose custom emoticon's shortcut"
 msgstr "Kişisel ifâdeniz için kısayol seçin"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer accepted by %s"
 msgstr "Dosya aktarımı %s tarafından kabul edildi"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer canceled by %s"
 msgstr "Dosya aktarımı %s tarafından iptal edildi"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "File transfer completed!"
 msgstr "Dosya aktarımı tamamlandı!"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer rejected by %s"
 msgstr "Dosya aktarımı %s tarafından reddedildi"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Load older messages"
 msgstr ""
 
-#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py
+#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py gui/qt6ui/Conversation.py
+#: gui/qt6ui/GifPicker.py
 msgid "Loading..."
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Send"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Send the message"
 msgstr ""
 
@@ -694,11 +698,11 @@ msgstr ""
 msgid "Shortcut already in use"
 msgstr "Kısayol zaten kullanımda"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "There are no older messages"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
 msgstr ""
 
@@ -706,59 +710,62 @@ msgstr ""
 msgid "Type emoticon's shortcut: "
 msgstr "İfâde için kısaltma yazın: "
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Block contact"
 msgstr "Kişiyi engelle"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Block/Unblock contact"
 msgstr "Kişiyi Engelle/Engeli Kaldır"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
 msgstr "Konuşmayı sil"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
 msgstr "Profil resmini gizle"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Hide/Show avatar"
 msgstr "Görüntü resmini Gizle/Göster"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
 msgstr "Bir kişiyi davet et"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Request attention"
 msgstr "Uyarı gönder"
 
 #: gui/gtkui/ConversationToolbar.py gui/gtkui/Dialog.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
 msgid "Select font"
 msgstr "Yazıbiçimini seç"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Select font color"
 msgstr "Yazıbiçimi rengini seç"
 
 #: gui/gtkui/ConversationToolbar.py gui/gtkui/GifPicker.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
 msgstr ""
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Send a file"
 msgstr "Bir dosya gönder"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Send an emoticon"
 msgstr "İfâde gönder"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Show avatar"
 msgstr "Avatarı göster"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
 msgstr "Kişi engelini kaldır"
 
@@ -916,7 +923,7 @@ msgstr "Ana Bilgisayar"
 msgid "Image Chooser"
 msgstr "Resim Seçici"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Invite friend"
 msgstr "Arkadaşını davet et"
 
@@ -991,7 +998,7 @@ msgstr ""
 msgid "Save as"
 msgstr "Farklı kaydet"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Select color"
 msgstr "Renk seç"
 
@@ -1070,7 +1077,7 @@ msgid "Installed"
 msgstr "Yüklendi"
 
 #: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/ConversationParts.py
 msgid "Name"
 msgstr "Ad"
 
@@ -1114,16 +1121,16 @@ msgstr "Durum:"
 msgid "Time elapsed:"
 msgstr "Geçen süre:"
 
-#: gui/gtkui/GifPicker.py
+#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
 msgstr ""
 
-#: gui/gtkui/GifPicker.py
+#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
 msgid "Load more"
 msgstr ""
 
-#: gui/gtkui/GifPicker.py
+#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
 msgstr ""
 
@@ -1139,15 +1146,15 @@ msgstr "Sık kullanılanlara ekle"
 msgid "Unset as favorite"
 msgstr "Sık kullanılanlardan çıkart"
 
-#: gui/gtkui/Header.py
+#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
 msgstr "Postayı kopyala"
 
-#: gui/gtkui/Header.py
+#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
 msgid "Copy nick"
 msgstr "Takma adı kopyala"
 
-#: gui/gtkui/Header.py
+#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
 msgstr "Kişisel iletiyi kopyala"
 
@@ -1316,76 +1323,78 @@ msgstr "_Profil"
 msgid "_Website"
 msgstr "_Genelağ Sayfası"
 
-#: gui/gtkui/MucOccupants.py gui/qt6ui/Menus.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
 msgstr ""
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Address"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Administrator"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Banned"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Birthday"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Member"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Moderator"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "None"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Owner"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Participant"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Participants"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Private chat"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Role"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Visitor"
 msgstr ""
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "Genelağ Sayfası"
 
@@ -1937,7 +1946,7 @@ msgstr "Görünmez"
 msgid "Close Tab (Ctrl+W)"
 msgstr "Sekmeyi Kapat (Ctrl+W)"
 
-#: gui/gtkui/TextBox.py
+#: gui/gtkui/TextBox.py gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
 msgstr "Konuşma iletilerini görüntüleyen bir araç"
 
@@ -1949,9 +1958,18 @@ msgstr "İletinizi ayarlamak için buraya tıklayın"
 msgid "Click here to set your nick name"
 msgstr "Görüntü adınızı değiştirmek için tıklayın"
 
-#: gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
 msgstr "Ara (Ctrl+F)"
+
+#: gui/qt6ui/Conversation.py
+msgid "Adding custom emoticons is not available yet in this version."
+msgstr ""
+
+#: gui/qt6ui/ConversationManager.py
+msgid "Connecting"
+msgstr ""
 
 #: gui/qt6ui/Dialog.py
 #, python-format
@@ -2032,11 +2050,6 @@ msgstr ""
 
 #: gui/qt6ui/Placeholders.py
 msgid "Choosing your picture"
-msgstr ""
-
-#: gui/qt6ui/Placeholders.py
-#, python-format
-msgid "Conversations are not available yet in the Qt version of %s."
 msgstr ""
 
 #: gui/qt6ui/Placeholders.py

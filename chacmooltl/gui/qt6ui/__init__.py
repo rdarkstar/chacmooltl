@@ -116,9 +116,26 @@ def setup():
     extension.category_register('below panel', Placeholders.EmptyWidget)
     extension.category_register('below userlist', Placeholders.EmptyWidget)
 
-    # todavía no hechas en Qt: avisan en lugar de fallar
+    # conversaciones
+    from . import Conversation
+    from . import ConversationManager
+    from . import ConversationParts
+    from . import TextBox
     extension.category_register('conversation window',
-                                Placeholders.ConversationManager)
+                                ConversationManager.ConversationManager)
+    extension.category_register('conversation', Conversation.Conversation)
+    extension.category_register('conversation header',
+                                ConversationParts.Header)
+    extension.category_register('conversation info',
+                                ConversationParts.ContactInfoList)
+    extension.category_register('conversation input', TextBox.InputText)
+    extension.category_register('conversation output', TextBox.OutputText)
+    extension.category_register('conversation toolbar',
+                                ConversationParts.ConversationToolbar)
+    extension.category_register('filetransfer pool',
+                                ConversationParts.TransfersBar)
+
+    # todavía no hechas en Qt: avisan en lugar de fallar
     extension.category_register('preferences', Placeholders.Preferences,
                                 single_instance=True)
     extension.category_register('avatar chooser', Placeholders.AvatarChooser)

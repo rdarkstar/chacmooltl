@@ -19,8 +19,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QComboBox,
                                QFormLayout, QCheckBox, QGroupBox, QStyle,
                                QFileDialog, QListWidget, QListWidgetItem,
-                               QMessageBox, QDialogButtonBox, QTextBrowser,
-                               QWidget, QTabWidget, QPlainTextEdit)
+                               QTabWidget, QPlainTextEdit)
 
 import e3
 import gui
@@ -173,7 +172,6 @@ class Dialog(object):
         details = traceback.format_exc()
         window = cls.error(message, response_cb, title)
         if details and details.strip() != 'NoneType: None':
-            label = window.findChild(QLabel)
             text = QPlainTextEdit(details)
             text.setReadOnly(True)
             window.layout().insertWidget(1, text)
@@ -552,6 +550,94 @@ class Dialog(object):
         window.add_button(stock.CLOSE, lambda r: None, default=True)
         window.show()
 
+    # --- conversación ---
+
+    @classmethod
+    def select_font(cls, style, callback):
+        '''elegir la fuente; callback recibe un e3.Style nuevo (con el
+        mismo color)'''
+        from PySide6.QtGui import QFont
+        from PySide6.QtWidgets import QFontDialog
+        font = QFont(style.font or '')
+        if style.size:
+            font.setPointSize(int(style.size))
+        font.setBold(bool(style.bold))
+        font.setItalic(bool(style.italic))
+        font.setUnderline(bool(style.underline))
+        font.setStrikeOut(bool(style.strike))
+        ok, chosen = QFontDialog.getFont(font, None, _('Select font'))
+        # PySide6 devuelve (ok, fuente) o (fuente, ok) según la versión
+        if isinstance(ok, QFont):
+            ok, chosen = chosen, ok
+        if not ok:
+            return
+        color = e3.Color(style.color.red, style.color.green,
+                         style.color.blue, style.color.alpha)
+        size = chosen.pointSize()
+        callback(e3.Style(chosen.family(), color, chosen.bold(),
+                          chosen.italic(), chosen.underline(),
+                          chosen.strikeOut(), size if size > 0 else 10))
+
+    @classmethod
+    def select_color(cls, color, callback):
+        '''elegir el color; callback recibe un e3.Color'''
+        from PySide6.QtGui import QColor
+        from PySide6.QtWidgets import QColorDialog
+        chosen = QColorDialog.getColor(QColor('#' + color.to_hex()), None,
+                                       _('Select color'))
+        if chosen.isValid():
+            callback(e3.Color(chosen.red(), chosen.green(), chosen.blue()))
+
+    @classmethod
+    def select_emote(cls, session, theme, callback, max_width=12):
+        '''cuadro con los emoticonos; callback recibe el atajo elegido'''
+        from .EmotesWindow import EmotesWindow
+        window = EmotesWindow(session, callback, max_width)
+        dialogs.append(window)
+        window.popup_at_cursor()
+
+    @classmethod
+    def invite_dialog(cls, session, callback, l_buddy_exclude):
+        '''elegir a quién invitar a la conversación'''
+        window = _Window(_('Invite friend'))
+        box = QVBoxLayout()
+        search = QLineEdit()
+        search.setPlaceholderText(_('Search (Ctrl+F)'))
+        listing = QListWidget()
+        listing.setSelectionMode(QListWidget.ExtendedSelection)
+        contacts = [contact for contact in session.contacts.contacts.values()
+                    if contact.account not in l_buddy_exclude and
+                    contact.status != e3.status.OFFLINE and
+                    not contact.blocked]
+        for contact in sorted(contacts,
+                              key=lambda c: c.display_name.lower()):
+            item = QListWidgetItem(utils.status_icon(contact.status),
+                                   '%s <%s>' % (contact.display_name,
+                                                contact.account))
+            item.setData(Qt.UserRole, contact.account)
+            listing.addItem(item)
+
+        def filter_list(text):
+            text = text.lower()
+            for row in range(listing.count()):
+                item = listing.item(row)
+                item.setHidden(text not in item.text().lower())
+        search.textChanged.connect(filter_list)
+        box.addWidget(search)
+        box.addWidget(listing)
+        window.content.addLayout(box, 1)
+
+        def invite(response):
+            for item in listing.selectedItems():
+                callback(item.data(Qt.UserRole))
+
+        listing.itemActivated.connect(
+            lambda item: (callback(item.data(Qt.UserRole)), window.close()))
+        window.add_button(stock.CLOSE, lambda r: None)
+        window.add_button(stock.ADD, invite, default=True)
+        window.resize(320, 360)
+        window.show()
+
     # --- todavía no hechos en Qt ---
 
     @classmethod
@@ -560,9 +646,5 @@ class Dialog(object):
                           'version of %s.') % __import__('Info').EMESENE_NAME)
 
     contact_information_dialog = _not_yet
-    select_font = _not_yet
-    select_color = _not_yet
-    select_emote = _not_yet
     select_image = _not_yet
-    invite_dialog = _not_yet
     contactlist_format_help = _not_yet

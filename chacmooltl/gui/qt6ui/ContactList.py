@@ -18,7 +18,7 @@ import os
 import logging
 from functools import cmp_to_key
 
-from PySide6.QtCore import Qt, QTimer, QSize, QRect, QModelIndex
+from PySide6.QtCore import Qt, QTimer, QSize, QRect
 from PySide6.QtGui import (QStandardItemModel, QStandardItem, QTextDocument,
                            QAbstractTextDocumentLayout, QPalette)
 from PySide6.QtWidgets import (QTreeView, QStyledItemDelegate, QStyle,

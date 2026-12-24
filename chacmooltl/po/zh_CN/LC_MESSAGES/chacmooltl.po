@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 14:07-0600\n"
+"POT-Creation-Date: 2026-12-24 14:24-0600\n"
 "PO-Revision-Date: 2012-09-01 20:44+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
@@ -191,7 +191,7 @@ msgid ""
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
 
-#: gui/base/Handler.py gui/gtkui/MucOccupants.py
+#: gui/base/Handler.py gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
 msgstr ""
 
@@ -278,8 +278,8 @@ msgid "Sounds.plist not found"
 msgstr "Sounds.plist 未找到"
 
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
-#: gui/qt6ui/Placeholders.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/NiceBar.py
 msgid "Close"
 msgstr "关闭"
 
@@ -330,7 +330,8 @@ msgstr "静音"
 #: gui/common/TrayIcon.py gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
-#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "状态"
 
@@ -380,19 +381,20 @@ msgid "Used"
 msgstr "使用过的头像"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
-#: gui/gtkui/UserPanel.py gui/qt6ui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
 msgstr "点击此处以设置您的个人头像"
 
 #: gui/gtkui/ContactInfoList.py gui/gtkui/ContactInfoRotate.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Click to see informations"
 msgstr "点击以查看信息"
 
-#: gui/gtkui/ContactInfoList.py
+#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
 msgstr ""
 
-#: gui/gtkui/ContactInfoList.py
+#: gui/gtkui/ContactInfoList.py gui/qt6ui/ConversationParts.py
 msgid ""
 "Side panel with the picture of the contact and yours. In group conversations "
 "it shows the list of participants with their status."
@@ -446,7 +448,7 @@ msgid "Image"
 msgstr "图片"
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/Dialog.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/Dialog.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
 msgid "Information"
 msgstr "资讯"
 
@@ -459,6 +461,7 @@ msgid "Max lines:"
 msgstr "最大行："
 
 #: gui/gtkui/ContactInformation.py gui/gtkui/MucOccupants.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Message"
 msgstr "消息"
 
@@ -576,7 +579,7 @@ msgid "Move to group"
 msgstr "移动到别的群组"
 
 #: gui/gtkui/ContactMenu.py gui/gtkui/Dialog.py gui/gtkui/MucOccupants.py
-#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
 msgstr "昵称"
 
@@ -609,12 +612,12 @@ msgstr "取消屏蔽"
 msgid "View information"
 msgstr "查看信息"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
 msgstr ""
@@ -631,49 +634,50 @@ msgstr "无法添加自定义表情"
 msgid "Choose custom emoticon's shortcut"
 msgstr "选择自定义表情的快捷键"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer accepted by %s"
 msgstr "%s 同意发送文件"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer canceled by %s"
 msgstr "文件传输被 %s 取消"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "File transfer completed!"
 msgstr "文件发送完成！"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer rejected by %s"
 msgstr "%s 拒绝发送文件"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Load older messages"
 msgstr ""
 
-#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py
+#: gui/gtkui/Conversation.py gui/gtkui/GifPicker.py gui/qt6ui/Conversation.py
+#: gui/qt6ui/GifPicker.py
 msgid "Loading..."
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Send"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "Send the message"
 msgstr ""
 
@@ -681,11 +685,11 @@ msgstr ""
 msgid "Shortcut already in use"
 msgstr "快捷键已被占用"
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "There are no older messages"
 msgstr ""
 
-#: gui/gtkui/Conversation.py
+#: gui/gtkui/Conversation.py gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
 msgstr ""
 
@@ -693,59 +697,62 @@ msgstr ""
 msgid "Type emoticon's shortcut: "
 msgstr "输入表情的快捷键： "
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Block contact"
 msgstr "阻止联系人"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Block/Unblock contact"
 msgstr "封锁/解除封锁"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
 msgstr "清除对话"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
 msgstr "隐藏头像"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Hide/Show avatar"
 msgstr "显示/隐藏头像"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
 msgstr "邀请联系人"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Request attention"
 msgstr "发送来电震动"
 
 #: gui/gtkui/ConversationToolbar.py gui/gtkui/Dialog.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
 msgid "Select font"
 msgstr "选择字体"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Select font color"
 msgstr "选择字体颜色"
 
 #: gui/gtkui/ConversationToolbar.py gui/gtkui/GifPicker.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
 msgstr ""
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Send a file"
 msgstr "发送文件"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Send an emoticon"
 msgstr "发送表情符号"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Show avatar"
 msgstr "显示头像"
 
-#: gui/gtkui/ConversationToolbar.py
+#: gui/gtkui/ConversationToolbar.py gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
 msgstr "取消阻止联系人"
 
@@ -903,7 +910,7 @@ msgstr "主机"
 msgid "Image Chooser"
 msgstr "图片选择器"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Invite friend"
 msgstr "邀请朋友"
 
@@ -978,7 +985,7 @@ msgstr ""
 msgid "Save as"
 msgstr "另存为"
 
-#: gui/gtkui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
 msgid "Select color"
 msgstr "选择颜色"
 
@@ -1057,7 +1064,7 @@ msgid "Installed"
 msgstr "已安装"
 
 #: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/ConversationParts.py
 msgid "Name"
 msgstr "名称"
 
@@ -1101,16 +1108,16 @@ msgstr "状态："
 msgid "Time elapsed:"
 msgstr "已用时间："
 
-#: gui/gtkui/GifPicker.py
+#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
 msgstr ""
 
-#: gui/gtkui/GifPicker.py
+#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
 msgid "Load more"
 msgstr ""
 
-#: gui/gtkui/GifPicker.py
+#: gui/gtkui/GifPicker.py gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
 msgstr ""
 
@@ -1126,15 +1133,15 @@ msgstr "设置为我最喜爱的群组"
 msgid "Unset as favorite"
 msgstr "取消“我最喜爱的群组”设置"
 
-#: gui/gtkui/Header.py
+#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
 msgstr "复制邮件"
 
-#: gui/gtkui/Header.py
+#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
 msgid "Copy nick"
 msgstr "复制昵称"
 
-#: gui/gtkui/Header.py
+#: gui/gtkui/Header.py gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
 msgstr "复制个人信息"
 
@@ -1303,76 +1310,78 @@ msgstr "个人资料(_P)"
 msgid "_Website"
 msgstr "网站(_W)"
 
-#: gui/gtkui/MucOccupants.py gui/qt6ui/Menus.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
 msgstr ""
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/MucRoomBrowser.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Address"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Administrator"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Banned"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Birthday"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Member"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Moderator"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "None"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Owner"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Participant"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Participants"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Private chat"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Role"
 msgstr ""
 
-#: gui/gtkui/MucOccupants.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
 msgid "Visitor"
 msgstr ""
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "网站"
 
@@ -1924,7 +1933,7 @@ msgstr "隐身"
 msgid "Close Tab (Ctrl+W)"
 msgstr "关闭分页 (Ctrl+W)"
 
-#: gui/gtkui/TextBox.py
+#: gui/gtkui/TextBox.py gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
 msgstr "一款用来显示对话消息的小工具"
 
@@ -1936,9 +1945,18 @@ msgstr "点击此处以设置您的个人消息"
 msgid "Click here to set your nick name"
 msgstr "点击此处设置你的昵称"
 
-#: gui/gtkui/UserPanel.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
+#: gui/gtkui/UserPanel.py gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py
+#: gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
 msgstr "搜索 (Ctrl+F)"
+
+#: gui/qt6ui/Conversation.py
+msgid "Adding custom emoticons is not available yet in this version."
+msgstr ""
+
+#: gui/qt6ui/ConversationManager.py
+msgid "Connecting"
+msgstr ""
 
 #: gui/qt6ui/Dialog.py
 #, python-format
@@ -2019,11 +2037,6 @@ msgstr ""
 
 #: gui/qt6ui/Placeholders.py
 msgid "Choosing your picture"
-msgstr ""
-
-#: gui/qt6ui/Placeholders.py
-#, python-format
-msgid "Conversations are not available yet in the Qt version of %s."
 msgstr ""
 
 #: gui/qt6ui/Placeholders.py

@@ -12,8 +12,7 @@ import logging
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QWidget, QVBoxLayout, QLineEdit, QComboBox,
-                               QApplication)
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QLineEdit, QComboBox
 
 import e3
 import gui

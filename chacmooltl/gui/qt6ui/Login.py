@@ -10,7 +10,7 @@
 import base64
 import logging
 
-from PySide6.QtCore import Qt, QTimer, QSize, QStringListModel
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QMovie, QKeySequence, QShortcut
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel,
                                QComboBox, QLineEdit, QCheckBox, QPushButton,

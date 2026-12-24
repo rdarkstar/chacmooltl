@@ -14,8 +14,7 @@ hacer que el programa falle.
 
 import logging
 
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton
+from PySide6.QtWidgets import QWidget
 
 import extension
 import Info
@@ -37,96 +36,6 @@ class EmptyWidget(QWidget):
         QWidget.__init__(self)
         self.setFixedHeight(0)
         self.hide()
-
-
-class _Conversation(object):
-    '''lo mínimo de una conversación'''
-
-    def __init__(self, cid, members):
-        self.cid = cid
-        self.members = list(members)
-
-
-class ConversationManager(QWidget):
-    '''en lugar de las conversaciones (fase 2): avisa y muestra con quién'''
-    NAME = 'Conversation Manager (pendiente)'
-    DESCRIPTION = 'Placeholder until conversations are ported to Qt'
-    AUTHOR = 'Chac Mool TL'
-    WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
-
-    def __init__(self, session, on_last_close):
-        QWidget.__init__(self)
-        self.session = session
-        self.on_last_close = on_last_close
-        self.conversations = {}
-        layout = QVBoxLayout(self)
-        self.label = QLabel()
-        self.label.setWordWrap(True)
-        self.label.setAlignment(Qt.AlignCenter)
-        layout.addWidget(self.label, 1)
-        button = QPushButton(_('Close'))
-        button.clicked.connect(self.close_all)
-        layout.addWidget(button, 0, Qt.AlignRight)
-        self._refresh()
-
-    def _refresh(self):
-        names = []
-        for conversation in self.conversations.values():
-            for account in conversation.members:
-                contact = self.session.contacts.safe_get(account) \
-                    if self.session else None
-                names.append(contact.display_name if contact else account)
-        text = _('Conversations are not available yet in the Qt version of '
-                 '%s.') % Info.EMESENE_NAME
-        if names:
-            text += '\n\n' + ', '.join(names)
-        self.label.setText(text)
-
-    def new_conversation(self, cid, members):
-        conversation = self.has_similar_conversation(cid, members)
-        if conversation is None:
-            conversation = _Conversation(cid, members)
-            self.conversations[cid] = conversation
-        self._refresh()
-        return conversation
-
-    def has_similar_conversation(self, cid, members):
-        if cid in self.conversations:
-            return self.conversations[cid]
-        for conversation in self.conversations.values():
-            if set(conversation.members) == set(members):
-                return conversation
-        return None
-
-    def present(self, conversation=None, single_window=False):
-        window = self.window()
-        if window is not None:
-            window.show()
-            window.raise_()
-            window.activateWindow()
-
-    def close_all(self):
-        self.conversations = {}
-        if self.on_last_close is not None:
-            self.on_last_close()
-
-    def close_session(self):
-        pass
-
-    def renew_session(self, session):
-        self.session = session
-
-    def get_dimensions(self):
-        window = self.window()
-        return window.get_dimensions(True) if hasattr(
-            window, 'get_dimensions') else (600, 400, 100, 100)
-
-    def is_maximized(self):
-        window = self.window()
-        return bool(window and window.isMaximized())
-
-    def set_accels(self):
-        pass
 
 
 class Preferences(object):

@@ -252,6 +252,14 @@ class Window(QWidget):
         self.save_dimensions()
         QWidget.hide(self)
 
+    def changeEvent(self, event):
+        '''al recibir el foco, lo de la conversación actual queda leído'''
+        QWidget.changeEvent(self, event)
+        if event.type() == event.Type.ActivationChange and \
+                self.isActiveWindow() and self.content_conv is not None and \
+                hasattr(self.content_conv, '_on_focus'):
+            self.content_conv._on_focus()
+
     # --- cerrar ---
 
     def closeEvent(self, event):

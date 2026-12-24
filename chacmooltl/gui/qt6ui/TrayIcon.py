@@ -11,7 +11,7 @@ escritorio'''
 import logging
 
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QSystemTrayIcon, QMenu, QStyle, QApplication
+from PySide6.QtWidgets import QSystemTrayIcon, QMenu
 
 import e3
 import gui

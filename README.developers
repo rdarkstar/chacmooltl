@@ -60,11 +60,13 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     Fase 1 (hecha): arranque, inicio de sesión, lista de contactos, panel
              de la cuenta, menús, estado, búsqueda, diálogos básicos,
              ícono junto al reloj.
-    Fase 2: conversación (visor, cuadro de texto, barra, emoticonos, GIF,
-             zumbido) y pestañas.
+    Fase 2 (hecha): conversación (visor con burbujas, imágenes y vistas
+             previas, cuadro de texto, barra, emoticonos, GIF, zumbido,
+             "escribiendo..."), pestañas y salas (participantes,
+             mensajes anteriores).
     Fase 3: Preferencias, temas, complementos, foto de la cuenta.
-    Fase 4: transferencias, vistas previas, notificaciones, información
-             de contacto, salas (descubrir, participantes).
+    Fase 4: transferencias de archivos, notificaciones, información de
+             contacto, descubrir salas, emoticonos personalizados.
     Al final: quitar gui/gtkui/ y la dependencia de GTK.
 
   Nota para clases que mezclan una de Qt con una de gui.base: la de
