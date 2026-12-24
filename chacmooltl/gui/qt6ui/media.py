@@ -13,7 +13,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 
 from PySide6.QtCore import QObject, Signal, Qt, QByteArray, QBuffer, \
-    QIODevice
+    QIODevice, QCoreApplication
 from PySide6.QtGui import QImage, QImageReader
 
 log = logging.getLogger('qt6ui.media')
@@ -46,8 +46,21 @@ def in_main_thread(func, *args):
     cualquier hilo)'''
     global _invoker
     if _invoker is None:
-        _invoker = _Invoker()
+        invoker = _Invoker()
+        # si se crea desde otro hilo quedaría atado a él y las llamadas
+        # nunca llegarían: siempre se pasa al hilo de la interfaz
+        app = QCoreApplication.instance()
+        if app is not None and invoker.thread() is not app.thread():
+            invoker.moveToThread(app.thread())
+        _invoker = invoker
     _invoker.call.emit(lambda: func(*args))
+
+
+def init():
+    '''crea el auxiliar de in_main_thread desde el hilo de la interfaz'''
+    global _invoker
+    if _invoker is None:
+        _invoker = _Invoker()
 
 
 def download(url):

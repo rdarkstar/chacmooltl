@@ -49,6 +49,8 @@ def application():
         # con ventanas escondidas en la bandeja, cerrar la última no debe
         # terminar el programa: eso lo decide el Controller
         _app.setQuitOnLastWindowClosed(False)
+        from . import media
+        media.init()
     return _app
 
 
