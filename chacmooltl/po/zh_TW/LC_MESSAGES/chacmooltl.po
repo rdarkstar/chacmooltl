@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 14:24-0600\n"
+"POT-Creation-Date: 2026-12-24 14:39-0600\n"
 "PO-Revision-Date: 2012-09-12 18:13+0000\n"
 "Last-Translator: Hiunn-hué <Unknown>\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
@@ -36,7 +36,7 @@ msgstr "你剛剛送出一個來電震動！"
 msgid "Available"
 msgstr "線上"
 
-#: e3/base/status.py gui/gtkui/Preferences.py
+#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Away"
 msgstr "離開"
 
@@ -44,7 +44,7 @@ msgstr "離開"
 msgid "Busy"
 msgstr "忙碌"
 
-#: e3/base/status.py gui/gtkui/Preferences.py
+#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Idle"
 msgstr "閒置"
 
@@ -261,8 +261,8 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py gui/qt6ui/Login.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "取消"
 
@@ -288,8 +288,9 @@ msgid "Sounds.plist not found"
 msgstr "找不到 Sounds.plist"
 
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/NiceBar.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
+#: gui/qt6ui/Preferences.py
 msgid "Close"
 msgstr "關閉"
 
@@ -333,7 +334,7 @@ msgstr ""
 msgid "Hide/Show Chac Mool TL"
 msgstr "隱藏/顯示 Chac Mool TL"
 
-#: gui/common/TrayIcon.py gui/gtkui/Preferences.py
+#: gui/common/TrayIcon.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Mute sounds"
 msgstr "靜音"
 
@@ -341,7 +342,7 @@ msgstr "靜音"
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "狀態"
 
@@ -354,39 +355,39 @@ msgstr "取消靜音"
 msgid "Change profile"
 msgstr "修改個人資料"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
 msgstr "確定要刪除所有項目？"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Avatar chooser"
 msgstr "選擇個人圖示"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Contact pictures"
 msgstr "連絡人圖示"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Current"
 msgstr "目前"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "No picture"
 msgstr "不使用圖示"
 
-#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py
+#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py
 msgid "No picture selected"
 msgstr "沒有選擇圖片"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
 msgstr "全部移除"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
 msgstr "系統圖示"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Used"
 msgstr "曾用過的圖示"
 
@@ -770,7 +771,8 @@ msgstr "取消封鎖聯絡人"
 msgid "Critical"
 msgstr "嚴重"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/DebugWindow.py
+#: gui/qt6ui/Menus.py
 msgid "Debug"
 msgstr "除錯"
 
@@ -778,7 +780,7 @@ msgstr "除錯"
 msgid "Error"
 msgstr "錯誤"
 
-#: gui/gtkui/DebugWindow.py
+#: gui/gtkui/DebugWindow.py gui/qt6ui/DebugWindow.py
 msgid "Filter"
 msgstr "篩選"
 
@@ -839,7 +841,7 @@ msgstr "大型 (50x50)"
 msgid "Change shortcut"
 msgstr "變更快速鍵"
 
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
 msgid "Choose file"
 msgstr "選擇檔案"
 
@@ -971,7 +973,7 @@ msgstr "連接埠"
 
 #: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Placeholders.py gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Preferences"
 msgstr "偏好設定"
 
@@ -995,7 +997,7 @@ msgstr ""
 msgid "Save as"
 msgstr "另存新檔"
 
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
 msgstr "選擇顏色"
 
@@ -1075,6 +1077,7 @@ msgstr "已安裝"
 
 #: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
 #: gui/gtkui/Preferences.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Preferences.py
 msgid "Name"
 msgstr "名稱"
 
@@ -1391,7 +1394,7 @@ msgid "Visitor"
 msgstr ""
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
-#: gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
 msgstr "網站"
 
@@ -1438,48 +1441,48 @@ msgstr ""
 msgid "server.org or conference.server.org"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "API key:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
 msgstr "對話中使用自動捲軸"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Appearance"
 msgstr "外觀"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Apply"
 msgstr "套用"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Author"
 msgstr "作者"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "自動偵測"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Avatar on conversation left side"
 msgstr "個人圖示放置於左側"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Behavior"
 msgstr "行為"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Bottom"
 msgstr "底部"
 
@@ -1487,43 +1490,43 @@ msgstr "底部"
 msgid "Bottom right"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Categories"
 msgstr "分類"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
 msgstr "選擇目錄"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Contact list avatar size"
 msgstr "連絡人清單的圖示尺寸"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Contact list:"
 msgstr "連絡人清單："
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation Window"
 msgstr "對話視窗"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation avatar size"
 msgstr "對話視窗的圖示尺寸"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation history"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
 msgstr ""
 
@@ -1531,31 +1534,31 @@ msgstr ""
 msgid "Could not set %1 as default extension for %2"
 msgstr "無法將 %1 設定為 %2 的預設套件"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Deleting..."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Description"
 msgstr "簡介"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Emote theme"
 msgstr "表情符號主題"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
 msgstr "使用 esc 鍵來關閉分頁"
 
@@ -1568,165 +1571,165 @@ msgstr ""
 "啟動拼字檢查\n"
 "(須安裝 %s)"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Extensions"
 msgstr "擴充套件"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "檔案傳送"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "GIFs"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "General"
 msgstr "一般"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "General:"
 msgstr "一般:"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Group format"
 msgstr "群組格式"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Image theme"
 msgstr "圖示主題"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Integrated mode"
 msgstr "整合模式"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Language"
 msgstr "語言"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Layout"
 msgstr "版面配置"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Left"
 msgstr "左側"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "主視窗"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "訊息事件："
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
 msgstr "多重對話視窗"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Mute notifications"
 msgstr "將所有通知靜音"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
 msgstr "對話視窗取得焦點時靜音"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Nick format"
 msgstr "暱稱格式"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notifications"
 msgstr "通知"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify also when the conversation has focus"
 msgstr "對話視窗取得焦點時仍然顯示通知"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify on contact offline"
 msgstr "連絡人離線時顯示通知"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify on contact online"
 msgstr "連絡人上線時顯示通知"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify on received message"
 msgstr "收到訊息時顯示通知"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify when a contact is typing"
 msgstr "連絡人在打字的時候提醒我"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Only when available"
 msgstr "只有狀態為線上時"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Override incoming text color"
 msgstr "覆蓋已接收訊息的字型顏色"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on contact offline"
 msgstr "連絡人離線時播放音效"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on contact online"
 msgstr "連絡人上線時播放音效"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on first received message"
 msgstr "收到第一封訊息時播放音效"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on nudge"
 msgstr "收到來電震動時播放音效"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on received message"
 msgstr "收到訊息時播放音效"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "傳送訊息時播放音效"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Plugins"
 msgstr "外掛程式"
 
@@ -1738,27 +1741,27 @@ msgstr ""
 msgid "Position:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Reset"
 msgstr "重設"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Right"
 msgstr "右側"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Save files to:"
 msgstr "將檔案儲存到："
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
 msgstr ""
 
@@ -1766,109 +1769,109 @@ msgstr ""
 msgid "Seconds:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Select language:"
 msgstr "選取語言："
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Selected"
 msgstr "已選取"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show a Send button"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
 msgstr "在工作列顯示連絡人的個人圖示"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show close button on tabs"
 msgstr "在分頁列顯示關閉鈕"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show conversation header"
 msgstr "顯示對話視窗的標頭"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "顯示對話工具列"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show emoticons"
 msgstr "顯示表情符號"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show me as"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show user panel"
 msgstr "顯示使用者面板"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Single Window"
 msgstr "單一視窗"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "使用小型對話工具列"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
 msgstr "根據連絡人的帳號，將接收到的檔案分組"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sound theme"
 msgstr "音效主題"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sounds"
 msgstr "音效"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "啟動時最小化或圖示化"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Tab position"
 msgstr "分頁位置"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Tabbed Conversations"
 msgstr "分頁式對話視窗"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Theme"
 msgstr "佈景主題"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
 msgstr ""
 
@@ -1876,7 +1879,7 @@ msgstr ""
 msgid "This is how messages will look."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Top"
 msgstr "頂端"
 
@@ -1888,7 +1891,7 @@ msgstr ""
 msgid "Try it"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -1897,23 +1900,23 @@ msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "User panel:"
 msgstr "使用者面板："
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "使用者事件："
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "after"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "minutes"
 msgstr ""
 
@@ -1960,12 +1963,40 @@ msgstr "點擊此處設定你的暱稱"
 msgid "Search (Ctrl+F)"
 msgstr "搜尋 (Ctrl+F)"
 
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Add"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+msgid "OK"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+msgid "Remove"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Select the area of the picture"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Size"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "The file is not a valid image"
+msgstr ""
+
 #: gui/qt6ui/Conversation.py
 msgid "Adding custom emoticons is not available yet in this version."
 msgstr ""
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
+msgstr ""
+
+#: gui/qt6ui/DebugWindow.py
+msgid "Copy"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
@@ -1975,10 +2006,6 @@ msgstr ""
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
-
-#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
-msgid "Add"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
@@ -1995,10 +2022,6 @@ msgstr ""
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
-
-#: gui/qt6ui/Dialog.py
-msgid "OK"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
@@ -2036,21 +2059,16 @@ msgstr ""
 msgid "Disconnect"
 msgstr ""
 
-#: gui/qt6ui/Menus.py
-msgid "Remove"
+#: gui/qt6ui/Preferences.py
+msgid ""
+"Available fields: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$BLOCKED] [$NL] for names, [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT] for "
+"groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] and their closing "
+"tags ([$/b]...)."
 msgstr ""
 
-#: gui/qt6ui/Placeholders.py
-#, python-format
-msgid "%(what)s is not available yet in the Qt version of %(name)s."
-msgstr ""
-
-#: gui/qt6ui/Placeholders.py
-msgid "Choosing your picture"
-msgstr ""
-
-#: gui/qt6ui/Placeholders.py
-msgid "The debug window"
+#: gui/qt6ui/Preferences.py
+msgid "The language changes the next time you open the program."
 msgstr ""
 
 #: gui/qt6ui/TrayIcon.py

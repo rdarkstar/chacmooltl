@@ -638,6 +638,57 @@ class Dialog(object):
         window.resize(320, 360)
         window.show()
 
+    # --- opciones sencillas de los complementos ---
+
+    @classmethod
+    def option_check(cls, title, text, hint, value, callback):
+        '''una casilla con explicación; al guardar se llama
+        callback(marcada)'''
+        window = _Window(title)
+        box = QVBoxLayout()
+        check = QCheckBox(text)
+        check.setChecked(bool(value))
+        box.addWidget(check)
+        if hint:
+            label = QLabel(hint)
+            label.setWordWrap(True)
+            label.setEnabled(False)
+            box.addWidget(label)
+        window.content.addLayout(box, 1)
+        window.setMinimumWidth(380)
+        window.add_button(stock.CANCEL, lambda r: None)
+        window.add_button(stock.SAVE, lambda r: callback(check.isChecked()),
+                          default=True)
+        window.show()
+        return window
+
+    @classmethod
+    def option_text_choice(cls, title, text, choices, current, hint,
+                           callback):
+        '''una lista desplegable en la que también se puede escribir; al
+        guardar se llama callback(texto)'''
+        window = _Window(title)
+        box = QVBoxLayout()
+        box.addWidget(QLabel(text))
+        combo = QComboBox()
+        combo.setEditable(True)
+        combo.addItems(list(choices))
+        combo.setEditText(current or '')
+        box.addWidget(combo)
+        if hint:
+            label = QLabel(hint)
+            label.setWordWrap(True)
+            label.setEnabled(False)
+            box.addWidget(label)
+        window.content.addLayout(box, 1)
+        window.setMinimumWidth(380)
+        window.add_button(stock.CANCEL, lambda r: None)
+        window.add_button(stock.SAVE,
+                          lambda r: callback(combo.currentText().strip()),
+                          default=True)
+        window.show()
+        return window
+
     # --- todavía no hechos en Qt ---
 
     @classmethod

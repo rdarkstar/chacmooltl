@@ -8,7 +8,7 @@ Your personal message comes back when the music stops.'''
 import logging
 import threading
 
-from gi.repository import GLib, Gtk
+from gi.repository import GLib
 
 from plugin_base import PluginBase
 
@@ -115,6 +115,42 @@ class Plugin(PluginBase):
         current = config.get_or_set('s_nowplaying_player', '')
         auto = _('Automatic (whatever is playing)')
 
+        players_found = []
+        for track in self.last_tracks:
+            if track.player not in players_found:
+                players_found.append(track.player)
+        lines = []
+        for track in self.last_tracks:
+            what = ' - '.join(p for p in (track.artist, track.title) if p)
+            line = '%s (%s)%s' % (track.name, track.player,
+                                  ': ' + what if what else '')
+            if track.playing:
+                line = '▶ ' + line
+            else:
+                line = '     ' + line + ' ' + _('(paused)')
+            lines.append(line)
+        if lines:
+            hint_text = _('Players found now:') + '\n' + '\n'.join(lines)
+        else:
+            hint_text = _('No player found right now. Open your player '
+                          'and play something, or type its name.')
+
+        def save(value):
+            if value == auto:
+                value = ''
+            config.s_nowplaying_player = value.lower()
+            self.misses = MISSES_BEFORE_CLEAR  # aplicar en la próxima vuelta
+
+        import toolkit
+        if toolkit.is_qt():
+            import extension
+            extension.get_default('dialog').option_text_choice(
+                _('What I\'m listening to'), _('Player to watch:'),
+                [auto] + players_found, current or auto, hint_text, save)
+            return
+
+        from gi.repository import Gtk
+
         dialog = Gtk.Dialog(title=_('What I\'m listening to'))
         dialog.add_button(_('Cancel'), Gtk.ResponseType.CANCEL)
         dialog.add_button(_('Save'), Gtk.ResponseType.OK)
@@ -130,12 +166,8 @@ class Plugin(PluginBase):
         box.pack_start(label, False, False, 0)
 
         combo = Gtk.ComboBoxText.new_with_entry()
-        combo.append_text(auto)
-        seen = set()
-        for track in self.last_tracks:
-            if track.player not in seen:
-                seen.add(track.player)
-                combo.append_text(track.player)
+        for name in [auto] + players_found:
+            combo.append_text(name)
         entry = combo.get_child()
         entry.set_activates_default(True)
         entry.set_text(current or auto)
@@ -145,29 +177,11 @@ class Plugin(PluginBase):
         hint.set_xalign(0)
         hint.set_line_wrap(True)
         hint.set_max_width_chars(48)
-        lines = []
-        for track in self.last_tracks:
-            what = ' - '.join(p for p in (track.artist, track.title) if p)
-            line = '%s (%s)%s' % (track.name, track.player,
-                                  ': ' + what if what else '')
-            if track.playing:
-                line = '▶ ' + line
-            else:
-                line = '     ' + line + ' ' + _('(paused)')
-            lines.append(line)
-        if lines:
-            hint.set_text(_('Players found now:') + '\n' + '\n'.join(lines))
-        else:
-            hint.set_text(_('No player found right now. Open your player '
-                            'and play something, or type its name.'))
+        hint.set_text(hint_text)
         box.pack_start(hint, False, False, 0)
 
         dialog.show_all()
         response = dialog.run()
         if response == Gtk.ResponseType.OK:
-            value = entry.get_text().strip()
-            if value == auto:
-                value = ''
-            config.s_nowplaying_player = value.lower()
-            self.misses = MISSES_BEFORE_CLEAR  # aplicar en la próxima vuelta
+            save(entry.get_text().strip())
         dialog.destroy()

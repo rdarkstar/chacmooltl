@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 14:24-0600\n"
+"POT-Creation-Date: 2026-12-24 14:39-0600\n"
 "PO-Revision-Date: 2012-10-11 08:29+0000\n"
 "Last-Translator: Miguel Anxo Bouzada <mbouzada@gmail.com>\n"
 "Language-Team: Galician <gl@li.org>\n"
@@ -32,7 +32,7 @@ msgstr "Ven de darlle un toque a alguén!"
 msgid "Available"
 msgstr "Dispoñíbel"
 
-#: e3/base/status.py gui/gtkui/Preferences.py
+#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Away"
 msgstr "Ausente"
 
@@ -40,7 +40,7 @@ msgstr "Ausente"
 msgid "Busy"
 msgstr "Ocupado"
 
-#: e3/base/status.py gui/gtkui/Preferences.py
+#: e3/base/status.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Idle"
 msgstr "Inactivo"
 
@@ -241,8 +241,8 @@ msgid ""
 msgstr ""
 
 #: gui/base/LinkPreview.py gui/gtkui/ContactInformation.py
-#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/Dialog.py gui/qt6ui/Login.py
-#: plugins/nowplaying/plugin.py
+#: gui/gtkui/MucRoomBrowser.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/Login.py plugins/nowplaying/plugin.py
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -268,8 +268,9 @@ msgid "Sounds.plist not found"
 msgstr "Sounds.plist non atopado"
 
 #: gui/common/GtkNotification.py gui/gtkui/DebugWindow.py gui/gtkui/InfoBar.py
-#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/NiceBar.py
+#: gui/gtkui/MucOccupants.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py gui/qt6ui/NiceBar.py
+#: gui/qt6ui/Preferences.py
 msgid "Close"
 msgstr "Pechar"
 
@@ -313,7 +314,7 @@ msgstr ""
 msgid "Hide/Show Chac Mool TL"
 msgstr "Amosar/Ocultar Chac Mool TL"
 
-#: gui/common/TrayIcon.py gui/gtkui/Preferences.py
+#: gui/common/TrayIcon.py gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Mute sounds"
 msgstr "Silenciar"
 
@@ -321,7 +322,7 @@ msgstr "Silenciar"
 #: gui/gtkui/ExtensionList.py gui/gtkui/Login.py gui/gtkui/MainMenu.py
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py gui/gtkui/Tooltips.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Estado"
 
@@ -334,39 +335,39 @@ msgstr "Activar sons"
 msgid "Change profile"
 msgstr "Cambiar perfil"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
 msgstr "Ten a certeza de querer eliminar todos os elementos?"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Avatar chooser"
 msgstr "Escoller avatar"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Contact pictures"
 msgstr "Imaxes dos contactos"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Current"
 msgstr "Actual"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "No picture"
 msgstr "Sen imaxe"
 
-#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py
+#: gui/gtkui/AvatarChooser.py gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py
 msgid "No picture selected"
 msgstr "Non se escolleu ningunha imaxe"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
 msgstr "Eliminar todo"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
 msgstr "Imaxes do sistema"
 
-#: gui/gtkui/AvatarChooser.py
+#: gui/gtkui/AvatarChooser.py gui/qt6ui/AvatarChooser.py
 msgid "Used"
 msgstr "Empregado"
 
@@ -750,7 +751,8 @@ msgstr ""
 msgid "Critical"
 msgstr "Crítico"
 
-#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/Menus.py
+#: gui/gtkui/DebugWindow.py gui/gtkui/MainMenu.py gui/qt6ui/DebugWindow.py
+#: gui/qt6ui/Menus.py
 msgid "Debug"
 msgstr "Depurar"
 
@@ -758,7 +760,7 @@ msgstr "Depurar"
 msgid "Error"
 msgstr "Erro"
 
-#: gui/gtkui/DebugWindow.py
+#: gui/gtkui/DebugWindow.py gui/qt6ui/DebugWindow.py
 msgid "Filter"
 msgstr "Filtro"
 
@@ -819,7 +821,7 @@ msgstr "Grande (50x50)"
 msgid "Change shortcut"
 msgstr "Mudar atallo"
 
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
 msgid "Choose file"
 msgstr "Seleccionar arquivo"
 
@@ -951,7 +953,7 @@ msgstr "Porto"
 
 #: gui/gtkui/Dialog.py gui/gtkui/Login.py gui/gtkui/Preferences.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Placeholders.py gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -975,7 +977,7 @@ msgstr ""
 msgid "Save as"
 msgstr "Gardar como"
 
-#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py
+#: gui/gtkui/Dialog.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
 msgstr "Seleccionar cor"
 
@@ -1055,6 +1057,7 @@ msgstr "Instalado"
 
 #: gui/gtkui/ExtensionList.py gui/gtkui/MucOccupants.py
 #: gui/gtkui/Preferences.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Preferences.py
 msgid "Name"
 msgstr "Nome"
 
@@ -1371,7 +1374,7 @@ msgid "Visitor"
 msgstr ""
 
 #: gui/gtkui/MucOccupants.py gui/gtkui/Preferences.py
-#: gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
 msgstr "Páxina web"
 
@@ -1418,48 +1421,48 @@ msgstr ""
 msgid "server.org or conference.server.org"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "API key:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
 msgstr "Permitir autodesprazamento na conversa"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Appearance"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Apply"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Author"
 msgstr "Autor"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Detección automática"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Avatar on conversation left side"
 msgstr "Situar o avatar da conversación no lado esquerdo"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Behavior"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Bottom"
 msgstr "Final"
 
@@ -1467,43 +1470,43 @@ msgstr "Final"
 msgid "Bottom right"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Categories"
 msgstr "Categorías"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
 msgstr "Escolla un Directorio"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Contact list avatar size"
 msgstr "Tamaño do avatar na lista de contactos"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Contact list:"
 msgstr "Lista de contactos"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation Window"
 msgstr "Xanela de conversa"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation avatar size"
 msgstr "Tamaño do avatar na conversa"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation history"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
 msgstr ""
 
@@ -1511,31 +1514,31 @@ msgstr ""
 msgid "Could not set %1 as default extension for %2"
 msgstr "Non se pode poñer %1 como extension por defecto para %2"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Deleting..."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Description"
 msgstr "Descrición"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Emote theme"
 msgstr "Tema Emote"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
 msgstr "Activar a tecla escape para fechar as lapelas"
 
@@ -1546,165 +1549,165 @@ msgid ""
 "(requires %s)"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Extensions"
 msgstr "Extensións"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Transferencia de arquivos"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "GIFs"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "General"
 msgstr "Xeral"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "General:"
 msgstr "Xeral"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Group format"
 msgstr "Formato do Grupo"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Image theme"
 msgstr "Imaxe do tema"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Integrated mode"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Language"
 msgstr "Linguaxe"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Layout"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Left"
 msgstr "Esquerda"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "Xanela principal"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "Últimas alertas:"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Mute notifications"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
 msgstr "Silenciar sons mentres a conversa estea aberta"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Nick format"
 msgstr "Formato do alcume"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notifications"
 msgstr "Notificacións"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify also when the conversation has focus"
 msgstr "Notificar ainda que a conversa estea aberta"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify on contact offline"
 msgstr "Notificar contacto desconectado"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify on contact online"
 msgstr "Notificar contacto conectado"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify on received message"
 msgstr "Noticficar as mensaxes recibidas"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify when a contact is typing"
 msgstr "Notificar cando o contacto estea escribindo"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Only when available"
 msgstr "Só cando estea dispoñíbel"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Override incoming text color"
 msgstr "Anular a cor das mensaxes recibidas"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on contact offline"
 msgstr "Reproducir son cando se desconecta un usuario"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on contact online"
 msgstr "Reproducir son cando se conecta un usuario"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on first received message"
 msgstr "Reproducir son na primeira mensaxe recibida"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on nudge"
 msgstr "Reproducir son coas sacudidas"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on received message"
 msgstr "Reproducir son en cada mensaxe recibida"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Play sound on sent message"
 msgstr "Reproducir son en cada mensaxe enviada"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Plugins"
 msgstr "Complementos"
 
@@ -1716,27 +1719,27 @@ msgstr ""
 msgid "Position:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Reset"
 msgstr "Reiniciar"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Right"
 msgstr "Dereita"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Save files to:"
 msgstr "Gardar os aquivos en:"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
 msgstr ""
 
@@ -1744,109 +1747,109 @@ msgstr ""
 msgid "Seconds:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Select language:"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Selected"
 msgstr "Seleccionado"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show a Send button"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
 msgstr "Amosar avatares na barra de traballo en lugar de iconos de estado"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show close button on tabs"
 msgstr "Mostrar os botóns de feche nos separadores"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show conversation header"
 msgstr "Amosar a cabeceira da conversa"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show conversation toolbar"
 msgstr "Amosar barra de ferramentas da conversa"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show emoticons"
 msgstr "Amosar os emoticonos"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show me as"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show user panel"
 msgstr "Mostrar o panel de usuario"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Single Window"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "Barra de ferramentas da conversa (pequena)"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
 msgstr "Ordena arquivos recibidos segun quen os enviou"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sound theme"
 msgstr "Son do tema"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Sounds"
 msgstr "Sons"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "Comezar minimizado/iconificado"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Tab position"
 msgstr "Posicion das pestanas"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Tabbed Conversations"
 msgstr "Conversas con pestanas"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Theme"
 msgstr "Tema"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
 msgstr ""
 
@@ -1854,7 +1857,7 @@ msgstr ""
 msgid "This is how messages will look."
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Top"
 msgstr "Inicio"
 
@@ -1866,7 +1869,7 @@ msgstr ""
 msgid "Try it"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Updates:"
 msgstr ""
 
@@ -1875,23 +1878,23 @@ msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "User panel:"
 msgstr "Panel de usuario:"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Eventos de Usuarios"
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "Your API key"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "after"
 msgstr ""
 
-#: gui/gtkui/Preferences.py
+#: gui/gtkui/Preferences.py gui/qt6ui/Preferences.py
 msgid "minutes"
 msgstr ""
 
@@ -1938,12 +1941,40 @@ msgstr "Cambia o teu alcume"
 msgid "Search (Ctrl+F)"
 msgstr "Buscar (Ctrl+F)"
 
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
+msgid "Add"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py
+msgid "OK"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+msgid "Remove"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Select the area of the picture"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "Size"
+msgstr ""
+
+#: gui/qt6ui/AvatarChooser.py
+msgid "The file is not a valid image"
+msgstr ""
+
 #: gui/qt6ui/Conversation.py
 msgid "Adding custom emoticons is not available yet in this version."
 msgstr ""
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
+msgstr ""
+
+#: gui/qt6ui/DebugWindow.py
+msgid "Copy"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
@@ -1953,10 +1984,6 @@ msgstr ""
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
-
-#: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
-msgid "Add"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
@@ -1973,10 +2000,6 @@ msgstr ""
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
-
-#: gui/qt6ui/Dialog.py
-msgid "OK"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
@@ -2014,21 +2037,16 @@ msgstr ""
 msgid "Disconnect"
 msgstr ""
 
-#: gui/qt6ui/Menus.py
-msgid "Remove"
+#: gui/qt6ui/Preferences.py
+msgid ""
+"Available fields: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$BLOCKED] [$NL] for names, [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT] for "
+"groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] and their closing "
+"tags ([$/b]...)."
 msgstr ""
 
-#: gui/qt6ui/Placeholders.py
-#, python-format
-msgid "%(what)s is not available yet in the Qt version of %(name)s."
-msgstr ""
-
-#: gui/qt6ui/Placeholders.py
-msgid "Choosing your picture"
-msgstr ""
-
-#: gui/qt6ui/Placeholders.py
-msgid "The debug window"
+#: gui/qt6ui/Preferences.py
+msgid "The language changes the next time you open the program."
 msgstr ""
 
 #: gui/qt6ui/TrayIcon.py

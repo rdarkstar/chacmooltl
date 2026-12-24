@@ -135,11 +135,15 @@ def setup():
     extension.category_register('filetransfer pool',
                                 ConversationParts.TransfersBar)
 
-    # todavía no hechas en Qt: avisan en lugar de fallar
-    extension.category_register('preferences', Placeholders.Preferences,
+    # preferencias, foto de la cuenta, depuración
+    from . import Preferences
+    from . import AvatarChooser
+    from . import DebugWindow
+    extension.category_register('preferences', Preferences.Preferences,
                                 single_instance=True)
-    extension.category_register('avatar chooser', Placeholders.AvatarChooser)
-    extension.category_register('debug window', Placeholders.DebugWindow)
+    extension.category_register('avatar chooser',
+                                AvatarChooser.AvatarChooser)
+    extension.category_register('debug window', DebugWindow.DebugWindow)
 
     extension.category_register('picture handler',
                                 PictureHandler.PictureHandler)

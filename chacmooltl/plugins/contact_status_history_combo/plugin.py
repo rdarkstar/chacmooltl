@@ -19,7 +19,11 @@
 import extension
 from plugin_base import PluginBase
 
-from . import HistoryStatusCombo
+import toolkit
+if toolkit.is_qt():
+    from . import HistoryStatusComboQt as HistoryStatusCombo
+else:
+    from . import HistoryStatusCombo
 
 class Plugin(PluginBase):
 

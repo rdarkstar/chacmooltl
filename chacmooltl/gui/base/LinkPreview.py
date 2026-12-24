@@ -220,8 +220,24 @@ def html_text(fragment):
 def config_dialog(session, title):
     '''ventana Configurar de los complementos de vista previa: mostrar u
     ocultar las miniaturas (vale para todos los sitios)'''
-    from gi.repository import Gtk
     config = session.config
+    hint_text = _('Applies to every link preview (YouTube, TikTok, X, '
+                  'Telegram). Without thumbnails only the title and the '
+                  'author are shown. It applies to new messages.')
+
+    import toolkit
+    if toolkit.is_qt():
+        import extension
+
+        def save(value):
+            config.b_link_preview_thumbnail = value
+
+        extension.get_default('dialog').option_check(
+            title, _('Show thumbnails in link previews'), hint_text,
+            config.get_or_set('b_link_preview_thumbnail', True), save)
+        return
+
+    from gi.repository import Gtk
 
     dialog = Gtk.Dialog(title=title)
     dialog.add_button(_('Cancel'), Gtk.ResponseType.CANCEL)
@@ -236,10 +252,7 @@ def config_dialog(session, title):
     check.set_active(config.get_or_set('b_link_preview_thumbnail', True))
     box.pack_start(check, False, False, 0)
 
-    hint = Gtk.Label(label=_('Applies to every link preview (YouTube, '
-                             'TikTok, X, Telegram). Without thumbnails only '
-                             'the title and the author are shown. It applies '
-                             'to new messages.'))
+    hint = Gtk.Label(label=hint_text)
     hint.set_xalign(0)
     hint.set_line_wrap(True)
     hint.set_max_width_chars(48)

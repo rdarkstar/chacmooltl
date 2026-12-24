@@ -64,10 +64,17 @@ README.markdown; aquí va lo necesario para trabajar en el código.
              previas, cuadro de texto, barra, emoticonos, GIF, zumbido,
              "escribiendo..."), pestañas y salas (participantes,
              mensajes anteriores).
-    Fase 3: Preferencias, temas, complementos, foto de la cuenta.
+    Fase 3 (hecha): Preferencias (todas las páginas), temas, extensiones,
+             complementos (con sus ventanas de configuración), foto de
+             la cuenta con recorte y ventana de depuración.
     Fase 4: transferencias de archivos, notificaciones, información de
              contacto, descubrir salas, emoticonos personalizados.
     Al final: quitar gui/gtkui/ y la dependencia de GTK.
+
+  Complementos con ventanas propias: si llevan interfaz, revisan
+  toolkit.is_qt() y usan la de Qt (p. ej. contact_status_history_combo
+  tiene HistoryStatusComboQt.py) o los diálogos sencillos del diálogo de
+  Qt (option_check, option_text_choice).
 
   Nota para clases que mezclan una de Qt con una de gui.base: la de
   gui.base va primero (class Login(gui.LoginBase, LoginBaseUI)); si no,
