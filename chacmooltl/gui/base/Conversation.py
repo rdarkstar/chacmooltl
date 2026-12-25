@@ -120,6 +120,8 @@ class Conversation(object):
         self.session.signals.omemo_state.subscribe(self._on_omemo_state)
         self.session.signals.local_history_needed.subscribe(
             self._on_local_history_needed)
+        self.session.signals.message_receipt.subscribe(
+            self._on_message_receipt)
         self.session.signals.omemo_trust_needed.subscribe(
             self._on_omemo_trust_needed)
 
@@ -168,6 +170,8 @@ class Conversation(object):
         self.session.signals.omemo_state.unsubscribe(self._on_omemo_state)
         self.session.signals.local_history_needed.unsubscribe(
             self._on_local_history_needed)
+        self.session.signals.message_receipt.unsubscribe(
+            self._on_message_receipt)
         self.session.signals.omemo_trust_needed.unsubscribe(
             self._on_omemo_trust_needed)
 
@@ -177,6 +181,14 @@ class Conversation(object):
             'below conversation')
         if self.below_conversation:
             self.below_conversation = None
+
+    def _on_message_receipt(self, cid, key, state):
+        '''un mensaje nuestro cambió de estado (enviado, leído...)'''
+        if cid != self.cid:
+            return
+        set_receipt = getattr(self.output, 'set_receipt', None)
+        if set_receipt is not None:
+            set_receipt(key, state)
 
     def _on_local_history_needed(self, cid, account):
         '''el servidor no dio historial para esta conversación: mostrar
@@ -598,11 +610,16 @@ class Conversation(object):
         cedict = self.emcache.parse()
         custom_emoticons = gui.base.MarkupParser.get_custom_emotes(text, cedict)
 
-        self.session.send_message(self.cid, text, self.cstyle,
-                                  cedict, custom_emoticons)
+        # si el protocolo avisa cuándo llega y cuándo se lee (Telegram),
+        # send_message devuelve la clave con que avisará (message_receipt)
+        receipt_key = self.session.send_message(self.cid, text, self.cstyle,
+                                                cedict, custom_emoticons)
 
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, None, self.cstyle)
         message.encrypted = self.is_encrypting()
+        if receipt_key is not None:
+            message.receipt_key = receipt_key
+            message.receipt = 'pending'
 
         for callback in self.session.cb_gui_send_message.sorted():
             callback(message)

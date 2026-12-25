@@ -39,6 +39,10 @@ class ConversationStatus(object):
                                        incomming, tstamp, 
                                        mtype = mtype, mstyle=cstyle)
 
+        # palomitas de enviado / leído (Telegram)
+        msg.receipt_key = getattr(message, 'receipt_key', None)
+        msg.receipt = getattr(message, 'receipt', None)
+
         show_media = self.config.get_or_set('b_show_media_inline', True)
         # imagen que trae el mensaje aparte de su texto (Telegram)
         if show_media and getattr(message, 'media_url', None):

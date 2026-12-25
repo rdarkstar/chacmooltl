@@ -82,7 +82,10 @@ EVENTS = (\
  'omemo devices', 'omemo trust needed',
  # el inicio de sesión necesita un dato más del usuario (Telegram: el
  # código que llega a la app, o la contraseña de verificación en dos pasos)
- 'login input needed')
+ 'login input needed',
+ # estado de un mensaje nuestro (cid, clave, estado): 'pending' (saliendo),
+ # 'sent' (llegó al servidor), 'read' (lo leyeron) o 'failed'
+ 'message receipt')
 
 ACTIONS = (\
  'login'            , 'logout'           ,

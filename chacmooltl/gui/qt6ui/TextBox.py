@@ -69,6 +69,7 @@ class _Entry(object):
         self.html = html
         self.first = True
         self.extra = []           # imagen, tarjeta de vista previa
+        self.receipt_key = None   # palomitas (Telegram)
 
 
 class OutputText(gui.base.OutputText, QTextBrowser):
@@ -98,6 +99,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._images = {}         # nombre -> QImage (cuadro actual)
         self._movies = {}         # nombre -> (QMovie, QBuffer)
         self._boundary = None
+        self._receipts = {}       # clave -> estado (enviado, leído...)
         self._generation = 0
         self._scroll_end = False
         self._keep_anchor = None
@@ -136,9 +138,44 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         # sin el salto de línea del final (deja una línea vacía)
         entry.html = re.sub(r'(<br\s*/?>\s*)+(</div>)?\s*$', r'\2',
                             entry.html.strip())
+        key = getattr(msg, 'receipt_key', None)
+        if key is not None and entry.kind != 'info':
+            entry.receipt_key = key
+            self._receipts.setdefault(key, getattr(msg, 'receipt', None))
         self._attach_media(entry, msg)
         self._attach_preview(entry, msg)
         return entry
+
+    def set_receipt(self, key, state):
+        '''cambia las palomitas de un mensaje nuestro'''
+        if self._receipts.get(key) == state:
+            return
+        # «leído» no regresa a «enviado» aunque los avisos lleguen
+        # desordenados
+        if self._receipts.get(key) == 'read' and state == 'sent':
+            return
+        self._receipts[key] = state
+        if any(entry.receipt_key == key for entry in self._entries):
+            self._schedule_render(False)
+
+    def _receipt_html(self, entry):
+        state = self._receipts.get(entry.receipt_key)
+        if not state:
+            return ''
+        dim = self._colors()[2]
+        accent = self.palette().color(QPalette.Highlight).name()
+        # reloj: saliendo; una palomita: llegó a Telegram; dos: leído
+        marks = {
+            'pending': (u'\u25f7', dim),
+            'sent': (u'\u2713', dim),
+            'read': (u'\u2713\u2713', accent),
+            'failed': ('!', '#c62828'),
+        }
+        if state not in marks:
+            return ''
+        text, color = marks[state]
+        return '&nbsp;<span style="color: %s; font-weight: bold">%s</span>' \
+            % (color, text)
 
     def add_message(self, msg, scroll):
         entry = self._make_entry(msg)
@@ -327,7 +364,14 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         parts = []
         last_kind = None
         for entry in self._entries:
-            content = entry.html + ''.join(entry.extra)
+            html = entry.html
+            if entry.receipt_key is not None:
+                mark = self._receipt_html(entry)
+                if mark:
+                    # al final del texto del mensaje, antes de las imágenes
+                    head, sep, tail = html.rpartition('</div>')
+                    html = head + mark + sep + tail if sep else html + mark
+            content = html + ''.join(entry.extra)
             anchor = '<a name="e%d"></a>' % entry.ident
             if entry.kind == 'info':
                 parts.append('<p style="margin: 4px 8px; color: %s">%s%s'

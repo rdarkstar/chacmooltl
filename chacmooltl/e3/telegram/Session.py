@@ -86,10 +86,14 @@ class Session(e3.Session):
                                                  host, port))
 
     def send_message(self, cid, text, style=None, cedict=None, celist=None):
-        '''send a common message'''
+        '''manda un mensaje; devuelve la clave con que se avisará su estado
+        (evento message_receipt: saliendo, enviado, leído o no enviado)'''
         account = self.account.account
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, account, style)
+        self._receipt_count = getattr(self, '_receipt_count', 0) + 1
+        message.receipt_key = 'local:%d' % self._receipt_count
         self.add_action(e3.Action.ACTION_SEND_MESSAGE, (cid, message))
+        return message.receipt_key
 
     def send_typing_notification(self, cid):
         '''«escribiendo...»'''

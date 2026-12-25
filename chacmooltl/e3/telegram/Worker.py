@@ -294,6 +294,8 @@ class Worker(e3.Worker):
         self._unread = set()         # cuentas con mensajes sin marcar leídos
         self._saved = None           # cuenta de «Mensajes guardados»
         self._sent_ids = set()       # mensajes que mandamos desde aquí
+        self._read_outbox = {}       # chat -> último mensaje nuestro leído
+        self._outbox = {}            # chat -> [(id, clave)] aún sin leer
         self._msgs = collections.OrderedDict()   # (chat, id) -> mensaje
 
     # ------------------------------------------------------------------
@@ -631,6 +633,8 @@ class Worker(e3.Worker):
 
         client.add_event_handler(self._on_new_message, events.NewMessage())
         client.add_event_handler(self._on_user_update, events.UserUpdate())
+        client.add_event_handler(self._on_outbox_read,
+                                 events.MessageRead(inbox=False))
 
         self._logged_in = True
         self._apply_status()
@@ -656,6 +660,12 @@ class Worker(e3.Worker):
             async for dialog in self.client.iter_dialogs(
                     limit=DIALOGS_LIMIT):
                 entity = dialog.entity
+                # hasta qué mensaje nuestro ya leyeron (palomitas)
+                read = getattr(getattr(dialog, 'dialog', None),
+                               'read_outbox_max_id', None)
+                if read is not None:
+                    from telethon import utils
+                    self._read_outbox[str(utils.get_peer_id(entity))] = read
                 if isinstance(entity, types.User):
                     found.setdefault(entity.id, entity)
                 elif is_room_entity(entity):
@@ -874,6 +884,7 @@ class Worker(e3.Worker):
             # escrito en otro dispositivo
             msgobj = self._message(text, self.session.account.account,
                                    own=True, media=media)
+            self._track_receipt(account, msgobj, msg.id)
             e3.Logger.log_message(self.session, [account], msgobj, True)
         else:
             msgobj = self._message(text, account, media=media)
@@ -925,6 +936,7 @@ class Worker(e3.Worker):
         if who is None:
             msgobj = self._message(text, self.session.account.account,
                                    own=True, media=media)
+            self._track_receipt(room, msgobj, msg.id)
         else:
             msgobj = self._message(text, who, media=media)
             self._unread.add(room)
@@ -1003,6 +1015,7 @@ class Worker(e3.Worker):
         self._spawn(self._load_history(account, cid))
 
     async def _load_history(self, account, cid):
+        await self._ensure_read_outbox(account)
         try:
             messages = list(await self.client.get_messages(
                 int(account), limit=HISTORY_MESSAGES))
@@ -1034,6 +1047,8 @@ class Worker(e3.Worker):
             msgobj = self._message(text, who, own=own, history=True,
                                    timestamp=utc_naive(msg.date),
                                    media=media)
+            if own:
+                self._track_receipt(account, msgobj, msg.id)
             self._emit(cid, account, msgobj)
         for pending_cid, msgobj in pending:
             self._emit(pending_cid, account, msgobj)
@@ -1330,6 +1345,7 @@ class Worker(e3.Worker):
         text, media = describe(sent, account)
         own = self._message(text or transfer.filename,
                             session.account.account, own=True, media=media)
+        self._track_receipt(account, own, sent.id)
         self._emit(cid, account, own)
         e3.Logger.log_message(session, [account], own, True)
 
@@ -1396,6 +1412,9 @@ class Worker(e3.Worker):
 
     def _handle_action_send_message(self, cid, message):
         if self.client is None or not self._logged_in:
+            for account in self.rconversations.get(cid, ()):
+                self._receipt(account, getattr(message, 'receipt_key', None),
+                              'failed')
             return
         for account in self.rconversations.get(cid, ()):
             if message.type == e3.Message.TYPE_TYPING:
@@ -1425,6 +1444,8 @@ class Worker(e3.Worker):
             self._sent(account, message.body, sent)
         except Exception as ex:
             self._forget_echo(account, message.body)
+            self._receipt(account, getattr(message, 'receipt_key', None),
+                          'failed')
             log.warning('could not send to %s: %r', account, ex)
             reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
             info = e3.Message(e3.Message.TYPE_INFO,
@@ -1433,8 +1454,75 @@ class Worker(e3.Worker):
             self.session.conv_message(cid, account, info)
             return
         self._last_typing.pop(account, None)
+        key = getattr(message, 'receipt_key', None)
+        if key is not None and getattr(sent, 'id', None) is not None:
+            self._outbox_add(account, sent.id, key)
         e3.Logger.log_message(self.session, [account], message, True)
         await self._mark_read(account)
+
+    # ------------------------------------------------------------------
+    # palomitas: una = llegó a Telegram, dos = lo leyeron
+
+    def _receipt(self, chat, key, state):
+        cid = self.conversations.get(chat)
+        if key is not None and cid is not None:
+            self.session.message_receipt(cid, key, state)
+
+    def _outbox_add(self, chat, msg_id, key):
+        '''un mensaje nuestro ya en Telegram: leído o en espera'''
+        if chat == self._saved:
+            self._receipt(chat, key, None)   # notas propias: sin palomitas
+            return None
+        if msg_id <= self._read_outbox.get(chat, 0):
+            self._receipt(chat, key, 'read')
+            return 'read'
+        self._outbox.setdefault(chat, []).append((msg_id, key))
+        self._receipt(chat, key, 'sent')
+        return 'sent'
+
+    def _track_receipt(self, chat, msgobj, msg_id):
+        '''palomitas para un mensaje nuestro que se va a mostrar'''
+        if chat == self._saved or msg_id is None:
+            return
+        key = 'tg:%s:%d' % (chat, msg_id)
+        msgobj.receipt_key = key
+        if msg_id <= self._read_outbox.get(chat, 0):
+            msgobj.receipt = 'read'
+        else:
+            msgobj.receipt = 'sent'
+            items = self._outbox.setdefault(chat, [])
+            if (msg_id, key) not in items:
+                items.append((msg_id, key))
+
+    async def _ensure_read_outbox(self, chat):
+        '''hasta dónde leyeron en un chat que no vino en la lista'''
+        if chat in self._read_outbox or chat == self._saved:
+            return
+        from telethon import functions, types
+        try:
+            peer = await self.client.get_input_entity(int(chat))
+            result = await self.client(functions.messages.GetPeerDialogsRequest(
+                peers=[types.InputDialogPeer(peer=peer)]))
+            if result.dialogs:
+                self._read_outbox[chat] = result.dialogs[0].read_outbox_max_id
+        except Exception as ex:
+            log.debug('no read state for %s: %r', chat, ex)
+
+    async def _on_outbox_read(self, event):
+        '''leyeron nuestros mensajes hasta event.max_id'''
+        chat = str(event.chat_id)
+        max_id = event.max_id or 0
+        if max_id <= self._read_outbox.get(chat, 0):
+            return
+        self._read_outbox[chat] = max_id
+        pending = self._outbox.get(chat, [])
+        still = []
+        for msg_id, key in pending:
+            if msg_id <= max_id:
+                self._receipt(chat, key, 'read')
+            else:
+                still.append((msg_id, key))
+        self._outbox[chat] = still
 
     async def _send_typing(self, account):
         from telethon import functions, types

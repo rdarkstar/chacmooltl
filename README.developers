@@ -213,6 +213,16 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     enlace: se baja completo a Descargas (imágenes, audio y video se
     abren; lo demás abre la carpeta). Mandar: filetransfer_invite ->
     client.send_file con la barra de transferencias.
+  - Palomitas de nuestros mensajes: evento message_receipt(cid, clave,
+    estado) con estado 'pending' (reloj), 'sent' (una), 'read' (dos, en
+    el color de resaltado) o 'failed' (!). Session.send_message devuelve
+    la clave (Telegram: 'local:N'; XMPP no devuelve nada y no hay
+    palomitas); los mensajes nuestros que llegan del historial o de otro
+    dispositivo traen msgobj.receipt_key = 'tg:chat:id' y receipt. El
+    visor (TextBox.set_receipt) guarda el estado por clave. Telegram no
+    distingue "entregado": una palomita = está en Telegram, dos = lo
+    leyeron (read_outbox_max_id de cada chat y events.MessageRead con
+    inbox=False). En «Mensajes guardados» no hay palomitas.
   - Leídos: se marcan al abrir la ventana, al contestar y cuando la
     interfaz avisa que se vio la conversación (evento message_read, que
     ahora también sale si el mensaje llega a la pestaña que se está
