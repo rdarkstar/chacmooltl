@@ -101,11 +101,17 @@ class Session(e3.Session):
         self.add_action(e3.Action.ACTION_LOGIN, (account, password, status,
                                                  host, port))
 
-    def send_message(self, cid, text, style=None, cedict=None, celist=None):
-        '''manda un mensaje; devuelve la clave con que se avisará su estado
-        (evento message_receipt: saliendo, enviado, leído o no enviado)'''
+    # la conversación ofrece «Responder» y «Reenviar...» en cada mensaje
+    supports_replies = True
+
+    def send_message(self, cid, text, style=None, cedict=None, celist=None,
+                     reply_to=None):
+        '''manda un mensaje (reply_to: ref del mensaje al que responde);
+        devuelve la clave con que se avisará su estado (evento
+        message_receipt: saliendo, enviado, leído o no enviado)'''
         account = self.account.account
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, account, style)
+        message.reply_to = reply_to
         self._receipt_count = getattr(self, '_receipt_count', 0) + 1
         message.receipt_key = 'local:%d' % self._receipt_count
         self.add_action(e3.Action.ACTION_SEND_MESSAGE, (cid, message))
@@ -207,6 +213,29 @@ class Session(e3.Session):
         cid = getattr(conversation, 'cid', None)
         if cid is not None and self.__worker is not None:
             self.add_action(e3.Action.ACTION_CONVERSATION_READ, (cid,))
+
+    def forward_targets(self):
+        '''a quién se puede reenviar: [(cuenta, nombre)], primero
+        «Mensajes guardados», luego personas y grupos por nombre'''
+        worker = self.__worker
+        saved = worker._saved if worker is not None else None
+        items = []
+        for account, contact in self.contacts.contacts.items():
+            if account == saved:
+                continue
+            if worker is not None and account not in worker._users and \
+                    not worker.is_room(account):
+                continue
+            items.append((account, contact.display_name or account))
+        items.sort(key=lambda item: item[1].lower())
+        if saved:
+            items.insert(0, (saved, _('Saved Messages')))
+        return items
+
+    def forward_message(self, ref, target, cid=None):
+        '''reenvía el mensaje ref a target; el resultado se avisa en la
+        conversación cid'''
+        self.add_action(e3.Action.ACTION_FORWARD_MESSAGE, (ref, target, cid))
 
     def display_account(self, account):
         '''cómo mostrar la cuenta de un contacto (su número de usuario no

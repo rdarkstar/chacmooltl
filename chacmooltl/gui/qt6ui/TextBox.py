@@ -70,6 +70,9 @@ class _Entry(object):
         self.first = True
         self.extra = []           # imagen, tarjeta de vista previa
         self.receipt_key = None   # palomitas (Telegram)
+        self.ref = None           # el mensaje en el protocolo (responder)
+        self.who = ''
+        self.plain = ''
 
 
 class OutputText(gui.base.OutputText, QTextBrowser):
@@ -138,6 +141,11 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         # sin el salto de línea del final (deja una línea vacía)
         entry.html = re.sub(r'(<br\s*/?>\s*)+(</div>)?\s*$', r'\2',
                             entry.html.strip())
+        if entry.kind != 'info':
+            entry.ref = getattr(msg, 'ref', None)
+            entry.who = msg.display_name or ''
+            entry.plain = getattr(msg, 'plain_text', '') or ''
+            entry.html = self._with_reply_header(entry.html, msg)
         key = getattr(msg, 'receipt_key', None)
         if key is not None and entry.kind != 'info':
             entry.receipt_key = key
@@ -146,8 +154,66 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._attach_preview(entry, msg)
         return entry
 
-    def set_receipt(self, key, state):
+    def _with_reply_header(self, html, msg):
+        '''el mensaje al que responde (o «Reenviado de ...»), dentro de la
+        burbuja, antes de la hora y el texto'''
+        quote = getattr(msg, 'quote', None)
+        forwarded = getattr(msg, 'forwarded', None)
+        if not quote and not forwarded:
+            return html
+        dim = self._colors()[2]
+        accent = self.palette().color(QPalette.Highlight).name()
+        parts = []
+        if forwarded:
+            parts.append('<div style="color: %s"><i>%s</i></div>' % (
+                dim, utils.escape(_('Forwarded from %s') % forwarded)))
+        if quote:
+            who, text = quote
+            parts.append(
+                '<table cellspacing="0" cellpadding="0" '
+                'style="margin: 2px 0px"><tr>'
+                '<td width="3" bgcolor="%s"></td><td width="6"></td>'
+                '<td><span style="color: %s"><b>%s</b><br>%s</span></td>'
+                '</tr></table>' % (accent, dim, utils.escape(who or ''),
+                                   utils.escape(text or '')))
+        header = ''.join(parts)
+        # antes de la hora ([12:34]); si no hay hora, antes del texto
+        match = re.search(r'\s*\[\d{1,2}:\d{2}(?::\d{2})?\]', html)
+        if match is None:
+            match = re.search(r'<span style=', html)
+        if match is None:
+            return header + html
+        return html[:match.start()] + header + html[match.start():]
+
+    def _entry_at(self, pos):
+        '''el mensaje que está bajo el ratón (por su ancla eN)'''
+        cursor = self.cursorForPosition(pos)
+        point = cursor.position()
+        block = cursor.block()
+        while block.isValid():
+            names = []
+            it = block.begin()
+            while not it.atEnd():
+                fragment = it.fragment()
+                if fragment.isValid() and fragment.position() <= point:
+                    names.extend(fragment.charFormat().anchorNames())
+                it += 1
+            names = [name for name in names if re.match(r'^e\d+$', name)]
+            if names:
+                ident = int(names[-1][1:])
+                for entry in self._entries:
+                    if entry.ident == ident:
+                        return entry
+                return None
+            block = block.previous()
+        return None
+
+    def set_receipt(self, key, state, ref=None):
         '''cambia las palomitas de un mensaje nuestro'''
+        if ref is not None:
+            for entry in self._entries:
+                if entry.receipt_key == key:
+                    entry.ref = ref
         if self._receipts.get(key) == state:
             return
         # «leído» no regresa a «enviado» aunque los avisos lleguen
@@ -508,6 +574,17 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                 steal = menu.addAction(_('Add to my emoticons'))
                 steal.triggered.connect(
                     lambda: self.handler.add_emoticon_selected(image))
+            entry = self._entry_at(event.pos())
+            conversation = getattr(self.handler, 'conversation', None)
+            if entry is not None and entry.ref and conversation is not None \
+                    and hasattr(conversation, 'start_reply') and getattr(
+                        conversation.session, 'supports_replies', False):
+                menu.addSeparator()
+                menu.addAction(_('Reply')).triggered.connect(
+                    lambda: conversation.start_reply(entry.ref, entry.who,
+                                                     entry.plain))
+                menu.addAction(_('Forward...')).triggered.connect(
+                    lambda: conversation.forward_message(entry.ref))
             menu.addSeparator()
             clean = menu.addAction(_('Clean the conversation'))
             clean.triggered.connect(lambda: self.handler.on_clean_selected())

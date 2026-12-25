@@ -113,7 +113,9 @@ ACTIONS = (\
  'omemo check', 'omemo devices', 'omemo set trust',
  'login input',
  # el usuario ya vio la conversación (Telegram: marcar como leído)
- 'conversation read')
+ 'conversation read',
+ # reenviar un mensaje (ref, destino, cid de donde se pidió)
+ 'forward message')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -208,6 +210,8 @@ class Worker(threading.Thread):
         dah[Action.ACTION_LOGIN_INPUT] = self._handle_action_login_input
         dah[Action.ACTION_CONVERSATION_READ] = \
             self._handle_action_conversation_read
+        dah[Action.ACTION_FORWARD_MESSAGE] = \
+            self._handle_action_forward_message
 
         self.action_handlers = dah
 
@@ -481,6 +485,10 @@ class Worker(threading.Thread):
 
     def _handle_action_conversation_read(self, cid):
         '''handle Action.ACTION_CONVERSATION_READ'''
+        pass
+
+    def _handle_action_forward_message(self, ref, target, cid):
+        '''handle Action.ACTION_FORWARD_MESSAGE'''
         pass
 
     def _handle_action_login_input(self, value):

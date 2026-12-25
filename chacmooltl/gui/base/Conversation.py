@@ -51,6 +51,8 @@ class Conversation(object):
         self._toolbar_visible = True
 
         self._message_waiting = False
+        # mensaje al que se está respondiendo: (ref, quién, texto) o None
+        self._reply = None
 
         buffer_size = 10
         self.messages = RingBuffer(max=buffer_size)
@@ -182,13 +184,49 @@ class Conversation(object):
         if self.below_conversation:
             self.below_conversation = None
 
-    def _on_message_receipt(self, cid, key, state):
-        '''un mensaje nuestro cambió de estado (enviado, leído...)'''
+    @staticmethod
+    def quote_text(text, limit=90):
+        '''el texto citado: una línea, corta'''
+        text = ' '.join((text or '').split())
+        return text if len(text) <= limit else text[:limit - 1] + u'\u2026'
+
+    def start_reply(self, ref, who, text):
+        '''el siguiente mensaje responde a ref'''
+        self._reply = (ref, who, text)
+        self.show_reply(who, self.quote_text(text, 70))
+
+    def cancel_reply(self):
+        self._reply = None
+        self.show_reply(None, None)
+
+    def show_reply(self, who, text):
+        '''la interfaz muestra (o quita, con None) «Respondiendo a ...»'''
+        pass
+
+    def forward_message(self, ref):
+        '''elegir a quién reenviar el mensaje ref'''
+        targets = getattr(self.session, 'forward_targets', None)
+        if targets is None:
+            return
+        dialog = extension.get_default('dialog')
+        chooser = getattr(dialog, 'choose_contact', None)
+        if chooser is None:
+            return
+
+        def chosen(account):
+            if account:
+                self.session.forward_message(ref, account, self.cid)
+
+        chooser(_('Forward to...'), targets(), chosen)
+
+    def _on_message_receipt(self, cid, key, state, ref=None):
+        '''un mensaje nuestro cambió de estado (enviado, leído...); ref:
+        cómo se llama en el protocolo, ya enviado (para responderlo)'''
         if cid != self.cid:
             return
         set_receipt = getattr(self.output, 'set_receipt', None)
         if set_receipt is not None:
-            set_receipt(key, state)
+            set_receipt(key, state, ref)
 
     def _on_local_history_needed(self, cid, account):
         '''el servidor no dio historial para esta conversación: mostrar
@@ -612,11 +650,21 @@ class Conversation(object):
 
         # si el protocolo avisa cuándo llega y cuándo se lee (Telegram),
         # send_message devuelve la clave con que avisará (message_receipt)
-        receipt_key = self.session.send_message(self.cid, text, self.cstyle,
-                                                cedict, custom_emoticons)
+        reply = self._reply if getattr(self.session, 'supports_replies',
+                                       False) else None
+        if reply is not None:
+            receipt_key = self.session.send_message(
+                self.cid, text, self.cstyle, cedict, custom_emoticons,
+                reply_to=reply[0])
+            self.cancel_reply()
+        else:
+            receipt_key = self.session.send_message(
+                self.cid, text, self.cstyle, cedict, custom_emoticons)
 
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, None, self.cstyle)
         message.encrypted = self.is_encrypting()
+        if reply is not None:
+            message.quote = (reply[1], self.quote_text(reply[2]))
         if receipt_key is not None:
             message.receipt_key = receipt_key
             message.receipt = 'pending'

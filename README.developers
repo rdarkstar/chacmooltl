@@ -228,6 +228,15 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     distingue "entregado": una palomita = está en Telegram, dos = lo
     leyeron (read_outbox_max_id de cada chat y events.MessageRead con
     inbox=False). En «Mensajes guardados» no hay palomitas.
+  - Responder y reenviar: los mensajes traen msgobj.ref ('tg:chat:id'),
+    msgobj.quote ((quién, texto) del mensaje al que responde) y
+    msgobj.forwarded (de quién se reenvió). El visor (TextBox) los muestra
+    dentro de la burbuja y, si session.supports_replies, el clic derecho
+    sobre un mensaje ofrece «Responder» (barra «Respondiendo a ...» sobre
+    el cuadro de escribir; send_message(..., reply_to=ref)) y
+    «Reenviar...» (Dialog.choose_contact con session.forward_targets();
+    acción forward message). El ref de lo que mandamos llega con
+    message_receipt(cid, clave, estado, ref).
   - Leídos: se marcan al abrir la ventana, al contestar y cuando la
     interfaz avisa que se vio la conversación (evento message_read, que
     ahora también sale si el mensaje llega a la pestaña que se está

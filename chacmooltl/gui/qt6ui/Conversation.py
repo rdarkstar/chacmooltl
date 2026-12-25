@@ -93,6 +93,21 @@ class Conversation(gui.Conversation, QWidget):
         input_layout.setContentsMargins(0, 0, 0, 0)
         input_layout.setSpacing(0)
         input_layout.addWidget(self.toolbar)
+        # «Respondiendo a ...» con su botón para cancelar (Telegram)
+        self.reply_bar = QWidget()
+        reply_layout = QHBoxLayout(self.reply_bar)
+        reply_layout.setContentsMargins(6, 2, 2, 2)
+        self.reply_label = QLabel()
+        self.reply_label.setTextFormat(Qt.RichText)
+        reply_close = QPushButton(u'\u2715')
+        reply_close.setFlat(True)
+        reply_close.setFocusPolicy(Qt.NoFocus)
+        reply_close.setToolTip(_('Cancel the reply'))
+        reply_close.clicked.connect(self.cancel_reply)
+        reply_layout.addWidget(self.reply_label, 1)
+        reply_layout.addWidget(reply_close)
+        self.reply_bar.hide()
+        input_layout.addWidget(self.reply_bar)
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 2, 2)
         # marco que se pinta del color de resaltado cuando el cuadro para
@@ -383,6 +398,18 @@ class Conversation(gui.Conversation, QWidget):
     def get_preview(self, completepath):
         return None
 
+    # --- responder ---
+
+    def show_reply(self, who, text):
+        if who is None:
+            self.reply_bar.hide()
+            return
+        self.reply_label.setText('%s <b>%s</b>: %s' % (
+            utils.escape(_('Replying to')), utils.escape(who),
+            utils.escape(text)))
+        self.reply_bar.show()
+        self.input.setFocus()
+
     # --- botón Enviar ---
 
     def _on_send_button_clicked(self):
@@ -626,6 +653,9 @@ class Conversation(gui.Conversation, QWidget):
             message.history = True
             message.encrypted = bool(item.get('encrypted'))
             message.media_url = item.get('media_url')
+            message.quote = item.get('quote')
+            message.forwarded = item.get('forwarded')
+            message.ref = item.get('ref')
             message.style.size = self.session.config.i_font_size
             if item['own']:
                 entries.append(('out', message, None, None, None))

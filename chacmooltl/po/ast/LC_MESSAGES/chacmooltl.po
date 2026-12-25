@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 13:00-0600\n"
+"POT-Creation-Date: 2026-12-25 13:25-0600\n"
 "PO-Revision-Date: 2012-09-03 13:06+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Asturian <ast@li.org>\n"
@@ -109,6 +109,10 @@ msgstr ""
 msgid "Phone number (+52...)"
 msgstr ""
 
+#: e3/telegram/Session.py e3/telegram/Worker.py
+msgid "Saved Messages"
+msgstr ""
+
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
@@ -123,6 +127,10 @@ msgstr ""
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "(message not available)"
 msgstr ""
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
@@ -156,7 +164,8 @@ msgid "Login canceled"
 msgstr ""
 
 #: e3/telegram/Worker.py
-msgid "Saved Messages"
+#, python-format
+msgid "Message forwarded to %s"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -217,6 +226,11 @@ msgstr ""
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "The message could not be forwarded to %s: %s"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -307,6 +321,10 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
+msgstr ""
+
+#: e3/telegram/Worker.py e3/xmpp/omemo.py
+msgid "someone"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -443,10 +461,6 @@ msgid ""
 "encryption off for this room to send it without encryption."
 msgstr ""
 
-#: e3/xmpp/omemo.py
-msgid "someone"
-msgstr ""
-
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
 msgstr ""
@@ -504,6 +518,10 @@ msgstr ""
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Forward to..."
 msgstr ""
 
 #: gui/base/Conversation.py
@@ -818,7 +836,8 @@ msgstr "Guardar"
 msgid "Save conversation history"
 msgstr ""
 
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/MucRoomBrowser.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/MucRoomBrowser.py
 msgid "Search"
 msgstr ""
 
@@ -887,6 +906,10 @@ msgid "Can't add, own emoticon"
 msgstr ""
 
 #: gui/qt6ui/Conversation.py
+msgid "Cancel the reply"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
 msgstr ""
@@ -922,6 +945,10 @@ msgstr ""
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Replying to"
 msgstr ""
 
 #: gui/qt6ui/Conversation.py
@@ -2402,6 +2429,19 @@ msgstr ""
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Forward..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Forwarded from %s"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Reply"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py

@@ -200,6 +200,12 @@ def message_text(msg):
     return text or None
 
 
+def short_text(text, limit=90):
+    '''una línea corta, para citas'''
+    text = ' '.join((text or '').split())
+    return text if len(text) <= limit else text[:limit - 1] + u'\u2026'
+
+
 def size_text(size):
     size = float(size or 0)
     for unit in ('B', 'KB', 'MB', 'GB'):
@@ -930,6 +936,7 @@ class Worker(e3.Worker):
             e3.Logger.log_message(self.session, None, msgobj, False)
             self._unread.add(account)
         msgobj.tg_id = msg.id
+        await self._add_extras(account, msg, msgobj)
         self._deliver(cid, account, msgobj)
 
     async def _on_room_message(self, event):
@@ -980,6 +987,7 @@ class Worker(e3.Worker):
             msgobj = self._message(text, who, media=media)
             self._unread.add(room)
         msgobj.tg_id = msg.id
+        await self._add_extras(room, msg, msgobj)
         self._deliver(cid, room, msgobj)
 
     def _set_preview(self, room, who, text):
@@ -1069,10 +1077,12 @@ class Worker(e3.Worker):
         my_account = self.session.account.account
         is_room = account in self._rooms
         title = self._contact(account).nick
+        for msg in messages:
+            self._remember(account, msg)
+        await self._fetch_parents(account, messages)
         for msg in reversed(messages):
             if msg.id in seen:
                 continue
-            self._remember(account, msg)
             text, media = describe(msg, account)
             if not text:
                 continue
@@ -1088,6 +1098,7 @@ class Worker(e3.Worker):
                                    media=media)
             if own:
                 self._track_receipt(account, msgobj, msg.id)
+            await self._add_extras(account, msg, msgobj)
             self._emit(cid, account, msgobj)
         for pending_cid, msgobj in pending:
             self._emit(pending_cid, account, msgobj)
@@ -1159,12 +1170,19 @@ class Worker(e3.Worker):
                 int(room), limit=HISTORY_MESSAGES, offset_date=stamp))
             result['complete'] = len(messages) < HISTORY_MESSAGES
             title = self._contact(room).nick
-            for msg in reversed(messages):
+            for msg in messages:
                 self._remember(room, msg)
+            await self._fetch_parents(room, messages)
+            for msg in reversed(messages):
                 text, media = describe(msg, room)
                 if not text:
                     continue
+                extras = e3.Message(e3.Message.TYPE_MESSAGE, '', '')
+                await self._add_extras(room, msg, extras)
                 result['messages'].append({
+                    'quote': extras.quote,
+                    'forwarded': extras.forwarded,
+                    'ref': extras.ref,
                     'media_url': media,
                     'id': msg.id,
                     'nick': self.session.account.account if msg.out
@@ -1385,6 +1403,7 @@ class Worker(e3.Worker):
         own = self._message(text or transfer.filename,
                             session.account.account, own=True, media=media)
         self._track_receipt(account, own, sent.id)
+        own.ref = 'tg:%s:%d' % (account, sent.id)
         self._emit(cid, account, own)
         e3.Logger.log_message(session, [account], own, True)
 
@@ -1477,9 +1496,11 @@ class Worker(e3.Worker):
             self._sent_ids.add(sent.id)
 
     async def _send_text(self, cid, account, message):
+        reply_to = self._ref_id(getattr(message, 'reply_to', None), account)
         try:
             sent = await self.client.send_message(int(account), message.body,
-                                                  parse_mode=None)
+                                                  parse_mode=None,
+                                                  reply_to=reply_to)
             self._sent(account, message.body, sent)
         except Exception as ex:
             self._forget_echo(account, message.body)
@@ -1500,23 +1521,155 @@ class Worker(e3.Worker):
         await self._mark_read(account)
 
     # ------------------------------------------------------------------
+    # respuestas y reenvíos
+
+    @staticmethod
+    def _ref_id(ref, chat=None):
+        '''id de mensaje de un ref 'tg:chat:id' (si es de chat)'''
+        if not ref or not ref.startswith('tg:'):
+            return None
+        try:
+            _tg, ref_chat, msg_id = ref.rsplit(':', 2)
+            if chat is not None and ref_chat != chat:
+                return None
+            return int(msg_id)
+        except ValueError:
+            return None
+
+    async def _fetch_parents(self, chat, messages):
+        '''los mensajes a los que responden estos y que no tenemos'''
+        missing = set()
+        for msg in messages:
+            reply = getattr(msg, 'reply_to', None)
+            parent = getattr(reply, 'reply_to_msg_id', None)
+            if parent and not getattr(reply, 'reply_to_peer_id', None) and \
+                    (chat, parent) not in self._msgs:
+                missing.add(parent)
+        if not missing:
+            return
+        try:
+            found = await self.client.get_messages(int(chat),
+                                                   ids=sorted(missing))
+        except Exception as ex:
+            log.debug('no replied messages in %s: %r', chat, ex)
+            return
+        for parent in found or ():
+            if parent is not None:
+                self._remember(chat, parent)
+
+    def _author(self, chat, msg):
+        '''quién escribió msg, para mostrarlo en una cita'''
+        if getattr(msg, 'out', False):
+            return self.session.contacts.me.nick
+        if chat in self._rooms:
+            return sender_name(msg, self._contact(chat).nick)
+        contact = self.session.contacts.contacts.get(chat)
+        return contact.display_name if contact is not None else chat
+
+    async def _peer_name(self, peer):
+        from telethon import utils
+        try:
+            account = str(utils.get_peer_id(peer))
+        except Exception:
+            return None
+        contact = self.session.contacts.contacts.get(account)
+        if contact is not None:
+            return contact.display_name
+        try:
+            entity = await self.client.get_entity(peer)
+        except Exception:
+            return None
+        if type(entity).__name__ == 'User':
+            return display_name(entity)
+        return getattr(entity, 'title', None)
+
+    async def _add_extras(self, chat, msg, msgobj):
+        '''ref, cita del mensaje al que responde y «Reenviado de ...»'''
+        msgobj.ref = 'tg:%s:%d' % (chat, msg.id)
+        msgobj.quote = None
+        msgobj.forwarded = None
+        reply = getattr(msg, 'reply_to', None)
+        parent_id = getattr(reply, 'reply_to_msg_id', None)
+        if parent_id:
+            quote_text = getattr(reply, 'quote_text', None)
+            parent = None
+            if not getattr(reply, 'reply_to_peer_id', None):
+                parent = self._msgs.get((chat, parent_id))
+                if parent is None:
+                    try:
+                        parent = await self.client.get_messages(
+                            int(chat), ids=parent_id)
+                    except Exception:
+                        parent = None
+                    if parent is not None:
+                        self._remember(chat, parent)
+            if parent is not None:
+                text = quote_text or message_text(parent) or ''
+                msgobj.quote = (self._author(chat, parent), short_text(text))
+            elif quote_text:
+                msgobj.quote = ('', short_text(quote_text))
+            else:
+                msgobj.quote = ('', _('(message not available)'))
+        forward = getattr(msg, 'fwd_from', None)
+        if forward is not None:
+            name = getattr(forward, 'from_name', None)
+            if not name and getattr(forward, 'from_id', None) is not None:
+                name = await self._peer_name(forward.from_id)
+            if not name and getattr(forward, 'saved_from_peer', None):
+                name = await self._peer_name(forward.saved_from_peer)
+            msgobj.forwarded = name or _('someone')
+
+    def _handle_action_forward_message(self, ref, target, cid):
+        self._spawn(self._forward(ref, target, cid))
+
+    async def _forward(self, ref, target, cid):
+        try:
+            _tg, chat, msg_id = ref.rsplit(':', 2)
+            msg_id = int(msg_id)
+        except (AttributeError, ValueError):
+            return
+        origin = self.rconversations.get(cid, [chat])[0] if cid else chat
+        name = self._contact(target).display_name \
+            if target != self._saved else _('Saved Messages')
+        try:
+            sent = await self.client.forward_messages(
+                int(target), msg_id, from_peer=int(chat))
+        except Exception as ex:
+            reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
+            text = _('The message could not be forwarded to %s: %s') % (
+                name, reason or ex.__class__.__name__)
+        else:
+            sent = sent if isinstance(sent, list) else [sent]
+            if target not in self.conversations:
+                # no se abre su ventana por esto (llegará al abrirla)
+                for item in sent:
+                    if getattr(item, 'id', None) is not None:
+                        self._sent_ids.add(item.id)
+            text = _('Message forwarded to %s') % name
+        if cid is not None:
+            info = e3.Message(e3.Message.TYPE_INFO, text, origin)
+            self.session.conv_message(cid, origin, info)
+
+    # ------------------------------------------------------------------
     # palomitas: una = llegó a Telegram, dos = lo leyeron
 
-    def _receipt(self, chat, key, state):
+    def _receipt(self, chat, key, state, msg_id=None):
         cid = self.conversations.get(chat)
         if key is not None and cid is not None:
-            self.session.message_receipt(cid, key, state)
+            ref = 'tg:%s:%d' % (chat, msg_id) if msg_id else None
+            self.session.message_receipt(cid, key, state, ref)
 
     def _outbox_add(self, chat, msg_id, key):
         '''un mensaje nuestro ya en Telegram: leído o en espera'''
         if chat == self._saved:
-            self._receipt(chat, key, None)   # notas propias: sin palomitas
+            # notas propias: sin palomitas
+            self._receipt(chat, key, None, msg_id)
             return None
         if msg_id <= self._read_outbox.get(chat, 0):
-            self._receipt(chat, key, 'read')
+            self._receipt(chat, key, 'read', msg_id)
             return 'read'
         self._outbox.setdefault(chat, []).append((msg_id, key))
-        self._receipt(chat, key, 'sent')
+        self._receipt(chat, key, 'sent', msg_id)
         return 'sent'
 
     def _track_receipt(self, chat, msgobj, msg_id):

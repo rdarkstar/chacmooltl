@@ -346,6 +346,68 @@ class Dialog(object):
         entry.setFocus()
 
     @classmethod
+    def choose_contact(cls, title, items, callback):
+        '''lista de contactos (y grupos) con búsqueda; callback(cuenta) al
+        elegir uno, o callback(None) si se cancela. items: [(cuenta,
+        nombre)]'''
+        window = _Window(title, None)
+        box = QVBoxLayout()
+        search = QLineEdit()
+        search.setPlaceholderText(_('Search'))
+        listing = QListWidget()
+        for account, label in items:
+            item = QListWidgetItem(label)
+            item.setData(Qt.UserRole, account)
+            listing.addItem(item)
+        if listing.count():
+            listing.setCurrentRow(0)
+        box.addWidget(search)
+        box.addWidget(listing, 1)
+        window.content.addLayout(box, 1)
+        window.resize(360, 420)
+        state = {'done': False}
+
+        def finish(account):
+            if state['done']:
+                return
+            state['done'] = True
+            callback(account)
+
+        def filter_items(text):
+            text = text.strip().lower()
+            first = None
+            for row in range(listing.count()):
+                item = listing.item(row)
+                hidden = bool(text) and text not in item.text().lower()
+                item.setHidden(hidden)
+                if not hidden and first is None:
+                    first = row
+            if first is not None:
+                listing.setCurrentRow(first)
+
+        def accept(*args):
+            item = listing.currentItem()
+            if item is None or item.isHidden():
+                return False
+            finish(item.data(Qt.UserRole))
+            return True
+
+        def answer(response):
+            if response != stock.ACCEPT:
+                finish(None)
+
+        search.textChanged.connect(filter_items)
+        search.returnPressed.connect(
+            lambda: accept() and window.close())
+        listing.itemActivated.connect(
+            lambda item: accept() and window.close())
+        window.finished.connect(lambda *args: finish(None))
+        window.add_button(stock.CANCEL, answer)
+        window.add_button(stock.ACCEPT, answer, default=True, check=accept)
+        window.show()
+        search.setFocus()
+
+    @classmethod
     def contact_added_you(cls, accounts, response_cb, title=None):
         '''personas que te agregaron: se acepta o rechaza cada una;
         response_cb recibe un diccionario {'accepted': [...],

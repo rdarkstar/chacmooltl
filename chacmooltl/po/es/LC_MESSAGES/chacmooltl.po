@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 13:00-0600\n"
+"POT-Creation-Date: 2026-12-25 13:25-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -114,6 +114,10 @@ msgstr "Teléfono (+52...) o @usuario"
 msgid "Phone number (+52...)"
 msgstr "Teléfono con lada (+52...)"
 
+#: e3/telegram/Session.py e3/telegram/Worker.py
+msgid "Saved Messages"
+msgstr "Mensajes guardados"
+
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
@@ -133,6 +137,10 @@ msgid ""
 msgstr ""
 "Escribe un teléfono con la lada del país (+5215512345678) o un @usuario de "
 "Telegram"
+
+#: e3/telegram/Worker.py
+msgid "(message not available)"
+msgstr "(mensaje no disponible)"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
@@ -165,8 +173,9 @@ msgid "Login canceled"
 msgstr "Se canceló el inicio de sesión"
 
 #: e3/telegram/Worker.py
-msgid "Saved Messages"
-msgstr "Mensajes guardados"
+#, python-format
+msgid "Message forwarded to %s"
+msgstr "Mensaje reenviado a %s"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -233,6 +242,11 @@ msgstr "El código caducó. Vuelve a iniciar sesión."
 #, python-format
 msgid "The file %s was not sent: %s"
 msgstr "El archivo %s no se envió: %s"
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "The message could not be forwarded to %s: %s"
+msgstr "No se pudo reenviar el mensaje a %s: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -325,6 +339,10 @@ msgstr "no es un número de teléfono ni un @usuario"
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
 msgstr "no hay conexión con Telegram"
+
+#: e3/telegram/Worker.py e3/xmpp/omemo.py
+msgid "someone"
+msgstr "alguien"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
@@ -484,10 +502,6 @@ msgstr ""
 "solo para miembros y mostrar las direcciones reales de los participantes). "
 "Desactiva el cifrado en esta sala si quieres mandarlo sin cifrar."
 
-#: e3/xmpp/omemo.py
-msgid "someone"
-msgstr "alguien"
-
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
 msgstr "falta la biblioteca de cifrado"
@@ -546,6 +560,10 @@ msgstr "¿Está seguro de bloquear este contacto?"
 #: gui/base/Conversation.py
 msgid "Error delivering message"
 msgstr "Error al enviar el mensaje"
+
+#: gui/base/Conversation.py
+msgid "Forward to..."
+msgstr "Reenviar a..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
@@ -935,7 +953,8 @@ msgstr "Guardar"
 msgid "Save conversation history"
 msgstr "Guardar el historial de conversación"
 
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/MucRoomBrowser.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
+#: gui/qt6ui/MucRoomBrowser.py
 msgid "Search"
 msgstr "Buscar"
 
@@ -1005,6 +1024,10 @@ msgid "Can't add, own emoticon"
 msgstr "No se pudo añadir, emoticono propio"
 
 #: gui/qt6ui/Conversation.py
+msgid "Cancel the reply"
+msgstr "Cancelar la respuesta"
+
+#: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
 msgstr "No se pudieron cargar mensajes anteriores: %s"
@@ -1043,6 +1066,10 @@ msgstr "Cargar mensajes anteriores"
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
 msgstr "Cargando..."
+
+#: gui/qt6ui/Conversation.py
+msgid "Replying to"
+msgstr "Respondiendo a"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
@@ -2569,6 +2596,19 @@ msgstr "No se pudo guardar el archivo cifrado: falta la biblioteca de cifrado"
 #, python-format
 msgid "Could not save the file: %s"
 msgstr "No se pudo guardar el archivo: %s"
+
+#: gui/qt6ui/TextBox.py
+msgid "Forward..."
+msgstr "Reenviar..."
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Forwarded from %s"
+msgstr "Reenviado de %s"
+
+#: gui/qt6ui/TextBox.py
+msgid "Reply"
+msgstr "Responder"
 
 #: gui/qt6ui/TextBox.py
 #, python-format

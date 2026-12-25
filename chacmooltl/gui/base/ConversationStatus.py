@@ -42,6 +42,12 @@ class ConversationStatus(object):
         # palomitas de enviado / leído (Telegram)
         msg.receipt_key = getattr(message, 'receipt_key', None)
         msg.receipt = getattr(message, 'receipt', None)
+        # respuesta a otro mensaje, reenviado, y con qué se identifica en el
+        # protocolo (para responderlo o reenviarlo)
+        msg.quote = getattr(message, 'quote', None)
+        msg.forwarded = getattr(message, 'forwarded', None)
+        msg.ref = getattr(message, 'ref', None)
+        msg.plain_text = message.body or ''
 
         show_media = self.config.get_or_set('b_show_media_inline', True)
         # imagen que trae el mensaje aparte de su texto (Telegram)
