@@ -156,6 +156,42 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   SSL_CERT_FILE / REQUESTS_CA_BUNDLE apuntando a él, solo en la prueba).
 
 
+* Telegram
+
+  e3/telegram/ con Telethon (python3-telethon o pip install telethon).
+  La cuenta es el teléfono con lada; la contraseña de la ventana de
+  inicio de sesión es la de verificación en dos pasos y puede ir vacía
+  (SERVICES["telegram"]["password_optional"]; los textos de ayuda salen
+  de Session.login_hints). El código que manda Telegram, y la contraseña
+  de dos pasos si no se escribió o estaba mal, se piden con el evento
+  login_input_needed(tipo, mensaje) y la respuesta vuelve con
+  Session.login_input(texto o None) (acción login input); los muestra
+  Controller.on_login_input_needed.
+
+  - api_id y api_hash (my.telegram.org) NO van en el repositorio:
+    e3/telegram/apikeys.py los busca en las variables
+    CHACMOOLTL_TELEGRAM_API_ID / _API_HASH, en
+    ~/.config/chacmooltl/telegram.ini ([api] api_id, api_hash) o en
+    e3/telegram/_build_apikeys.py (para los paquetes; en .gitignore).
+  - telegram.session (SQLite de Telethon) en la carpeta de la cuenta, con
+    permisos 600: equivale a tener la cuenta abierta. Salir del programa
+    solo desconecta; nunca se llama a log_out (borraría la sesión).
+  - Los contactos se identifican con el número de usuario de Telegram
+    como texto; Session.display_account da el @usuario o el teléfono para
+    mostrar. Lista = agenda (contacts.GetContacts) + personas con chat.
+  - Estado: disponible u ocupado = "en línea" (UpdateStatus renovado
+    cada 3 minutos); ausente o invisible = desconectado. Mensaje personal
+    = biografía (70 caracteres).
+  - Fase 1: texto uno a uno, historial (últimos 30, se marcan leídos al
+    abrir la ventana o al contestar), «escribiendo...», fotos de perfil
+    (solo se bajan las que cambiaron: telegram-photos.json). Fotos,
+    archivos y stickers se muestran como [Foto], [Archivo: ...]. Grupos,
+    canales y «Mensajes guardados» todavía no.
+
+  Para probar sin red: un TelegramClient simulado que use los tipos
+  reales de telethon.tl.types (así se probó la fase 1).
+
+
 * Estructura del código (dentro de chacmooltl/)
 
     chacmooltl.py      arranque, sesión y configuración por omisión
@@ -173,6 +209,8 @@ README.markdown; aquí va lo necesario para trabajar en el código.
       xmpp/            XMPP con slixmpp: Worker.py, Session.py,
                        muc.py (salas), history.py (copias XEP-0280 e
                        historial XEP-0313), omemo.py (cifrado XEP-0384)
+      telegram/        Telegram con Telethon: Worker.py, Session.py,
+                       apikeys.py (de dónde salen api_id y api_hash)
       cache/           caché de avatares y emoticones
       common/          utilidades (MessageFormatter: formato y hora)
     mainloop.py        idle_add / timeout_add sobre Qt (ver arriba)

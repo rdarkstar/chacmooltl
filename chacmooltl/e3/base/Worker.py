@@ -79,7 +79,10 @@ EVENTS = (\
  # el servidor no dio historial: usar el guardado en este equipo
  'local history needed',
  # OMEMO: dispositivos y huellas, y aviso de dispositivo nuevo sin decidir
- 'omemo devices', 'omemo trust needed')
+ 'omemo devices', 'omemo trust needed',
+ # el inicio de sesión necesita un dato más del usuario (Telegram: el
+ # código que llega a la app, o la contraseña de verificación en dos pasos)
+ 'login input needed')
 
 ACTIONS = (\
  'login'            , 'logout'           ,
@@ -104,7 +107,8 @@ ACTIONS = (\
  'join room', 'leave room', 'send group message', 'change room nick',
  'muc occupant info', 'muc discover rooms', 'conversation history',
  'muc load older', 'muc request avatar', 'muc keep room',
- 'omemo check', 'omemo devices', 'omemo set trust')
+ 'omemo check', 'omemo devices', 'omemo set trust',
+ 'login input')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -196,6 +200,7 @@ class Worker(threading.Thread):
             self._handle_action_omemo_set_trust
         dah[Action.ACTION_MUC_KEEP_ROOM] = \
             self._handle_action_muc_keep_room
+        dah[Action.ACTION_LOGIN_INPUT] = self._handle_action_login_input
 
         self.action_handlers = dah
 
@@ -465,6 +470,11 @@ class Worker(threading.Thread):
 
     def _handle_action_omemo_check(self, account):
         '''handle Action.ACTION_OMEMO_CHECK'''
+        pass
+
+    def _handle_action_login_input(self, value):
+        '''handle Action.ACTION_LOGIN_INPUT: respuesta del usuario a
+        login_input_needed (None si canceló)'''
         pass
 
     def _handle_action_omemo_devices(self, account):

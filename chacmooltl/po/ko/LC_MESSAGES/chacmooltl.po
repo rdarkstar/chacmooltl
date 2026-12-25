@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 22:43-0600\n"
+"POT-Creation-Date: 2026-12-25 10:30-0600\n"
 "PO-Revision-Date: 2012-09-01 22:05+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Korean <ko@li.org>\n"
@@ -17,6 +17,14 @@ msgid ""
 "A new version of %(name)s is available: %(new)s (you have %(current)s).\n"
 "\n"
 "Open the download page?"
+msgstr ""
+
+#: chacmooltl.py
+msgid "Login code"
+msgstr ""
+
+#: chacmooltl.py
+msgid "Two-step verification"
 msgstr ""
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
@@ -80,6 +88,173 @@ msgstr "님이 접속했습니다"
 msgid "is typing a message"
 msgstr ""
 
+#: e3/telegram/Session.py
+msgid "Password (optional)"
+msgstr ""
+
+#: e3/telegram/Session.py
+msgid "Phone number (+52...)"
+msgstr ""
+
+#: e3/telegram/Session.py
+msgid "Two-step verification password (if any)"
+msgstr ""
+
+#: e3/telegram/Worker.py e3/xmpp/Worker.py
+msgid "Connection lost"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Could not connect to Telegram"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "Could not log in to Telegram: %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "Could not start Telegram: %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Deleted account"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Login canceled"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "Telegram asks to wait %d minutes before trying again."
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Telegram did not accept that phone number."
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Telegram did not accept the login. Try again."
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid ""
+"Telegram needs the program keys (api_id and api_hash). Get them at my."
+"telegram.org and save them in %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Telegram sent you a code by SMS. Write it here:"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid ""
+"Telegram sent you a code in its app (look at your phone or other device). "
+"Write it here:"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Telegram sent you a login code. Write it here:"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "That code is not right. Write it again:"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid ""
+"That number has no Telegram account. Create it first in the Telegram app."
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "That password is not right. Write it again:"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "The code expired. Try to log in again."
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "The message could not be sent: %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid ""
+"To use Telegram install the Telethon library (package python3-telethon, or: "
+"pip install telethon)."
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid ""
+"Write your phone number with the country code, for example +5215512345678"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Your account has two-step verification. Write its password:"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Audio]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Call]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Contact]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "[File: %s]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[File]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[GIF]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Location]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Photo]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Poll]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "[Sticker %s]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Sticker]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Video message]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Video]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "[Voice message]"
+msgstr ""
+
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
@@ -100,10 +275,6 @@ msgstr ""
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
-
-#: e3/xmpp/Worker.py
-msgid "Connection lost"
 msgstr ""
 
 #: e3/xmpp/Worker.py

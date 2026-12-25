@@ -185,6 +185,11 @@ class Session(object):
         # load the account configuration
         self.config.load(self.config_dir.get_path('config'))
 
+    def login_input(self, value):
+        '''respuesta a login_input_needed(tipo, mensaje): el código o la
+        contraseña que escribió el usuario, o None si canceló'''
+        self.add_action(Action.ACTION_LOGIN_INPUT, (value,))
+
     def new_conversation(self, account, cid):
         '''start a new conversation with account'''
         self.add_action(Action.ACTION_NEW_CONVERSATION, (account, cid))

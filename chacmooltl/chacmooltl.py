@@ -111,6 +111,12 @@ except ImportError as exc:
     xmpp = None
     print('Errors occurred while importing xmpp backend: %s' % str(exc))
 
+try:
+    from e3 import telegram
+except ImportError as exc:
+    telegram = None
+    print('Errors occurred while importing telegram backend: %s' % str(exc))
+
 from e3.common.pluginmanager import get_pluginmanager
 import interfaces
 import gui
@@ -172,6 +178,8 @@ class Controller(object):
         if xmpp is not None:
             extension.register('session', xmpp.Session)
             extension.set_default('session', xmpp.Session)
+        if telegram is not None:
+            extension.register('session', telegram.Session)
 
         #external API stuff
         self.dbus_ext = extension.get_and_instantiate('external api')
@@ -303,6 +311,7 @@ class Controller(object):
         signals.conv_first_action.subscribe(self.on_new_conversation)
         signals.disconnected.subscribe(self.on_disconnected)
         signals.picture_change_succeed.subscribe(self.on_picture_change_succeed)
+        signals.login_input_needed.subscribe(self.on_login_input_needed)
 
         #let's start dbus and unity launcher
         self.dbus_ext.set_new_session(self.session, self.window)
@@ -417,6 +426,8 @@ class Controller(object):
             signals.disconnected.unsubscribe(self.on_disconnected)
             signals.picture_change_succeed.unsubscribe(
                     self.on_picture_change_succeed)
+            signals.login_input_needed.unsubscribe(
+                    self.on_login_input_needed)
             if self.unity_launcher is not None:
                 self.unity_launcher.unsubscribe()
             # unsubscribe notifications signals
@@ -573,6 +584,30 @@ class Controller(object):
         self.config.b_use_ipv6 = use_ipv6
         self.config.service = service
         self._save_proxy_settings(proxy)
+
+    def on_login_input_needed(self, kind, message):
+        '''el inicio de sesión pide un dato más: el código que manda
+        Telegram ("code") o la contraseña de dos pasos ("password")'''
+        session = self.session
+        dialog = extension.get_default('dialog')
+        if kind == 'password':
+            title = _('Two-step verification')
+        else:
+            title = _('Login code')
+
+        def answer(response, text=''):
+            if session is not self.session:
+                return
+            if response == gui.stock.ACCEPT and text.strip():
+                session.login_input(text if kind == 'password'
+                                    else text.strip())
+            else:
+                session.login_input(None)
+
+        window = dialog.entry_window(message, '', answer, title)
+        if kind == 'password' and hasattr(window, 'entry'):
+            window.entry.setEchoMode(window.entry.EchoMode.Password)
+        window.show()
 
     def on_login_failed(self, reason):
         '''callback called when login fails'''

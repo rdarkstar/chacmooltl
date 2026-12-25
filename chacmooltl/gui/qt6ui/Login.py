@@ -198,6 +198,7 @@ class Login(gui.LoginBase, LoginBaseUI):
 
         self.new_combo_session()
         self._reload_account_list()
+        self._apply_service_hints()
 
         self.avatar.set_from_file(
             self.current_avatar_path(account.rpartition('|')[0]))
@@ -243,6 +244,38 @@ class Login(gui.LoginBase, LoginBaseUI):
     def _get_active_service(self):
         return self.session_combo.currentData()
 
+    def _service_info(self):
+        '''(servicio, clase de la sesión, datos del servicio) elegidos'''
+        service = self._get_active_service()
+        ext = self.service2id.get(service, (None, None))[1]
+        data = getattr(ext, 'SERVICES', {}).get(service, {}) if ext else {}
+        return service, ext, data
+
+    def _password_optional(self):
+        '''Telegram: la contraseña solo es la de verificación en dos
+        pasos, se puede dejar vacía'''
+        return bool(self._service_info()[2].get('password_optional'))
+
+    def _apply_service_hints(self):
+        '''textos de ayuda de Cuenta y Contraseña según el servicio'''
+        service, ext, _data = self._service_info()
+        hints = getattr(ext, 'login_hints', None)
+        texts = list(hints(service)) if callable(hints) else []
+        texts += [_('Account'), _('Password')][len(texts):]
+        account_hint, password_hint = texts[0], texts[1]
+        password_tip = texts[2] if len(texts) > 2 else password_hint
+        self.cmb_account.lineEdit().setPlaceholderText(account_hint)
+        self.cmb_account.setToolTip(account_hint)
+        self.txt_password.setPlaceholderText(password_hint)
+        self.txt_password.setToolTip(password_tip)
+        self._update_connect_button()
+
+    def _update_connect_button(self):
+        has_password = self.txt_password.text() != ''
+        has_account = self.account_text().strip() != ''
+        self.b_connect.setEnabled(has_password or (
+            self._password_optional() and has_account))
+
     def service_add_cb(self, s_name, service_name):
         self.session_combo.addItem(utils.icon(s_name),
                                    service_label(service_name), service_name)
@@ -259,6 +292,7 @@ class Login(gui.LoginBase, LoginBaseUI):
         service = self._get_active_service()
         if service is None:
             return
+        self._apply_service_hints()
         ext = self.service2id[service][1]
         self._on_new_preferences(
             self.use_http, self.use_ipv6, self.proxy, service,
@@ -269,7 +303,7 @@ class Login(gui.LoginBase, LoginBaseUI):
         self.nicebar.empty_queue()
         user = self.account_text().lower()
         password = self.txt_password.text()
-        if user == '' or password == '':
+        if user == '' or (password == '' and not self._password_optional()):
             self.show_error(_('user or password fields are empty'))
             return
         account = e3.Account(user, password, self.btn_status.status,
@@ -284,6 +318,7 @@ class Login(gui.LoginBase, LoginBaseUI):
 
     def _on_account_changed(self, text):
         self._update_fields(text.strip())
+        self._update_connect_button()
 
     def _on_account_return(self):
         self.nicebar.empty_queue()
@@ -306,7 +341,7 @@ class Login(gui.LoginBase, LoginBaseUI):
     def _update_fields_inner(self, account, from_preferences):
         self._clear_all()
 
-        if self.txt_password.text() == '':
+        if self.txt_password.text() == '' and not self._password_optional():
             self.remember_password.setEnabled(False)
             self.auto_login.setEnabled(False)
 
@@ -331,6 +366,7 @@ class Login(gui.LoginBase, LoginBaseUI):
             return
 
         self.update_service(service)
+        self._apply_service_hints()
         ext_id, ext = self.service2id[service]
         self.btn_status.setEnabled(ext.SERVICE_STATUS in ext.CAPABILITIES)
 
@@ -407,10 +443,10 @@ class Login(gui.LoginBase, LoginBaseUI):
         self.do_connect()
 
     def _on_password_changed(self, text):
-        state = text != ''
+        state = text != '' or self._password_optional()
         self.remember_password.setEnabled(state)
         self.auto_login.setEnabled(state)
-        self.b_connect.setEnabled(state)
+        self._update_connect_button()
 
     def _on_forget_me_clicked(self, *args):
         account = self.account_text()

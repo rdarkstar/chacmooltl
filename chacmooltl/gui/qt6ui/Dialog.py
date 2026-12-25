@@ -231,7 +231,9 @@ class Dialog(object):
         (respuesta, *args, texto)'''
         window = _Window(title, response_cb, args)
         box = QVBoxLayout()
-        box.addWidget(QLabel(message))
+        label = QLabel(message)
+        label.setWordWrap(True)
+        box.addWidget(label)
         entry = QLineEdit(text)
         entry.selectAll()
         box.addWidget(entry)

@@ -445,6 +445,11 @@ class Conversation(object):
         message -- the message of the other account (escaped)
         account -- the account
         """
+        # Telegram: el número de usuario no dice nada; se muestra su
+        # @usuario o su teléfono
+        display = getattr(self.session, 'display_account', None)
+        if callable(display):
+            account = MarkupParser.escape(display(account) or '')
         self.header.information = (message, account)
         self.info.update_single(self.members)
         self.update_tab()

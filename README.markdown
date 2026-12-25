@@ -14,8 +14,8 @@ sus autores (ver [Créditos](#créditos--credits)); el código sigue bajo la
 misma licencia GPL.
 
 > **Estado:** en desarrollo, todavía no hay versión para usar. Ya no incluye
-> el protocolo de MSN (Escargot); por ahora se conecta solo a XMPP, para
-> probar la interfaz mientras se hace la conexión con Telegram.
+> el protocolo de MSN (Escargot). Se conecta a XMPP y, en pruebas, a
+> Telegram.
 
 Chac Mool TL se instala aparte de Chac Mool Messenger y no comparte con él
 cuentas ni configuración: se pueden usar los dos al mismo tiempo.
@@ -35,6 +35,24 @@ usan Conversations, Gajim, Dino y Monal):
 
 ```bash
 pip install --user --break-system-packages slixmpp-omemo
+```
+
+Para Telegram (en pruebas: por ahora solo conversaciones uno a uno con
+texto), la biblioteca Telethon:
+
+```bash
+pip install --user --break-system-packages telethon
+```
+
+Telegram también pide que cada programa tenga su identificación
+(`api_id` y `api_hash`). Se sacan en <https://my.telegram.org>, en
+«API development tools», y se guardan en `~/.config/chacmooltl/telegram.ini`
+(con `chmod 600`):
+
+```ini
+[api]
+api_id = 1234567
+api_hash = 0123456789abcdef0123456789abcdef
 ```
 
 ## Desde el código: descargar y abrir
