@@ -168,3 +168,53 @@ def set_clipboard(text):
 
 def icon_size(size):
     return QSize(size, size)
+
+
+def lock_image(size, closed=True, color=None, warning=False):
+    '''candado dibujado (para el cifrado): cerrado o abierto; con un
+    signo de admiración rojo si algo impide mandar el mensaje'''
+    from PySide6.QtGui import QColor, QPen
+    from PySide6.QtCore import QRectF
+    image = QImage(size, size, QImage.Format_ARGB32_Premultiplied)
+    image.fill(Qt.transparent)
+    painter = QPainter(image)
+    painter.setRenderHint(QPainter.Antialiasing)
+    body_color = QColor(color or ('#2e8b57' if closed else '#8a8a8a'))
+    unit = size / 16.0
+    # arco
+    pen = QPen(body_color.darker(115), max(1.2, 1.9 * unit))
+    painter.setPen(pen)
+    painter.setBrush(Qt.NoBrush)
+    arc = QRectF(4.5 * unit, 1.5 * unit, 7 * unit, 8 * unit)
+    if closed:
+        painter.drawArc(arc, 0, 180 * 16)
+        painter.drawLine(int(4.5 * unit), int(5.5 * unit), int(4.5 * unit),
+                         int(8 * unit))
+        painter.drawLine(int(11.5 * unit), int(5.5 * unit),
+                         int(11.5 * unit), int(8 * unit))
+    else:
+        painter.drawArc(arc.translated(3 * unit, -0.8 * unit), 0, 180 * 16)
+        painter.drawLine(int(14.5 * unit), int(4.7 * unit),
+                         int(14.5 * unit), int(7 * unit))
+    # cuerpo
+    painter.setPen(Qt.NoPen)
+    painter.setBrush(body_color)
+    painter.drawRoundedRect(QRectF(2.5 * unit, 7.5 * unit, 11 * unit,
+                                   7.5 * unit), 1.5 * unit, 1.5 * unit)
+    painter.setBrush(QColor('#ffffff'))
+    painter.drawEllipse(QRectF(7 * unit, 9.8 * unit, 2 * unit, 2 * unit))
+    if warning:
+        painter.setBrush(QColor('#d0312d'))
+        painter.drawEllipse(QRectF(8.5 * unit, 8.5 * unit, 7.5 * unit,
+                                   7.5 * unit))
+        painter.setPen(QPen(QColor('#ffffff'), max(1.2, 1.4 * unit)))
+        painter.drawLine(int(12.25 * unit), int(10 * unit),
+                         int(12.25 * unit), int(13 * unit))
+        painter.drawPoint(int(12.25 * unit), int(14.6 * unit))
+    painter.end()
+    return image
+
+
+def lock_icon(size, closed=True, warning=False):
+    return QIcon(QPixmap.fromImage(lock_image(size, closed,
+                                              warning=warning)))

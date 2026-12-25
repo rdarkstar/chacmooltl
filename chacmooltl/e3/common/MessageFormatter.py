@@ -71,6 +71,9 @@ class MessageFormatter(object):
         '''constructor'''
 
         self.new_line = new_line
+        # lo que se pone junto a la hora de un mensaje cifrado (la interfaz
+        # decide: p. ej. la imagen de un candado)
+        self.encrypted_mark = ''
 
         # default formats
         self.incoming = '<div class="message-incomming">'\
@@ -127,6 +130,13 @@ class MessageFormatter(object):
 
         if msg.type == e3.Message.TYPE_FLNMSG:
             template = self.offline_incoming
+
+        if getattr(msg, 'encrypted', False) and self.encrypted_mark:
+            for tag in ('%SHORTTIME%', '%TIME%'):
+                if tag in template:
+                    template = template.replace(
+                        tag, tag + self.encrypted_mark, 1)
+                    break
 
         formated_time = time.strftime('%c', time.gmtime(timestamp))
         formated_short_time = short_time(timestamp)

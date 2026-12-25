@@ -73,7 +73,9 @@ EVENTS = (\
  # chat de grupo (XMPP MUC)
  'muc occupants changed', 'muc occupant info',
  'muc rooms discovered', 'muc older messages',
- 'muc occupant avatar')
+ 'muc occupant avatar',
+ # cifrado OMEMO: estado del candado de un contacto
+ 'omemo state')
 
 ACTIONS = (\
  'login'            , 'logout'           ,
@@ -97,7 +99,8 @@ ACTIONS = (\
  'p2p cancel'       ,
  'join room', 'leave room', 'send group message', 'change room nick',
  'muc occupant info', 'muc discover rooms', 'conversation history',
- 'muc load older', 'muc request avatar', 'muc keep room')
+ 'muc load older', 'muc request avatar', 'muc keep room',
+ 'omemo check')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -183,6 +186,7 @@ class Worker(threading.Thread):
             self._handle_action_muc_load_older
         dah[Action.ACTION_MUC_REQUEST_AVATAR] = \
             self._handle_action_muc_request_avatar
+        dah[Action.ACTION_OMEMO_CHECK] = self._handle_action_omemo_check
         dah[Action.ACTION_MUC_KEEP_ROOM] = \
             self._handle_action_muc_keep_room
 
@@ -450,6 +454,10 @@ class Worker(threading.Thread):
 
     def _handle_action_muc_discover_rooms(self, server):
         '''handle Action.ACTION_MUC_DISCOVER_ROOMS'''
+        pass
+
+    def _handle_action_omemo_check(self, account):
+        '''handle Action.ACTION_OMEMO_CHECK'''
         pass
 
     def _handle_action_conversation_history(self, account, cid):

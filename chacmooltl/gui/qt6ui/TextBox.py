@@ -78,6 +78,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         gui.base.OutputText.__init__(self, config)
         self.handler = handler
         self.formatter = MessageFormatter()
+        # candado junto a la hora de los mensajes cifrados (OMEMO)
+        self.formatter.encrypted_mark = \
+            ' <img src="omemo-lock" width="11" height="11">'
         self.setOpenLinks(False)
         self.setOpenExternalLinks(False)
         self.anchorClicked.connect(self._on_anchor_clicked)
@@ -287,6 +290,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
     def loadResource(self, kind, url):
         name = url.toString()
         if name in self._images:
+            return self._images[name]
+        if name == 'omemo-lock':
+            self._images[name] = utils.lock_image(22)
             return self._images[name]
         if url.scheme() == 'file':
             image = QImage(url.toLocalFile())

@@ -40,6 +40,7 @@ import e3
 
 from .muc import MucManager  # para manejar chats de grupo XMPP (XEP-0045)
 from .history import HistoryManager  # copias e historial (XEP-0280/0313)
+from .omemo import OmemoManager, has_encrypted_element, is_key_transport
 
 import Info
 
@@ -106,6 +107,7 @@ class Worker(e3.Worker):
         self._quitting = False
         self.muc = None  # se crea al hacer login (necesita self.client)
         self.history = None  # copias e historial, también al hacer login
+        self.omemo = None  # cifrado OMEMO, también al hacer login
         # modo invisible: activo, cómo se logró ('xep0186' o 'unavailable')
         # y si el servidor tiene XEP-0186 (None = aún no se sabe)
         self._invisible = False
@@ -485,10 +487,36 @@ class Worker(e3.Worker):
         if message['type'] not in ('chat', 'normal'):
             return
 
+        if has_encrypted_element(message):
+            # OMEMO: se descifra en segundo plano y luego se muestra igual
+            self.loop.create_task(self._on_encrypted_message(message))
+            return
+
         body = message['body']
         if not body:
             return  # solo estado de escritura, lo atiende _on_composing
+        self._deliver_message(message, body)
 
+    async def _on_encrypted_message(self, message):
+        body = await self.omemo.decrypt(message) if self.omemo else None
+        if body is None and is_key_transport(message):
+            return   # mensaje de sesión de OMEMO, sin texto: no se muestra
+        if body is None:
+            account = self._sender_account(message['from'])
+            cid = self.history.open_conversation(account)
+            if self.omemo is not None and self.omemo.enabled:
+                text = _('An encrypted message arrived that this device '
+                         'cannot read (it was not encrypted for it).')
+            else:
+                text = _('An OMEMO encrypted message arrived; to read '
+                         'encrypted messages install slixmpp-omemo.')
+            self.history.deliver_incoming(
+                cid, account, e3.Message(e3.Message.TYPE_INFO, text,
+                                         account), message)
+            return
+        self._deliver_message(message, body, encrypted=True)
+
+    def _deliver_message(self, message, body, encrypted=False):
         account = self._sender_account(message['from'])
         if self._is_muc(message['from']) and message['from'].resource:
             # privado desde una sala: que la ventana muestre el apodo
@@ -496,6 +524,7 @@ class Worker(e3.Worker):
         cid = self.history.open_conversation(account)
 
         msgobj = e3.Message(e3.Message.TYPE_MESSAGE, body, account)
+        msgobj.encrypted = encrypted
         # override font size!
         msgobj.style.size = self.session.config.i_font_size
         # si la ventana es nueva, se muestra después de su historial
@@ -589,6 +618,9 @@ class Worker(e3.Worker):
         client.register_plugin('xep_0066')  # adjuntos por enlace (GIF)
         client.register_plugin('xep_0118')  # canción que suena (♫)
         client.register_plugin('xep_0186')  # modo invisible, si el servidor
+        # cifrado de extremo a extremo (si slixmpp-omemo está instalado)
+        self.omemo = OmemoManager(self)
+        self.omemo.register(client)
 
         client.add_event_handler('session_start', self._on_session_start)
         client.add_event_handler('changed_status', self._on_presence)
@@ -631,7 +663,7 @@ class Worker(e3.Worker):
                 port = int(port)
             except (TypeError, ValueError):
                 port = 5222
-            client.connect(host, port)
+            client.connect((host, port))
         else:
             client.connect()
 
@@ -795,6 +827,14 @@ class Worker(e3.Worker):
         '''handle Action.ACTION_MUC_LOAD_OLDER'''
         self.muc.load_older(room, before)
 
+    def _handle_action_omemo_check(self, account):
+        '''handle Action.ACTION_OMEMO_CHECK: averiguar si el contacto
+        tiene OMEMO y avisar el estado del candado'''
+        if self.omemo is None:
+            return
+        self.omemo.emit_state(account)
+        self.omemo.check(account)
+
     def _handle_action_conversation_history(self, account, cid):
         '''handle Action.ACTION_CONVERSATION_HISTORY'''
         if self.history is not None:
@@ -832,17 +872,34 @@ class Worker(e3.Worker):
             # en salas no se mandan "está escribiendo" ni zumbidos
             return
 
-        # Si no es sala, es 1 a 1 (código original)
+        # Si no es sala, es 1 a 1
         for recipient in recipients:
             if message.type == e3.Message.TYPE_TYPING:
                 msg = self.client.make_message(recipient, mtype='chat')
                 msg['chat_state'] = 'composing'
+                msg.send()
+                continue
+            mode = self.omemo.wants_encryption(recipient) \
+                if self.omemo is not None else None
+            if mode is None:
+                self._send_plain_message(recipient, message.body)
             else:
-                msg = self.client.make_message(recipient, message.body,
-                                               mtype='chat')
-                msg['chat_state'] = 'active'
-                add_oob(msg, message.body)
-            msg.send()
+                # cifrar es asíncrono; si falla, el mensaje no sale y se
+                # avisa en la conversación
+                self.loop.create_task(self._send_encrypted(
+                    cid, recipient, message))
+                continue
+            e3.Logger.log_message(self.session, [recipient], message, True)
 
-        if message.type != e3.Message.TYPE_TYPING:
-            e3.Logger.log_message(self.session, recipients, message, True)
+    async def _send_encrypted(self, cid, recipient, message):
+        mode = self.omemo.wants_encryption(recipient)
+        sent = await self.omemo.send(cid, recipient, message.body, mode)
+        if sent:
+            e3.Logger.log_message(self.session, [recipient], message, True)
+
+    def _send_plain_message(self, recipient, body, extra=None):
+        '''mensaje sin cifrar a un contacto'''
+        msg = self.client.make_message(recipient, body, mtype='chat')
+        msg['chat_state'] = 'active'
+        add_oob(msg, body)
+        msg.send()

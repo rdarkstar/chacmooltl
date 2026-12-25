@@ -89,6 +89,8 @@ class ConversationToolbar(QToolBar):
         QToolBar.__init__(self)
         self.handler = handler
         self.session = session
+        self.on_encryption = None      # lo pone la conversación
+        self._encryption_state = None
         self.setFocusPolicy(Qt.NoFocus)
         self.setToolButtonStyle(Qt.ToolButtonIconOnly)
         self.session.config.subscribe(self._on_color_changed, 'font_color')
@@ -220,9 +222,61 @@ class ConversationToolbar(QToolBar):
                                     self._icon(theme.tool_block,
                                                QStyle.SP_DialogNoButton))
         self.addSeparator()
+        self.encryption = self._add(_('Encryption'), self._on_encryption)
+        self.set_encryption_state(self._encryption_state)
         self.toggle_avatar = self._add(_('Hide/Show avatar'),
                                        handler.on_toggle_avatar_selected)
         self.update_toggle_avatar_icon(self.session.config.b_show_info)
+
+    def _on_encryption(self):
+        if self.on_encryption is not None:
+            self.on_encryption()
+
+    # estado -> (cerrado, advertencia, descripción)
+    ENCRYPTION_STATES = {
+        'on': (True, False,
+               _('OMEMO encryption is on. Click to turn it off for this '
+                 'contact.')),
+        'off': (False, False,
+                _('Messages are sent without encryption. Click to turn '
+                  'OMEMO encryption on.')),
+        'no-support': (False, False,
+                       _('This contact has no OMEMO encryption: messages '
+                         'are sent without it. Click to require '
+                         'encryption anyway.')),
+        'required': (True, True,
+                     _('Encryption is required but this contact has no '
+                       'OMEMO encryption: messages will NOT be sent. Click '
+                       'to turn encryption off for this contact.')),
+        'unknown': (False, False,
+                    _('Checking whether this contact has OMEMO '
+                      'encryption...')),
+        'unavailable': (False, False,
+                        _('OMEMO encryption is not available: install '
+                          'slixmpp-omemo.')),
+        'unavailable-required': (True, True,
+                                 _('Encryption is required for this '
+                                   'contact but OMEMO is not available: '
+                                   'messages will NOT be sent. Install '
+                                   'slixmpp-omemo or click to turn '
+                                   'encryption off.')),
+    }
+
+    def set_encryption_state(self, state):
+        '''el candado: None lo oculta (salas, servicios sin OMEMO)'''
+        self._encryption_state = state
+        action = getattr(self, 'encryption', None)
+        if action is None:
+            return
+        info = self.ENCRYPTION_STATES.get(state)
+        action.setVisible(info is not None)
+        if info is None:
+            return
+        closed, warning, text = info
+        action.setIcon(utils.lock_icon(self.iconSize().width(), closed,
+                                       warning))
+        action.setToolTip(text)
+        action.setText(text)
 
     def remove_subscriptions(self):
         self.session.config.unsubscribe(self._on_color_changed, 'font_color')

@@ -103,6 +103,37 @@ class Session(e3.Session):
         worker = getattr(self, '_Session__worker', None)
         return getattr(worker, 'muc', None)
 
+    # --- cifrado OMEMO ---
+
+    def _omemo(self):
+        worker = getattr(self, '_Session__worker', None)
+        return getattr(worker, 'omemo', None)
+
+    def get_omemo_state(self, account):
+        '''estado del candado para account (ver e3/xmpp/omemo.py), o
+        None si esa conversación no puede llevar OMEMO'''
+        omemo = self._omemo()
+        if self.is_muc_conversation(account):
+            return None   # salas: sin OMEMO por ahora
+        if omemo is None:
+            from .omemo import AVAILABLE
+            return 'unknown' if AVAILABLE else 'unavailable'
+        return omemo.state(account)
+
+    def set_omemo(self, account, enabled):
+        '''el usuario prende o apaga el cifrado para account; el estado
+        nuevo llega con el evento omemo_state'''
+        omemo = self._omemo()
+        if omemo is None:
+            return
+        omemo.set_preference(account, enabled)
+        self.add_action(e3.Action.ACTION_OMEMO_CHECK, (account,))
+
+    def check_omemo(self, account):
+        '''que el Worker averigüe si account tiene OMEMO (al abrir la
+        conversación)'''
+        self.add_action(e3.Action.ACTION_OMEMO_CHECK, (account,))
+
     def is_muc_room(self, account):
         '''True solo si account es la sala misma (sala@servidor), no un
         participante. La ventana de la sala muestra la lista de gente.'''

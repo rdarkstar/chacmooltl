@@ -12,6 +12,8 @@ from datetime import timezone
 
 import e3
 
+from .omemo import has_encrypted_element, is_key_transport
+
 log = logging.getLogger('xmpp.history')
 
 # cuántos mensajes recientes traer del servidor al abrir una conversación
@@ -86,13 +88,29 @@ class HistoryManager(object):
         inner = message['carbon_sent']
         if inner['type'] not in ('chat', 'normal'):
             return
+        if has_encrypted_element(inner):
+            self.worker.loop.create_task(self._on_encrypted_sent(inner))
+            return
         body = inner['body']
         if not body:
             return
+        self._deliver_sent(inner, body)
+
+    async def _on_encrypted_sent(self, inner):
+        omemo = self.worker.omemo
+        body = await omemo.decrypt(inner) if omemo is not None else None
+        if body is None and is_key_transport(inner):
+            return   # mensaje de sesión de OMEMO, sin texto
+        if body is None:
+            body = _('(encrypted message that this device cannot read)')
+        self._deliver_sent(inner, body, encrypted=True)
+
+    def _deliver_sent(self, inner, body, encrypted=False):
         account = self.worker._sender_account(inner['to'])
         cid = self.open_conversation(account)
         msgobj = self._message(body, self.session.account.account,
                                own=True)
+        msgobj.encrypted = encrypted
         self._deliver(cid, account, msgobj)
 
     # ------------------------------------------------------------------
@@ -216,7 +234,11 @@ class HistoryManager(object):
             inner = forwarded['stanza']
             if inner['type'] == 'groupchat':
                 continue
-            body = inner['body']
+            encrypted = has_encrypted_element(inner)
+            if encrypted:
+                body = await self._archived_plaintext(inner)
+            else:
+                body = inner['body']
             if not body:
                 continue
             stamp = _utc_naive(forwarded['delay']['stamp'])
@@ -224,5 +246,25 @@ class HistoryManager(object):
             msgobj = self._message(
                 body, self.session.account.account if own else account,
                 own=own, history=True, timestamp=stamp)
+            msgobj.encrypted = encrypted
             messages.append((result['mam_result']['id'], msgobj))
         return messages
+
+    async def _archived_plaintext(self, inner):
+        '''texto de un mensaje cifrado del archivo: el que ya se leyó o
+        escribió aquí (los mensajes OMEMO no se pueden descifrar dos
+        veces) o, si es nuevo para este dispositivo, descifrándolo'''
+        if is_key_transport(inner):
+            return None   # mensaje de sesión de OMEMO, sin texto
+        omemo = self.worker.omemo
+        if omemo is None or not omemo.enabled:
+            return _('(OMEMO encrypted message)')
+        body = omemo.remembered(inner['from'].bare, inner['id'])
+        if body:
+            return body
+        # los nuestros escritos en otro dispositivo también vienen
+        # cifrados para este
+        body = await omemo.decrypt(inner)
+        if body:
+            return body
+        return _('(encrypted message that this device cannot read)')

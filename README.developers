@@ -47,6 +47,9 @@ README.markdown; aquí va lo necesario para trabajar en el código.
                                         y la API externa por D-Bus
   Ninguna de ellas lleva GTK.
 
+  Opcional en cualquier sistema:
+    pip install slixmpp-omemo           cifrado OMEMO en XMPP (ver abajo)
+
   CHACMOOLTL_DUMMY=1 ./chacmooltl muestra el servicio de prueba sin red.
 
 
@@ -89,6 +92,33 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   PySide6 llama a su __init__ sin argumentos y truena.
 
 
+* Cifrado OMEMO (XMPP)
+
+  e3/xmpp/omemo.py, con slixmpp-omemo (opcional). Por ahora solo en
+  conversaciones uno a uno y con el OMEMO "clásico"
+  (eu.siacs.conversations.axolotl). Confianza ciega antes de verificar
+  (BTBV): se confía en los dispositivos nuevos hasta que se verifica
+  alguno a mano (la ventana de huellas está pendiente).
+
+  - Llaves y sesiones: omemo.json en la carpeta de la cuenta (permisos
+    600). Textos de los mensajes cifrados leídos o enviados aquí:
+    omemo-messages.json (los últimos 5000), porque un mensaje OMEMO no
+    se puede volver a descifrar desde el historial del servidor.
+  - Preferencia por contacto en la config: d_omemo_contacts
+    {dirección: True/False}; sin entrada es automático y, en cuanto se ve
+    que el contacto tiene OMEMO, queda en True.
+  - Si el cifrado está activo (o exigido) y no se puede cifrar, el
+    mensaje NO sale sin cifrar: se avisa en la conversación.
+  - slixmpp-omemo y python-omemo escriben el texto en claro en DEBUG;
+    omemo.py sube esos registros a INFO. No bajarlos.
+  - La interfaz: evento omemo_state(cuenta, estado), acción omemo check,
+    Session.get_omemo_state / set_omemo / check_omemo; el candado de la
+    barra lo maneja gui/base/Conversation.py (setup_encryption).
+
+  Para probar sin cuentas reales: un Prosody local (prosodyctl register)
+  y un cliente de slixmpp con el mismo complemento como contacto.
+
+
 * Estructura del código (dentro de chacmooltl/)
 
     chacmooltl.py      arranque, sesión y configuración por omisión
@@ -105,7 +135,7 @@ README.markdown; aquí va lo necesario para trabajar en el código.
                        Worker del protocolo.
       xmpp/            XMPP con slixmpp: Worker.py, Session.py,
                        muc.py (salas), history.py (copias XEP-0280 e
-                       historial XEP-0313)
+                       historial XEP-0313), omemo.py (cifrado XEP-0384)
       cache/           caché de avatares y emoticones
       common/          utilidades (MessageFormatter: formato y hora)
     mainloop.py        idle_add / timeout_add sobre Qt (ver arriba)

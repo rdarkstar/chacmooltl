@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 18:40-0600\n"
+"POT-Creation-Date: 2026-12-24 20:07-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -86,6 +86,22 @@ msgid "is typing a message"
 msgstr "está escribiendo un mensaje"
 
 #: e3/xmpp/Worker.py
+msgid ""
+"An OMEMO encrypted message arrived; to read encrypted messages install "
+"slixmpp-omemo."
+msgstr ""
+"Llegó un mensaje cifrado con OMEMO; para leer mensajes cifrados instala "
+"slixmpp-omemo."
+
+#: e3/xmpp/Worker.py
+msgid ""
+"An encrypted message arrived that this device cannot read (it was not "
+"encrypted for it)."
+msgstr ""
+"Llegó un mensaje cifrado que este dispositivo no puede leer (no se cifró "
+"para él)."
+
+#: e3/xmpp/Worker.py
 msgid "Authentication failed"
 msgstr "Falló la autenticación"
 
@@ -96,6 +112,14 @@ msgstr "Se perdió la conexión"
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
 msgstr "No se pudo conectar al servidor"
+
+#: e3/xmpp/history.py
+msgid "(OMEMO encrypted message)"
+msgstr "(mensaje cifrado con OMEMO)"
+
+#: e3/xmpp/history.py
+msgid "(encrypted message that this device cannot read)"
+msgstr "(mensaje cifrado que este dispositivo no puede leer)"
 
 #: e3/xmpp/muc.py
 #, python-format
@@ -116,6 +140,37 @@ msgstr "No se encontró un servicio de chats de grupo en %s"
 #, python-format
 msgid "Server %s not found"
 msgstr "No se encontró el servidor %s"
+
+#: e3/xmpp/omemo.py
+#, python-format
+msgid ""
+"The message was not sent: %s has a new device that you have not accepted yet."
+msgstr ""
+"El mensaje no se envió: %s tiene un dispositivo nuevo que todavía no has "
+"aceptado."
+
+#: e3/xmpp/omemo.py
+#, python-format
+msgid ""
+"The message was not sent: %s has no device with OMEMO encryption. Turn "
+"encryption off for this contact to send it without encryption."
+msgstr ""
+"El mensaje no se envió: %s no tiene ningún dispositivo con cifrado OMEMO. "
+"Desactiva el cifrado para este contacto si quieres mandarlo sin cifrar."
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
+msgstr ""
+"El mensaje no se envió: el cifrado está activado para este contacto, pero "
+"OMEMO no está disponible (instala slixmpp-omemo o desactiva el cifrado para "
+"este contacto)."
+
+#: e3/xmpp/omemo.py
+#, python-format
+msgid "The message was not sent: it could not be encrypted (%s)."
+msgstr "El mensaje no se envió: no se pudo cifrar (%s)."
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
@@ -162,6 +217,30 @@ msgstr "Error al enviar el mensaje"
 #: gui/base/Conversation.py
 msgid "Group chat"
 msgstr "Conversación en grupo"
+
+#: gui/base/Conversation.py
+msgid ""
+"OMEMO encryption turned off for this contact: messages will be sent without "
+"encryption."
+msgstr ""
+"Cifrado OMEMO desactivado para este contacto: los mensajes se enviarán sin "
+"cifrar."
+
+#: gui/base/Conversation.py
+msgid "OMEMO encryption turned on for this contact."
+msgstr "Cifrado OMEMO activado para este contacto."
+
+#: gui/base/Conversation.py
+msgid ""
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
+"Mool TL:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
+msgstr ""
+"Para cifrar las conversaciones con OMEMO, instala slixmpp-omemo y vuelve a "
+"abrir Chac Mool TL:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
@@ -651,6 +730,10 @@ msgstr "Cancelar transferencia"
 msgid "Canceled"
 msgstr "Cancelada"
 
+#: gui/qt6ui/ConversationParts.py
+msgid "Checking whether this contact has OMEMO encryption..."
+msgstr "Revisando si este contacto tiene cifrado OMEMO..."
+
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
 msgstr "Limpiar la conversación"
@@ -689,6 +772,27 @@ msgid "Copy personal message"
 msgstr "Copiar mensaje personal"
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Encryption"
+msgstr "Cifrado"
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"Encryption is required but this contact has no OMEMO encryption: messages "
+"will NOT be sent. Click to turn encryption off for this contact."
+msgstr ""
+"El cifrado es obligatorio, pero este contacto no tiene OMEMO: los mensajes "
+"NO se enviarán. Haz clic para desactivar el cifrado con este contacto."
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"Encryption is required for this contact but OMEMO is not available: messages "
+"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+msgstr ""
+"El cifrado es obligatorio con este contacto, pero OMEMO no está disponible: "
+"los mensajes NO se enviarán. Instala slixmpp-omemo o haz clic para "
+"desactivar el cifrado."
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Failed"
 msgstr "Falló"
 
@@ -718,6 +822,12 @@ msgid "Member"
 msgstr "Miembro"
 
 #: gui/qt6ui/ConversationParts.py
+msgid ""
+"Messages are sent without encryption. Click to turn OMEMO encryption on."
+msgstr ""
+"Los mensajes se envían sin cifrar. Haz clic para activar el cifrado OMEMO."
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
 msgstr "Moderador"
 
@@ -732,6 +842,14 @@ msgstr "Apodo"
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
 msgstr "Ninguna"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "OMEMO encryption is not available: install slixmpp-omemo."
+msgstr "El cifrado OMEMO no está disponible: instala slixmpp-omemo."
+
+#: gui/qt6ui/ConversationParts.py
+msgid "OMEMO encryption is on. Click to turn it off for this contact."
+msgstr "Cifrado OMEMO activado. Haz clic para desactivarlo con este contacto."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -820,6 +938,14 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
 msgstr "Estado:"
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"This contact has no OMEMO encryption: messages are sent without it. Click to "
+"require encryption anyway."
+msgstr ""
+"Este contacto no tiene cifrado OMEMO: los mensajes se envían sin cifrar. Haz "
+"clic para exigir el cifrado de todos modos."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"

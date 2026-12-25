@@ -188,6 +188,7 @@ class Conversation(gui.Conversation, QWidget):
 
         self._load_style()
         self.subscribe_signals()
+        self.setup_encryption()
 
     def _ask_session(self, name):
         method = getattr(self.session, name, None)
@@ -204,9 +205,16 @@ class Conversation(gui.Conversation, QWidget):
         # final; antes de eso los separadores todavía no saben cuánto miden
         if not getattr(self, '_panel_sized', False):
             self._panel_sized = True
-            QTimer.singleShot(0, self._apply_sizes)
+            # atado a self: si la conversación se cierra antes, no corre
+            QTimer.singleShot(0, self, self._apply_sizes)
 
     def _apply_sizes(self):
+        try:
+            self._apply_sizes_now()
+        except RuntimeError:
+            pass   # la ventana ya se cerró
+
+    def _apply_sizes_now(self):
         config = self.session.config
         # el cuadro para escribir guarda su altura (no la posición del
         # separador): así mide lo mismo en ventanas de distinto tamaño

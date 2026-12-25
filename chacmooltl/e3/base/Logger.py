@@ -1370,7 +1370,10 @@ def log_message(session, members, message, sent, error=False, cid=None,
         contact = session.contacts.get(message.account)
 
         if contact is None:
-            src = e3.Contact(message.account)
+            # alguien que no está en la lista: el registro necesita una
+            # Account (con id), no un Contact; con un Contact el hilo del
+            # registro se caía y dejaba de guardar toda la sesión
+            src = e3.Logger.Account.from_contact(e3.Contact(message.account))
             status = e3.status.OFFLINE
             display_name = message.account
         else:

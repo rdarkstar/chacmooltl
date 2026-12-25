@@ -116,6 +116,7 @@ class Conversation(object):
                 self.on_contact_block_succeed)
         self.session.signals.contact_unblock_succeed.subscribe(
                 self.on_contact_unblock_succeed)
+        self.session.signals.omemo_state.subscribe(self._on_omemo_state)
 
         extension.subscribe(self.on_conversation_info_extension_changed,
             'conversation info')
@@ -159,6 +160,7 @@ class Conversation(object):
                 self.on_contact_block_succeed)
         self.session.signals.contact_unblock_succeed.unsubscribe(
                 self.on_contact_unblock_succeed)
+        self.session.signals.omemo_state.unsubscribe(self._on_omemo_state)
 
         extension.unsubscribe(self.on_conversation_info_extension_changed,
             'conversation info')
@@ -166,6 +168,70 @@ class Conversation(object):
             'below conversation')
         if self.below_conversation:
             self.below_conversation = None
+
+    # --- cifrado (OMEMO en XMPP) ---
+
+    def _encryption_account(self):
+        '''el contacto de la conversación si puede llevar cifrado; None en
+        salas, grupos o servicios sin cifrado'''
+        get_state = getattr(self.session, 'get_omemo_state', None)
+        if get_state is None or len(self.members) != 1:
+            return None
+        if get_state(self.members[0]) is None:
+            return None
+        return self.members[0]
+
+    def setup_encryption(self):
+        '''muestra el candado (si aplica) y pide revisar si el contacto
+        tiene cifrado; lo llama la interfaz al crear la conversación'''
+        toolbar = getattr(self, 'toolbar', None)
+        if toolbar is None or not hasattr(toolbar, 'set_encryption_state'):
+            return
+        account = self._encryption_account()
+        if account is None:
+            toolbar.set_encryption_state(None)
+            return
+        toolbar.on_encryption = self.on_encryption_clicked
+        toolbar.set_encryption_state(self.session.get_omemo_state(account))
+        self.session.check_omemo(account)
+
+    def _on_omemo_state(self, account, state):
+        if account != self._encryption_account():
+            return
+        toolbar = getattr(self, 'toolbar', None)
+        if toolbar is not None and hasattr(toolbar, 'set_encryption_state'):
+            toolbar.set_encryption_state(state)
+
+    def is_encrypting(self):
+        '''True si lo que se escriba ahora saldrá cifrado'''
+        account = self._encryption_account()
+        return account is not None and \
+            self.session.get_omemo_state(account) == 'on'
+
+    def on_encryption_clicked(self):
+        account = self._encryption_account()
+        if account is None:
+            return
+        state = self.session.get_omemo_state(account)
+        if state == 'unavailable':
+            extension.get_default('dialog').information(
+                _('To encrypt conversations with OMEMO, install '
+                  'slixmpp-omemo and restart Chac Mool TL:\n\n'
+                  'pip install --user --break-system-packages '
+                  'slixmpp-omemo'))
+            return
+        enable = state not in ('on', 'required', 'unavailable-required')
+        self.session.set_omemo(account, enable)
+        if enable:
+            text = _('OMEMO encryption turned on for this contact.')
+        else:
+            text = _('OMEMO encryption turned off for this contact: '
+                     'messages will be sent without encryption.')
+        message = e3.Message(e3.Message.TYPE_INFO, text, None, None)
+        msg = gui.Message.from_information(self.session.contacts.me,
+                                           message)
+        self.output.information(msg)
+        self.conv_status.post_process_message(msg)
 
     def _get_style(self):
         '''return the value of style'''
@@ -452,6 +518,7 @@ class Conversation(object):
         msg = self.conv_status.pre_process_message(self.session.contacts.me,
             message, False, cedict, self.emcache.path, message.timestamp,
             message.type, self.cstyle)
+        msg.encrypted = getattr(message, 'encrypted', False)
 
         self.output.send_message(msg)
 
@@ -466,6 +533,7 @@ class Conversation(object):
                                   cedict, custom_emoticons)
 
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, None, self.cstyle)
+        message.encrypted = self.is_encrypting()
 
         for callback in self.session.cb_gui_send_message.sorted():
             callback(message)
@@ -488,6 +556,7 @@ class Conversation(object):
         msg = self.conv_status.pre_process_message(contact,
                 message, True, cedict, cepath,
                 message.timestamp, message.type, message.style)
+        msg.encrypted = getattr(message, 'encrypted', False)
 
         self.output.receive_message(msg)
 

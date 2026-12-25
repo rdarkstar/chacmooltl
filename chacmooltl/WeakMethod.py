@@ -40,8 +40,9 @@ class WeakMethodBound(object):
         return self._hash
 
     def __str__(self):
-        if self.f() is not None:
+        if self.f() is not None and self.c() is not None:
             return self.c().__class__.__name__ + "." + self.f().__name__
+        return '<dead method>'
 
 class WeakMethodFree(object):
 
