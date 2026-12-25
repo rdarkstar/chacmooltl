@@ -297,6 +297,12 @@ class Controller(object):
         if self.session:
             self.close_session(False)
 
+        # siempre una sesión nueva: la categoría guarda una referencia débil a
+        # la anterior y, si esa sigue viva un momento (su hilo todavía se está
+        # cerrando, como después de un inicio de sesión fallido),
+        # get_and_instantiate la devolvería, ya cerrada y con sus señales
+        # borradas (o del servicio anterior, si se cambió de servicio)
+        extension.get_category('session').instance = None
         self.session = extension.get_and_instantiate('session')
 
         self.session.cb_gui_send_message = extension.get_and_instantiate('send message callback handler')
@@ -380,18 +386,23 @@ class Controller(object):
             for conv_manager in self.conversations:
                 conv_manager.close_all()
 
-        if self.session:
-            self.session.quit()
-            self._save_application_language()
-            self.session.save_extensions_config()
+        # pase lo que pase aquí, la sesión queda cerrada y olvidada (si no,
+        # Cancelar y cerrar la ventana fallarían con una sesión a medias)
+        try:
+            if self.session:
+                self.session.quit()
+                self._save_application_language()
+                self.session.save_extensions_config()
 
-        self._save_login_dimensions()
+            self._save_login_dimensions()
 
-        if self.session and self.logged_in:
-            self.session.save_config()
+            if self.session and self.logged_in:
+                self.session.save_config()
+        except Exception:
+            log.exception('error while closing the session')
+        finally:
             self.logged_in = False
-
-        self.session = None
+            self.session = None
 
         self.config.save(self.config_path)
 
@@ -418,16 +429,20 @@ class Controller(object):
             except Exception:
                 pass  # no se llegó a suscribir (no inició sesión)
             signals = self.session.signals
-            signals.close.unsubscribe(self.on_close)
-            signals.login_succeed.unsubscribe(self.on_login_succeed)
-            signals.login_failed.unsubscribe(self.on_login_failed)
-            signals.contact_list_ready.unsubscribe(self.on_contact_list_ready)
-            signals.conv_first_action.unsubscribe(self.on_new_conversation)
-            signals.disconnected.unsubscribe(self.on_disconnected)
-            signals.picture_change_succeed.unsubscribe(
-                    self.on_picture_change_succeed)
-            signals.login_input_needed.unsubscribe(
-                    self.on_login_input_needed)
+            # si la sesión ya se cerró, sus señales ya no existen
+            for name, callback in (
+                    ('close', self.on_close),
+                    ('login_succeed', self.on_login_succeed),
+                    ('login_failed', self.on_login_failed),
+                    ('contact_list_ready', self.on_contact_list_ready),
+                    ('conv_first_action', self.on_new_conversation),
+                    ('disconnected', self.on_disconnected),
+                    ('picture_change_succeed',
+                     self.on_picture_change_succeed),
+                    ('login_input_needed', self.on_login_input_needed)):
+                signal = getattr(signals, name, None)
+                if signal is not None:
+                    signal.unsubscribe(callback)
             if self.unity_launcher is not None:
                 self.unity_launcher.unsubscribe()
             # unsubscribe notifications signals
@@ -711,7 +726,11 @@ class Controller(object):
         '''
         method called when user select cancel login
         '''
-        self.close_session(False)
+        try:
+            self.close_session(False)
+        except Exception:
+            log.exception('error while canceling the login')
+            self.session = None
         self.go_login(cancel_clicked=True, no_autologin=True)
 
     def on_contact_list_ready(self):
