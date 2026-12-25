@@ -67,6 +67,8 @@ class ConversationManager(gui.ConversationManager, QTabWidget):
 
     def __init__(self, session, on_last_close):
         QTabWidget.__init__(self)
+        # la pestaña activa lleva una línea del color de resaltado
+        self.setTabBar(utils.accent_tab_bar())
         gui.ConversationManager.__init__(self, session, on_last_close)
         self.setMovable(True)
         self.setDocumentMode(True)

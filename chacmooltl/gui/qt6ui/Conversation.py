@@ -95,7 +95,9 @@ class Conversation(gui.Conversation, QWidget):
         input_layout.addWidget(self.toolbar)
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 2, 2)
-        row.addWidget(self.input, 1)
+        # marco que se pinta del color de resaltado cuando el cuadro para
+        # escribir tiene el foco
+        row.addWidget(utils.focus_frame(self.input), 1)
         row.addWidget(self.send_button, 0, Qt.AlignBottom)
         input_layout.addLayout(row, 1)
         config.get_or_set('b_show_send_button', False)

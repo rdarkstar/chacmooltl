@@ -218,3 +218,112 @@ def lock_image(size, closed=True, color=None, warning=False):
 def lock_icon(size, closed=True, warning=False):
     return QIcon(QPixmap.fromImage(lock_image(size, closed,
                                               warning=warning)))
+
+
+def _mix_colors(a, b, amount):
+    from PySide6.QtGui import QColor
+    return QColor(int(a.red() + (b.red() - a.red()) * amount),
+                  int(a.green() + (b.green() - a.green()) * amount),
+                  int(a.blue() + (b.blue() - a.blue()) * amount))
+
+
+def focus_frame(widget, radius=3):
+    '''envuelve widget (un cuadro donde se escribe) en un marco que se
+    pinta con una línea del color de resaltado del sistema cuando tiene
+    el foco, como en Gajim; sin foco, una línea suave. Para los cuadros de
+    varias líneas (QTextEdit), que el estilo no marca; los de una línea
+    (QLineEdit) ya traen su marco de foco nativo.'''
+    from PySide6.QtCore import QEvent, QRectF
+    from PySide6.QtGui import QColor, QPalette, QPen
+    from PySide6.QtWidgets import QFrame, QVBoxLayout, QLineEdit
+
+    class FocusFrame(QFrame):
+        def __init__(self, child):
+            QFrame.__init__(self)
+            self.child = child
+            self.focused = False
+            layout = QVBoxLayout(self)
+            layout.setContentsMargins(3, 3, 3, 3)
+            layout.setSpacing(0)
+            layout.addWidget(child)
+            if isinstance(child, QLineEdit):
+                child.setFrame(False)
+            elif isinstance(child, QFrame):
+                child.setFrameShape(QFrame.NoFrame)
+            child.installEventFilter(self)
+            self.setFocusProxy(child)
+
+        def eventFilter(self, obj, event):
+            kind = event.type()
+            if kind in (QEvent.FocusIn, QEvent.FocusOut):
+                self.focused = kind == QEvent.FocusIn
+                self.update()
+            elif kind in (QEvent.HideToParent, QEvent.ShowToParent):
+                # el marco se muestra y se oculta junto con el cuadro
+                self.setVisible(kind == QEvent.ShowToParent)
+            return False
+
+        def paintEvent(self, event):
+            painter = QPainter(self)
+            painter.setRenderHint(QPainter.Antialiasing)
+            palette = self.palette()
+            base = palette.color(QPalette.Base)
+            painter.setBrush(base)
+            if self.focused and self.window().isActiveWindow():
+                # el mismo tono que el marco de foco nativo de los campos
+                # de una línea (estilo Fusion): línea exterior un poco más
+                # oscura que el resaltado y una interior semitransparente
+                highlight = palette.color(QPalette.Highlight)
+                rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+                painter.setPen(QPen(highlight.darker(125), 1))
+                painter.drawRoundedRect(rect, radius, radius)
+                inner = QColor(highlight)
+                inner.setAlpha(110)
+                pen = QPen(inner, 1)
+                painter.setBrush(Qt.NoBrush)
+                rect = rect.adjusted(1, 1, -1, -1)
+            else:
+                pen = QPen(_mix_colors(palette.color(QPalette.Window),
+                                       palette.color(QPalette.WindowText),
+                                       0.28), 1)
+                rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+            painter.setPen(pen)
+            painter.drawRoundedRect(rect, radius, radius)
+            painter.end()
+
+    return FocusFrame(widget)
+
+
+def accent_tab_bar():
+    '''barra de pestañas que marca la pestaña activa con una línea del
+    color de resaltado del lado de afuera (arriba si las pestañas están
+    arriba), como en Gajim'''
+    from PySide6.QtGui import QPalette
+    from PySide6.QtWidgets import QTabBar
+
+    class AccentTabBar(QTabBar):
+        def paintEvent(self, event):
+            QTabBar.paintEvent(self, event)
+            index = self.currentIndex()
+            if index < 0:
+                return
+            rect = self.tabRect(index)
+            painter = QPainter(self)
+            color = self.palette().color(QPalette.Highlight)
+            if not self.window().isActiveWindow():
+                color = _mix_colors(self.palette().color(QPalette.Window),
+                                    color, 0.55)
+            shape = self.shape()
+            thick = 3
+            if shape in (QTabBar.RoundedSouth, QTabBar.TriangularSouth):
+                line = rect.adjusted(1, rect.height() - thick, -1, 0)
+            elif shape in (QTabBar.RoundedWest, QTabBar.TriangularWest):
+                line = rect.adjusted(0, 1, thick - rect.width(), -1)
+            elif shape in (QTabBar.RoundedEast, QTabBar.TriangularEast):
+                line = rect.adjusted(rect.width() - thick, 1, 0, -1)
+            else:
+                line = rect.adjusted(1, 0, -1, thick - rect.height())
+            painter.fillRect(line, color)
+            painter.end()
+
+    return AccentTabBar()
