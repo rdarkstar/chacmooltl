@@ -107,7 +107,13 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   conversaciones uno a uno y con el OMEMO "clásico"
   (eu.siacs.conversations.axolotl). Confianza ciega antes de verificar
   (BTBV): se confía en los dispositivos nuevos hasta que se verifica
-  alguno a mano (la ventana de huellas está pendiente).
+  alguno a mano; desde entonces, un dispositivo nuevo de esa cuenta queda
+  "sin decidir", el mensaje no sale (evento omemo_trust_needed) y se abre
+  la ventana de huellas (gui/qt6ui/OmemoFingerprints.py, desde el menú
+  del candado). La huella es format_identity_key de python-omemo: la llave
+  en forma Curve25519, la misma que muestran Conversations y Gajim. Un
+  dispositivo "no confiable" no recibe nuestros mensajes y los suyos no
+  se muestran (SenderDistrusted).
 
   - Llaves y sesiones: omemo.json en la carpeta de la cuenta (permisos
     600). Textos de los mensajes cifrados leídos o enviados aquí:
@@ -120,9 +126,13 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     mensaje NO sale sin cifrar: se avisa en la conversación.
   - slixmpp-omemo y python-omemo escriben el texto en claro en DEBUG;
     omemo.py sube esos registros a INFO. No bajarlos.
-  - La interfaz: evento omemo_state(cuenta, estado), acción omemo check,
-    Session.get_omemo_state / set_omemo / check_omemo; el candado de la
-    barra lo maneja gui/base/Conversation.py (setup_encryption).
+  - La interfaz: eventos omemo_state(cuenta, estado), omemo_devices
+    (cuenta, lista) y omemo_trust_needed(cuenta); acciones omemo check,
+    omemo devices y omemo set trust; Session.get_omemo_state /
+    set_omemo / check_omemo / request_omemo_devices / set_omemo_trust /
+    omemo_was_encrypted. El candado de la barra (botón dividido: clic
+    prende o apaga, la flecha abre el menú con las huellas) lo maneja
+    gui/base/Conversation.py (setup_encryption).
 
   Para probar sin cuentas reales: un Prosody local (prosodyctl register)
   y un cliente de slixmpp con el mismo complemento como contacto.

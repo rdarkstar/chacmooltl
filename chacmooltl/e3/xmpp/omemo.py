@@ -29,6 +29,14 @@ el contacto tiene OMEMO queda activado para él (como Conversations); así
 un error pasajero al consultar sus dispositivos no hace que el siguiente
 mensaje salga sin cifrar.
 
+Confianza (BTBV, como Conversations y Gajim): mientras no verifiques a
+mano ningún dispositivo de un contacto, se confía en todos los suyos
+("confiado sin verificar"). En cuanto verificas uno, los nuevos quedan
+"sin decidir": no se cifra para ellos y se avisa (evento
+omemo_trust_needed) hasta que decidas en la ventana de huellas. Un
+dispositivo en el que no confías no recibe tus mensajes y los suyos no se
+muestran.
+
 Reglas de seguridad:
   - si el cifrado está activo y falla, o si está activo y falta
     slixmpp-omemo, el mensaje NO se manda sin cifrar: se avisa en la
@@ -150,6 +158,7 @@ if AVAILABLE:
             'fallback_message': 'This message is OMEMO encrypted.',
             'storage_path': None,
             'on_blind_trust': None,
+            'on_trust_needed': None,
         }
 
         _storage = None
@@ -172,8 +181,10 @@ if AVAILABLE:
 
         async def _prompt_manual_trust(self, manually_trusted, identifier):
             # pasa cuando ya verificaste a mano algún dispositivo de ese
-            # contacto y aparece uno nuevo: no se cifra para él hasta que
-            # decidas (la ventana de huellas llega en la siguiente entrega)
+            # contacto (o tuyo) y aparece uno nuevo: no se cifra para él
+            # hasta que decidas en la ventana de huellas
+            if self.on_trust_needed is not None:
+                self.on_trust_needed(manually_trusted, identifier)
             raise TrustDecisionFailed(
                 'new device(s) waiting for a trust decision')
 
@@ -192,6 +203,7 @@ class OmemoManager(object):
         self._send_locks = {}
         self._decrypt_lock = asyncio.Lock()
         self._plaintexts = None
+        self.last_error = None
         base = self.session.config_dir.base_dir
         self.storage_path = os.path.join(base, 'omemo.json')
         self.cache_path = os.path.join(base, 'omemo-messages.json')
@@ -213,7 +225,8 @@ class OmemoManager(object):
         try:
             client.register_plugin('xep_0384', {
                 'storage_path': self.storage_path,
-                'on_blind_trust': self._on_blind_trust})
+                'on_blind_trust': self._on_blind_trust,
+                'on_trust_needed': self._on_trust_needed})
             client.add_event_handler('omemo_initialized', self._on_ready)
             self.enabled = True
         except Exception as ex:
@@ -237,6 +250,85 @@ class OmemoManager(object):
     def _on_blind_trust(self, devices, identifier):
         for device in devices:
             log.info('new OMEMO device trusted for %s', device.bare_jid)
+
+    def _on_trust_needed(self, devices, identifier):
+        '''hay dispositivos nuevos sin decidir: la interfaz abre la ventana
+        de huellas de la conversación (identifier es su contacto)'''
+        account = identifier or next(iter(devices)).bare_jid
+        log.info('OMEMO: %d new device(s) waiting for a decision',
+                 len(devices))
+        self.session.omemo_trust_needed(account)
+
+    # --- dispositivos y confianza (ventana de huellas) ---
+
+    def request_devices(self, account):
+        if self.enabled:
+            self.worker.loop.create_task(self._send_devices(account))
+
+    async def _send_devices(self, account, refresh=True):
+        try:
+            devices = await self.devices(account, refresh)
+        except Exception as ex:
+            log.info('could not list the OMEMO devices of %s: %s', account,
+                     ex.__class__.__name__)
+            devices = None
+        self.session.omemo_devices(account, devices)
+
+    async def devices(self, account, refresh=True):
+        '''dispositivos del contacto y los nuestros, como diccionarios:
+        jid, device_id, fingerprint (8 grupos de 8 caracteres, la forma de
+        la especificación, la misma que muestran Conversations y Gajim),
+        label, trust (TRUSTED, BLINDLY_TRUSTED, UNDECIDED o DISTRUSTED),
+        active, identity_key (hex), own (de nuestra cuenta), this_device'''
+        import slixmpp
+        manager = await self.plugin.get_session_manager()
+        me = self.client.boundjid.bare
+        if refresh:
+            try:
+                await self.plugin.refresh_device_lists(
+                    {slixmpp.JID(account), slixmpp.JID(me)},
+                    force_download=True)
+            except Exception as ex:
+                log.debug('could not refresh the device lists: %s', ex)
+        this_device, own_others = await manager.get_own_device_information()
+        theirs = await manager.get_device_information(account) \
+            if account != me else frozenset()
+
+        def describe(device, own, this=False):
+            return {
+                'jid': device.bare_jid,
+                'device_id': device.device_id,
+                'fingerprint': manager.format_identity_key(
+                    device.identity_key),
+                'label': device.label or '',
+                'trust': device.trust_level_name,
+                'active': any(active for _ns, active in device.active),
+                'identity_key': device.identity_key.hex(),
+                'own': own,
+                'this_device': this,
+            }
+
+        result = [describe(device, False) for device in theirs]
+        result += [describe(device, True) for device in own_others]
+        result.append(describe(this_device, True, True))
+        return result
+
+    def set_trust(self, account, jid, identity_key_hex, level):
+        if self.enabled:
+            self.worker.loop.create_task(
+                self._set_trust(account, jid, identity_key_hex, level))
+
+    async def _set_trust(self, account, jid, identity_key_hex, level):
+        if level not in ('TRUSTED', 'DISTRUSTED', 'BLINDLY_TRUSTED'):
+            return
+        try:
+            manager = await self.plugin.get_session_manager()
+            await manager.set_trust(jid, bytes.fromhex(identity_key_hex),
+                                    level)
+            log.info('OMEMO trust of a device of %s set to %s', jid, level)
+        except Exception as ex:
+            log.warning('could not change the OMEMO trust: %s', ex)
+        await self._send_devices(account, refresh=False)
 
     # --- estado por contacto ---
 
@@ -351,8 +443,9 @@ class OmemoManager(object):
             return False
         except TrustDecisionFailed:
             self._warn(cid, recipient, _(
-                'The message was not sent: %s has a new device that you '
-                'have not accepted yet.') % recipient)
+                'The message was not sent: there is a new device that you '
+                'have not decided on yet (see the device fingerprints, in '
+                'the menu of the lock).'))
             return False
         except Exception as ex:
             log.warning('OMEMO encryption failed: %s', ex.__class__.__name__)
@@ -380,7 +473,9 @@ class OmemoManager(object):
     # --- recibir ---
 
     async def decrypt(self, stanza):
-        '''texto del mensaje cifrado, o None si no se pudo'''
+        '''texto del mensaje cifrado, o None si no se pudo (la causa queda
+        en last_error)'''
+        self.last_error = None
         if not self.enabled:
             return None
         async with self._decrypt_lock:
@@ -390,6 +485,7 @@ class OmemoManager(object):
             except Exception as ex:
                 log.info('could not decrypt an OMEMO message from %s: %s',
                          stanza['from'].bare, ex.__class__.__name__)
+                self.last_error = ex.__class__.__name__
                 return None
         body = decrypted['body']
         if body:
@@ -415,6 +511,7 @@ class OmemoManager(object):
             return
         cache = self._load_cache()
         cache['%s|%s' % (sender, message_id)] = body
+        self._cache_texts = None
         if len(cache) > PLAINTEXT_CACHE_SIZE:
             for key in list(cache)[:len(cache) - PLAINTEXT_CACHE_SIZE]:
                 del cache[key]
@@ -427,3 +524,17 @@ class OmemoManager(object):
         if not message_id:
             return None
         return self._load_cache().get('%s|%s' % (sender, message_id))
+
+    def was_encrypted(self, body):
+        '''True si body es el texto de un mensaje cifrado leído o enviado
+        aquí (para poner el candado en el historial guardado en el equipo,
+        que no anota si un mensaje iba cifrado)'''
+        if not body:
+            return False
+        texts = getattr(self, '_cache_texts', None)
+        cache = self._load_cache()
+        if texts is None or getattr(self, '_cache_size', -1) != len(cache):
+            texts = set(cache.values())
+            self._cache_texts = texts
+            self._cache_size = len(cache)
+        return body in texts

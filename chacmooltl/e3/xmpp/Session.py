@@ -129,6 +129,25 @@ class Session(e3.Session):
         omemo.set_preference(account, enabled)
         self.add_action(e3.Action.ACTION_OMEMO_CHECK, (account,))
 
+    def request_omemo_devices(self, account):
+        '''pide los dispositivos OMEMO de account y los nuestros; llegan
+        con el evento omemo_devices(account, lista o None)'''
+        self.add_action(e3.Action.ACTION_OMEMO_DEVICES, (account,))
+
+    def set_omemo_trust(self, account, jid, identity_key, level):
+        '''cambia la confianza de un dispositivo (level: 'TRUSTED',
+        'DISTRUSTED' o 'BLINDLY_TRUSTED'); la lista nueva llega con
+        omemo_devices'''
+        self.add_action(e3.Action.ACTION_OMEMO_SET_TRUST,
+                        (account, jid, identity_key, level))
+
+    def omemo_was_encrypted(self, body):
+        '''True si body es el texto de un mensaje cifrado leído o enviado
+        en este equipo'''
+        omemo = self._omemo()
+        return bool(omemo is not None and omemo.enabled and
+                    omemo.was_encrypted(body))
+
     def check_omemo(self, account):
         '''que el Worker averigüe si account tiene OMEMO (al abrir la
         conversación)'''

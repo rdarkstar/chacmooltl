@@ -504,7 +504,12 @@ class Worker(e3.Worker):
         if body is None:
             account = self._sender_account(message['from'])
             cid = self.history.open_conversation(account)
-            if self.omemo is not None and self.omemo.enabled:
+            if self.omemo is not None and \
+                    self.omemo.last_error == 'SenderDistrusted':
+                text = _('A message arrived from a device you do not '
+                         'trust; it is not shown. You can change this in '
+                         'the device fingerprints window.')
+            elif self.omemo is not None and self.omemo.enabled:
                 text = _('An encrypted message arrived that this device '
                          'cannot read (it was not encrypted for it).')
             else:
@@ -834,6 +839,18 @@ class Worker(e3.Worker):
             return
         self.omemo.emit_state(account)
         self.omemo.check(account)
+
+    def _handle_action_omemo_devices(self, account):
+        '''handle Action.ACTION_OMEMO_DEVICES: la lista llega con el
+        evento omemo_devices'''
+        if self.omemo is not None:
+            self.omemo.request_devices(account)
+
+    def _handle_action_omemo_set_trust(self, account, jid, identity_key,
+                                       level):
+        '''handle Action.ACTION_OMEMO_SET_TRUST'''
+        if self.omemo is not None:
+            self.omemo.set_trust(account, jid, identity_key, level)
 
     def _handle_action_conversation_history(self, account, cid):
         '''handle Action.ACTION_CONVERSATION_HISTORY'''

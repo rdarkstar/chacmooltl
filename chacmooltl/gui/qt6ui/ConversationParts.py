@@ -90,6 +90,7 @@ class ConversationToolbar(QToolBar):
         self.handler = handler
         self.session = session
         self.on_encryption = None      # lo pone la conversación
+        self.on_fingerprints = None    # idem: ventana de huellas
         self._encryption_state = None
         self.setFocusPolicy(Qt.NoFocus)
         self.setToolButtonStyle(Qt.ToolButtonIconOnly)
@@ -223,6 +224,19 @@ class ConversationToolbar(QToolBar):
                                                QStyle.SP_DialogNoButton))
         self.addSeparator()
         self.encryption = self._add(_('Encryption'), self._on_encryption)
+        # botón dividido: clic prende o apaga; la flechita abre el menú
+        # con la ventana de huellas
+        self.encryption_menu = QMenu(self)
+        self.encryption_toggle = self.encryption_menu.addAction('')
+        self.encryption_toggle.triggered.connect(
+            lambda *args: self._on_encryption())
+        fingerprints = self.encryption_menu.addAction(
+            _('Device fingerprints...'))
+        fingerprints.triggered.connect(lambda *args: self._on_fingerprints())
+        button = self.widgetForAction(self.encryption)
+        if isinstance(button, QToolButton):
+            button.setMenu(self.encryption_menu)
+            button.setPopupMode(QToolButton.MenuButtonPopup)
         self.set_encryption_state(self._encryption_state)
         self.toggle_avatar = self._add(_('Hide/Show avatar'),
                                        handler.on_toggle_avatar_selected)
@@ -231,6 +245,10 @@ class ConversationToolbar(QToolBar):
     def _on_encryption(self):
         if self.on_encryption is not None:
             self.on_encryption()
+
+    def _on_fingerprints(self):
+        if self.on_fingerprints is not None:
+            self.on_fingerprints()
 
     # estado -> (cerrado, advertencia, descripción)
     ENCRYPTION_STATES = {
@@ -280,6 +298,14 @@ class ConversationToolbar(QToolBar):
                                        warning))
         action.setToolTip(text)
         action.setText(text)
+        toggle = getattr(self, 'encryption_toggle', None)
+        if toggle is not None:
+            if state == 'unavailable':
+                toggle.setText(_('How to enable OMEMO encryption...'))
+            elif state in ('on', 'required', 'unavailable-required'):
+                toggle.setText(_('Turn encryption off for this contact'))
+            else:
+                toggle.setText(_('Turn encryption on for this contact'))
 
     def remove_subscriptions(self):
         self.session.config.unsubscribe(self._on_color_changed, 'font_color')

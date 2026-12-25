@@ -77,7 +77,9 @@ EVENTS = (\
  # cifrado OMEMO: estado del candado de un contacto
  'omemo state',
  # el servidor no dio historial: usar el guardado en este equipo
- 'local history needed')
+ 'local history needed',
+ # OMEMO: dispositivos y huellas, y aviso de dispositivo nuevo sin decidir
+ 'omemo devices', 'omemo trust needed')
 
 ACTIONS = (\
  'login'            , 'logout'           ,
@@ -102,7 +104,7 @@ ACTIONS = (\
  'join room', 'leave room', 'send group message', 'change room nick',
  'muc occupant info', 'muc discover rooms', 'conversation history',
  'muc load older', 'muc request avatar', 'muc keep room',
- 'omemo check')
+ 'omemo check', 'omemo devices', 'omemo set trust')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -189,6 +191,9 @@ class Worker(threading.Thread):
         dah[Action.ACTION_MUC_REQUEST_AVATAR] = \
             self._handle_action_muc_request_avatar
         dah[Action.ACTION_OMEMO_CHECK] = self._handle_action_omemo_check
+        dah[Action.ACTION_OMEMO_DEVICES] = self._handle_action_omemo_devices
+        dah[Action.ACTION_OMEMO_SET_TRUST] = \
+            self._handle_action_omemo_set_trust
         dah[Action.ACTION_MUC_KEEP_ROOM] = \
             self._handle_action_muc_keep_room
 
@@ -460,6 +465,15 @@ class Worker(threading.Thread):
 
     def _handle_action_omemo_check(self, account):
         '''handle Action.ACTION_OMEMO_CHECK'''
+        pass
+
+    def _handle_action_omemo_devices(self, account):
+        '''handle Action.ACTION_OMEMO_DEVICES'''
+        pass
+
+    def _handle_action_omemo_set_trust(self, account, jid, identity_key,
+                                       level):
+        '''handle Action.ACTION_OMEMO_SET_TRUST'''
         pass
 
     def _handle_action_conversation_history(self, account, cid):

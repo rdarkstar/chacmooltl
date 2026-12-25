@@ -247,6 +247,15 @@ class Conversation(gui.Conversation, QWidget):
 
     # --- colores ---
 
+    def show_fingerprints(self, account, new_device=False):
+        if self.session.get_omemo_state(account) in ('unavailable',
+                                                     'unavailable-required'):
+            self.on_encryption_clicked()   # explica cómo instalarlo
+            return
+        from . import OmemoFingerprints
+        OmemoFingerprints.show(self.session, account, self.window(),
+                               new_device)
+
     def readable_received_color(self, color):
         '''si un color casi no se lee sobre el fondo del tema, se usa el
         color de texto del tema (ver utils.readable_color)'''
@@ -529,6 +538,7 @@ class Conversation(gui.Conversation, QWidget):
             return False
 
         entries = []
+        was_encrypted = getattr(self.session, 'omemo_was_encrypted', None)
         for _status, stamp, body, _nick, sender in rows:
             if not body:
                 continue
@@ -538,6 +548,10 @@ class Conversation(gui.Conversation, QWidget):
             message = e3.Message(e3.Message.TYPE_MESSAGE, body, sender,
                                  timestamp=when)
             message.history = True
+            # el registro local no anota si iba cifrado: se sabe si el texto
+            # es de un mensaje cifrado leído o enviado aquí
+            if was_encrypted is not None:
+                message.encrypted = was_encrypted(body)
             message.style.size = self.session.config.i_font_size
             if sender == me:
                 entries.append(('out', message, None, None, None))

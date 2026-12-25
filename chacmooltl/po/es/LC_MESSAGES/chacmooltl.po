@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 20:07-0600\n"
+"POT-Creation-Date: 2026-12-24 21:32-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -87,6 +87,14 @@ msgstr "está escribiendo un mensaje"
 
 #: e3/xmpp/Worker.py
 msgid ""
+"A message arrived from a device you do not trust; it is not shown. You can "
+"change this in the device fingerprints window."
+msgstr ""
+"Llegó un mensaje de un dispositivo en el que no confías; no se muestra. "
+"Puedes cambiarlo en la ventana de huellas de los dispositivos."
+
+#: e3/xmpp/Worker.py
+msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
@@ -144,14 +152,6 @@ msgstr "No se encontró el servidor %s"
 #: e3/xmpp/omemo.py
 #, python-format
 msgid ""
-"The message was not sent: %s has a new device that you have not accepted yet."
-msgstr ""
-"El mensaje no se envió: %s tiene un dispositivo nuevo que todavía no has "
-"aceptado."
-
-#: e3/xmpp/omemo.py
-#, python-format
-msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
@@ -171,6 +171,14 @@ msgstr ""
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
 msgstr "El mensaje no se envió: no se pudo cifrar (%s)."
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: there is a new device that you have not decided on "
+"yet (see the device fingerprints, in the menu of the lock)."
+msgstr ""
+"El mensaje no se envió: hay un dispositivo nuevo sobre el que todavía no "
+"decides (revisa las huellas de los dispositivos, en el menú del candado)."
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
@@ -541,7 +549,7 @@ msgstr "No"
 msgid "No chat history found"
 msgstr "No se ha encontrado historial de conversaciones"
 
-#: gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -747,7 +755,8 @@ msgid "Click to see informations"
 msgstr "Pulse para ver información"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/NiceBar.py gui/qt6ui/Popups.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/NiceBar.py gui/qt6ui/OmemoFingerprints.py gui/qt6ui/Popups.py
+#: gui/qt6ui/Preferences.py
 msgid "Close"
 msgstr "Cerrar"
 
@@ -770,6 +779,10 @@ msgstr "Copiar apodo"
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
 msgstr "Copiar mensaje personal"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Device fingerprints..."
+msgstr "Huellas de los dispositivos..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
@@ -807,6 +820,10 @@ msgstr "Ocultar avatar"
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide/Show avatar"
 msgstr "Ocultar/mostrar avatar"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "How to enable OMEMO encryption..."
+msgstr "Cómo activar el cifrado OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
@@ -952,6 +969,14 @@ msgid "Transferring"
 msgstr "Transfiriendo"
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Turn encryption off for this contact"
+msgstr "Desactivar el cifrado con este contacto"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Turn encryption on for this contact"
+msgstr "Activar el cifrado con este contacto"
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
 msgstr "Desbloquear contacto"
 
@@ -967,7 +992,7 @@ msgstr "En espera"
 msgid "Website"
 msgstr "Sitio web"
 
-#: gui/qt6ui/DebugWindow.py
+#: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1478,6 +1503,121 @@ msgstr "Servidor XMPP a consultar:"
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
 msgstr "servidor.org o conference.servidor.org"
+
+#: gui/qt6ui/OmemoFingerprints.py
+#, python-format
+msgid "%s (inactive)"
+msgstr "%s (inactivo)"
+
+#: gui/qt6ui/OmemoFingerprints.py
+#, python-format
+msgid "%s (this device)"
+msgstr "%s (este dispositivo)"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid ""
+"A message was not sent: there is a new device that you have not decided on "
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
+"send the message again."
+msgstr ""
+"Un mensaje no se envió: hay un dispositivo nuevo sobre el que todavía no "
+"decides. Revisa su huella, márcalo como verificado (o como no confiable) y "
+"vuelve a enviar el mensaje."
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid ""
+"Compare each fingerprint with the one shown by that device (in "
+"Conversations, Gajim, Dino or Monal: in the contact details or the OMEMO "
+"settings). If they match, mark it as verified. After you verify a device of "
+"a contact, new devices of that contact are no longer trusted automatically: "
+"you will be asked first."
+msgstr ""
+"Compara cada huella con la que muestra ese dispositivo (en Conversations, "
+"Gajim, Dino o Monal: en los detalles del contacto o en la configuración de "
+"OMEMO). Si coinciden, márcalo como verificado. Cuando verificas un "
+"dispositivo de un contacto, sus dispositivos nuevos ya no se aceptan solos: "
+"se te pregunta primero."
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Copy this fingerprint"
+msgstr "Copiar esta huella"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Could not get the devices. Check that you are connected and try again."
+msgstr ""
+"No se pudieron obtener los dispositivos. Revisa que estés conectado y vuelve "
+"a intentarlo."
+
+#: gui/qt6ui/OmemoFingerprints.py
+#, python-format
+msgid "Device %s"
+msgstr "Dispositivo %s"
+
+#: gui/qt6ui/OmemoFingerprints.py
+#, python-format
+msgid "Devices of %s"
+msgstr "Dispositivos de %s"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Do not trust"
+msgstr "No confiar"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Loading devices..."
+msgstr "Cargando dispositivos..."
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Mark as verified"
+msgstr "Marcar como verificado"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid ""
+"Mark this device as verified: do it only after checking that the fingerprint "
+"is the same one the device shows."
+msgstr ""
+"Marcar este dispositivo como verificado: hazlo solo después de comprobar que "
+"la huella es la misma que muestra el dispositivo."
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "New: waiting for your decision"
+msgstr "Nuevo: espera tu decisión"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Not trusted"
+msgstr "No confiable"
+
+#: gui/qt6ui/OmemoFingerprints.py
+#, python-format
+msgid "OMEMO fingerprints: %s"
+msgstr "Huellas OMEMO: %s"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Saving..."
+msgstr "Guardando..."
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Stop encrypting for this device and hide its messages."
+msgstr "Dejar de cifrar para este dispositivo y ocultar sus mensajes."
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "This contact has no device with OMEMO."
+msgstr "Este contacto no tiene ningún dispositivo con OMEMO."
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "This device"
+msgstr "Este dispositivo"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Trusted without verifying"
+msgstr "Confiado sin verificar"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Verified"
+msgstr "Verificado"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Your other devices"
+msgstr "Tus otros dispositivos"
 
 #: gui/qt6ui/Preferences.py
 #, python-format

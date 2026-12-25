@@ -120,6 +120,8 @@ class Conversation(object):
         self.session.signals.omemo_state.subscribe(self._on_omemo_state)
         self.session.signals.local_history_needed.subscribe(
             self._on_local_history_needed)
+        self.session.signals.omemo_trust_needed.subscribe(
+            self._on_omemo_trust_needed)
 
         extension.subscribe(self.on_conversation_info_extension_changed,
             'conversation info')
@@ -166,6 +168,8 @@ class Conversation(object):
         self.session.signals.omemo_state.unsubscribe(self._on_omemo_state)
         self.session.signals.local_history_needed.unsubscribe(
             self._on_local_history_needed)
+        self.session.signals.omemo_trust_needed.unsubscribe(
+            self._on_omemo_trust_needed)
 
         extension.unsubscribe(self.on_conversation_info_extension_changed,
             'conversation info')
@@ -210,6 +214,7 @@ class Conversation(object):
             toolbar.set_encryption_state(None)
             return
         toolbar.on_encryption = self.on_encryption_clicked
+        toolbar.on_fingerprints = self.on_fingerprints_clicked
         toolbar.set_encryption_state(self.session.get_omemo_state(account))
         self.session.check_omemo(account)
 
@@ -219,6 +224,21 @@ class Conversation(object):
         toolbar = getattr(self, 'toolbar', None)
         if toolbar is not None and hasattr(toolbar, 'set_encryption_state'):
             toolbar.set_encryption_state(state)
+
+    def on_fingerprints_clicked(self):
+        account = self._encryption_account()
+        if account is not None:
+            self.show_fingerprints(account)
+
+    def show_fingerprints(self, account, new_device=False):
+        '''ventana de huellas OMEMO; la pone cada interfaz'''
+        pass
+
+    def _on_omemo_trust_needed(self, account):
+        '''un mensaje no salió porque hay un dispositivo nuevo sin
+        decidir (después de haber verificado otro): abrir las huellas'''
+        if account == self._encryption_account():
+            self.show_fingerprints(account, new_device=True)
 
     def is_encrypting(self):
         '''True si lo que se escriba ahora saldrá cifrado'''
@@ -785,16 +805,22 @@ class Conversation(object):
             status = ConversationStatus.ConversationStatus(
                 self.session.config)
             msgs = []
+            own_style = self.cstyle
+            shown = self.readable_received_color(own_style.color)
+            if shown is not own_style.color:
+                own_style = copy.copy(own_style)
+                own_style.color = shown
             for kind, message, contact, cedict, cepath in entries:
                 if kind == 'out':
                     msg = status.pre_process_message(
                         self.session.contacts.me, message, False, cedict,
                         self.emcache.path, message.timestamp, message.type,
-                        self.cstyle)
+                        own_style)
                 else:
                     msg = status.pre_process_message(
                         contact, message, True, cedict, cepath,
                         message.timestamp, message.type, message.style)
+                msg.encrypted = getattr(message, 'encrypted', False)
                 status.post_process_message(msg)
                 msgs.append(msg)
             self.output.prepend_messages(msgs)
