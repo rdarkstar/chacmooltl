@@ -32,6 +32,8 @@ from e3.common import aesgcm
 log = logging.getLogger('e3.xmpp.upload')
 
 NS = 'urn:xmpp:http:upload:0'
+# versión vieja del protocolo (solo para avisar en el registro)
+NS_LEGACY = 'urn:xmpp:http:upload'
 # encabezados que el servidor puede pedir que se manden al subir
 ALLOWED_HEADERS = ('authorization', 'cookie', 'expires')
 UPLOAD_TIMEOUT = 60 * 30
@@ -78,7 +80,6 @@ class UploadManager(object):
         self.worker = worker
         self.session = worker.session
         self._service = None      # (jid, tamaño máximo o None)
-        self._looked = False
 
     @property
     def client(self):
@@ -89,30 +90,44 @@ class UploadManager(object):
     async def find_service(self):
         '''(dirección del servicio, tamaño máximo en bytes o None), o None
         si el servidor no tiene subida de archivos'''
-        if self._looked:
+        # si ya se encontró se reutiliza; si no, se vuelve a buscar cada vez
+        # (una respuesta lenta o un error pasajero no debe dejar la sesión
+        # sin poder mandar archivos)
+        if self._service is not None:
             return self._service
         disco = self.client['xep_0030']
         domain = self.client.boundjid.domain
         candidates = [domain]
         try:
-            items = await disco.get_items(jid=domain, timeout=15)
+            items = await disco.get_items(jid=domain, timeout=20)
             candidates += [str(item[0]) for item in
                            items['disco_items']['items']]
         except Exception as ex:
-            log.debug('no disco items for %s: %s', domain, ex)
+            log.info('HTTP upload: no service list from %s: %s', domain,
+                     ex.__class__.__name__)
+        log.info('HTTP upload: looking in %s', ', '.join(candidates))
+        legacy = []
         for jid in candidates:
             try:
-                info = await disco.get_info(jid=jid, timeout=15)
-            except Exception:
+                info = await disco.get_info(jid=jid, timeout=20)
+            except Exception as ex:
+                log.info('HTTP upload: %s did not answer: %s', jid,
+                         ex.__class__.__name__)
                 continue
-            if NS not in info['disco_info']['features']:
-                continue
-            self._service = (jid, self._max_size(info))
-            log.info('HTTP upload service: %s (max %s)', jid,
-                     self._service[1])
-            break
-        self._looked = True
-        return self._service
+            features = info['disco_info']['features']
+            if NS in features:
+                self._service = (jid, self._max_size(info))
+                log.info('HTTP upload service: %s (max %s)', jid,
+                         self._service[1])
+                return self._service
+            if NS_LEGACY in features:
+                legacy.append(jid)
+        if legacy:
+            log.info('HTTP upload: only the old version of the protocol at '
+                     '%s (not supported)', ', '.join(legacy))
+        else:
+            log.info('HTTP upload: no service found')
+        return None
 
     @staticmethod
     def _max_size(info):
