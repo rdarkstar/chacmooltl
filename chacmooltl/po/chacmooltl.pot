@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 10:30-0600\n"
+"POT-Creation-Date: 2026-12-25 11:20-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -107,7 +107,15 @@ msgid "Two-step verification password (if any)"
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "Groups and channels"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid "Deleted account"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Unknown"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -250,6 +258,10 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Saved Messages"
 msgstr ""
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py

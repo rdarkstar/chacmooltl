@@ -54,6 +54,17 @@ SENDING_TTL = 30
 BIO_LIMIT = 70
 
 PHOTOS_FILE = 'telegram-photos.json'
+# grupos que el usuario quitó de la lista de contactos (en la config)
+HIDDEN_KEY = 'l_telegram_hidden_rooms'
+# vista previa del último mensaje de un grupo, en su línea de la lista
+PREVIEW_LENGTH = 60
+MAX_PARTICIPANTS = 200
+DIALOGS_LIMIT = 200
+
+
+def rooms_group():
+    '''nombre del grupo de la lista con los grupos y canales'''
+    return _('Groups and channels')
 
 
 def utc_naive(stamp):
@@ -79,6 +90,30 @@ def display_name(user):
     if getattr(user, 'phone', None):
         return '+' + user.phone
     return str(user.id)
+
+
+def is_room_entity(entity):
+    '''True para grupos, supergrupos y canales en los que estamos'''
+    name = type(entity).__name__
+    if name == 'Chat':
+        return not getattr(entity, 'deactivated', False) and \
+            not getattr(entity, 'migrated_to', None) and \
+            not getattr(entity, 'left', False)
+    if name == 'Channel':
+        return not getattr(entity, 'left', False)
+    return False
+
+
+def sender_name(msg, room_title=''):
+    '''quién escribió un mensaje de grupo o canal'''
+    sender = getattr(msg, 'sender', None)
+    if sender is not None and type(sender).__name__ == 'User':
+        return display_name(sender)
+    author = getattr(msg, 'post_author', None)
+    if author:
+        return author
+    title = getattr(sender, 'title', None)
+    return title or room_title or _('Unknown')
 
 
 def status_of(user_status):
@@ -158,6 +193,12 @@ class Worker(e3.Worker):
         self._last_typing = {}
         self._online_handle = None
         self._tasks = set()
+        self._rooms = {}             # cuenta (id marcado) -> Chat/Channel
+        self._broadcast = set()      # canales donde solo publican admins
+        self._occupants = {}         # sala -> {nombre: datos}
+        self._occupant_ids = {}      # sala -> {nombre: id de usuario}
+        self._unread = set()         # cuentas con mensajes sin marcar leídos
+        self._saved = None           # cuenta de «Mensajes guardados»
 
     # ------------------------------------------------------------------
     # bucle principal
@@ -483,9 +524,14 @@ class Worker(e3.Worker):
         if 'last' in avatars:
             my.picture = os.path.join(avatars.path, 'last')
 
-        users = await self._load_users()
+        users, rooms = await self._load_dialogs()
         for user in users:
             self._add_user(user)
+        hidden = set(self.session.config.get_or_set(HIDDEN_KEY, []))
+        for room in rooms:
+            self._add_room(room, listed=self._room_account(room)
+                           not in hidden)
+        self._add_saved_messages(me)
 
         client.add_event_handler(self._on_new_message, events.NewMessage())
         client.add_event_handler(self._on_user_update, events.UserUpdate())
@@ -494,13 +540,15 @@ class Worker(e3.Worker):
         self._apply_status()
         self.session.login_succeed()
         self.session.contact_list_ready()
-        self._spawn(self._load_photos([me] + users))
+        self._spawn(self._load_photos([me] + users + rooms))
         self._spawn(self._watch_disconnect())
 
-    async def _load_users(self):
-        '''contactos de la agenda de Telegram y personas con chat abierto'''
+    async def _load_dialogs(self):
+        '''(usuarios, grupos): la agenda de Telegram más los chats
+        abiertos (personas, grupos y canales)'''
         from telethon import functions, types
         found = {}
+        rooms = {}
         try:
             result = await self.client(
                 functions.contacts.GetContactsRequest(hash=0))
@@ -509,16 +557,104 @@ class Worker(e3.Worker):
         except Exception as ex:
             log.info('could not get the contacts: %r', ex)
         try:
-            async for dialog in self.client.iter_dialogs(limit=100):
+            async for dialog in self.client.iter_dialogs(
+                    limit=DIALOGS_LIMIT):
                 entity = dialog.entity
                 if isinstance(entity, types.User):
                     found.setdefault(entity.id, entity)
+                elif is_room_entity(entity):
+                    rooms[self._room_account(entity)] = entity
         except Exception as ex:
             log.info('could not get the chats: %r', ex)
-        return [user for user in found.values()
-                if not getattr(user, 'is_self', False) and
-                user.id != self._me_id and
-                not getattr(user, 'deleted', False)]
+        users = [user for user in found.values()
+                 if not getattr(user, 'is_self', False) and
+                 user.id != self._me_id and
+                 not getattr(user, 'deleted', False)]
+        return users, list(rooms.values())
+
+    @staticmethod
+    def _room_account(entity):
+        from telethon import utils
+        return str(utils.get_peer_id(entity))
+
+    def _add_room(self, entity, listed=True):
+        '''grupo o canal: un contacto en el grupo «Grupos y canales»'''
+        account = self._room_account(entity)
+        self._rooms[account] = entity
+        if getattr(entity, 'broadcast', False):
+            self._broadcast.add(account)
+        contact = self._contact(account)
+        old_nick = contact.nick
+        contact.nick = getattr(entity, 'title', None) or account
+        contact.status = e3.status.ONLINE
+        if not contact.picture:
+            avatars = self.session.caches.get_avatar_cache(account)
+            if 'last' in avatars:
+                contact.picture = os.path.join(avatars.path, 'last')
+            else:
+                try:
+                    import gui
+                    contact.picture = gui.theme.image_theme.group_chat
+                except Exception:
+                    pass
+        if listed:
+            self._list_in_group(contact, rooms_group())
+        return contact, old_nick
+
+    def _list_in_group(self, contact, name, notify=False):
+        groups = self.session.groups
+        if name not in groups:
+            groups[name] = e3.base.Group(name, name)
+            if notify:
+                self.session.group_add_succeed(name)
+        if contact.account not in groups[name].contacts:
+            groups[name].contacts.append(contact.account)
+        if name not in contact.groups:
+            contact.groups.append(name)
+        if notify:
+            self.session.group_add_contact_succeed(name, contact.account)
+
+    def _add_saved_messages(self, me):
+        '''«Mensajes guardados» (el chat con uno mismo)'''
+        account = str(me.id)
+        self._saved = account
+        self._users[account] = me
+        contact = self._contact(account)
+        contact.nick = _('Saved Messages')
+        contact.status = e3.status.ONLINE
+        avatars = self.session.caches.get_avatar_cache(
+            self.session.account.account)
+        if 'last' in avatars:
+            contact.picture = os.path.join(avatars.path, 'last')
+
+    def is_room(self, account):
+        return account in self._rooms
+
+    def set_room_hidden(self, room, hidden):
+        '''quitar un grupo de la lista de contactos (no se sale de él), o
+        volver a ponerlo'''
+        config = self.session.config
+        current = list(config.get_or_set(HIDDEN_KEY, []))
+        contact = self.session.contacts.contacts.get(room)
+        if hidden:
+            if room not in current:
+                current.append(room)
+            group = self.session.groups.get(rooms_group())
+            if group is not None and room in group.contacts:
+                group.contacts.remove(room)
+            if contact is not None and rooms_group() in contact.groups:
+                contact.groups.remove(rooms_group())
+            self.session.contact_remove_succeed(room)
+        else:
+            if room in current:
+                current.remove(room)
+            if contact is not None:
+                self._list_in_group(contact, rooms_group(), notify=True)
+                self.session.contact_add_succeed(room)
+        setattr(config, HIDDEN_KEY, current)
+
+    def is_room_hidden(self, room):
+        return room in self.session.config.get_or_set(HIDDEN_KEY, [])
 
     async def _load_photos(self, users):
         '''fotos de perfil pequeñas; solo se bajan las que cambiaron'''
@@ -531,8 +667,11 @@ class Worker(e3.Worker):
                                None)
             if not photo_id:
                 continue
-            if user.id == self._me_id:
+            if user.id == self._me_id and \
+                    type(user).__name__ == 'User':
                 account = self.session.account.account
+            elif is_room_entity(user):
+                account = self._room_account(user)
             else:
                 account = str(user.id)
             avatars = self.session.caches.get_avatar_cache(account)
@@ -584,7 +723,8 @@ class Worker(e3.Worker):
 
     async def _on_user_update(self, event):
         account = str(event.user_id)
-        if account not in self.session.contacts.contacts:
+        if account not in self.session.contacts.contacts or \
+                account == self._saved or account in self._rooms:
             return
         if event.typing:
             cid = self.conversations.get(account)
@@ -608,10 +748,9 @@ class Worker(e3.Worker):
 
     async def _on_new_message(self, event):
         if not event.is_private:
-            return   # grupos y canales: siguiente fase
+            await self._on_room_message(event)
+            return
         msg = event.message
-        if event.chat_id == self._me_id:
-            return   # «Mensajes guardados»: siguiente fase
         account = str(event.chat_id)
         text = message_text(msg)
         if not text:
@@ -619,7 +758,7 @@ class Worker(e3.Worker):
         if msg.out and self._consume_sending(account, msg.message or ''):
             return   # el que acabamos de mandar desde aquí
 
-        if account not in self._users:
+        if account not in self._users and account != self._saved:
             try:
                 chat = await event.get_chat()
             except Exception:
@@ -634,7 +773,7 @@ class Worker(e3.Worker):
                                                       old_nick)
 
         cid = self._open_conversation(account)
-        if msg.out:
+        if msg.out or account == self._saved:
             # escrito en otro dispositivo
             msgobj = self._message(text, self.session.account.account,
                                    own=True)
@@ -642,8 +781,69 @@ class Worker(e3.Worker):
         else:
             msgobj = self._message(text, account)
             e3.Logger.log_message(self.session, None, msgobj, False)
+            self._unread.add(account)
         msgobj.tg_id = msg.id
         self._deliver(cid, account, msgobj)
+
+    async def _on_room_message(self, event):
+        '''mensaje en un grupo o canal. No abre ventanas (serían
+        demasiadas): solo si la del grupo ya está abierta o si nos
+        mencionan; si no, se ve en la lista como vista previa.'''
+        msg = event.message
+        room = str(event.chat_id)
+        text = message_text(msg)
+        if not text:
+            return
+        if room not in self._rooms:
+            try:
+                chat = await event.get_chat()
+            except Exception:
+                chat = None
+            if chat is None or not is_room_entity(chat):
+                return
+            self._add_room(chat, listed=False)
+            self._list_in_group(self._contact(room), rooms_group(),
+                                notify=True)
+            self.session.contact_add_succeed(room)
+        if msg.out and self._consume_sending(room, msg.message or ''):
+            return
+        title = self._contact(room).nick
+        if msg.out:
+            who = None
+        else:
+            try:
+                await event.get_sender()
+            except Exception:
+                pass
+            who = sender_name(msg, title)
+
+        self._set_preview(room, who, text)
+        mentioned = bool(getattr(msg, 'mentioned', False))
+        if room not in self.conversations and not mentioned:
+            return
+        if mentioned and self.is_room_hidden(room):
+            self.set_room_hidden(room, False)
+        cid = self._open_conversation(room)
+        if who is None:
+            msgobj = self._message(text, self.session.account.account,
+                                   own=True)
+        else:
+            msgobj = self._message(text, who)
+            self._unread.add(room)
+        msgobj.tg_id = msg.id
+        self._deliver(cid, room, msgobj)
+
+    def _set_preview(self, room, who, text):
+        contact = self._contact(room)
+        line = ' '.join(text.split())
+        if who:
+            line = '%s: %s' % (who, line)
+        if len(line) > PREVIEW_LENGTH:
+            line = line[:PREVIEW_LENGTH - 1] + '\u2026'
+        if contact.message != line:
+            old = contact.message
+            contact.message = line
+            self.session.contact_attr_changed(room, 'message', old)
 
     # ------------------------------------------------------------------
     # conversaciones e historial
@@ -673,19 +873,28 @@ class Worker(e3.Worker):
             self._pending.setdefault(account, [])
             self.loop.call_later(PENDING_WAIT, self._flush_if_idle, account)
             self.session.conv_first_action(cid, [account])
+            if account in self._rooms:
+                self.session.conv_group_started(cid)
         return cid
+
+    def _emit(self, cid, account, msgobj):
+        '''muestra un mensaje; en un grupo, la interfaz toma de aquí quién
+        lo escribió (como el apodo en las salas de XMPP)'''
+        if account in self._rooms:
+            account = msgobj.account
+        self.session.conv_message(cid, account, msgobj)
 
     def _deliver(self, cid, account, msgobj):
         pending = self._pending.get(account)
         if pending is not None:
             pending.append((cid, msgobj))
         else:
-            self.session.conv_message(cid, account, msgobj)
+            self._emit(cid, account, msgobj)
 
     def _flush_if_idle(self, account):
         if account not in self._loading:
             for cid, msgobj in self._pending.pop(account, []):
-                self.session.conv_message(cid, account, msgobj)
+                self._emit(cid, account, msgobj)
 
     def _handle_action_conversation_history(self, account, cid):
         if account in self._loading or self.client is None:
@@ -707,23 +916,120 @@ class Worker(e3.Worker):
         seen = set(getattr(msgobj, 'tg_id', None)
                    for _cid, msgobj in pending)
         my_account = self.session.account.account
+        is_room = account in self._rooms
+        title = self._contact(account).nick
         for msg in reversed(messages):
             if msg.id in seen:
                 continue
             text = message_text(msg)
             if not text:
                 continue
-            msgobj = self._message(text, my_account if msg.out else account,
-                                   own=bool(msg.out), history=True,
+            own = bool(msg.out) or account == self._saved
+            if own:
+                who = my_account
+            elif is_room:
+                who = sender_name(msg, title)
+            else:
+                who = account
+            msgobj = self._message(text, who, own=own, history=True,
                                    timestamp=utc_naive(msg.date))
-            self.session.conv_message(cid, account, msgobj)
+            self._emit(cid, account, msgobj)
         for pending_cid, msgobj in pending:
-            self.session.conv_message(pending_cid, account, msgobj)
+            self._emit(pending_cid, account, msgobj)
         # abrir la ventana cuenta como leer lo que había
         if messages and not messages[0].out:
             await self._mark_read(account)
+        if is_room:
+            await self._load_participants(account)
+
+    async def _load_participants(self, room):
+        '''participantes de un grupo (no en canales, donde solo los ven
+        los administradores); en grupos enormes, los primeros'''
+        if room in self._broadcast:
+            return
+        try:
+            people = await self.client.get_participants(
+                int(room), limit=MAX_PARTICIPANTS)
+        except Exception as ex:
+            log.info('no participants for %s: %r', room, ex)
+            return
+        occupants = {}
+        ids = {}
+        for user in people:
+            if getattr(user, 'deleted', False):
+                continue
+            name = display_name(user)
+            base, count = name, 2
+            while name in occupants:
+                name = '%s (%d)' % (base, count)
+                count += 1
+            kind = type(getattr(user, 'participant', None)).__name__
+            role = 'moderator' if ('Admin' in kind or 'Creator' in kind) \
+                else 'participant'
+            occupants[name] = {'status': status_of(getattr(user, 'status',
+                                                           None)),
+                               'role': role}
+            ids[name] = user
+        self._occupants[room] = occupants
+        self._occupant_ids[room] = ids
+        self.session.muc_occupants_changed(room, dict(occupants))
+
+    def get_occupants(self, room):
+        return dict(self._occupants.get(room, {}))
+
+    def open_private(self, room, name):
+        '''conversación uno a uno con un participante del grupo'''
+        user = self._occupant_ids.get(room, {}).get(name)
+        if user is None:
+            return None
+        account = str(user.id)
+        if account == str(self._me_id):
+            account = self._saved
+        elif account not in self._users:
+            is_new = account not in self.session.contacts.contacts
+            self._add_user(user)
+            if is_new:
+                self.session.contact_add_succeed(account)
+        return account
+
+    def _handle_action_muc_load_older(self, room, before):
+        self._spawn(self._load_older(room, before))
+
+    async def _load_older(self, room, before):
+        result = {'messages': [], 'complete': False, 'error': ''}
+        try:
+            stamp = before.replace(tzinfo=datetime.timezone.utc) \
+                if before else None
+            messages = list(await self.client.get_messages(
+                int(room), limit=HISTORY_MESSAGES, offset_date=stamp))
+            result['complete'] = len(messages) < HISTORY_MESSAGES
+            title = self._contact(room).nick
+            for msg in reversed(messages):
+                text = message_text(msg)
+                if not text:
+                    continue
+                result['messages'].append({
+                    'id': msg.id,
+                    'nick': self.session.account.account if msg.out
+                    else sender_name(msg, title),
+                    'body': text,
+                    'stamp': utc_naive(msg.date),
+                    'own': bool(msg.out),
+                })
+        except Exception as ex:
+            log.info('older messages of %s: %r', room, ex)
+            result['error'] = str(ex) or ex.__class__.__name__
+        self.session.muc_older_messages(room, result)
+
+    def _handle_action_conversation_read(self, cid):
+        for account in self.rconversations.get(cid, ()):
+            # si se está trayendo su historial, al terminar se marca leído
+            if account in self._unread and account not in self._loading:
+                self._unread.discard(account)
+                self._spawn(self._mark_read(account))
 
     async def _mark_read(self, account):
+        self._unread.discard(account)
         try:
             await self.client.send_read_acknowledge(int(account))
         except Exception as ex:
@@ -759,6 +1065,8 @@ class Worker(e3.Worker):
             return
         for account in self.rconversations.get(cid, ()):
             if message.type == e3.Message.TYPE_TYPING:
+                if account in self._rooms or account == self._saved:
+                    continue
                 now = time.time()
                 if now - self._last_typing.get(account, 0) < TYPING_EVERY:
                     continue

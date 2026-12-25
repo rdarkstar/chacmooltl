@@ -182,11 +182,26 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   - Estado: disponible u ocupado = "en línea" (UpdateStatus renovado
     cada 3 minutos); ausente o invisible = desconectado. Mensaje personal
     = biografía (70 caracteres).
-  - Fase 1: texto uno a uno, historial (últimos 30, se marcan leídos al
-    abrir la ventana o al contestar), «escribiendo...», fotos de perfil
-    (solo se bajan las que cambiaron: telegram-photos.json). Fotos,
-    archivos y stickers se muestran como [Foto], [Archivo: ...]. Grupos,
-    canales y «Mensajes guardados» todavía no.
+  - Fase 1: texto uno a uno, historial (últimos 30), «escribiendo...»,
+    fotos de perfil (solo se bajan las que cambiaron:
+    telegram-photos.json). Fotos, archivos y stickers se muestran como
+    [Foto], [Archivo: ...].
+  - Fase 2: grupos, supergrupos y canales con la interfaz de las salas de
+    XMPP: la sesión de Telegram responde is_muc_conversation /
+    is_muc_room / is_muc_listed_room / get_muc_occupants /
+    open_muc_private / muc_load_older como la de XMPP. Su cuenta es el
+    id "marcado" de Telethon (utils.get_peer_id: -id los grupos, -100id
+    supergrupos y canales); en los mensajes de grupo, el "account" de
+    conv_message es el nombre de quien escribió (como el apodo en MUC).
+    Los mensajes de grupo NO abren ventanas (solo si ya está abierta o
+    si nos mencionan); en la lista se ve el último como mensaje del
+    grupo. «Quitar de la lista» oculta el grupo (config
+    l_telegram_hidden_rooms), no se sale de él. Participantes: hasta 200,
+    no en canales. «Mensajes guardados» = chat con nuestro propio id.
+  - Leídos: se marcan al abrir la ventana, al contestar y cuando la
+    interfaz avisa que se vio la conversación (evento message_read, que
+    ahora también sale si el mensaje llega a la pestaña que se está
+    viendo; la sesión lo convierte en la acción conversation read).
 
   Para probar sin red: un TelegramClient simulado que use los tipos
   reales de telethon.tl.types (así se probó la fase 1).

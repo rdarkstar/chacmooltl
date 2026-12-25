@@ -180,6 +180,9 @@ class ConversationManager(gui.ConversationManager, QTabWidget):
             window.isVisible() and not window.isMinimized()
         if is_waiting:
             if active and self.currentWidget() is conversation:
+                # llegó a la conversación que se está viendo: ya está leído
+                self.session.add_event(e3.Event.EVENT_MESSAGE_READ,
+                                       conversation)
                 return
             conversation.message_waiting = True
             if window is not None and not active and \

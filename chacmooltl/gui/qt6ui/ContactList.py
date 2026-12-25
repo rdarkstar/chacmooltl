@@ -235,8 +235,19 @@ class ContactList(gui.ContactList, QTreeView):
 
         to_offline = []
         if self.order_by_status:
+            # las salas (XMPP) y los grupos y canales (Telegram) van en su
+            # propio grupo, para no mezclarse con las personas conectadas
+            is_room = getattr(self.session, 'is_muc_listed_room', None)
+            rooms_by_group = {}
             online = []
             for contact in contacts:
+                if is_room is not None and is_room(contact.account):
+                    listed = [name for name in contact.groups
+                              if name in self.groups]
+                    if listed:
+                        rooms_by_group.setdefault(listed[0], []).append(
+                            contact)
+                    continue
                 if self.group_offline and contact.status == offline:
                     to_offline.append(contact)
                 else:
@@ -244,6 +255,9 @@ class ContactList(gui.ContactList, QTreeView):
             self.online_group = e3.Group(_('Online'), identifier='0',
                                          type_=e3.Group.ONLINE)
             result.append((self.online_group, True, online))
+            for name in sorted(rooms_by_group):
+                result.append((self.groups[name], False,
+                               rooms_by_group[name]))
         else:
             grouped = set()
             groups = list(self.groups.values())
@@ -262,8 +276,10 @@ class ContactList(gui.ContactList, QTreeView):
                     else:
                         members.append(contact)
                 result.append((group, False, members))
+            is_room = getattr(self.session, 'is_muc_listed_room', None)
             no_group = [contact for contact in contacts
-                        if contact.account not in grouped]
+                        if contact.account not in grouped and not
+                        (is_room is not None and is_room(contact.account))]
             if no_group:
                 self.no_group = e3.Group(_('No group'), identifier='0',
                                          type_=e3.Group.NONE)

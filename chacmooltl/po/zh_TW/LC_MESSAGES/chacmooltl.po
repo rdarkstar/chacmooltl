@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 10:30-0600\n"
+"POT-Creation-Date: 2026-12-25 11:20-0600\n"
 "PO-Revision-Date: 2012-09-12 18:13+0000\n"
 "Last-Translator: Hiunn-hué <Unknown>\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
@@ -127,7 +127,15 @@ msgid "Deleted account"
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "Groups and channels"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid "Login canceled"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Saved Messages"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -190,6 +198,10 @@ msgstr ""
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Unknown"
 msgstr ""
 
 #: e3/telegram/Worker.py

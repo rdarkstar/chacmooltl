@@ -67,6 +67,7 @@ class Session(e3.Session):
     def __init__(self, id_=None, account=None):
         e3.Session.__init__(self, id_, account)
         self.__worker = None
+        self.signals.message_read.subscribe(self._on_message_read)
 
     def login(self, account, password, status, proxy, host, port,
               use_http=False, use_ipv6=False):
@@ -99,6 +100,63 @@ class Session(e3.Session):
         Telegram sus últimos mensajes'''
         self.add_action(e3.Action.ACTION_CONVERSATION_HISTORY,
                         (account, cid))
+
+    # ------------------------------------------------------------------
+    # grupos y canales: la interfaz los trata como las salas de XMPP
+
+    def is_muc_conversation(self, account):
+        worker = self.__worker
+        return worker is not None and worker.is_room(account)
+
+    def is_muc_room(self, account):
+        return self.is_muc_conversation(account)
+
+    def is_muc_listed_room(self, account):
+        return self.is_muc_conversation(account)
+
+    def is_muc_room_joined(self, room):
+        return True    # en Telegram ya estamos dentro de nuestros grupos
+
+    def is_muc_room_kept(self, room):
+        worker = self.__worker
+        return worker is not None and not worker.is_room_hidden(room)
+
+    def keep_muc_room(self, room, keep=True):
+        '''«Quitar de la lista de contactos»: el grupo deja de verse en la
+        lista (no se sale de él; vuelve a aparecer si te mencionan)'''
+        worker = self.__worker
+        if worker is not None:
+            worker.set_room_hidden(room, not keep)
+
+    def join_listed_room(self, room):
+        self.open_conversation(room)
+
+    def get_muc_occupants(self, room):
+        worker = self.__worker
+        return worker.get_occupants(room) if worker is not None else {}
+
+    def open_muc_private(self, room, nick):
+        worker = self.__worker
+        account = worker.open_private(room, nick) if worker else None
+        if account:
+            self.open_conversation(account)
+
+    def open_conversation(self, account):
+        import time
+        cid = time.time()
+        self.new_conversation(account, cid)
+        self.conv_first_action(cid, [account], False)
+
+    def muc_load_older(self, room, before):
+        '''mensajes anteriores de un grupo; llegan con el evento
+        muc_older_messages'''
+        self.add_action(e3.Action.ACTION_MUC_LOAD_OLDER, (room, before))
+
+    def _on_message_read(self, conversation):
+        '''la conversación se vio: marcarla como leída en Telegram'''
+        cid = getattr(conversation, 'cid', None)
+        if cid is not None and self.__worker is not None:
+            self.add_action(e3.Action.ACTION_CONVERSATION_READ, (cid,))
 
     def display_account(self, account):
         '''cómo mostrar la cuenta de un contacto (su número de usuario no

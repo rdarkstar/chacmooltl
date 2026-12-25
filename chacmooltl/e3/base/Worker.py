@@ -108,7 +108,9 @@ ACTIONS = (\
  'muc occupant info', 'muc discover rooms', 'conversation history',
  'muc load older', 'muc request avatar', 'muc keep room',
  'omemo check', 'omemo devices', 'omemo set trust',
- 'login input')
+ 'login input',
+ # el usuario ya vio la conversación (Telegram: marcar como leído)
+ 'conversation read')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -201,6 +203,8 @@ class Worker(threading.Thread):
         dah[Action.ACTION_MUC_KEEP_ROOM] = \
             self._handle_action_muc_keep_room
         dah[Action.ACTION_LOGIN_INPUT] = self._handle_action_login_input
+        dah[Action.ACTION_CONVERSATION_READ] = \
+            self._handle_action_conversation_read
 
         self.action_handlers = dah
 
@@ -470,6 +474,10 @@ class Worker(threading.Thread):
 
     def _handle_action_omemo_check(self, account):
         '''handle Action.ACTION_OMEMO_CHECK'''
+        pass
+
+    def _handle_action_conversation_read(self, cid):
+        '''handle Action.ACTION_CONVERSATION_READ'''
         pass
 
     def _handle_action_login_input(self, value):
