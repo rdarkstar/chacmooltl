@@ -386,15 +386,24 @@ class Worker(e3.Worker):
             return
         for jid, item in iq['roster']['items'].items():
             jid = str(jid)
+            if jid == self.session.account.account:
+                continue
             if item.get('subscription') == 'remove':
                 if jid in self.session.contacts.contacts:
+                    self._forget_contact_groups(jid)
                     self.session.contact_remove_succeed(jid)
                 continue
+            # puede ser un contacto que se agregó desde otro programa
+            is_new = jid not in self.session.contacts.contacts
             contact = self._contact(jid)
             old_nick = contact.nick
             contact.nick = item.get('name') or jid
+            if is_new:
+                self.session.contact_add_succeed(jid)
             for group in item.get('groups', ()):
-                self._add_contact_to_group(contact, group)
+                if group not in contact.groups:
+                    self._add_contact_to_group(contact, group)
+                    self.session.group_add_contact_succeed(group, jid)
             if old_nick != contact.nick:
                 self.session.contact_attr_changed(jid, 'nick', old_nick)
 
@@ -795,22 +804,59 @@ class Worker(e3.Worker):
         if data:
             self._store_avatar(self.session.account.account, data)
 
-    def _handle_action_add_contact(self, account):
-        '''handle Action.ACTION_ADD_CONTACT
-        '''
-        account = account.strip()
-        self.client.update_roster(account)
+    def _handle_action_add_contact(self, account, groups=None):
+        '''handle Action.ACTION_ADD_CONTACT: lo guarda en la lista del
+        servidor (roster) y le pide permiso para ver su estado'''
+        account = account.strip().lower()
+        if not account or account == self.session.account.account:
+            return
+        if groups:
+            self.client.update_roster(account, groups=list(groups))
+        else:
+            self.client.update_roster(account)
         self.client.send_presence_subscription(pto=account)
         contact = self._contact(account)
         if not contact.nick:
             contact.nick = account
         self.session.contact_add_succeed(account)
+        for group in groups or ():
+            self._add_contact_to_group(contact, group)
+            self.session.group_add_contact_succeed(group, account)
+
+    def _handle_action_add_to_group(self, account, gid):
+        '''handle Action.ACTION_ADD_TO_GROUP; si todavía no es contacto,
+        lo agrega ya dentro del grupo'''
+        account = account.strip().lower()
+        group = self.session.groups.get(gid)
+        name = group.name if group is not None else gid
+        roster = self.client.client_roster
+        if account not in roster or \
+                roster[account]['subscription'] == 'remove':
+            self._handle_action_add_contact(account, [name])
+            return
+        groups = list(roster[account]['groups'])
+        if name not in groups:
+            groups.append(name)
+            self.client.update_roster(account, groups=groups)
+        self._add_contact_to_group(self._contact(account), name)
+        self.session.group_add_contact_succeed(name, account)
 
     def _handle_action_remove_contact(self, account):
-        '''handle Action.ACTION_REMOVE_CONTACT
-        '''
+        '''handle Action.ACTION_REMOVE_CONTACT: al quitarlo del roster el
+        servidor también cancela las suscripciones de estado'''
         self.client.del_roster_item(account)
+        self._forget_contact_groups(account)
         self.session.contact_remove_succeed(account)
+
+    def _forget_contact_groups(self, account):
+        '''saca al contacto de los grupos locales (si se vuelve a agregar
+        no reaparece en grupos viejos)'''
+        contact = self.session.contacts.contacts.get(account)
+        for group in self.session.groups.values():
+            if account in group.contacts:
+                group.contacts.remove(account)
+        if contact is not None:
+            contact.groups = []
 
     def _handle_action_set_contact_alias(self, account, alias):
         '''handle Action.ACTION_SET_CONTACT_ALIAS

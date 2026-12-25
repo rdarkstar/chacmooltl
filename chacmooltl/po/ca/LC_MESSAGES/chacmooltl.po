@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 22:23-0600\n"
+"POT-Creation-Date: 2026-12-24 22:43-0600\n"
 "PO-Revision-Date: 2012-09-01 21:50+0000\n"
 "Last-Translator: Antonio <Unknown>\n"
 "Language-Team: català/valencià <anistenis@gmail.com>\n"
@@ -299,6 +299,13 @@ msgid ""
 "Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
+msgstr ""
+
+#: gui/base/Handler.py
+#, python-format
+msgid ""
+"\"%s\" is not a valid contact address.\n"
+"Write it like user@server.org"
 msgstr ""
 
 #: gui/base/Handler.py
@@ -1333,6 +1340,10 @@ msgstr "Feu clic aquí per a canviar el vostre estat"
 #: gui/qt6ui/MainWindow.py gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
 msgid "Invisible"
 msgstr "Invisible"
+
+#: gui/qt6ui/Menus.py
+msgid "Add contact..."
+msgstr ""
 
 #: gui/qt6ui/Menus.py
 msgid "Block"

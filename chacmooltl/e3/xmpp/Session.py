@@ -50,6 +50,8 @@ class Session(e3.Session):
     CAPABILITIES = [e3.Session.SERVICE_PROFILE_PICTURE,
                     e3.Session.SERVICE_CONTACT_NICK,
                     e3.Session.SERVICE_CONTACT_PM,
+                    # agregar y quitar contactos de la lista (roster)
+                    e3.Session.SERVICE_CONTACT_MANAGING,
                     # enviar archivos con subida HTTP (XEP-0363)
                     e3.Session.SERVICE_FILETRANSFER,
                     # sin esto la interfaz esconde el selector de estado
@@ -131,6 +133,20 @@ class Session(e3.Session):
             return
         omemo.set_preference(account, enabled)
         self.add_action(e3.Action.ACTION_OMEMO_CHECK, (account,))
+
+    def valid_contact_account(self, account):
+        '''True si account sirve como dirección de un contacto XMPP
+        (usuario@servidor, sin recurso)'''
+        from slixmpp.jid import JID, InvalidJID
+        account = (account or '').strip()
+        if not account or ' ' in account or '/' in account:
+            return False
+        try:
+            jid = JID(account)
+        except InvalidJID:
+            return False
+        return bool(jid.user and jid.domain and '.' in jid.domain or
+                    jid.domain == 'localhost')
 
     def filetransfer_invite(self, cid, account, filename, completepath,
                             preview=None):

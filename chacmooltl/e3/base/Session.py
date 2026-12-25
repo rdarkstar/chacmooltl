@@ -211,6 +211,11 @@ class Session(object):
         '''change the status of the session'''
         self.add_action(Action.ACTION_CHANGE_STATUS, (status,))
 
+    def valid_contact_account(self, account):
+        '''True si account tiene forma de dirección de contacto para este
+        protocolo (cada protocolo lo afina)'''
+        return bool(account and account.strip())
+
     def add_contact(self, account):
         '''add the contact to our contact list'''
         self.add_action(Action.ACTION_ADD_CONTACT, (account,))

@@ -320,6 +320,11 @@ class ContactHandler(object):
             '''callback to the add_dialog method, add the user and add him
             to the defined group'''
             if response == gui.stock.ADD:
+                if not self.session.valid_contact_account(account):
+                    self.dialog.error(
+                        _('"%s" is not a valid contact address.\n'
+                          'Write it like user@server.org') % (account or ''))
+                    return
                 if group:
                     for group_to_find,group_obj in list(self.session.groups.items()):
                         if(group_obj.name == group):

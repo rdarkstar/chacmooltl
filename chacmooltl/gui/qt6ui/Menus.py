@@ -92,6 +92,12 @@ class MainMenu(QMenuBar):
 
     def _build_actions(self, handler):
         menu = self.addMenu(_('_Actions').replace('_', '&'))
+        if self.session.session_has_service(
+                e3.Session.SERVICE_CONTACT_MANAGING):
+            _action(menu, _('Add contact...'),
+                    handler.contact_handler.on_add_contact_selected,
+                    _std_icon(QStyle.SP_FileDialogNewFolder), 'Ctrl+N')
+            menu.addSeparator()
         ContactMenu = extension.get_default('menu contact')
         contact = ContactMenu(handler.contact_handler, self.session, menu)
         contact.setTitle(_('_Contact').replace('_', '&'))

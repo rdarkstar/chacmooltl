@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 22:24-0600\n"
+"POT-Creation-Date: 2026-12-24 22:43-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -338,6 +338,13 @@ msgstr ""
 
 #: gui/base/Handler.py
 msgid "No update available"
+msgstr ""
+
+#: gui/base/Handler.py
+#, python-format
+msgid ""
+"\"%s\" is not a valid contact address.\n"
+"Write it like user@server.org"
 msgstr ""
 
 #: gui/base/Handler.py
@@ -1334,6 +1341,10 @@ msgstr ""
 
 #: gui/qt6ui/Menus.py
 msgid "_Actions"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "Add contact..."
 msgstr ""
 
 #: gui/qt6ui/Menus.py
