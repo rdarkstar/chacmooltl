@@ -205,8 +205,10 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     tramo es fijo porque Qt cambia un host numérico por una IP).
     gui/qt6ui/media.py los baja con la función que la sesión registra en
     e3/common/mediaresolver.py (Worker.resolve, desde los hilos de
-    descarga). Fotos y stickers .webp se muestran; de videos, GIF y
-    stickers animados, la miniatura. Las imágenes chicas quedan en
+    descarga). Fotos y stickers .webp se muestran; los GIF (MP4) y los
+    stickers de video (.webm) se convierten a GIF animado con ffmpeg si
+    está instalado (clase anim; si no, la miniatura o, sin miniatura, el
+    primer cuadro); de videos y stickers Lottie (.tgs), la miniatura. Las imágenes chicas quedan en
     telegram-media/ en la carpeta de la cuenta. Clic en una imagen o
     enlace: se baja completo a Descargas (imágenes, audio y video se
     abren; lo demás abre la carpeta). Mandar: filetransfer_invite ->

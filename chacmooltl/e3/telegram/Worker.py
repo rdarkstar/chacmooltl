@@ -28,6 +28,8 @@ import os
 import platform
 import queue
 import re
+import shutil
+import tempfile
 import time
 
 import e3
@@ -56,6 +58,16 @@ BIO_LIMIT = 70
 
 PHOTOS_FILE = 'telegram-photos.json'
 MEDIA_DIR = 'telegram-media'
+# GIF de Telegram (MP4) y stickers de video -> GIF animado con ffmpeg
+MAX_ANIMATION_BYTES = 8 * 1024 * 1024
+ANIMATION_ARGS = [
+    '-t', '20', '-an', '-filter_complex',
+    "fps=12,scale='min(320,iw)':-2:flags=lanczos,split[a][b];"
+    "[a]palettegen=max_colors=128:reserve_transparent=1[p];"
+    "[b][p]paletteuse=alpha_threshold=128",
+    '-loop', '0', '-f', 'gif']
+FRAME_ARGS = ['-frames:v', '1', '-an', '-vf', "scale='min(480,iw)':-2",
+              '-f', 'image2', '-c:v', 'png']
 # mensajes recientes guardados para bajar sus fotos y archivos sin pedirlos
 MESSAGES_KEPT = 3000
 # grupos que el usuario quitó de la lista de contactos (en la config)
@@ -219,11 +231,16 @@ def describe(msg, chat):
                                                               '.jpg'))
     elif getattr(msg, 'sticker', None):
         mime = (getattr(info, 'mime_type', None) or '').lower()
-        kind = 'inline' if 'webp' in mime else 'thumb'
+        # webp: imagen; webm: animado (con ffmpeg); tgs (Lottie): miniatura
+        kind = 'inline' if 'webp' in mime else \
+            'anim' if 'webm' in mime else 'thumb'
         media = 'tgmedia://%s/%s/%s' % (base, kind,
                                         file_name(msg, 'sticker'))
-    elif getattr(msg, 'gif', None) or getattr(msg, 'video', None) or \
-            getattr(msg, 'video_note', None):
+    elif getattr(msg, 'gif', None):
+        # los GIF de Telegram son videos MP4: con ffmpeg se vuelven GIF
+        # animado; sin él, su miniatura
+        media = 'tgmedia://%s/anim/%s' % (base, file_name(msg, 'gif'))
+    elif getattr(msg, 'video', None) or getattr(msg, 'video_note', None):
         media = 'tgmedia://%s/thumb/%s' % (base, file_name(msg, 'video'))
         duration = getattr(info, 'duration', None)
         if duration and not getattr(msg, 'gif', None):
@@ -1127,7 +1144,7 @@ class Worker(e3.Worker):
             raise ValueError('bad link')
         kind = 'full' if scheme == 'tgfile' else \
             (parts[2] if len(parts) > 2 else 'inline')
-        if kind not in ('inline', 'thumb', 'full'):
+        if kind not in ('inline', 'thumb', 'anim', 'full'):
             raise ValueError('bad link')
         if self.loop is None or self.client is None or self._quitting:
             raise ValueError(_('not connected to Telegram'))
@@ -1136,43 +1153,126 @@ class Worker(e3.Worker):
             self.loop)
         return future.result(timeout=600)
 
-    async def _fetch_media(self, chat, msg_id, kind, limit):
-        cache = None
-        if kind != 'full':
-            folder = os.path.join(self.session.config_dir.base_dir,
-                                  MEDIA_DIR)
-            cache = os.path.join(folder, '%s_%d_%s' % (
-                chat.replace('-', 'm'), msg_id, kind))
-            if os.path.exists(cache):
-                with open(cache, 'rb') as handle:
-                    return handle.read()
+    def _cache_path(self, chat, msg_id, kind):
+        return os.path.join(self.session.config_dir.base_dir, MEDIA_DIR,
+                            '%s_%d_%s' % (chat.replace('-', 'm'), msg_id,
+                                          kind))
+
+    @staticmethod
+    def _read_cache(path):
+        if os.path.exists(path):
+            with open(path, 'rb') as handle:
+                return handle.read()
+        return None
+
+    def _write_cache(self, path, data):
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'wb') as handle:
+                handle.write(data)
+        except OSError as ex:
+            log.info('could not keep %s: %s', path, ex)
+
+    async def _get_message(self, chat, msg_id):
         msg = self._msgs.get((chat, msg_id))
         if msg is None:
             msg = await self.client.get_messages(int(chat), ids=msg_id)
             if msg is None:
                 raise ValueError(_('the message is no longer there'))
             self._remember(chat, msg)
+        return msg
+
+    async def _fetch_media(self, chat, msg_id, kind, limit):
+        '''bytes de la imagen (inline), miniatura (thumb), animación
+        (anim: el video convertido a GIF con ffmpeg) o archivo completo'''
+        if kind == 'full':
+            msg = await self._get_message(chat, msg_id)
+            size = getattr(getattr(msg, 'file', None), 'size', None) or 0
+            if size > limit:
+                raise ValueError(_('the file is too big (%s)') %
+                                 size_text(size))
+            data = await self.client.download_media(msg, file=bytes)
+            if not data:
+                raise ValueError(_('Telegram did not send the file'))
+            return data
+
+        path = self._cache_path(chat, msg_id, kind)
+        data = self._read_cache(path)
+        if data is not None:
+            return data
+        msg = await self._get_message(chat, msg_id)
         size = getattr(getattr(msg, 'file', None), 'size', None) or 0
-        if kind != 'thumb' and size > limit:
-            raise ValueError(_('the file is too big (%s)') % size_text(size))
-        if kind == 'thumb':
+
+        if kind == 'anim':
+            if size <= MAX_ANIMATION_BYTES and shutil.which('ffmpeg'):
+                data = await self._ffmpeg(
+                    await self.client.download_media(msg, file=bytes),
+                    ANIMATION_ARGS)
+            if data is None:
+                # sin ffmpeg (o no se pudo): la miniatura
+                kind = 'thumb'
+                path = self._cache_path(chat, msg_id, kind)
+                data = self._read_cache(path)
+                if data is not None:
+                    return data
+
+        if data is None and kind == 'thumb':
             data = await self.client.download_media(msg, file=bytes,
                                                     thumb=-1)
-        else:
+            if not data and size <= MAX_ANIMATION_BYTES:
+                # sin miniatura (pasa con algunos GIF): el primer cuadro
+                data = await self._ffmpeg(
+                    await self.client.download_media(msg, file=bytes),
+                    FRAME_ARGS)
+        elif data is None:
+            if size > limit:
+                raise ValueError(_('the file is too big (%s)') %
+                                 size_text(size))
             data = await self.client.download_media(msg, file=bytes)
+
         if not data:
             raise ValueError(_('Telegram did not send the file'))
         if len(data) > limit:
             raise ValueError(_('the file is too big (%s)') %
                              size_text(len(data)))
-        if cache is not None:
-            try:
-                os.makedirs(os.path.dirname(cache), exist_ok=True)
-                with open(cache, 'wb') as handle:
-                    handle.write(data)
-            except OSError as ex:
-                log.info('could not keep %s: %s', cache, ex)
+        self._write_cache(path, data)
         return data
+
+    async def _ffmpeg(self, data, args):
+        '''convierte un video con ffmpeg (si está instalado); devuelve los
+        bytes resultantes o None'''
+        exe = shutil.which('ffmpeg')
+        if not exe or not data:
+            return None
+        # a un archivo y no por tubería: el MP4 puede traer su índice al
+        # final y ffmpeg necesita poder ir y venir
+        handle = tempfile.NamedTemporaryFile(suffix='.video', delete=False)
+        try:
+            handle.write(data)
+            handle.close()
+            proc = await asyncio.create_subprocess_exec(
+                exe, '-hide_banner', '-loglevel', 'error', '-i', handle.name,
+                *args, 'pipe:1', stdin=asyncio.subprocess.DEVNULL,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE)
+            try:
+                out, err = await asyncio.wait_for(proc.communicate(), 60)
+            except asyncio.TimeoutError:
+                proc.kill()
+                return None
+            if proc.returncode != 0 or not out:
+                log.info('ffmpeg could not convert: %s',
+                         (err or b'').decode('utf-8', 'replace')[-300:])
+                return None
+            return out
+        except OSError as ex:
+            log.info('ffmpeg: %s', ex)
+            return None
+        finally:
+            try:
+                os.unlink(handle.name)
+            except OSError:
+                pass
 
     def _handle_action_ft_invite(self, transfer):
         self._spawn(self._send_file(transfer))
