@@ -88,13 +88,17 @@ def app_icon():
 
 def avatar_pixmap(path, size, blocked=False, radius_factor=0.12):
     '''foto de un contacto (o la genérica), cuadrada, con esquinas
-    redondeadas; en gris si el contacto está bloqueado'''
-    path = strip_file_uri(path)
-    if not file_readable(path):
-        theme = gui.theme.image_theme
-        path = theme.user_def_imagetool if size > 32 else theme.user
-
-    image = QImage(path)
+    redondeadas; en gris si el contacto está bloqueado. path puede ser
+    también la imagen misma en bytes (p. ej. la foto de un vCard)'''
+    image = QImage()
+    if isinstance(path, (bytes, bytearray)):
+        image = QImage.fromData(bytes(path))
+    if image.isNull():
+        path = strip_file_uri(path) if isinstance(path, str) else ''
+        if not file_readable(path):
+            theme = gui.theme.image_theme
+            path = theme.user_def_imagetool if size > 32 else theme.user
+        image = QImage(path)
     if image.isNull():
         image = QImage(gui.theme.image_theme.user)
     if image.isNull():
