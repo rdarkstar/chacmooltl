@@ -37,12 +37,15 @@ class Session(object):
     AUTHOR = 'Mariano Guerra'
     WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
-    CAPABILITIES = list(range(11))
+    CAPABILITIES = list(range(12))
 
+    # SERVICE_CUSTOM_EMOTICONS: el protocolo puede mandar emoticonos propios
+    # (imágenes); sin él se esconden "Añadir emoticono" y los emoticonos
+    # propios del selector
     (SERVICE_CONTACT_MANAGING, SERVICE_CONTACT_ALIAS, SERVICE_CONTACT_BLOCK,
      SERVICE_CONTACT_INVITE, SERVICE_GROUP_MANAGING, SERVICE_FILETRANSFER,
      SERVICE_CALLS, SERVICE_PROFILE_PICTURE, SERVICE_STATUS, SERVICE_CONTACT_NICK,
-     SERVICE_CONTACT_PM) = CAPABILITIES
+     SERVICE_CONTACT_PM, SERVICE_CUSTOM_EMOTICONS) = CAPABILITIES
 
     def __init__(self, id_=None, account=None):
         self.id_ = id_

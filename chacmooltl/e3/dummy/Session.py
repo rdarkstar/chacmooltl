@@ -17,6 +17,7 @@ class Session(e3.Session):
     }
 
     CAPABILITIES = [e3.Session.SERVICE_CONTACT_INVITE,
+                    e3.Session.SERVICE_CUSTOM_EMOTICONS,
                     e3.Session.SERVICE_PROFILE_PICTURE,
                     e3.Session.SERVICE_STATUS,
                     e3.Session.SERVICE_CONTACT_NICK,

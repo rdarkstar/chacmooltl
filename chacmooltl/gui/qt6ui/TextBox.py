@@ -17,6 +17,7 @@ from PySide6.QtGui import (QTextDocument, QPalette, QColor, QFont, QMovie,
                            QTextCursor, QImage)
 from PySide6.QtWidgets import QTextBrowser, QTextEdit, QFrame
 
+import e3
 import gui
 from e3.common import MessageFormatter
 
@@ -416,7 +417,12 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         if self.handler is not None:
             image = self._image_at(event.pos())
             theme_path = os.path.abspath(gui.theme.emote_theme.path)
-            if image and not os.path.abspath(image).startswith(theme_path):
+            conversation = getattr(self.handler, 'conversation', None)
+            session = getattr(conversation, 'session', None)
+            custom_ok = session is not None and session.session_has_service(
+                e3.Session.SERVICE_CUSTOM_EMOTICONS)
+            if custom_ok and image and \
+                    not os.path.abspath(image).startswith(theme_path):
                 menu.addSeparator()
                 steal = menu.addAction(_('Add to my emoticons'))
                 steal.triggered.connect(

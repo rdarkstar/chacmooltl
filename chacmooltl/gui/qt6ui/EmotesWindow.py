@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (QFrame, QGridLayout, QToolButton,
                                QHBoxLayout, QFileDialog, QLabel)
 
 import extension
+import e3
 from gui.base import stock
 
 log = logging.getLogger('qt6ui.EmotesWindow')
@@ -164,6 +165,10 @@ class EmotesWindow(QFrame):
         emcache = session.caches.get_emoticon_cache(session.account.account)
         self.emcache = emcache
         self.shortcuts = []
+        # en XMPP no hay una forma que usen los demás programas para mandar
+        # emoticonos propios: solo se ofrecen los del tema
+        custom_ok = session.session_has_service(
+            e3.Session.SERVICE_CUSTOM_EMOTICONS)
 
         grid_widget = QWidget()
         grid = QGridLayout(grid_widget)
@@ -179,10 +184,11 @@ class EmotesWindow(QFrame):
                 continue
             seen.append(name)
             items.append((shortcut, path))
-        for shortcut, hash_ in emcache.list():
+        own = emcache.list() if custom_ok else []
+        for shortcut, hash_ in own:
             items.append((shortcut, os.path.join(emcache.path, hash_)))
 
-        custom = set(shortcut for shortcut, _hash in emcache.list())
+        custom = set(shortcut for shortcut, _hash in own)
         for count, (shortcut, path) in enumerate(items):
             self.shortcuts.append(shortcut)
             button = QToolButton()
@@ -205,15 +211,17 @@ class EmotesWindow(QFrame):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        add = QPushButton(_('Add emoticon'))
-        add.clicked.connect(self._on_add)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 2)
         layout.addWidget(scroll)
-        layout.addWidget(add)
+        extra = 0
+        if custom_ok:
+            add = QPushButton(_('Add emoticon'))
+            add.clicked.connect(self._on_add)
+            layout.addWidget(add)
+            extra = add.sizeHint().height()
         hint = grid_widget.sizeHint()
-        self.resize(hint.width() + 20,
-                    min(hint.height() + 4, 320) + add.sizeHint().height())
+        self.resize(hint.width() + 20, min(hint.height() + 4, 320) + extra)
 
     def _on_selected(self, shortcut):
         self._answered = True
