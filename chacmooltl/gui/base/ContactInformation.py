@@ -17,6 +17,7 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 import e3
+import mainloop
 
 class ContactInformation(object):
     '''a window that displays information about a contact'''
@@ -35,23 +36,27 @@ class ContactInformation(object):
 
     def fill_nicks(self):
         '''fill the nick history (clear and refill if called another time)'''
-        self.session.logger.get_nicks(self.account, 1000, self.on_nicks_ready)
+        # mainloop.hold: la respuesta llega en el hilo de la interfaz y el
+        # hilo del historial no sostiene la ventana
+        self.session.logger.get_nicks(self.account, 1000,
+                                      mainloop.hold(self.on_nicks_ready))
 
     def fill_messages(self):
         '''fill the messages history (clear and refill if called another time)
         '''
         self.session.logger.get_messages(self.account, 1000,
-            self.on_messages_ready)
+            mainloop.hold(self.on_messages_ready))
 
     def fill_status(self):
         '''fill the status history (clear and refill if called another time)'''
         self.session.logger.get_status(self.account, 1000,
-            self.on_status_ready)
+            mainloop.hold(self.on_status_ready))
 
     def fill_chats(self):
         '''fill the chats history (clear and refill if called another time)'''
         self.session.logger.get_chats(self.account,
-            self.session.account.account, 1000, self.chats._on_chats_ready)
+            self.session.account.account, 1000,
+            mainloop.hold(self.chats._on_chats_ready))
 
     def add_nick(self, stat, timestamp, nick):
         '''add a nick to the list of nicks'''

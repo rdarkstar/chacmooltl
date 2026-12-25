@@ -65,6 +65,9 @@ def load_async(url, callback):
         return
     if _executor is None:
         _executor = ThreadPoolExecutor(DOWNLOADS)
+    # el hilo de descarga no debe sostener callback (suele llevar un
+    # widget): solo recibe la forma de avisar (ver mainloop.hold)
+    done = mainloop.hold(lambda content: _deliver(url, content, callback))
 
     def work():
         try:
@@ -72,7 +75,7 @@ def load_async(url, callback):
         except Exception as ex:
             log.info('could not load %s: %s', url, ex)
             content = None
-        in_main_thread(_deliver, url, content, callback)
+        done(content)
 
     _executor.submit(work)
 

@@ -83,6 +83,15 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   algo de un hilo a la ventana: mainloop.call_soon(func, *args) (o
   media.in_main_thread dentro de gui/qt6ui).
 
+  Importante: un hilo que no sea el de la interfaz nunca debe sostener
+  objetos de Qt (ni funciones que los lleven, como un método de una
+  ventana o un closure que use self). Si el hilo suelta la última
+  referencia, PySide6 destruye el objeto desde ahí y el programa se
+  puede cerrar de golpe. Para darle a otro hilo (el historial local, una
+  descarga) una función que toca la interfaz: mainloop.hold(func)
+  devuelve otra que solo lleva un número; al llamarla, func corre en el
+  hilo de la interfaz.
+
   Complementos con ventanas propias: usan los diálogos de
   extension.get_default('dialog') (option_check, option_text_choice...)
   o widgets de Qt (p. ej. contact_status_history_combo).

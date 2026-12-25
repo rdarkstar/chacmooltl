@@ -117,6 +117,8 @@ class Conversation(object):
         self.session.signals.contact_unblock_succeed.subscribe(
                 self.on_contact_unblock_succeed)
         self.session.signals.omemo_state.subscribe(self._on_omemo_state)
+        self.session.signals.local_history_needed.subscribe(
+            self._on_local_history_needed)
 
         extension.subscribe(self.on_conversation_info_extension_changed,
             'conversation info')
@@ -161,6 +163,8 @@ class Conversation(object):
         self.session.signals.contact_unblock_succeed.unsubscribe(
                 self.on_contact_unblock_succeed)
         self.session.signals.omemo_state.unsubscribe(self._on_omemo_state)
+        self.session.signals.local_history_needed.unsubscribe(
+            self._on_local_history_needed)
 
         extension.unsubscribe(self.on_conversation_info_extension_changed,
             'conversation info')
@@ -168,6 +172,19 @@ class Conversation(object):
             'below conversation')
         if self.below_conversation:
             self.below_conversation = None
+
+    def _on_local_history_needed(self, cid, account):
+        '''el servidor no dio historial para esta conversación: mostrar
+        los últimos mensajes guardados en este equipo'''
+        if cid != self.cid or account not in self.members:
+            return
+        load_local = getattr(self, 'load_local_history', None)
+        if load_local is None or \
+                not self.session.config.get_or_set('b_log_enabled', True):
+            return
+        limit = self.session.config.get_or_set('i_local_history', 20)
+        if limit:
+            load_local(int(limit))
 
     # --- cifrado (OMEMO en XMPP) ---
 

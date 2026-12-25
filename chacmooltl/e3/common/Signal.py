@@ -41,9 +41,18 @@ class Signal(object):
         '''remove the callback from the subscribers dict, raise KeyError if
         the callback is not registered (made this way to avoid abuse of the api)
         '''
-        for key, item in enumerate(self._subscribers):
-            if WeakMethod(callback).f == item.f:
-                del(self._subscribers[item])
+        # hay que comparar la función Y el objeto: antes solo se comparaba
+        # la función, así que con dos conversaciones abiertas, al cerrar
+        # una se desconectaba la otra (la primera que encontrara) y la
+        # cerrada se quedaba escuchando
+        target = WeakMethod(callback)
+        for item in list(self._subscribers):
+            try:
+                same = type(item) is type(target) and item == target
+            except Exception:
+                same = False
+            if same:
+                del self._subscribers[item]
                 return
 
     def emit(self, *args, **kwargs):

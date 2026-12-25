@@ -96,6 +96,36 @@ def _call(source_id):
     return False
 
 
+_held = {}
+_held_ids = itertools.count(1)
+
+
+def hold(callback):
+    '''para pasarle a otro hilo una función que toca la interfaz.
+
+    Se llama desde el hilo de la interfaz. callback se queda guardado aquí
+    y lo que se le pasa al otro hilo es una función que solo lleva un
+    número: al llamarla (una vez), callback corre en el hilo de la
+    interfaz con esos argumentos. Así el otro hilo nunca sostiene objetos
+    de Qt: si soltara el último, PySide6 los destruiría desde ese hilo y
+    el programa se puede cerrar de golpe (pasaba al cerrar una ventana
+    mientras otro hilo trabajaba para ella).'''
+    token = next(_held_ids)
+    with _lock:
+        _held[token] = callback
+
+    def deliver(*args):
+        call_soon(_deliver_held, token, args)
+    return deliver
+
+
+def _deliver_held(token, args):
+    with _lock:
+        callback = _held.pop(token, None)
+    if callback is not None:
+        callback(*args)
+
+
 def _run_idle(source_id):
     if _call(source_id):
         call_soon(_run_idle, source_id)

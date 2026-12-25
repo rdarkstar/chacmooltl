@@ -205,8 +205,13 @@ class Conversation(gui.Conversation, QWidget):
         # final; antes de eso los separadores todavía no saben cuánto miden
         if not getattr(self, '_panel_sized', False):
             self._panel_sized = True
-            # atado a self: si la conversación se cierra antes, no corre
-            QTimer.singleShot(0, self, self._apply_sizes)
+            # un temporizador hijo de la conversación: si ella se destruye
+            # antes, él también, y nunca se dispara sobre una ventana muerta
+            timer = QTimer(self)
+            timer.setSingleShot(True)
+            timer.timeout.connect(self._apply_sizes)
+            timer.timeout.connect(timer.deleteLater)
+            timer.start(0)
 
     def _apply_sizes(self):
         try:
@@ -524,11 +529,10 @@ class Conversation(gui.Conversation, QWidget):
             return
         account = self.members[0]
         me = self.session.contacts.me.account
-        from .media import in_main_thread
-
-        def ready(rows):
-            in_main_thread(self._show_local_history, account, me, rows or [])
-
+        import mainloop
+        # el hilo del historial no debe sostener la conversación
+        ready = mainloop.hold(lambda rows: self._show_local_history(
+            account, me, rows or []))
         logger.get_chats(me, account, int(limit), ready)
 
     def _show_local_history(self, account, me, rows):

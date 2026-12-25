@@ -24,7 +24,7 @@ import extension
 from gui.base import ConversationStatus
 
 from . import utils
-from .media import in_main_thread
+import mainloop
 
 log = logging.getLogger('qt6ui.ContactInformation')
 
@@ -194,9 +194,11 @@ class ChatWidget(QWidget):
         self.request_information(
             _('Loading chat history. Hang tight for a moment...'))
         self.request_chats_between(self.max_lines.value(),
-                                   self._chats_ready)
+                                   self._on_chats_ready)
 
     def request_chats_between(self, limit, callback):
+        '''callback corre en el hilo de la interfaz'''
+        callback = mainloop.hold(callback)
         self.session.logger.get_chats_between(
             self.account, self.session.account.account,
             self._timestamp(self.from_date),
@@ -209,7 +211,7 @@ class ChatWidget(QWidget):
             self.account, self.session.account.account,
             self._timestamp(self.from_date),
             self._timestamp(self.to_date, True), keywords,
-            self.max_lines.value(), self._chats_ready)
+            self.max_lines.value(), mainloop.hold(self._on_chats_ready))
 
     def _on_link(self, url):
         link = url.toString()
@@ -221,10 +223,6 @@ class ChatWidget(QWidget):
         else:
             import gui.base.Desktop
             gui.base.Desktop.open(link)
-
-    def _chats_ready(self, results):
-        '''llega desde el hilo del historial'''
-        in_main_thread(self._on_chats_ready, results)
 
     def _on_chats_ready(self, results):
         self._prepare_history()
@@ -339,19 +337,6 @@ class ContactInformation(gui.base.ContactInformation, QWidget):
         layout.addWidget(self.tabs)
         if getattr(session, 'logger', None) is not None:
             self.fill_all()
-
-    # el historial responde desde otro hilo
-    def on_nicks_ready(self, results):
-        in_main_thread(gui.base.ContactInformation.on_nicks_ready, self,
-                       results)
-
-    def on_messages_ready(self, results):
-        in_main_thread(gui.base.ContactInformation.on_messages_ready, self,
-                       results)
-
-    def on_status_ready(self, results):
-        in_main_thread(gui.base.ContactInformation.on_status_ready, self,
-                       results)
 
     def add_nick(self, stat, timestamp, nick):
         if self.nicks is not None:

@@ -75,7 +75,9 @@ EVENTS = (\
  'muc rooms discovered', 'muc older messages',
  'muc occupant avatar',
  # cifrado OMEMO: estado del candado de un contacto
- 'omemo state')
+ 'omemo state',
+ # el servidor no dio historial: usar el guardado en este equipo
+ 'local history needed')
 
 ACTIONS = (\
  'login'            , 'logout'           ,

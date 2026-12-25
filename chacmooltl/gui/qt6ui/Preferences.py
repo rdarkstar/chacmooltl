@@ -338,7 +338,6 @@ class GeneralPage(Page):
                                'long you have been inactive.'))
 
     def _on_delete_history(self):
-        from .media import in_main_thread
         button = self._history_button
 
         def answer(response, *args):
@@ -347,14 +346,13 @@ class GeneralPage(Page):
             button.setEnabled(False)
             self._history_label.setText(_('Deleting...'))
 
-            def done(count):
-                def show():
-                    button.setEnabled(True)
-                    self._history_label.setText(
-                        _('%d saved messages deleted') % (count or 0))
-                in_main_thread(show)
+            def show(count):
+                button.setEnabled(True)
+                self._history_label.setText(
+                    _('%d saved messages deleted') % (count or 0))
 
-            self.session.logger.delete_chats(None, done)
+            import mainloop
+            self.session.logger.delete_chats(None, mainloop.hold(show))
 
         extension.get_default('dialog').yes_no(
             _('Delete all conversations saved on this computer for this '

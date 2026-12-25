@@ -9,6 +9,7 @@
 
 import logging
 import time
+import weakref
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QTextCursor, QFont
@@ -23,15 +24,23 @@ from .media import in_main_thread
 MAX_LINES = 5000
 
 
+def _add_record(window_ref, record):
+    window = window_ref()
+    if window is not None:
+        window.add_record(record)
+
+
 class _Handler(logging.Handler):
-    '''recibe los mensajes (de cualquier hilo) y los pasa a la ventana'''
+    '''recibe los mensajes (de cualquier hilo) y los pasa a la ventana;
+    guarda solo una referencia débil, para que otro hilo nunca sostenga
+    la ventana'''
 
     def __init__(self, window):
         logging.Handler.__init__(self)
-        self.window = window
+        self.window_ref = weakref.ref(window)
 
     def emit(self, record):
-        in_main_thread(self.window.add_record, record)
+        in_main_thread(_add_record, self.window_ref, record)
 
 
 class DebugWindow(QWidget):

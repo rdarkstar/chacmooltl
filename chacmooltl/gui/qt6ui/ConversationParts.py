@@ -269,7 +269,10 @@ class ConversationToolbar(QToolBar):
         if action is None:
             return
         info = self.ENCRYPTION_STATES.get(state)
-        action.setVisible(info is not None)
+        try:
+            action.setVisible(info is not None)
+        except RuntimeError:
+            return   # la conversación ya se cerró
         if info is None:
             return
         closed, warning, text = info

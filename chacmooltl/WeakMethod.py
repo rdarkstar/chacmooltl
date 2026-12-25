@@ -65,6 +65,7 @@ class WeakMethodFree(object):
     def __str__(self):
         if self.f() is not None:
             return self.f().__class__.__name__ + "." + self.f().__name__
+        return '<dead function>'
 
 def WeakMethod(f):
     if hasattr(f, '__func__'):

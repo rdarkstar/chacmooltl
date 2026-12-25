@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLineEdit,
                                QListWidget, QListWidgetItem, QLabel,
                                QPushButton, QListView)
 
+import mainloop
 from . import media
 
 log = logging.getLogger('qt6ui.GifPicker')
@@ -95,18 +96,21 @@ class GifPicker(QDialog):
         self.more.hide()
         self.status.setText(_('Loading...'))
 
+        # el hilo no debe sostener la ventana (ver mainloop.hold)
+        provider = self.provider
+        done = mainloop.hold(lambda result, error:
+                             self._show_results(generation, result, error))
+
         def work():
             try:
                 if query:
-                    result = self.provider.search(query, page)
+                    result = provider.search(query, page)
                 else:
-                    result = self.provider.trending(page)
-                media.in_main_thread(self._show_results, generation, result,
-                                     None)
+                    result = provider.trending(page)
+                done(result, None)
             except Exception as ex:
                 log.info('GIF search failed: %s', ex)
-                media.in_main_thread(self._show_results, generation, None,
-                                     str(ex))
+                done(None, str(ex))
 
         threading.Thread(target=work, daemon=True).start()
 

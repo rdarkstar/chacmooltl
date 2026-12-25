@@ -194,8 +194,15 @@ class HistoryManager(object):
         try:
             archived = await self._fetch_archive(account)
         except Exception as ex:
-            log.debug('no history for %s: %s', account, ex)
+            log.info('the server gave no history for %s: %s', account,
+                     ex.__class__.__name__)
             archived = []
+        if not archived:
+            # el servidor no archiva (o no tiene esos mensajes): la
+            # interfaz carga los guardados en este equipo
+            log.info('no server history for %s, using the local one',
+                     account)
+            self.session.local_history_needed(cid, account)
 
         self._loading.discard(account)
         pending = self._pending.pop(account, [])

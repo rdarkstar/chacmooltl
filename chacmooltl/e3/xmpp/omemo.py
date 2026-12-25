@@ -318,7 +318,7 @@ class OmemoManager(object):
         mismo contacto salen en orden aunque cifrar tarde.'''
         lock = self._send_locks.setdefault(recipient, asyncio.Lock())
         async with lock:
-            await self._send(cid, recipient, body, mode, extra)
+            return await self._send(cid, recipient, body, mode, extra)
 
     async def _send(self, cid, recipient, body, mode, extra):
         import slixmpp
