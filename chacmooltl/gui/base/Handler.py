@@ -316,16 +316,26 @@ class ContactHandler(object):
 
     def on_add_contact_selected(self):
         '''called when add contact is selected'''
-        def add_cb(response, account=None, group=None):
+        # cada protocolo puede pedir cosas distintas (Telegram: teléfono o
+        # @usuario y un nombre, sin grupos)
+        options = getattr(self.session, 'add_contact_options', None)
+        options = options() if callable(options) else {}
+
+        def add_cb(response, account=None, group=None, name=None):
             '''callback to the add_dialog method, add the user and add him
             to the defined group'''
             if response == gui.stock.ADD:
                 if not self.session.valid_contact_account(account):
                     self.dialog.error(
-                        _('"%s" is not a valid contact address.\n'
-                          'Write it like user@server.org') % (account or ''))
+                        _('"%s" is not a valid contact address.\n') %
+                        (account or '') +
+                        options.get('example',
+                                    _('Write it like user@server.org')))
                     return
-                if group:
+                add_named = getattr(self.session, 'add_contact_named', None)
+                if add_named is not None:
+                    add_named(account, name or '')
+                elif group:
                     for group_to_find,group_obj in list(self.session.groups.items()):
                         if(group_obj.name == group):
                             self.session.add_to_group(account, group_obj.identifier)
@@ -333,8 +343,16 @@ class ContactHandler(object):
                     self.session.add_contact(account)
 
         group = self.contact_list.get_contact_selected_group()
-        self.dialog.add_contact(list(self.session.groups.values()),
-                                (group.name if group else None), add_cb)
+        groups = list(self.session.groups.values()) \
+            if options.get('groups', True) else None
+        if options:
+            self.dialog.add_contact(
+                groups, (group.name if group else None), add_cb,
+                account_hint=options.get('hint'),
+                ask_name=options.get('ask_name', False))
+        else:
+            self.dialog.add_contact(groups, (group.name if group else None),
+                                    add_cb)
 
     def on_remove_contact_selected(self):
         '''called when remove contact is selected'''
@@ -348,9 +366,13 @@ class ContactHandler(object):
         contact = self.contact_list.get_contact_selected()
 
         if contact:
+            # Telegram: el número de usuario no le dice nada a nadie
+            shown = contact.display_name \
+                if hasattr(self.session, 'display_account') \
+                else contact.account
             self.dialog.yes_no(
                 _("Are you sure you want to delete %s?") % \
-                (contact.account, ), remove_cb, contact.account)
+                (shown, ), remove_cb, contact.account)
         else:
             self.dialog.error(_('No contact selected'))
 

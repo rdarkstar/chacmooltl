@@ -273,28 +273,42 @@ class Dialog(object):
         window.show()
 
     @classmethod
-    def add_contact(cls, groups, group_selected, response_cb, title=None):
-        '''pide la dirección del contacto y (opcional) el grupo;
-        response_cb recibe (respuesta, cuenta, grupo)'''
+    def add_contact(cls, groups, group_selected, response_cb, title=None,
+                    account_hint=None, ask_name=False):
+        '''pide la dirección del contacto y (opcional) el grupo y el
+        nombre; response_cb recibe (respuesta, cuenta, grupo[, nombre]).
+        groups None: sin selector de grupo.'''
         window = _Window(title or _('Add user'), response_cb, ('', ''))
         form = QFormLayout()
         entry = QLineEdit()
+        if account_hint:
+            entry.setPlaceholderText(account_hint)
         combo = QComboBox()
         combo.addItem('')
         selected = 0
-        for index, group in enumerate(sorted(groups, key=lambda g: g.name)):
+        for index, group in enumerate(sorted(groups or [],
+                                             key=lambda g: g.name)):
             combo.addItem(group.name)
             if group.name == group_selected:
                 selected = index + 1
         combo.setCurrentIndex(selected)
         form.addRow(_('Account'), entry)
-        form.addRow(_('Group'), combo)
+        name_entry = None
+        if ask_name:
+            name_entry = QLineEdit()
+            name_entry.setPlaceholderText(_('Optional'))
+            form.addRow(_('Name'), name_entry)
+        if groups is not None:
+            form.addRow(_('Group'), combo)
         window.content.addLayout(form, 1)
-        window.setMinimumWidth(360)
+        window.setMinimumWidth(380)
 
         def answer(response):
-            window.respond(response, entry.text().strip().lower(),
-                           combo.currentText())
+            args = [response, entry.text().strip().lower(),
+                    combo.currentText()]
+            if name_entry is not None:
+                args.append(name_entry.text().strip())
+            window.respond(*args)
 
         window.add_button(stock.CANCEL, answer)
         window.add_button(stock.ADD, answer, default=True)

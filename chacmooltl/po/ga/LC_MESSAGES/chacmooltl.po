@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 11:34-0600\n"
+"POT-Creation-Date: 2026-12-25 12:42-0600\n"
 "PO-Revision-Date: 2012-09-12 14:27+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Irish <ga@li.org>\n"
@@ -17,6 +17,11 @@ msgid ""
 "A new version of %(name)s is available: %(new)s (you have %(current)s).\n"
 "\n"
 "Open the download page?"
+msgstr ""
+
+#: chacmooltl.py
+#, python-format
+msgid "Could not add %s: %s"
 msgstr ""
 
 #: chacmooltl.py
@@ -93,11 +98,21 @@ msgid "Password (optional)"
 msgstr ""
 
 #: e3/telegram/Session.py
+msgid "Phone (+52...) or @username"
+msgstr ""
+
+#: e3/telegram/Session.py
 msgid "Phone number (+52...)"
 msgstr ""
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
+msgstr ""
+
+#: e3/telegram/Session.py
+msgid ""
+"Write a phone number with its country code (+5215512345678) or a Telegram "
+"@username"
 msgstr ""
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
@@ -277,7 +292,20 @@ msgid "[Voice message]"
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "it is not a phone number or a @username"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid "not connected to Telegram"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "that name is a group or a channel, not a person"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid ""
+"that number does not use Telegram (or does not let others find it by number)"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -287,6 +315,10 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "there is no Telegram user with that name"
 msgstr ""
 
 #: e3/xmpp/Worker.py
@@ -501,9 +533,7 @@ msgstr ""
 
 #: gui/base/Handler.py
 #, python-format
-msgid ""
-"\"%s\" is not a valid contact address.\n"
-"Write it like user@server.org"
+msgid "\"%s\" is not a valid contact address.\n"
 msgstr ""
 
 #: gui/base/Handler.py
@@ -557,6 +587,10 @@ msgstr ""
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
+msgstr ""
+
+#: gui/base/Handler.py
+msgid "Write it like user@server.org"
 msgstr ""
 
 #: gui/base/Handler.py
@@ -1057,7 +1091,7 @@ msgstr ""
 msgid "Moderator"
 msgstr ""
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Name"
 msgstr "Ainm"
 
@@ -1314,6 +1348,10 @@ msgstr "Leasainm:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Open"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Optional"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py

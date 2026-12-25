@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 11:34-0600\n"
+"POT-Creation-Date: 2026-12-25 12:42-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -23,6 +23,11 @@ msgstr ""
 "Hay una versión nueva de %(name)s: %(new)s (tienes la %(current)s).\n"
 "\n"
 "¿Abrir la página de descarga?"
+
+#: chacmooltl.py
+#, python-format
+msgid "Could not add %s: %s"
+msgstr "No se pudo agregar a %s: %s"
 
 #: chacmooltl.py
 msgid "Login code"
@@ -98,12 +103,24 @@ msgid "Password (optional)"
 msgstr "Contraseña (opcional)"
 
 #: e3/telegram/Session.py
+msgid "Phone (+52...) or @username"
+msgstr "Teléfono (+52...) o @usuario"
+
+#: e3/telegram/Session.py
 msgid "Phone number (+52...)"
 msgstr "Teléfono con lada (+52...)"
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
 msgstr "Contraseña de verificación en dos pasos (si tienes)"
+
+#: e3/telegram/Session.py
+msgid ""
+"Write a phone number with its country code (+5215512345678) or a Telegram "
+"@username"
+msgstr ""
+"Escribe un teléfono con la lada del país (+5215512345678) o un @usuario de "
+"Telegram"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
@@ -290,8 +307,22 @@ msgid "[Voice message]"
 msgstr "[Mensaje de voz]"
 
 #: e3/telegram/Worker.py
+msgid "it is not a phone number or a @username"
+msgstr "no es un número de teléfono ni un @usuario"
+
+#: e3/telegram/Worker.py
 msgid "not connected to Telegram"
 msgstr "no hay conexión con Telegram"
+
+#: e3/telegram/Worker.py
+msgid "that name is a group or a channel, not a person"
+msgstr "ese nombre es de un grupo o canal, no de una persona"
+
+#: e3/telegram/Worker.py
+msgid ""
+"that number does not use Telegram (or does not let others find it by number)"
+msgstr ""
+"ese número no usa Telegram (o no deja que lo encuentren por su número)"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -301,6 +332,10 @@ msgstr "el archivo es demasiado grande (%s)"
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
 msgstr "el mensaje ya no existe"
+
+#: e3/telegram/Worker.py
+msgid "there is no Telegram user with that name"
+msgstr "no hay ningún usuario de Telegram con ese nombre"
 
 #: e3/xmpp/Worker.py
 msgid ""
@@ -546,12 +581,8 @@ msgstr ""
 
 #: gui/base/Handler.py
 #, python-format
-msgid ""
-"\"%s\" is not a valid contact address.\n"
-"Write it like user@server.org"
-msgstr ""
-"«%s» no es una dirección de contacto válida.\n"
-"Escríbela así: usuario@servidor.org"
+msgid "\"%s\" is not a valid contact address.\n"
+msgstr "«%s» no es una dirección de contacto válida.\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
@@ -607,6 +638,10 @@ msgstr "No hay actualizaciones disponibles"
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
 msgstr "Dirección de la sala (por ejemplo sala@conference.servidor)"
+
+#: gui/base/Handler.py
+msgid "Write it like user@server.org"
+msgstr "Escríbela así: usuario@servidor.org"
 
 #: gui/base/Handler.py
 msgid "translator-credits"
@@ -1186,7 +1221,7 @@ msgstr ""
 msgid "Moderator"
 msgstr "Moderador"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Name"
 msgstr "Nombre"
 
@@ -1452,6 +1487,10 @@ msgstr "Apodo:"
 #: gui/qt6ui/Dialog.py
 msgid "Open"
 msgstr "Abrir"
+
+#: gui/qt6ui/Dialog.py
+msgid "Optional"
+msgstr "Opcional"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"

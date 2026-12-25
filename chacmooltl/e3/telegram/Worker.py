@@ -36,7 +36,7 @@ import e3
 import Info
 
 from . import apikeys
-from .Session import normalize_phone
+from .Session import normalize_phone, normalize_username
 
 log = logging.getLogger('telegram.Worker')
 
@@ -1617,6 +1617,100 @@ class Worker(e3.Worker):
         message = (message or '')[:BIO_LIMIT]
         self._spawn(self._set_bio(message))
         e3.base.Worker._handle_action_set_message(self, message)
+
+    # ------------------------------------------------------------------
+    # agenda: agregar y quitar contactos
+
+    def _handle_action_add_contact(self, account, name=''):
+        self._spawn(self._add_contact(account, name))
+
+    def _add_failed(self, account, reason):
+        log.info('could not add %s: %s', account, reason)
+        self.session.contact_add_failed(account, reason)
+
+    async def _add_contact(self, account, name):
+        from telethon import functions, types
+        phone = normalize_phone(account)
+        username = None if phone else normalize_username(account)
+        name = ' '.join((name or '').split())
+        first, last = self.split_name(name) if name else ('', '')
+        try:
+            if phone:
+                result = await self.client(
+                    functions.contacts.ImportContactsRequest(contacts=[
+                        types.InputPhoneContact(
+                            client_id=int(time.time() * 1000) % 2 ** 31,
+                            phone=phone, first_name=first or phone,
+                            last_name=last)]))
+                users = list(getattr(result, 'users', []))
+                if not users:
+                    self._add_failed(account, _('that number does not use '
+                                                'Telegram (or does not let '
+                                                'others find it by number)'))
+                    return
+                user = users[0]
+            elif username:
+                try:
+                    found = await self.client(
+                        functions.contacts.ResolveUsernameRequest(
+                            username=username))
+                except Exception:
+                    self._add_failed(account, _('there is no Telegram user '
+                                                'with that name'))
+                    return
+                users = [user for user in getattr(found, 'users', [])
+                         if type(user).__name__ == 'User']
+                if not users:
+                    self._add_failed(account, _('that name is a group or a '
+                                                'channel, not a person'))
+                    return
+                user = users[0]
+                if not first:
+                    first = user.first_name or username
+                    last = user.last_name or ''
+                await self.client(functions.contacts.AddContactRequest(
+                    id=user,
+                    first_name=first, last_name=last, phone='',
+                    add_phone_privacy_exception=False))
+            else:
+                self._add_failed(account, _('it is not a phone number or a '
+                                            '@username'))
+                return
+        except Exception as ex:
+            reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
+            self._add_failed(account, reason or ex.__class__.__name__)
+            return
+
+        contact_id = str(user.id)
+        if contact_id == str(self._me_id):
+            return
+        is_new = contact_id not in self.session.contacts.contacts
+        contact, old_nick = self._add_user(user)
+        if first:
+            contact.nick = ' '.join(part for part in (first, last) if part)
+        if is_new:
+            self.session.contact_add_succeed(contact_id)
+        else:
+            self.session.contact_attr_changed(contact_id, 'nick', old_nick)
+        self._spawn(self._load_photos([user]))
+
+    def _handle_action_remove_contact(self, account):
+        self._spawn(self._remove_contact(account))
+
+    async def _remove_contact(self, account):
+        '''la quita de la agenda de Telegram (la conversación queda)'''
+        from telethon import functions
+        if account in self._rooms or account == self._saved:
+            return
+        try:
+            await self.client(functions.contacts.DeleteContactsRequest(
+                id=[int(account)]))
+        except Exception as ex:
+            log.warning('could not remove %s: %r', account, ex)
+            self.session.contact_remove_failed(account)
+            return
+        self._users.pop(account, None)
+        self.session.contact_remove_succeed(account)
 
     def _handle_action_set_nick(self, nick):
         self._spawn(self._set_name(nick))

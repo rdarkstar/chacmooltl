@@ -22,6 +22,18 @@ except ImportError:
     AVAILABLE = False
 
 
+def normalize_username(text):
+    '''"@Usuario" o "usuario" -> "usuario"; None si no puede ser un
+    nombre de usuario de Telegram'''
+    text = (text or '').strip()
+    if text.lower().startswith('https://t.me/'):
+        text = text[len('https://t.me/'):]
+    text = text.lstrip('@')
+    if re.match(r'^[A-Za-z][A-Za-z0-9_]{3,31}$', text):
+        return text.lower()
+    return None
+
+
 def normalize_phone(text):
     '''"+52 (55) 1234-5678" -> "+525512345678"; None si no parece número'''
     text = (text or '').strip()
@@ -65,6 +77,8 @@ class Session(e3.Session):
                     e3.Session.SERVICE_CONTACT_PM,
                     # el nick es el nombre de la cuenta de Telegram
                     e3.Session.SERVICE_CONTACT_NICK,
+                    # agregar y quitar contactos de la agenda de Telegram
+                    e3.Session.SERVICE_CONTACT_MANAGING,
                     # mandar fotos y archivos
                     e3.Session.SERVICE_FILETRANSFER]
 
@@ -208,4 +222,23 @@ class Session(e3.Session):
         return ''
 
     def valid_contact_account(self, account):
-        return normalize_phone(account) is not None
+        '''teléfono con lada o @usuario'''
+        return normalize_phone(account) is not None or \
+            normalize_username(account) is not None
+
+    def add_contact_options(self):
+        '''cómo pedir un contacto nuevo en la ventana de Agregar contacto'''
+        return {'hint': _('Phone (+52...) or @username'),
+                'example': _('Write a phone number with its country code '
+                             '(+5215512345678) or a Telegram @username'),
+                'ask_name': True,
+                'groups': False}
+
+    def add_contact(self, account):
+        self.add_contact_named(account, '')
+
+    def add_contact_named(self, account, name):
+        '''agrega a la agenda de Telegram un teléfono o un @usuario, con el
+        nombre que se escriba (si no, el suyo); si falla, el evento
+        contact_add_failed(cuenta, motivo)'''
+        self.add_action(e3.Action.ACTION_ADD_CONTACT, (account, name))

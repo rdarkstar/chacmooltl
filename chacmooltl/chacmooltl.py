@@ -318,6 +318,7 @@ class Controller(object):
         signals.disconnected.subscribe(self.on_disconnected)
         signals.picture_change_succeed.subscribe(self.on_picture_change_succeed)
         signals.login_input_needed.subscribe(self.on_login_input_needed)
+        signals.contact_add_failed.subscribe(self.on_contact_add_failed)
 
         #let's start dbus and unity launcher
         self.dbus_ext.set_new_session(self.session, self.window)
@@ -439,7 +440,8 @@ class Controller(object):
                     ('disconnected', self.on_disconnected),
                     ('picture_change_succeed',
                      self.on_picture_change_succeed),
-                    ('login_input_needed', self.on_login_input_needed)):
+                    ('login_input_needed', self.on_login_input_needed),
+                    ('contact_add_failed', self.on_contact_add_failed)):
                 signal = getattr(signals, name, None)
                 if signal is not None:
                     signal.unsubscribe(callback)
@@ -599,6 +601,12 @@ class Controller(object):
         self.config.b_use_ipv6 = use_ipv6
         self.config.service = service
         self._save_proxy_settings(proxy)
+
+    def on_contact_add_failed(self, account, reason=None, *args):
+        '''no se pudo agregar un contacto: decir por qué'''
+        if reason:
+            extension.get_default('dialog').error(
+                _('Could not add %s: %s') % (account, reason))
 
     def on_login_input_needed(self, kind, message):
         '''el inicio de sesión pide un dato más: el código que manda
