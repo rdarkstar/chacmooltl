@@ -180,7 +180,12 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     como texto; Session.display_account da el @usuario o el teléfono para
     mostrar. Lista = agenda (contacts.GetContacts) + personas con chat.
   - Estado: disponible u ocupado = "en línea" (UpdateStatus renovado
-    cada 3 minutos); ausente o invisible = desconectado. Mensaje personal
+    cada 3 minutos); ausente o invisible = desconectado. Los de los
+    contactos llegan con events.UserUpdate, pero Telegram no siempre
+    avisa (p. ej. quien acaba de agregarnos): cada minuto se piden con
+    contacts.GetStatuses; quien nos escribe se toma como en línea un
+    rato. La agenda (nombres y fotos) se vuelve a pedir cada 10 minutos,
+    y los datos de alguien sin foto cuando se conecta (máx. cada 5 min). Mensaje personal
     = biografía (70 caracteres).
   - Fase 1: texto uno a uno, historial (últimos 30), «escribiendo...»,
     fotos de perfil (solo se bajan las que cambiaron:

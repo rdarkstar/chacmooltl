@@ -62,6 +62,13 @@ PHOTOS_FILE = 'telegram-photos.json'
 MEDIA_DIR = 'telegram-media'
 # cada cuánto se pregunta si ya leyeron (si no llegó el aviso)
 RECEIPT_POLL = 30
+# cada cuánto se piden los estados de los contactos
+STATUS_POLL = 60
+# cada cuánto se vuelven a pedir los datos de la agenda (nombres y fotos:
+# p. ej. alguien que nos acaba de agregar y deja ver su foto a sus contactos)
+PROFILE_POLL = 600
+# para una sola persona, no más de una vez en este tiempo
+PROFILE_RETRY = 300
 # GIF de Telegram (MP4) y stickers de video -> GIF animado con ffmpeg
 MAX_ANIMATION_BYTES = 8 * 1024 * 1024
 ANIMATION_ARGS = [
@@ -300,6 +307,8 @@ class Worker(e3.Worker):
         self._sent_ids = set()       # mensajes que mandamos desde aquí
         self._read_outbox = {}       # chat -> último mensaje nuestro leído
         self._outbox = {}            # chat -> [(id, clave)] aún sin leer
+        self._assumed_online = {}    # cuenta -> hasta cuándo (nos escribió)
+        self._profile_checked = {}   # cuenta -> cuándo se pidieron sus datos
         self._msgs = collections.OrderedDict()   # (chat, id) -> mensaje
 
     # ------------------------------------------------------------------
@@ -651,6 +660,8 @@ class Worker(e3.Worker):
         self._spawn(self._load_photos([me] + users + rooms))
         self._spawn(self._watch_disconnect())
         self._spawn(self._poll_receipts())
+        self._spawn(self._poll_statuses())
+        self._spawn(self._poll_profiles())
 
     async def _load_dialogs(self):
         '''(usuarios, grupos): la agenda de Telegram más los chats
@@ -846,12 +857,23 @@ class Worker(e3.Worker):
             if cid is not None:
                 self.session.user_typing(cid, account)
             return
-        online = event.online
-        if online is None:
+        user_status = getattr(event, 'status', None)
+        if user_status is None:
             return
-        new = e3.status.ONLINE if online else e3.status.OFFLINE
+        log.debug('telegram: status of %s: %s', account,
+                  type(user_status).__name__)
+        self._set_user_status(account, user_status)
+
+    def _set_user_status(self, account, user_status):
+        '''estado de un contacto según Telegram; avisa si cambió'''
+        if account not in self.session.contacts.contacts or \
+                account == self._saved or account in self._rooms:
+            return
+        new = status_of(user_status)
         contact = self._contact(account)
         old = contact.status
+        if new == e3.status.ONLINE:
+            self._check_profile(account)
         if old == new:
             return
         contact.status = new
@@ -874,6 +896,14 @@ class Worker(e3.Worker):
         if msg.out and self._consume_sending(account, msg):
             return   # el que acabamos de mandar desde aquí
 
+        if not msg.out and account != self._saved:
+            # quien acaba de escribirnos está en línea (si no es así, la
+            # siguiente consulta de estados lo corrige)
+            from telethon.tl import types
+            self._set_user_status(account, types.UserStatusOnline(
+                expires=datetime.datetime.now(datetime.timezone.utc) +
+                datetime.timedelta(minutes=5)))
+            self._assumed_online[account] = time.time() + 5 * 60
         if account not in self._users and account != self._saved:
             try:
                 chat = await event.get_chat()
@@ -1532,6 +1562,101 @@ class Worker(e3.Worker):
             chat = str(utils.get_peer_id(dialog.peer))
             self._apply_read(chat, dialog.read_outbox_max_id or 0)
 
+    async def _poll_statuses(self):
+        '''Telegram no siempre avisa cuando un contacto se conecta (p. ej.
+        si acaba de agregarnos): cada minuto se piden los estados de la
+        agenda, como hacen las apps de Telegram'''
+        while not self._quitting:
+            await asyncio.sleep(STATUS_POLL)
+            if self._logged_in:
+                await self._refresh_statuses()
+
+    async def _poll_profiles(self):
+        while not self._quitting:
+            await asyncio.sleep(PROFILE_POLL)
+            if self._logged_in:
+                await self._refresh_profiles()
+
+    async def _refresh_profiles(self):
+        '''vuelve a pedir la agenda: nombres y fotos nuevas'''
+        from telethon import functions
+        try:
+            result = await self.client(
+                functions.contacts.GetContactsRequest(hash=0))
+        except Exception as ex:
+            log.debug('no contacts: %r', ex)
+            return
+        users = [user for user in getattr(result, 'users', [])
+                 if user.id != self._me_id and
+                 not getattr(user, 'deleted', False)]
+        now = time.time()
+        for user in users:
+            self._profile_checked[str(user.id)] = now
+            self._update_user(user)
+        await self._load_photos(users)
+
+    def _update_user(self, user):
+        account = str(user.id)
+        is_new = account not in self.session.contacts.contacts
+        contact, old_nick = self._add_user(user)
+        if is_new:
+            self.session.contact_add_succeed(account)
+        elif old_nick != contact.nick:
+            self.session.contact_attr_changed(account, 'nick', old_nick)
+
+    def _check_profile(self, account):
+        '''datos frescos de una persona sin foto (en segundo plano y no
+        muy seguido): al agregarnos puede empezar a dejarnos verla'''
+        contact = self.session.contacts.contacts.get(account)
+        if contact is None or account == self._saved or \
+                account in self._rooms:
+            return
+        avatars = self.session.caches.get_avatar_cache(account)
+        if 'last' in avatars:
+            return
+        now = time.time()
+        if now - self._profile_checked.get(account, 0) < PROFILE_RETRY:
+            return
+        self._profile_checked[account] = now
+        self._spawn(self._fetch_profile(account))
+
+    async def _fetch_profile(self, account):
+        from telethon import functions
+        try:
+            users = await self.client(functions.users.GetUsersRequest(
+                id=[int(account)]))
+        except Exception as ex:
+            log.debug('no profile for %s: %r', account, ex)
+            return
+        users = [user for user in users or ()
+                 if type(user).__name__ == 'User']
+        for user in users:
+            self._update_user(user)
+        await self._load_photos(users)
+
+    async def _refresh_statuses(self):
+        from telethon import functions
+        try:
+            statuses = await self.client(
+                functions.contacts.GetStatusesRequest())
+        except Exception as ex:
+            log.debug('no contact statuses: %r', ex)
+            return
+        seen = set()
+        for item in statuses or ():
+            account = str(item.user_id)
+            seen.add(account)
+            self._assumed_online.pop(account, None)
+            self._set_user_status(account, item.status)
+        # a quien no está en la agenda se le supuso «en línea» porque nos
+        # escribió: pasado un rato, desconectado
+        from telethon.tl import types
+        now = time.time()
+        for account, until in list(self._assumed_online.items()):
+            if account not in seen and until < now:
+                del self._assumed_online[account]
+                self._set_user_status(account, types.UserStatusEmpty())
+
     async def _poll_receipts(self):
         '''cada tanto, en las conversaciones abiertas con mensajes nuestros
         sin leer, se pregunta si ya los leyeron (por si no llega el aviso)'''
@@ -1693,6 +1818,7 @@ class Worker(e3.Worker):
         if old_nick != contact.nick:
             self.session.contact_attr_changed(contact_id, 'nick', old_nick)
         self._spawn(self._load_photos([user]))
+        self._spawn(self._refresh_statuses())
         if message:
             # el primer mensaje: con él, Telegram le ofrece agregarnos
             await self._send_first_message(contact_id, message)
