@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 15:35-0600\n"
+"POT-Creation-Date: 2026-12-24 18:40-0600\n"
 "PO-Revision-Date: 2012-06-09 11:09+0000\n"
 "Last-Translator: Eugene Marshal <Unknown>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -679,6 +679,10 @@ msgid "Open folder"
 msgstr "Открыть каталог"
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Operating system"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Owner"
 msgstr ""
 
@@ -699,12 +703,20 @@ msgid "Private chat"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Program"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
 msgstr "Отклонить передачу"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
 msgstr "Привлечь внимание"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Resource"
+msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"

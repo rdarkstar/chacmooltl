@@ -15,6 +15,7 @@ import os
 import logging
 from datetime import datetime, timezone
 
+import slixmpp
 from slixmpp.exceptions import IqError, IqTimeout
 
 import e3
@@ -372,24 +373,55 @@ class MucManager(object):
         info = dict(self.occupants.get(room, {}).get(nick, {}))
         info['nick'] = nick
         info['room'] = room
-        try:
-            vcard = await self.worker.client['xep_0054'].get_vcard(
-                '%s/%s' % (room, nick), timeout=15)
-            card = vcard['vcard_temp']
-            for key, field in (('fullname', 'FN'), ('nickname', 'NICKNAME'),
-                               ('birthday', 'BDAY'), ('url', 'URL'),
-                               ('description', 'DESC')):
-                value = card[field]
-                if isinstance(value, (list, tuple)):
-                    value = value[0] if value else ''
-                if value:
-                    info[key] = str(value)
-            photo = card['PHOTO']['BINVAL']
-            if photo:
-                info['avatar'] = bytes(photo)
-        except Exception as ex:
-            # mucha gente no tiene vCard o su cliente no lo responde
-            log.debug('no vcard for %s/%s: %s', room, nick, ex)
+        if info.get('jid'):
+            # la dirección real (solo si la sala la deja ver) trae el
+            # recurso, el nombre que el otro le dio a esa conexión
+            real = slixmpp.JID(info['jid'])
+            info['jid'] = real.bare
+            if real.resource:
+                info['resource'] = real.resource
+        target = '%s/%s' % (room, nick)
+
+        async def fetch_vcard():
+            try:
+                vcard = await self.worker.client['xep_0054'].get_vcard(
+                    target, timeout=15)
+                card = vcard['vcard_temp']
+                for key, field in (('fullname', 'FN'),
+                                   ('nickname', 'NICKNAME'),
+                                   ('birthday', 'BDAY'), ('url', 'URL'),
+                                   ('description', 'DESC')):
+                    value = card[field]
+                    if isinstance(value, (list, tuple)):
+                        value = value[0] if value else ''
+                    if value:
+                        info[key] = str(value)
+                photo = card['PHOTO']['BINVAL']
+                if photo:
+                    info['avatar'] = bytes(photo)
+            except Exception as ex:
+                # mucha gente no tiene vCard o su cliente no lo responde
+                log.debug('no vcard for %s: %s', target, ex)
+
+        async def fetch_version():
+            # XEP-0092: la sala le pasa la pregunta al participante, así
+            # que funciona aunque su dirección real esté oculta
+            try:
+                iq = await self.worker.client['xep_0092'].get_version(
+                    target, timeout=10)
+                version = iq['software_version']
+                program = ' '.join(part for part in (
+                    str(version['name'] or '').strip(),
+                    str(version['version'] or '').strip()) if part)
+                if program:
+                    info['client'] = program
+                system = str(version['os'] or '').strip()
+                if system:
+                    info['os'] = system
+            except Exception as ex:
+                log.debug('no software version for %s: %s', target, ex)
+
+        await asyncio.gather(fetch_vcard(), fetch_version())
         self.session.muc_occupant_info(room, nick, info)
 
     def on_groupchat_message(self, msg):
