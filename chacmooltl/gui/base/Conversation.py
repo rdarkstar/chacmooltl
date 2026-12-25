@@ -19,6 +19,7 @@ nothing more'''
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
+import copy
 import datetime
 import extension
 import e3
@@ -532,9 +533,17 @@ class Conversation(object):
                 message.timestamp = datetime.datetime.utcnow()
             self._transcript.append(('out', message, None, cedict, None))
 
+        # el color elegido puede no leerse con el tema (negro, el de
+        # siempre, en un tema oscuro): se muestra con uno que sí, sin
+        # cambiar el que está guardado
+        style = self.cstyle
+        shown = self.readable_received_color(style.color)
+        if shown is not style.color:
+            style = copy.copy(style)
+            style.color = shown
         msg = self.conv_status.pre_process_message(self.session.contacts.me,
             message, False, cedict, self.emcache.path, message.timestamp,
-            message.type, self.cstyle)
+            message.type, style)
         msg.encrypted = getattr(message, 'encrypted', False)
 
         self.output.send_message(msg)

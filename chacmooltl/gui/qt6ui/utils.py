@@ -327,3 +327,41 @@ def accent_tab_bar():
             painter.end()
 
     return AccentTabBar()
+
+
+def _luminance(color):
+    '''brillo de un color e3, de 0 (negro) a 1 (blanco). Algunos diálogos
+    viejos guardaban los componentes en 16 bits (0-65535).'''
+    parts = [color.red, color.green, color.blue]
+    if max(parts) > 255:
+        parts = [p / 257.0 for p in parts]
+    red, green, blue = parts
+    return (0.299 * red + 0.587 * green + 0.114 * blue) / 255.0
+
+
+def readable_color(color):
+    '''el color con que conviene mostrar un texto del color e3 color: si
+    casi no se distingue del fondo del tema (negro en un tema oscuro,
+    blanco o muy claro en uno claro), el color de texto del tema; si se
+    lee bien (verde, azul, rojo...), el mismo. Se lee de la paleta de la
+    aplicación, no de un widget, porque un widget con color propio ya no
+    dice cuál es el del tema.'''
+    import e3
+    from PySide6.QtGui import QPalette, QGuiApplication
+    palette = QGuiApplication.palette()
+    text = palette.color(QPalette.Text)
+    base = palette.color(QPalette.Base)
+    theme = e3.base.Color(text.red(), text.green(), text.blue())
+    if color is None:
+        return theme
+    try:
+        brightness = _luminance(color)
+    except Exception:
+        return color
+    dark_theme = (0.299 * base.red() + 0.587 * base.green() +
+                  0.114 * base.blue()) / 255.0 < 0.5
+    if dark_theme and brightness < 0.35:
+        return theme
+    if not dark_theme and brightness > 0.75:
+        return theme
+    return color

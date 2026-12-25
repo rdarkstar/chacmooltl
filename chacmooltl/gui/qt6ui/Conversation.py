@@ -248,31 +248,9 @@ class Conversation(gui.Conversation, QWidget):
     # --- colores ---
 
     def readable_received_color(self, color):
-        '''si el color de un mensaje recibido casi no se lee sobre el fondo
-        del tema, se usa el color de texto del tema'''
-        from PySide6.QtGui import QPalette
-        text = self.palette().color(QPalette.Text)
-        theme = e3.base.Color(text.red(), text.green(), text.blue())
-        if color is None:
-            return theme
-
-        def luminance(c):
-            parts = [c.red, c.green, c.blue]
-            if max(parts) > 255:
-                parts = [p / 257.0 for p in parts]
-            red, green, blue = parts
-            return (0.299 * red + 0.587 * green + 0.114 * blue) / 255.0
-
-        try:
-            brightness = luminance(color)
-        except Exception:
-            return color
-        dark_theme = luminance(theme) > 0.5
-        if dark_theme and brightness < 0.35:
-            return theme
-        if not dark_theme and brightness > 0.75:
-            return theme
-        return color
+        '''si un color casi no se lee sobre el fondo del tema, se usa el
+        color de texto del tema (ver utils.readable_color)'''
+        return utils.readable_color(color)
 
     # --- cambios de configuración y de extensiones ---
 

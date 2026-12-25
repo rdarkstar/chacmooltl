@@ -477,11 +477,48 @@ class InputText(QTextEdit):
         font.setUnderline(bool(style.underline))
         font.setStrikeOut(bool(style.strike))
         self.setFont(font)
+        self._style = style
+        self._apply_color()
+        self._watch_theme()
+
+    def _apply_color(self):
+        '''el color elegido, o el del tema si con ese no se leería (p. ej.
+        negro en un tema oscuro); se vuelve a revisar si cambia el tema'''
+        style = getattr(self, '_style', None)
+        if style is None:
+            return
         try:
-            color = '#' + style.color.to_hex()
-            self.setStyleSheet('QTextEdit { color: %s; }' % color)
+            color = '#' + utils.readable_color(style.color).to_hex()
         except Exception:
-            pass
+            return
+        sheet = 'QTextEdit { color: %s; }' % color
+        if self.styleSheet() != sheet:
+            self.setStyleSheet(sheet)
+
+    def _watch_theme(self):
+        '''volver a elegir el color si cambia el tema (claro u oscuro). Se
+        escucha a la aplicación: a un widget con hoja de estilo propia no
+        le llega el aviso de cambio de paleta.'''
+        if getattr(self, '_watching_theme', False):
+            return
+        self._watching_theme = True
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance()
+        signals = [getattr(app, 'paletteChanged', None)]
+        hints = app.styleHints() if hasattr(app, 'styleHints') else None
+        signals.append(getattr(hints, 'colorSchemeChanged', None))
+        for signal in signals:
+            if signal is not None:
+                try:
+                    signal.connect(self._on_theme_changed)
+                except Exception:
+                    pass
+
+    def _on_theme_changed(self, *args):
+        try:
+            self._apply_color()
+        except RuntimeError:
+            pass   # el cuadro ya se cerró
 
     def keyPressEvent(self, event):
         key = event.key()
