@@ -91,7 +91,7 @@ import datetime
 import Info
 try:
     contrib = open("CONTRIBUTORS", "r", encoding="utf-8")
-    Info.EMESENE_CONTRIBUTORS = contrib.read().split("\n")
+    Info.EMESENE_CONTRIBUTORS = contrib.read().rstrip("\n").split("\n")
     contrib.close()
 except: #gotta catch 'em all!
     Info.EMESENE_CONTRIBUTORS = ['BUG: CONTRIBUTORS file is missing!',
