@@ -25,7 +25,9 @@ class Group(object):
         self.name = name
         self.identifier = identifier or '0'
         self.contacts = contacts or []
-        self.type = type_ or Group.STANDARD
+        # ONLINE vale 0: con «type_ or STANDARD» el grupo «Conectado»
+        # quedaba como grupo normal (y contaba 0 conectados)
+        self.type = Group.STANDARD if type_ is None else type_
 
     def dict(self):
         '''return a dict representing the object'''

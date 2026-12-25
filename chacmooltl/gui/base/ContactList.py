@@ -47,13 +47,17 @@ class ContactList(object):
         self.no_group = None
         self.offline_group = None
 
+        # Para una cuenta nueva: todos los contactos, conectados o no,
+        # ordenados por estado, con los desconectados en su propio grupo (en Telegram casi nadie aparece «en línea»:
+        # ocultando a los desconectados la lista se vería vacía). Cada cuenta
+        # guarda después lo que el usuario elija en Opciones.
         self.session.config.get_or_set('b_order_by_name', True)
-        self.session.config.get_or_set('b_order_by_group', True)
+        self.session.config.get_or_set('b_order_by_group', False)
         self.session.config.get_or_set('b_show_nick', True)
         self.session.config.get_or_set('b_show_empty_groups', False)
-        self.session.config.get_or_set('b_show_offline', False)
+        self.session.config.get_or_set('b_show_offline', True)
         self.session.config.get_or_set('b_show_blocked', False)
-        self.session.config.get_or_set('b_group_offline', False)
+        self.session.config.get_or_set('b_group_offline', True)
         group_state = self.session.config.get_or_set('d_group_state', {})
 
         self.group_state = {}
