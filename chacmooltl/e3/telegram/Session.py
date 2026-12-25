@@ -63,6 +63,8 @@ class Session(e3.Session):
     CAPABILITIES = [e3.Session.SERVICE_STATUS,
                     # el mensaje personal es la biografía de Telegram
                     e3.Session.SERVICE_CONTACT_PM,
+                    # el nick es el nombre de la cuenta de Telegram
+                    e3.Session.SERVICE_CONTACT_NICK,
                     # mandar fotos y archivos
                     e3.Session.SERVICE_FILETRANSFER]
 

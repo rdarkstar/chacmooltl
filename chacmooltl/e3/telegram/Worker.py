@@ -55,6 +55,8 @@ PHOTO_PAUSE = 0.3
 SENDING_TTL = 30
 # la biografía (mensaje personal) admite 70 caracteres sin Premium
 BIO_LIMIT = 70
+# nombre y apellido de Telegram: 64 caracteres cada uno
+NAME_LIMIT = 64
 
 PHOTOS_FILE = 'telegram-photos.json'
 MEDIA_DIR = 'telegram-media'
@@ -1615,6 +1617,43 @@ class Worker(e3.Worker):
         message = (message or '')[:BIO_LIMIT]
         self._spawn(self._set_bio(message))
         e3.base.Worker._handle_action_set_message(self, message)
+
+    def _handle_action_set_nick(self, nick):
+        self._spawn(self._set_name(nick))
+
+    @staticmethod
+    def split_name(nick):
+        '''el nick va completo en el nombre de Telegram (así se ve igual en
+        todos lados); si no cabe en 64 caracteres, lo que sobra va al
+        apellido, cortando en un espacio'''
+        nick = ' '.join((nick or '').split())
+        if len(nick) <= NAME_LIMIT:
+            return nick, ''
+        cut = nick.rfind(' ', 0, NAME_LIMIT + 1)
+        if cut <= 0:
+            cut = NAME_LIMIT
+        return nick[:cut].strip(), nick[cut:].strip()[:NAME_LIMIT]
+
+    async def _set_name(self, nick):
+        from telethon import functions
+        me = self.session.contacts.me
+        old = me.nick
+        first, last = self.split_name(nick)
+        if not first:
+            # Telegram exige un nombre: se deja el que había
+            self.session.nick_change_succeed(old)
+            return
+        try:
+            await self.client(functions.account.UpdateProfileRequest(
+                first_name=first, last_name=last))
+        except Exception as ex:
+            log.warning('could not change the name: %r', ex)
+            self.session.nick_change_succeed(old)
+            return
+        me.nick = ' '.join(part for part in (first, last) if part)
+        self.session.nick_change_succeed(me.nick)
+        log_account = e3.Logger.Account.from_contact(me)
+        self.session.log('nick change', me.status, me.nick, log_account)
 
     async def _set_bio(self, about):
         from telethon import functions
