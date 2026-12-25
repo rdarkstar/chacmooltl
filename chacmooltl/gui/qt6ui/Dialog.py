@@ -96,9 +96,11 @@ class _Window(QDialog):
         self.content.addWidget(label, 1)
         return label
 
-    def add_button(self, response, callback, default=False, text=None):
+    def add_button(self, response, callback, default=False, text=None,
+                   check=None):
         '''agrega un botón; al pulsarlo se llama callback(response) y se
-        cierra la ventana'''
+        cierra la ventana. check(): si devuelve False, la ventana se queda
+        abierta (p. ej. falta un dato)'''
         button = QPushButton(text or _LABELS.get(response, lambda: '')())
         if default:
             button.setDefault(True)
@@ -107,6 +109,8 @@ class _Window(QDialog):
             button.setAutoDefault(False)
 
         def clicked():
+            if check is not None and not check():
+                return
             self._answered = True
             self.close()
             callback(response)
@@ -274,12 +278,17 @@ class Dialog(object):
 
     @classmethod
     def add_contact(cls, groups, group_selected, response_cb, title=None,
-                    account_hint=None, ask_name=False):
+                    account_hint=None, ask_name=False, name_required=False,
+                    note=None, message=None, validate=None):
         '''pide la dirección del contacto y (opcional) el grupo y el
         nombre; response_cb recibe (respuesta, cuenta, grupo[, nombre]).
         groups None: sin selector de grupo.'''
         window = _Window(title or _('Add user'), response_cb, ('', ''))
         form = QFormLayout()
+        if note:
+            label = QLabel(note)
+            label.setWordWrap(True)
+            form.addRow(label)
         entry = QLineEdit()
         if account_hint:
             entry.setPlaceholderText(account_hint)
@@ -296,22 +305,43 @@ class Dialog(object):
         name_entry = None
         if ask_name:
             name_entry = QLineEdit()
-            name_entry.setPlaceholderText(_('Optional'))
+            name_entry.setPlaceholderText(
+                _('Required') if name_required else _('Optional'))
             form.addRow(_('Name'), name_entry)
+        message_entry = None
+        if message is not None:
+            # primer mensaje para el contacto (Telegram), ya escrito
+            message_entry = QPlainTextEdit(message)
+            message_entry.setTabChangesFocus(True)
+            message_entry.setFixedHeight(64)
+            form.addRow(_('Message'), message_entry)
         if groups is not None:
             form.addRow(_('Group'), combo)
         window.content.addLayout(form, 1)
-        window.setMinimumWidth(380)
+        window.setMinimumWidth(420 if message is not None else 380)
 
         def answer(response):
             args = [response, entry.text().strip().lower(),
                     combo.currentText()]
             if name_entry is not None:
                 args.append(name_entry.text().strip())
+            if message_entry is not None:
+                if name_entry is None:
+                    args.append('')
+                args.append(message_entry.toPlainText().strip())
             window.respond(*args)
 
+        def check():
+            if validate is None:
+                return True
+            return validate(
+                entry.text().strip().lower(),
+                name_entry.text().strip() if name_entry is not None else '',
+                message_entry.toPlainText().strip()
+                if message_entry is not None else '', window)
+
         window.add_button(stock.CANCEL, answer)
-        window.add_button(stock.ADD, answer, default=True)
+        window.add_button(stock.ADD, answer, default=True, check=check)
         window.show()
         entry.setFocus()
 

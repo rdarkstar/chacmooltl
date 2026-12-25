@@ -1621,14 +1621,14 @@ class Worker(e3.Worker):
     # ------------------------------------------------------------------
     # agenda: agregar y quitar contactos
 
-    def _handle_action_add_contact(self, account, name=''):
-        self._spawn(self._add_contact(account, name))
+    def _handle_action_add_contact(self, account, name='', message=''):
+        self._spawn(self._add_contact(account, name, message))
 
     def _add_failed(self, account, reason):
         log.info('could not add %s: %s', account, reason)
         self.session.contact_add_failed(account, reason)
 
-    async def _add_contact(self, account, name):
+    async def _add_contact(self, account, name, message=''):
         from telethon import functions, types
         phone = normalize_phone(account)
         username = None if phone else normalize_username(account)
@@ -1684,15 +1684,35 @@ class Worker(e3.Worker):
         contact_id = str(user.id)
         if contact_id == str(self._me_id):
             return
-        is_new = contact_id not in self.session.contacts.contacts
         contact, old_nick = self._add_user(user)
         if first:
             contact.nick = ' '.join(part for part in (first, last) if part)
-        if is_new:
-            self.session.contact_add_succeed(contact_id)
-        else:
+        # siempre: si ya estaba (p. ej. se había quitado de la lista en esta
+        # sesión), así vuelve a aparecer
+        self.session.contact_add_succeed(contact_id)
+        if old_nick != contact.nick:
             self.session.contact_attr_changed(contact_id, 'nick', old_nick)
         self._spawn(self._load_photos([user]))
+        if message:
+            # el primer mensaje: con él, Telegram le ofrece agregarnos
+            await self._send_first_message(contact_id, message)
+
+    async def _send_first_message(self, account, text):
+        self._expect_echo(account, text)
+        try:
+            sent = await self.client.send_message(int(account), text,
+                                                  parse_mode=None)
+            self._sent(account, text, sent)
+        except Exception as ex:
+            self._forget_echo(account, text)
+            reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
+            self._add_failed(account, _('the contact was saved, but the '
+                                        'message was not sent: %s') %
+                             (reason or ex.__class__.__name__))
+            return
+        msgobj = e3.Message(e3.Message.TYPE_MESSAGE, text,
+                            self.session.account.account)
+        e3.Logger.log_message(self.session, [account], msgobj, True)
 
     def _handle_action_remove_contact(self, account):
         self._spawn(self._remove_contact(account))

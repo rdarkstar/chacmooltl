@@ -321,19 +321,41 @@ class ContactHandler(object):
         options = getattr(self.session, 'add_contact_options', None)
         options = options() if callable(options) else {}
 
-        def add_cb(response, account=None, group=None, name=None):
-            '''callback to the add_dialog method, add the user and add him
-            to the defined group'''
-            if response == gui.stock.ADD:
-                if not self.session.valid_contact_account(account):
-                    self.dialog.error(
-                        _('"%s" is not a valid contact address.\n') %
+        def problem(account, name, message):
+            '''qué falta o está mal en lo escrito, o None'''
+            if not self.session.valid_contact_account(account):
+                return (_('"%s" is not a valid contact address.\n') %
                         (account or '') +
                         options.get('example',
                                     _('Write it like user@server.org')))
+            if options.get('name_required') and not (name or '').strip():
+                return _('Write the name to save the contact with.')
+            if options.get('ask_message') and not (message or '').strip():
+                return _('Write the message for the contact.')
+            return None
+
+        def validate(account, name, message, window=None):
+            '''antes de cerrar la ventana: si algo falta, se avisa y la
+            ventana sigue abierta con lo escrito'''
+            error = problem(account, name, message)
+            if error:
+                self.dialog.error(error)
+                return False
+            return True
+
+        def add_cb(response, account=None, group=None, name=None,
+                   message=None):
+            '''callback to the add_dialog method, add the user and add him
+            to the defined group'''
+            if response == gui.stock.ADD:
+                error = problem(account, name, message)
+                if error:
+                    self.dialog.error(error)
                     return
                 add_named = getattr(self.session, 'add_contact_named', None)
-                if add_named is not None:
+                if add_named is not None and options.get('ask_message'):
+                    add_named(account, name or '', message.strip())
+                elif add_named is not None:
                     add_named(account, name or '')
                 elif group:
                     for group_to_find,group_obj in list(self.session.groups.items()):
@@ -349,10 +371,14 @@ class ContactHandler(object):
             self.dialog.add_contact(
                 groups, (group.name if group else None), add_cb,
                 account_hint=options.get('hint'),
-                ask_name=options.get('ask_name', False))
+                ask_name=options.get('ask_name', False),
+                name_required=options.get('name_required', False),
+                note=options.get('note'),
+                message=options.get('ask_message'),
+                validate=validate)
         else:
             self.dialog.add_contact(groups, (group.name if group else None),
-                                    add_cb)
+                                    add_cb, validate=validate)
 
     def on_remove_contact_selected(self):
         '''called when remove contact is selected'''

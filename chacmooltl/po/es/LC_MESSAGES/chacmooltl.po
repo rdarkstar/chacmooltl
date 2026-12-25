@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 12:42-0600\n"
+"POT-Creation-Date: 2026-12-25 13:00-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -99,6 +99,10 @@ msgid "is typing a message"
 msgstr "está escribiendo un mensaje"
 
 #: e3/telegram/Session.py
+msgid "Hi! I added you to my Telegram contacts."
+msgstr "¡Hola! Te agregué a mis contactos de Telegram."
+
+#: e3/telegram/Session.py
 msgid "Password (optional)"
 msgstr "Contraseña (opcional)"
 
@@ -109,6 +113,14 @@ msgstr "Teléfono (+52...) o @usuario"
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
 msgstr "Teléfono con lada (+52...)"
+
+#: e3/telegram/Session.py
+msgid ""
+"Telegram does not send invitations: the contact is saved in your address "
+"book and gets this message, so they can add you to theirs."
+msgstr ""
+"Telegram no manda invitaciones: el contacto se guarda en tu agenda y le "
+"llega este mensaje, para que pueda agregarte a la suya."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
@@ -323,6 +335,11 @@ msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
 msgstr ""
 "ese número no usa Telegram (o no deja que lo encuentren por su número)"
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "the contact was saved, but the message was not sent: %s"
+msgstr "el contacto se guardó, pero el mensaje no se envió: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -644,6 +661,14 @@ msgid "Write it like user@server.org"
 msgstr "Escríbela así: usuario@servidor.org"
 
 #: gui/base/Handler.py
+msgid "Write the message for the contact."
+msgstr "Escribe el mensaje para el contacto."
+
+#: gui/base/Handler.py
+msgid "Write the name to save the contact with."
+msgstr "Escribe el nombre con el que se guardará el contacto."
+
+#: gui/base/Handler.py
 msgid "translator-credits"
 msgstr ""
 "mariano guerra <luismarianoguerra gmail com>\n"
@@ -874,6 +899,7 @@ msgid "Max lines:"
 msgstr "Líneas"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Dialog.py
 msgid "Message"
 msgstr "Mensaje"
 
@@ -1512,6 +1538,10 @@ msgstr "Rechazar todas"
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
 msgstr "Renombrar grupo"
+
+#: gui/qt6ui/Dialog.py
+msgid "Required"
+msgstr "Obligatorio"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 12:42-0600\n"
+"POT-Creation-Date: 2026-12-25 13:00-0600\n"
 "PO-Revision-Date: 2012-09-01 20:44+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
@@ -98,6 +98,10 @@ msgid "is typing a message"
 msgstr "正在输入信息"
 
 #: e3/telegram/Session.py
+msgid "Hi! I added you to my Telegram contacts."
+msgstr ""
+
+#: e3/telegram/Session.py
 msgid "Password (optional)"
 msgstr ""
 
@@ -107,6 +111,12 @@ msgstr ""
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
+msgstr ""
+
+#: e3/telegram/Session.py
+msgid ""
+"Telegram does not send invitations: the contact is saved in your address "
+"book and gets this message, so they can add you to theirs."
 msgstr ""
 
 #: e3/telegram/Session.py
@@ -310,6 +320,11 @@ msgstr ""
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "the contact was saved, but the message was not sent: %s"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -598,6 +613,14 @@ msgid "Write it like user@server.org"
 msgstr ""
 
 #: gui/base/Handler.py
+msgid "Write the message for the contact."
+msgstr ""
+
+#: gui/base/Handler.py
+msgid "Write the name to save the contact with."
+msgstr ""
+
+#: gui/base/Handler.py
 msgid "translator-credits"
 msgstr ""
 "翻译\n"
@@ -778,6 +801,7 @@ msgid "Max lines:"
 msgstr "最大行："
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Dialog.py
 msgid "Message"
 msgstr "消息"
 
@@ -1395,6 +1419,10 @@ msgstr ""
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
 msgstr "重新命名群组"
+
+#: gui/qt6ui/Dialog.py
+msgid "Required"
+msgstr ""
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"

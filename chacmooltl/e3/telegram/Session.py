@@ -232,13 +232,19 @@ class Session(e3.Session):
                 'example': _('Write a phone number with its country code '
                              '(+5215512345678) or a Telegram @username'),
                 'ask_name': True,
+                'name_required': True,
+                'ask_message': _('Hi! I added you to my Telegram contacts.'),
+                'note': _('Telegram does not send invitations: the contact '
+                          'is saved in your address book and gets this '
+                          'message, so they can add you to theirs.'),
                 'groups': False}
 
     def add_contact(self, account):
         self.add_contact_named(account, '')
 
-    def add_contact_named(self, account, name):
+    def add_contact_named(self, account, name, message=''):
         '''agrega a la agenda de Telegram un teléfono o un @usuario, con el
-        nombre que se escriba (si no, el suyo); si falla, el evento
-        contact_add_failed(cuenta, motivo)'''
-        self.add_action(e3.Action.ACTION_ADD_CONTACT, (account, name))
+        nombre que se escriba (si no, el suyo), y le manda message; si
+        falla, el evento contact_add_failed(cuenta, motivo)'''
+        self.add_action(e3.Action.ACTION_ADD_CONTACT,
+                        (account, name, message))
