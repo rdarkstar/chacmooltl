@@ -55,6 +55,11 @@ def _cover(image, width, height):
     return scaled.copy(x, y, width, height)
 
 
+# lo que se abre directo al bajarlo (imágenes, audio y video)
+OPENABLE = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.ogg', '.oga',
+            '.opus', '.mp3', '.m4a', '.wav', '.mp4', '.webm', '.mkv',
+            '.mov')
+
 class _Entry(object):
     '''un mensaje mostrado'''
 
@@ -368,7 +373,39 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         if link.startswith('aesgcm://'):
             self._save_encrypted(link)
             return
+        if link.startswith(('tgmedia://', 'tgfile://')):
+            self._save_protocol_file(link)
+            return
         gui.base.Desktop.open(link)
+
+    def _save_protocol_file(self, link):
+        '''imagen o archivo de Telegram: se baja completo a la carpeta de
+        descargas. Imágenes, audio y video se abren; de lo demás se abre la
+        carpeta (no se ejecuta nada que haya llegado).'''
+        import extension
+        import gui.base.Desktop
+        from gui.base.MarkupParser import file_link_name
+        # tgmedia://telegram/chat/mensaje/clase/nombre -> el archivo
+        # completo (tgfile://telegram/chat/mensaje/nombre)
+        parts = link.split('://', 1)[1].split('/')
+        if len(parts) < 3:
+            return
+        name = file_link_name(link)
+        url = 'tgfile://%s/%s/%s/%s' % (parts[0], parts[1], parts[2],
+                                        link.rsplit('/', 1)[-1])
+
+        def done(path, error):
+            dialog = extension.get_default('dialog')
+            if path is None:
+                dialog.error(_('Could not save the file: %s') % error)
+                return
+            if path.lower().endswith(OPENABLE):
+                gui.base.Desktop.open(path)
+            else:
+                gui.base.Desktop.open(os.path.dirname(path))
+                dialog.information(_('Saved in %s') % path)
+
+        media.save_file(url, name, done)
 
     def _save_encrypted(self, link):
         '''archivo cifrado (OMEMO): se baja, se descifra y se guarda en la

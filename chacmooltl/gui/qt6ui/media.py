@@ -42,7 +42,10 @@ def download(url, limit=MAX_MEDIA_BYTES):
     aesgcm:// (archivo cifrado de OMEMO, XEP-0454) se baja por https y se
     descifra con la llave que trae.'''
     import requests
-    from e3.common import gifsearch, aesgcm
+    from e3.common import gifsearch, aesgcm, mediaresolver
+    resolver = mediaresolver.resolver_for(url)
+    if resolver is not None:
+        return resolver(url, limit)    # p. ej. imágenes de Telegram
     secret = None
     if aesgcm.is_aesgcm_url(url):
         url, iv, key = aesgcm.parse(url)
@@ -66,11 +69,18 @@ SAVE_LIMIT = 512 * 1024 * 1024
 def save_encrypted_file(url, done):
     '''baja y descifra un archivo aesgcm:// a la carpeta de descargas;
     done(ruta o None, error) corre en el hilo de la interfaz'''
-    from PySide6.QtCore import QStandardPaths
     from e3.common import aesgcm
+    save_file(url, aesgcm.file_name(url), done)
+
+
+def save_file(url, name, done):
+    '''baja url (https, aesgcm:// o de un protocolo, ver mediaresolver) a
+    la carpeta de descargas con el nombre name; done(ruta o None, error)
+    corre en el hilo de la interfaz'''
+    from PySide6.QtCore import QStandardPaths
     folder = QStandardPaths.writableLocation(
         QStandardPaths.DownloadLocation) or os.path.expanduser('~')
-    name = os.path.basename(aesgcm.file_name(url)) or 'archivo'
+    name = os.path.basename(name or '') or 'archivo'
     deliver = mainloop.hold(done)
 
     def work():

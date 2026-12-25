@@ -17,6 +17,7 @@
 # @usuario o su teléfono.
 
 import asyncio
+import collections
 import datetime
 import hashlib
 import io
@@ -54,6 +55,9 @@ SENDING_TTL = 30
 BIO_LIMIT = 70
 
 PHOTOS_FILE = 'telegram-photos.json'
+MEDIA_DIR = 'telegram-media'
+# mensajes recientes guardados para bajar sus fotos y archivos sin pedirlos
+MESSAGES_KEPT = 3000
 # grupos que el usuario quitó de la lista de contactos (en la config)
 HIDDEN_KEY = 'l_telegram_hidden_rooms'
 # vista previa del último mensaje de un grupo, en su línea de la lista
@@ -126,8 +130,9 @@ def status_of(user_status):
 
 
 def describe_media(msg):
-    '''texto que representa lo que no es texto (en esta fase todavía no se
-    muestran fotos ni archivos)'''
+    '''texto que representa lo que no es texto ([Foto], [Archivo: ...])'''
+    if getattr(msg, 'web_preview', None) is not None:
+        return None   # la vista previa de un enlace: es solo texto
     if getattr(msg, 'photo', None):
         return _('[Photo]')
     if getattr(msg, 'sticker', None):
@@ -161,7 +166,8 @@ def describe_media(msg):
 
 def message_text(msg):
     '''texto que se muestra de un mensaje de Telegram, o None si no hay
-    nada que mostrar (p. ej. avisos de servicio)'''
+    nada que mostrar (p. ej. avisos de servicio). Sin enlaces: para la
+    vista previa de la lista.'''
     if getattr(msg, 'action', None) is not None:
         return describe_media(msg)
     text = getattr(msg, 'message', None) or ''
@@ -169,6 +175,77 @@ def message_text(msg):
     if label:
         return label + ('\n' + text if text else '')
     return text or None
+
+
+def size_text(size):
+    size = float(size or 0)
+    for unit in ('B', 'KB', 'MB', 'GB'):
+        if size < 1024 or unit == 'GB':
+            return ('%d %s' if unit == 'B' else '%.1f %s') % (size, unit)
+        size /= 1024
+
+
+def duration_text(seconds):
+    seconds = int(seconds or 0)
+    return '%d:%02d' % (seconds // 60, seconds % 60)
+
+
+def file_name(msg, default, default_ext=''):
+    '''nombre seguro del archivo de un mensaje (sin carpetas)'''
+    from urllib.parse import quote
+    info = getattr(msg, 'file', None)
+    name = getattr(info, 'name', None)
+    if not name:
+        ext = getattr(info, 'ext', None) or default_ext
+        name = '%s_%s%s' % (default, msg.id, ext)
+    name = os.path.basename(name.replace('\\', '/')) or default
+    return quote(name, safe='')
+
+
+def describe(msg, chat):
+    '''(texto, imagen) de un mensaje. La imagen es un enlace tgmedia://
+    que gui/qt6ui/media.py baja por medio de la sesión; los archivos van en
+    el texto como enlaces tgfile:// que se bajan al darles clic.'''
+    text = message_text(msg)
+    if text is None or getattr(msg, 'action', None) is not None:
+        return text, None
+    info = getattr(msg, 'file', None)
+    # el primer tramo es fijo: Qt convertiría un host numérico en una IP
+    base = 'telegram/%s/%s' % (chat, msg.id)
+    media = None
+    link = None
+    if getattr(msg, 'photo', None):
+        media = 'tgmedia://%s/inline/%s' % (base, file_name(msg, 'foto',
+                                                              '.jpg'))
+    elif getattr(msg, 'sticker', None):
+        mime = (getattr(info, 'mime_type', None) or '').lower()
+        kind = 'inline' if 'webp' in mime else 'thumb'
+        media = 'tgmedia://%s/%s/%s' % (base, kind,
+                                        file_name(msg, 'sticker'))
+    elif getattr(msg, 'gif', None) or getattr(msg, 'video', None) or \
+            getattr(msg, 'video_note', None):
+        media = 'tgmedia://%s/thumb/%s' % (base, file_name(msg, 'video'))
+        duration = getattr(info, 'duration', None)
+        if duration and not getattr(msg, 'gif', None):
+            text = text.replace(']', ' %s]' % duration_text(duration), 1)
+    elif getattr(msg, 'voice', None) or getattr(msg, 'audio', None):
+        link = 'tgfile://%s/%s' % (base, file_name(msg, 'audio'))
+        duration = getattr(info, 'duration', None)
+        if duration:
+            text = text.replace(']', ' %s]' % duration_text(duration), 1)
+    elif getattr(msg, 'document', None):
+        link = 'tgfile://%s/%s' % (base, file_name(msg, 'archivo'))
+        size = getattr(info, 'size', None)
+        if size:
+            text = text.replace(']', ' (%s)]' % size_text(size), 1)
+    if link:
+        first, _sep, rest = text.partition('\n')
+        text = first + '\n' + link + ('\n' + rest if rest else '')
+    return text, media
+
+
+class _Canceled(Exception):
+    '''el usuario canceló el envío de un archivo'''
 
 
 class Worker(e3.Worker):
@@ -199,6 +276,8 @@ class Worker(e3.Worker):
         self._occupant_ids = {}      # sala -> {nombre: id de usuario}
         self._unread = set()         # cuentas con mensajes sin marcar leídos
         self._saved = None           # cuenta de «Mensajes guardados»
+        self._sent_ids = set()       # mensajes que mandamos desde aquí
+        self._msgs = collections.OrderedDict()   # (chat, id) -> mensaje
 
     # ------------------------------------------------------------------
     # bucle principal
@@ -752,10 +831,11 @@ class Worker(e3.Worker):
             return
         msg = event.message
         account = str(event.chat_id)
-        text = message_text(msg)
+        self._remember(account, msg)
+        text, media = describe(msg, account)
         if not text:
             return
-        if msg.out and self._consume_sending(account, msg.message or ''):
+        if msg.out and self._consume_sending(account, msg):
             return   # el que acabamos de mandar desde aquí
 
         if account not in self._users and account != self._saved:
@@ -776,10 +856,10 @@ class Worker(e3.Worker):
         if msg.out or account == self._saved:
             # escrito en otro dispositivo
             msgobj = self._message(text, self.session.account.account,
-                                   own=True)
+                                   own=True, media=media)
             e3.Logger.log_message(self.session, [account], msgobj, True)
         else:
-            msgobj = self._message(text, account)
+            msgobj = self._message(text, account, media=media)
             e3.Logger.log_message(self.session, None, msgobj, False)
             self._unread.add(account)
         msgobj.tg_id = msg.id
@@ -791,7 +871,8 @@ class Worker(e3.Worker):
         mencionan; si no, se ve en la lista como vista previa.'''
         msg = event.message
         room = str(event.chat_id)
-        text = message_text(msg)
+        self._remember(room, msg)
+        text, media = describe(msg, room)
         if not text:
             return
         if room not in self._rooms:
@@ -805,7 +886,7 @@ class Worker(e3.Worker):
             self._list_in_group(self._contact(room), rooms_group(),
                                 notify=True)
             self.session.contact_add_succeed(room)
-        if msg.out and self._consume_sending(room, msg.message or ''):
+        if msg.out and self._consume_sending(room, msg):
             return
         title = self._contact(room).nick
         if msg.out:
@@ -817,7 +898,7 @@ class Worker(e3.Worker):
                 pass
             who = sender_name(msg, title)
 
-        self._set_preview(room, who, text)
+        self._set_preview(room, who, message_text(msg))
         mentioned = bool(getattr(msg, 'mentioned', False))
         if room not in self.conversations and not mentioned:
             return
@@ -826,9 +907,9 @@ class Worker(e3.Worker):
         cid = self._open_conversation(room)
         if who is None:
             msgobj = self._message(text, self.session.account.account,
-                                   own=True)
+                                   own=True, media=media)
         else:
-            msgobj = self._message(text, who)
+            msgobj = self._message(text, who, media=media)
             self._unread.add(room)
         msgobj.tg_id = msg.id
         self._deliver(cid, room, msgobj)
@@ -849,9 +930,10 @@ class Worker(e3.Worker):
     # conversaciones e historial
 
     def _message(self, body, account, own=False, history=False,
-                 timestamp=None):
+                 timestamp=None, media=None):
         msgobj = e3.Message(e3.Message.TYPE_MESSAGE, body, account,
                             timestamp=timestamp)
+        msgobj.media_url = media
         msgobj.style.size = self.session.config.i_font_size
         msgobj.own = own
         msgobj.history = history
@@ -921,7 +1003,8 @@ class Worker(e3.Worker):
         for msg in reversed(messages):
             if msg.id in seen:
                 continue
-            text = message_text(msg)
+            self._remember(account, msg)
+            text, media = describe(msg, account)
             if not text:
                 continue
             own = bool(msg.out) or account == self._saved
@@ -932,7 +1015,8 @@ class Worker(e3.Worker):
             else:
                 who = account
             msgobj = self._message(text, who, own=own, history=True,
-                                   timestamp=utc_naive(msg.date))
+                                   timestamp=utc_naive(msg.date),
+                                   media=media)
             self._emit(cid, account, msgobj)
         for pending_cid, msgobj in pending:
             self._emit(pending_cid, account, msgobj)
@@ -1005,10 +1089,12 @@ class Worker(e3.Worker):
             result['complete'] = len(messages) < HISTORY_MESSAGES
             title = self._contact(room).nick
             for msg in reversed(messages):
-                text = message_text(msg)
+                self._remember(room, msg)
+                text, media = describe(msg, room)
                 if not text:
                     continue
                 result['messages'].append({
+                    'media_url': media,
                     'id': msg.id,
                     'nick': self.session.account.account if msg.out
                     else sender_name(msg, title),
@@ -1020,6 +1106,132 @@ class Worker(e3.Worker):
             log.info('older messages of %s: %r', room, ex)
             result['error'] = str(ex) or ex.__class__.__name__
         self.session.muc_older_messages(room, result)
+
+    # ------------------------------------------------------------------
+    # fotos y archivos
+
+    def _remember(self, chat, msg):
+        '''guarda el mensaje un rato, para bajar su foto o archivo'''
+        key = (str(chat), msg.id)
+        self._msgs[key] = msg
+        self._msgs.move_to_end(key)
+        while len(self._msgs) > MESSAGES_KEPT:
+            self._msgs.popitem(last=False)
+
+    def resolve(self, url, limit):
+        '''baja la imagen o el archivo de un enlace tgmedia:// o tgfile://
+        (lo llama gui/qt6ui/media.py desde otro hilo)'''
+        scheme, _sep, rest = url.partition('://')
+        parts = rest.split('/')[1:]      # telegram/chat/mensaje/...
+        if len(parts) < 2 or not parts[1].isdigit():
+            raise ValueError('bad link')
+        kind = 'full' if scheme == 'tgfile' else \
+            (parts[2] if len(parts) > 2 else 'inline')
+        if kind not in ('inline', 'thumb', 'full'):
+            raise ValueError('bad link')
+        if self.loop is None or self.client is None or self._quitting:
+            raise ValueError(_('not connected to Telegram'))
+        future = asyncio.run_coroutine_threadsafe(
+            self._fetch_media(parts[0], int(parts[1]), kind, limit),
+            self.loop)
+        return future.result(timeout=600)
+
+    async def _fetch_media(self, chat, msg_id, kind, limit):
+        cache = None
+        if kind != 'full':
+            folder = os.path.join(self.session.config_dir.base_dir,
+                                  MEDIA_DIR)
+            cache = os.path.join(folder, '%s_%d_%s' % (
+                chat.replace('-', 'm'), msg_id, kind))
+            if os.path.exists(cache):
+                with open(cache, 'rb') as handle:
+                    return handle.read()
+        msg = self._msgs.get((chat, msg_id))
+        if msg is None:
+            msg = await self.client.get_messages(int(chat), ids=msg_id)
+            if msg is None:
+                raise ValueError(_('the message is no longer there'))
+            self._remember(chat, msg)
+        size = getattr(getattr(msg, 'file', None), 'size', None) or 0
+        if kind != 'thumb' and size > limit:
+            raise ValueError(_('the file is too big (%s)') % size_text(size))
+        if kind == 'thumb':
+            data = await self.client.download_media(msg, file=bytes,
+                                                    thumb=-1)
+        else:
+            data = await self.client.download_media(msg, file=bytes)
+        if not data:
+            raise ValueError(_('Telegram did not send the file'))
+        if len(data) > limit:
+            raise ValueError(_('the file is too big (%s)') %
+                             size_text(len(data)))
+        if cache is not None:
+            try:
+                os.makedirs(os.path.dirname(cache), exist_ok=True)
+                with open(cache, 'wb') as handle:
+                    handle.write(data)
+            except OSError as ex:
+                log.info('could not keep %s: %s', cache, ex)
+        return data
+
+    def _handle_action_ft_invite(self, transfer):
+        self._spawn(self._send_file(transfer))
+
+    def _handle_action_ft_cancel(self, transfer):
+        transfer.canceled = True
+
+    async def _send_file(self, transfer):
+        '''manda un archivo; las imágenes salen como foto de Telegram'''
+        session = self.session
+        cid = transfer.cid
+        account = transfer.contact.account
+        session.filetransfer_invitation(transfer, cid)
+        path = transfer.completepath
+        transfer.state = transfer.TRANSFERRING
+        transfer.time_start = time.time()
+        session.filetransfer_accepted(transfer)
+
+        def progress(done, total):
+            if getattr(transfer, 'canceled', False):
+                raise _Canceled()
+            transfer.size = total or transfer.size
+            transfer.received_data = done
+            session.filetransfer_progress(transfer)
+
+        key = '\x00file'
+        self._expect_echo(account, key)
+        try:
+            sent = await self.client.send_file(int(account), path,
+                                               progress_callback=progress)
+            self._sent(account, key, sent)
+        except _Canceled:
+            self._forget_echo(account, key)
+            transfer.state = transfer.CANCELED
+            session.filetransfer_canceled(transfer)
+            return
+        except Exception as ex:
+            self._forget_echo(account, key)
+            log.warning('could not send %s: %r', path, ex)
+            transfer.state = transfer.FAILED
+            session.filetransfer_canceled(transfer)
+            reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
+            info = e3.Message(e3.Message.TYPE_INFO,
+                              _('The file %s was not sent: %s') %
+                              (transfer.filename,
+                               reason or ex.__class__.__name__), account)
+            session.conv_message(cid, account, info)
+            return
+        transfer.state = transfer.RECEIVED
+        transfer.time_finished = time.time()
+        transfer.received_data = transfer.size
+        session.filetransfer_completed(transfer)
+        # se muestra como los demás mensajes con foto o archivo
+        self._remember(account, sent)
+        text, media = describe(sent, account)
+        own = self._message(text or transfer.filename,
+                            session.account.account, own=True, media=media)
+        self._emit(cid, account, own)
+        e3.Logger.log_message(session, [account], own, True)
 
     def _handle_action_conversation_read(self, cid):
         for account in self.rconversations.get(cid, ()):
@@ -1047,17 +1259,39 @@ class Worker(e3.Worker):
     # ------------------------------------------------------------------
     # mandar
 
-    def _consume_sending(self, account, text):
-        '''True si text es el eco de un mensaje que mandamos desde aquí'''
+    @staticmethod
+    def _echo_key(msg):
+        '''cómo se reconoce el eco de lo que mandamos: el texto, o una
+        marca de archivo más el texto que lo acompaña'''
+        has_file = getattr(msg, 'web_preview', None) is None and \
+            bool(getattr(msg, 'photo', None) or
+                 getattr(msg, 'document', None))
+        return ('\x00file' if has_file else '') + (msg.message or '')
+
+    def _expect_echo(self, account, key):
+        self._sending.setdefault(account, []).append((key, time.time()))
+
+    def _forget_echo(self, account, key):
+        items = self._sending.get(account, [])
+        for index, (body, _stamp) in enumerate(items):
+            if body == key:
+                del items[index]
+                return
+
+    def _consume_sending(self, account, msg):
+        '''True si msg es el eco de un mensaje que mandamos desde aquí'''
+        if msg.id in self._sent_ids:
+            self._sent_ids.discard(msg.id)
+            return True
+        key = self._echo_key(msg)
         now = time.time()
         items = [(body, stamp) for body, stamp in self._sending.get(
             account, []) if now - stamp < SENDING_TTL]
-        for index, (body, _stamp) in enumerate(items):
-            if body == text:
-                del items[index]
-                self._sending[account] = items
-                return True
         self._sending[account] = items
+        for index, (body, _stamp) in enumerate(items):
+            if body == key:
+                del items[index]
+                return True
         return False
 
     def _handle_action_send_message(self, cid, message):
@@ -1073,16 +1307,24 @@ class Worker(e3.Worker):
                 self._last_typing[account] = now
                 self._spawn(self._send_typing(account))
             elif message.type == e3.Message.TYPE_MESSAGE and message.body:
-                self._sending.setdefault(account, []).append(
-                    (message.body, time.time()))
+                self._expect_echo(account, message.body)
                 self._spawn(self._send_text(cid, account, message))
+
+    def _sent(self, account, key, sent):
+        '''ya salió: si su eco todavía no llega, se reconocerá por su id'''
+        items = self._sending.get(account, [])
+        if any(body == key for body, _stamp in items) and \
+                getattr(sent, 'id', None) is not None:
+            self._forget_echo(account, key)
+            self._sent_ids.add(sent.id)
 
     async def _send_text(self, cid, account, message):
         try:
-            await self.client.send_message(int(account), message.body,
-                                           parse_mode=None)
+            sent = await self.client.send_message(int(account), message.body,
+                                                  parse_mode=None)
+            self._sent(account, message.body, sent)
         except Exception as ex:
-            self._consume_sending(account, message.body)
+            self._forget_echo(account, message.body)
             log.warning('could not send to %s: %r', account, ex)
             reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
             info = e3.Message(e3.Message.TYPE_INFO,

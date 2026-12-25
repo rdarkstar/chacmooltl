@@ -41,7 +41,7 @@ dic_inv = {
     '&lt;'      :'<'
 }
 
-URL_REGEX_STR = '(http[s]?://|aesgcm://|www\\.)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
+URL_REGEX_STR = '(http[s]?://|aesgcm://|tgfile://|www\\.)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
 URL_REGEX = re.compile(URL_REGEX_STR)
 SEARCH_REGEX_STR = '(search://)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
 SEARCH_REGEX = re.compile(SEARCH_REGEX_STR)
@@ -204,7 +204,17 @@ def replace_urls(match):
         from e3.common import aesgcm
         return '<a href="%s">%s</a>' % (
             hurl, _('Encrypted file: %s') % escape(aesgcm.file_name(url)))
+    elif url.startswith('tgfile://'):
+        # archivo de Telegram: se baja al darle clic
+        return '<a href="%s">%s</a>' % (
+            hurl, _('Download %s') % escape(file_link_name(url)))
     return '<a href="%s">%s</a>' % (hurl, url)
+
+
+def file_link_name(url):
+    '''nombre del archivo de un enlace tgfile://telegram/chat/mensaje/nombre'''
+    from urllib.parse import unquote
+    return unquote(url.rstrip('/').rsplit('/', 1)[-1]) or 'archivo'
 
 def replace_search_urls(match):
     '''function to be called on each search url match'''

@@ -39,8 +39,11 @@ class ConversationStatus(object):
                                        incomming, tstamp, 
                                        mtype = mtype, mstyle=cstyle)
 
-        if message.body and self.config.get_or_set('b_show_media_inline',
-                                                   True):
+        show_media = self.config.get_or_set('b_show_media_inline', True)
+        # imagen que trae el mensaje aparte de su texto (Telegram)
+        if show_media and getattr(message, 'media_url', None):
+            msg.media_url = message.media_url
+        elif message.body and show_media:
             from e3.common.gifsearch import is_media_url
             if is_media_url(message.body):
                 msg.media_url = message.body.strip()

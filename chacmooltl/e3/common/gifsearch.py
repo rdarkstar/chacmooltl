@@ -243,6 +243,8 @@ def is_media_url(text):
     '''True si text es solo una dirección https de una imagen o GIF (o un
     enlace aesgcm:// de una imagen cifrada, XEP-0454)'''
     text = (text or '').strip()
+    if text.startswith('tgmedia://') and not any(c.isspace() for c in text):
+        return True     # imagen de Telegram (ver e3/common/mediaresolver.py)
     if not text.startswith(('https://', 'aesgcm://')) or \
             any(c.isspace() for c in text):
         return False

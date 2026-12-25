@@ -198,6 +198,19 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     grupo. «Quitar de la lista» oculta el grupo (config
     l_telegram_hidden_rooms), no se sale de él. Participantes: hasta 200,
     no en canales. «Mensajes guardados» = chat con nuestro propio id.
+  - Fase 3, fotos y archivos: describe() en e3/telegram/Worker.py da
+    (texto, imagen). La imagen va en Message.media_url como
+    tgmedia://telegram/chat/mensaje/(inline|thumb)/nombre y los archivos
+    van en el texto como tgfile://telegram/chat/mensaje/nombre (el primer
+    tramo es fijo porque Qt cambia un host numérico por una IP).
+    gui/qt6ui/media.py los baja con la función que la sesión registra en
+    e3/common/mediaresolver.py (Worker.resolve, desde los hilos de
+    descarga). Fotos y stickers .webp se muestran; de videos, GIF y
+    stickers animados, la miniatura. Las imágenes chicas quedan en
+    telegram-media/ en la carpeta de la cuenta. Clic en una imagen o
+    enlace: se baja completo a Descargas (imágenes, audio y video se
+    abren; lo demás abre la carpeta). Mandar: filetransfer_invite ->
+    client.send_file con la barra de transferencias.
   - Leídos: se marcan al abrir la ventana, al contestar y cuando la
     interfaz avisa que se vio la conversación (evento message_read, que
     ahora también sale si el mensaje llega a la pestaña que se está

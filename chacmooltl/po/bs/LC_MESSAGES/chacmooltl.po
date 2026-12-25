@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 11:20-0600\n"
+"POT-Creation-Date: 2026-12-25 11:34-0600\n"
 "PO-Revision-Date: 2013-01-06 10:36+0000\n"
 "Last-Translator: Samir Ribić <Unknown>\n"
 "Language-Team: Bosnian <bs@li.org>\n"
@@ -148,6 +148,10 @@ msgid "Telegram did not accept the login. Try again."
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "Telegram did not send the file"
+msgstr ""
+
+#: e3/telegram/Worker.py
 #, python-format
 msgid ""
 "Telegram needs the program keys (api_id and api_hash). Get them at my."
@@ -183,6 +187,11 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
+msgstr ""
+
+#: e3/telegram/Worker.py e3/xmpp/upload.py
+#, python-format
+msgid "The file %s was not sent: %s"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -265,6 +274,19 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "not connected to Telegram"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "the file is too big (%s)"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "the message is no longer there"
 msgstr ""
 
 #: e3/xmpp/Worker.py
@@ -376,11 +398,6 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
-
-#: e3/xmpp/upload.py
-#, python-format
-msgid "The file %s was not sent: %s"
 msgstr ""
 
 #: e3/xmpp/upload.py
@@ -567,6 +584,11 @@ msgstr ""
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
+msgstr ""
+
+#: gui/base/MarkupParser.py
+#, python-format
+msgid "Download %s"
 msgstr ""
 
 #: gui/base/MarkupParser.py
@@ -2308,6 +2330,11 @@ msgstr ""
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Could not save the file: %s"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py

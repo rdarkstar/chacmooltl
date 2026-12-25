@@ -625,6 +625,7 @@ class Conversation(gui.Conversation, QWidget):
                                  item['nick'], timestamp=item['stamp'])
             message.history = True
             message.encrypted = bool(item.get('encrypted'))
+            message.media_url = item.get('media_url')
             message.style.size = self.session.config.i_font_size
             if item['own']:
                 entries.append(('out', message, None, None, None))

@@ -62,7 +62,9 @@ class Session(e3.Session):
 
     CAPABILITIES = [e3.Session.SERVICE_STATUS,
                     # el mensaje personal es la biografía de Telegram
-                    e3.Session.SERVICE_CONTACT_PM]
+                    e3.Session.SERVICE_CONTACT_PM,
+                    # mandar fotos y archivos
+                    e3.Session.SERVICE_FILETRANSFER]
 
     def __init__(self, id_=None, account=None):
         e3.Session.__init__(self, id_, account)
@@ -76,6 +78,10 @@ class Session(e3.Session):
         from .Worker import Worker
         self.__worker = Worker(self, proxy, use_ipv6)
         self.__worker.start()
+        # fotos y archivos de los mensajes (los baja gui/qt6ui/media.py)
+        from e3.common import mediaresolver
+        mediaresolver.register('tgmedia', self.__worker.resolve)
+        mediaresolver.register('tgfile', self.__worker.resolve)
         self.add_action(e3.Action.ACTION_LOGIN, (account, password, status,
                                                  host, port))
 
@@ -90,6 +96,30 @@ class Session(e3.Session):
         account = self.account.account
         message = e3.Message(e3.Message.TYPE_TYPING, None, account)
         self.add_action(e3.Action.ACTION_SEND_MESSAGE, (cid, message))
+
+    def quit(self):
+        worker = self.__worker
+        if worker is not None:
+            from e3.common import mediaresolver
+            mediaresolver.unregister('tgmedia', worker.resolve)
+            mediaresolver.unregister('tgfile', worker.resolve)
+        e3.Session.quit(self)
+
+    def filetransfer_invite(self, cid, account, filename, completepath,
+                            preview=None):
+        '''manda un archivo; el avance llega con los eventos filetransfer_*
+        (la barra de transferencias de la conversación)'''
+        import os
+        try:
+            size = os.path.getsize(completepath)
+        except OSError:
+            size = 0
+        contact = self.contacts.safe_get(account)
+        transfer = e3.base.FileTransfer(None, filename, contact, size,
+                                        preview, completepath=completepath)
+        transfer.cid = cid
+        self.add_action(e3.Action.ACTION_FT_INVITE, (transfer,))
+        return transfer
 
     def request_attention(self, cid):
         '''Telegram no tiene zumbidos'''
