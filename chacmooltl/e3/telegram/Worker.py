@@ -58,6 +58,8 @@ BIO_LIMIT = 70
 
 PHOTOS_FILE = 'telegram-photos.json'
 MEDIA_DIR = 'telegram-media'
+# cada cuánto se pregunta si ya leyeron (si no llegó el aviso)
+RECEIPT_POLL = 30
 # GIF de Telegram (MP4) y stickers de video -> GIF animado con ffmpeg
 MAX_ANIMATION_BYTES = 8 * 1024 * 1024
 ANIMATION_ARGS = [
@@ -635,6 +637,10 @@ class Worker(e3.Worker):
         client.add_event_handler(self._on_user_update, events.UserUpdate())
         client.add_event_handler(self._on_outbox_read,
                                  events.MessageRead(inbox=False))
+        # el mismo aviso sin pasar por MessageRead, por si acaso
+        client.add_event_handler(self._on_raw_update, events.Raw(
+            types=[types.UpdateReadHistoryOutbox,
+                   types.UpdateReadChannelOutbox]))
 
         self._logged_in = True
         self._apply_status()
@@ -642,6 +648,7 @@ class Worker(e3.Worker):
         self.session.contact_list_ready()
         self._spawn(self._load_photos([me] + users + rooms))
         self._spawn(self._watch_disconnect())
+        self._spawn(self._poll_receipts())
 
     async def _load_dialogs(self):
         '''(usuarios, grupos): la agenda de Telegram más los chats
@@ -1015,7 +1022,7 @@ class Worker(e3.Worker):
         self._spawn(self._load_history(account, cid))
 
     async def _load_history(self, account, cid):
-        await self._ensure_read_outbox(account)
+        await self._ensure_read_outbox(account, force=True)
         try:
             messages = list(await self.client.get_messages(
                 int(account), limit=HISTORY_MESSAGES))
@@ -1494,24 +1501,47 @@ class Worker(e3.Worker):
             if (msg_id, key) not in items:
                 items.append((msg_id, key))
 
-    async def _ensure_read_outbox(self, chat):
-        '''hasta dónde leyeron en un chat que no vino en la lista'''
-        if chat in self._read_outbox or chat == self._saved:
+    async def _ensure_read_outbox(self, chat, force=False):
+        '''hasta dónde leyeron en un chat (al abrir su ventana se pregunta
+        otra vez, por si se perdió algún aviso)'''
+        if chat == self._saved or (chat in self._read_outbox and not force):
             return
-        from telethon import functions, types
-        try:
-            peer = await self.client.get_input_entity(int(chat))
-            result = await self.client(functions.messages.GetPeerDialogsRequest(
-                peers=[types.InputDialogPeer(peer=peer)]))
-            if result.dialogs:
-                self._read_outbox[chat] = result.dialogs[0].read_outbox_max_id
-        except Exception as ex:
-            log.debug('no read state for %s: %r', chat, ex)
+        await self._refresh_read_outbox([chat])
 
-    async def _on_outbox_read(self, event):
-        '''leyeron nuestros mensajes hasta event.max_id'''
-        chat = str(event.chat_id)
-        max_id = event.max_id or 0
+    async def _refresh_read_outbox(self, chats):
+        from telethon import functions, types
+        peers = []
+        for chat in chats:
+            try:
+                peer = await self.client.get_input_entity(int(chat))
+                peers.append(types.InputDialogPeer(peer=peer))
+            except Exception as ex:
+                log.debug('no peer for %s: %r', chat, ex)
+        if not peers:
+            return
+        try:
+            result = await self.client(
+                functions.messages.GetPeerDialogsRequest(peers=peers))
+        except Exception as ex:
+            log.debug('no read state for %s: %r', chats, ex)
+            return
+        from telethon import utils
+        for dialog in getattr(result, 'dialogs', []):
+            chat = str(utils.get_peer_id(dialog.peer))
+            self._apply_read(chat, dialog.read_outbox_max_id or 0)
+
+    async def _poll_receipts(self):
+        '''cada tanto, en las conversaciones abiertas con mensajes nuestros
+        sin leer, se pregunta si ya los leyeron (por si no llega el aviso)'''
+        while not self._quitting:
+            await asyncio.sleep(RECEIPT_POLL)
+            chats = [chat for chat, items in self._outbox.items()
+                     if items and chat in self.conversations]
+            if chats and self._logged_in:
+                await self._refresh_read_outbox(chats[:50])
+
+    def _apply_read(self, chat, max_id):
+        '''leyeron nuestros mensajes de chat hasta max_id'''
         if max_id <= self._read_outbox.get(chat, 0):
             return
         self._read_outbox[chat] = max_id
@@ -1522,7 +1552,24 @@ class Worker(e3.Worker):
                 self._receipt(chat, key, 'read')
             else:
                 still.append((msg_id, key))
+        if len(still) != len(pending):
+            log.info('telegram: messages read in %s up to %d', chat, max_id)
         self._outbox[chat] = still
+
+    async def _on_outbox_read(self, event):
+        self._apply_read(str(event.chat_id), event.max_id or 0)
+
+    async def _on_raw_update(self, update):
+        from telethon import utils
+        from telethon.tl import types
+        if isinstance(update, types.UpdateReadHistoryOutbox):
+            chat = str(utils.get_peer_id(update.peer))
+        elif isinstance(update, types.UpdateReadChannelOutbox):
+            chat = str(utils.get_peer_id(types.PeerChannel(
+                update.channel_id)))
+        else:
+            return
+        self._apply_read(chat, update.max_id or 0)
 
     async def _send_typing(self, account):
         from telethon import functions, types
