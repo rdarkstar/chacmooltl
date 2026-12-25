@@ -20,6 +20,8 @@ from slixmpp.exceptions import IqError, IqTimeout
 
 import e3
 
+from .omemo import has_encrypted_element, is_key_transport
+
 log = logging.getLogger('xmpp.muc')
 
 # código de estado XEP-0045 que marca "esta presencia eres tú"
@@ -427,9 +429,45 @@ class MucManager(object):
     def on_groupchat_message(self, msg):
         room = self._room_of(msg['from'])
         nick = self._nick_of(msg['from'])
-        body = msg['body']
-        if not body or not nick or room not in self.rooms:
+        if not nick or room not in self.rooms:
             return
+        if has_encrypted_element(msg):
+            if is_key_transport(msg):
+                # mensaje de sesión de OMEMO (sin texto): solo procesarlo
+                omemo = self.worker.omemo
+                if omemo is not None and omemo.enabled:
+                    self.worker.loop.create_task(omemo.decrypt(msg))
+                return
+            if nick == self.rooms.get(room) and \
+                    self._delay_stamp(msg) is None:
+                return   # eco de lo que mandamos: ya se mostró
+            self.worker.loop.create_task(self._on_encrypted(msg))
+            return
+        body = msg['body']
+        if not body:
+            return
+        self._deliver_group_message(msg, body)
+
+    async def _on_encrypted(self, msg):
+        room = self._room_of(msg['from'])
+        omemo = self.worker.omemo
+        body = None
+        if omemo is not None and omemo.enabled:
+            body = omemo.remembered(room, msg['id'])
+            if body is None:
+                body = await omemo.decrypt(msg)
+        if body is None:
+            if omemo is None or not omemo.enabled:
+                body = _('(OMEMO encrypted message)')
+            elif omemo.last_error == 'SenderDistrusted':
+                body = _('(message from a device you do not trust)')
+            else:
+                body = _('(encrypted message that this device cannot read)')
+        self._deliver_group_message(msg, body, encrypted=True)
+
+    def _deliver_group_message(self, msg, body, encrypted=False):
+        room = self._room_of(msg['from'])
+        nick = self._nick_of(msg['from'])
         # eco de nuestros propios mensajes: la ventana ya los mostró al
         # enviarlos. Se compara con el apodo que el servidor nos confirmó,
         # así funciona también en salas semianónimas.
@@ -445,6 +483,7 @@ class MucManager(object):
         # history=True: se muestra en la ventana, pero sin sonido, aviso
         # emergente ni contador de no leídos (no es un mensaje nuevo)
         msgobj.history = is_history
+        msgobj.encrypted = encrypted
         msgobj.style.size = self.session.config.i_font_size
         self.session.conv_message(cid, str(nick), msgobj)
 
@@ -593,8 +632,14 @@ class MucManager(object):
                 for item in raw:
                     forwarded = item['mam_result']['forwarded']
                     inner = forwarded['stanza']
-                    body = inner['body']
                     nick = self._nick_of(inner['from'])
+                    encrypted = has_encrypted_element(inner)
+                    if encrypted:
+                        if is_key_transport(inner):
+                            continue
+                        body = await self._archived_plaintext(room, inner)
+                    else:
+                        body = inner['body']
                     if not body or not nick:
                         continue
                     stamp = forwarded['delay']['stamp']
@@ -607,11 +652,25 @@ class MucManager(object):
                         'body': body,
                         'stamp': stamp,
                         'own': nick == my_nick,
+                        'encrypted': encrypted,
                     })
         except Exception as ex:
             log.debug('older messages of %s failed: %s', room, ex)
             result['error'] = str(ex) or ex.__class__.__name__
         self.session.muc_older_messages(room, result)
+
+    async def _archived_plaintext(self, room, inner):
+        '''texto de un mensaje cifrado del archivo de la sala: el que ya se
+        leyó o escribió aquí, o descifrándolo si es nuevo para este
+        dispositivo'''
+        omemo = self.worker.omemo
+        if omemo is None or not omemo.enabled:
+            return _('(OMEMO encrypted message)')
+        body = omemo.remembered(room, inner['id'])
+        if body:
+            return body
+        body = await omemo.decrypt(inner)
+        return body or _('(encrypted message that this device cannot read)')
 
     # ------------------------------------------------------------------
     # descubrimiento de salas (XEP-0030), como el "Lista de salas" de Pidgin
@@ -744,9 +803,23 @@ class MucManager(object):
         for room in list(self.rooms):
             self.leave_room(room)
 
-    def send_group_message(self, room, body):
+    def send_group_message(self, room, body, cid=None):
         if not body:
             return
+        room = self._room_of(room)
+        omemo = self.worker.omemo
+        mode = omemo.wants_room_encryption(room) if omemo is not None \
+            else None
+        if mode:
+            # cifrar es asíncrono; si no se puede, no sale y se avisa
+            if cid is None:
+                cid = self.worker.conversations.get(room)
+            self.worker.loop.create_task(
+                omemo.send_group(cid, room, body, mode))
+            return
+        self.send_plain_group_message(room, body)
+
+    def send_plain_group_message(self, room, body):
         msg = self.worker.client.make_message(
             mto=self._room_of(room), mbody=body, mtype='groupchat')
         from .Worker import add_oob

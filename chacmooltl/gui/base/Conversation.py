@@ -215,6 +215,8 @@ class Conversation(object):
             return
         toolbar.on_encryption = self.on_encryption_clicked
         toolbar.on_fingerprints = self.on_fingerprints_clicked
+        toolbar.encryption_is_room = bool(getattr(
+            self.session, 'is_muc_room', lambda a: False)(account))
         toolbar.set_encryption_state(self.session.get_omemo_state(account))
         self.session.check_omemo(account)
 
@@ -258,9 +260,25 @@ class Conversation(object):
                   'pip install --user --break-system-packages '
                   'slixmpp-omemo'))
             return
-        enable = state not in ('on', 'required', 'unavailable-required')
+        if state == 'room-unsuitable':
+            extension.get_default('dialog').information(
+                _('This room cannot be encrypted with OMEMO. OMEMO '
+                  'encrypts for the devices of each person, so the room '
+                  'must be members-only and show the real addresses of its '
+                  'participants (non-anonymous). The room owner can change '
+                  'that in the room settings.'))
+            return
+        enable = state not in ('on', 'required', 'unavailable-required',
+                               'room-required')
         self.session.set_omemo(account, enable)
-        if enable:
+        is_room = getattr(self.session, 'is_muc_room', lambda a: False)(
+            account)
+        if enable and is_room:
+            text = _('OMEMO encryption turned on for this room.')
+        elif is_room:
+            text = _('OMEMO encryption turned off for this room: messages '
+                     'will be sent without encryption.')
+        elif enable:
             text = _('OMEMO encryption turned on for this contact.')
         else:
             text = _('OMEMO encryption turned off for this contact: '

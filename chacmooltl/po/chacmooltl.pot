@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 21:35-0600\n"
+"POT-Creation-Date: 2026-12-24 21:57-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -116,12 +116,16 @@ msgstr ""
 msgid "Connection lost"
 msgstr ""
 
-#: e3/xmpp/history.py
+#: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
 msgstr ""
 
-#: e3/xmpp/history.py
+#: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
+msgstr ""
+
+#: e3/xmpp/muc.py
+msgid "(message from a device you do not trust)"
 msgstr ""
 
 #: e3/xmpp/muc.py
@@ -146,15 +150,31 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this room but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this room)."
+msgstr ""
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
+"encryption off for this room to send it without encryption."
+msgstr ""
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: there is nobody else in the room to encrypt it for."
+msgstr ""
+
+#: e3/xmpp/omemo.py
+msgid "someone"
 msgstr ""
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
-"encryption off for this contact to send it without encryption."
+"encryption off for this room to send it without encryption."
 msgstr ""
 
 #: e3/xmpp/omemo.py
@@ -166,6 +186,19 @@ msgstr ""
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
+msgstr ""
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
+msgstr ""
+
+#: e3/xmpp/omemo.py
+#, python-format
+msgid ""
+"The message was not sent: %s has no device with OMEMO encryption. Turn "
+"encryption off for this contact to send it without encryption."
 msgstr ""
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
@@ -193,6 +226,24 @@ msgid ""
 "Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid ""
+"This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "OMEMO encryption turned on for this room."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid ""
+"OMEMO encryption turned off for this room: messages will be sent without "
+"encryption."
 msgstr ""
 
 #: gui/base/Conversation.py
@@ -688,8 +739,34 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
+"This room does not allow OMEMO encryption: it must be members-only and show "
+"the real addresses of its participants. Messages are sent without encryption."
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"Encryption is on for this room but the room no longer allows it: messages "
+"will NOT be sent. Click to turn encryption off for this room."
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
 "Encryption is required for this contact but OMEMO is not available: messages "
 "will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "OMEMO encryption is on for this room. Click to turn it off."
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"Messages to this room are sent without encryption. Click to turn OMEMO "
+"encryption on."
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Checking whether this room allows OMEMO encryption..."
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
@@ -697,11 +774,15 @@ msgid "How to enable OMEMO encryption..."
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
-msgid "Turn encryption off for this contact"
+msgid "Why this room is not encrypted..."
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
-msgid "Turn encryption on for this contact"
+msgid "Turn encryption off"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Turn encryption on"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
@@ -1492,6 +1573,10 @@ msgstr ""
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
+msgstr ""
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Nobody else in this room has a device with OMEMO."
 msgstr ""
 
 #: gui/qt6ui/OmemoFingerprints.py

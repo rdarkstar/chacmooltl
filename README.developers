@@ -103,9 +103,14 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
 * Cifrado OMEMO (XMPP)
 
-  e3/xmpp/omemo.py, con slixmpp-omemo (opcional). Por ahora solo en
-  conversaciones uno a uno y con el OMEMO "clásico"
-  (eu.siacs.conversations.axolotl). Confianza ciega antes de verificar
+  e3/xmpp/omemo.py, con slixmpp-omemo (opcional), con el OMEMO "clásico"
+  (eu.siacs.conversations.axolotl). En conversaciones uno a uno y en
+  salas: solo en salas solo para miembros y no anónimas (disco#info:
+  muc_membersonly y muc_nonanonymous), como Conversations y Gajim; se
+  cifra para los presentes y los miembros que el servidor deje ver (listas
+  de afiliación). El eco de nuestros mensajes en la sala lo resuelve la
+  biblioteca (guarda el texto al cifrar); los mensajes de la sala se
+  recuerdan con la clave sala|id para el historial. Confianza ciega antes de verificar
   (BTBV): se confía en los dispositivos nuevos hasta que se verifica
   alguno a mano; desde entonces, un dispositivo nuevo de esa cuenta queda
   "sin decidir", el mensaje no sale (evento omemo_trust_needed) y se abre

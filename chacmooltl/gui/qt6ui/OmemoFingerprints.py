@@ -145,6 +145,8 @@ class FingerprintsWindow(QDialog):
         QDialog.__init__(self, parent)
         self.session = session
         self.account = account
+        self.is_room = bool(getattr(session, 'is_muc_room',
+                                    lambda a: False)(account))
         self.setAttribute(Qt.WA_DeleteOnClose)
         self.setWindowTitle(_('OMEMO fingerprints: %s') % account)
         self.resize(560, 600)
@@ -261,14 +263,21 @@ class FingerprintsWindow(QDialog):
             return (not device['active'], order.get(trust, 9),
                     device['device_id'])
 
-        self._section(_('Devices of %s') % self.account)
-        if theirs:
-            for device in sorted(theirs, key=key):
-                self.rows.addWidget(DeviceRow(self, device))
-        else:
-            none = QLabel(_('This contact has no device with OMEMO.'))
+        jids = sorted(set(d['jid'] for d in theirs))
+        if not jids:
+            self._section(_('Devices of %s') % self.account)
+            none = QLabel(_('This contact has no device with OMEMO.')
+                          if not self.is_room else
+                          _('Nobody else in this room has a device with '
+                            'OMEMO.'))
             none.setEnabled(False)
             self.rows.addWidget(none)
+        for jid in jids:
+            # en una sala, una sección por miembro
+            self._section(_('Devices of %s') % jid)
+            for device in sorted([d for d in theirs if d['jid'] == jid],
+                                 key=key):
+                self.rows.addWidget(DeviceRow(self, device))
         if mine:
             self._section(_('Your other devices'))
             for device in sorted(mine, key=key):

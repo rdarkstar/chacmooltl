@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 21:32-0600\n"
+"POT-Creation-Date: 2026-12-24 21:57-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -121,11 +121,11 @@ msgstr "Se perdió la conexión"
 msgid "Could not connect to the server"
 msgstr "No se pudo conectar al servidor"
 
-#: e3/xmpp/history.py
+#: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
 msgstr "(mensaje cifrado con OMEMO)"
 
-#: e3/xmpp/history.py
+#: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
 msgstr "(mensaje cifrado que este dispositivo no puede leer)"
 
@@ -138,6 +138,10 @@ msgstr "%s respondió con un error: %s"
 #, python-format
 msgid "%s did not answer"
 msgstr "%s no respondió"
+
+#: e3/xmpp/muc.py
+msgid "(message from a device you do not trust)"
+msgstr "(mensaje de un dispositivo en el que no confías)"
 
 #: e3/xmpp/muc.py
 #, python-format
@@ -159,6 +163,15 @@ msgstr ""
 "Desactiva el cifrado para este contacto si quieres mandarlo sin cifrar."
 
 #: e3/xmpp/omemo.py
+#, python-format
+msgid ""
+"The message was not sent: %s has no device with OMEMO encryption. Turn "
+"encryption off for this room to send it without encryption."
+msgstr ""
+"El mensaje no se envió: %s no tiene ningún dispositivo con cifrado OMEMO. "
+"Desactiva el cifrado en esta sala si quieres mandarlo sin cifrar."
+
+#: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this contact but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this contact)."
@@ -166,6 +179,14 @@ msgstr ""
 "El mensaje no se envió: el cifrado está activado para este contacto, pero "
 "OMEMO no está disponible (instala slixmpp-omemo o desactiva el cifrado para "
 "este contacto)."
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: encryption is on for this room but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this room)."
+msgstr ""
+"El mensaje no se envió: el cifrado está activado en esta sala, pero OMEMO no "
+"está disponible (instala slixmpp-omemo o desactiva el cifrado en esta sala)."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -179,6 +200,26 @@ msgid ""
 msgstr ""
 "El mensaje no se envió: hay un dispositivo nuevo sobre el que todavía no "
 "decides (revisa las huellas de los dispositivos, en el menú del candado)."
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: there is nobody else in the room to encrypt it for."
+msgstr ""
+"El mensaje no se envió: no hay nadie más en la sala para quien cifrarlo."
+
+#: e3/xmpp/omemo.py
+msgid ""
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
+"encryption off for this room to send it without encryption."
+msgstr ""
+"El mensaje no se envió: esta sala no permite cifrado OMEMO (tiene que ser "
+"solo para miembros y mostrar las direcciones reales de los participantes). "
+"Desactiva el cifrado en esta sala si quieres mandarlo sin cifrar."
+
+#: e3/xmpp/omemo.py
+msgid "someone"
+msgstr "alguien"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
@@ -235,8 +276,31 @@ msgstr ""
 "cifrar."
 
 #: gui/base/Conversation.py
+msgid ""
+"OMEMO encryption turned off for this room: messages will be sent without "
+"encryption."
+msgstr ""
+"Cifrado OMEMO desactivado en esta sala: los mensajes se enviarán sin cifrar."
+
+#: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
 msgstr "Cifrado OMEMO activado para este contacto."
+
+#: gui/base/Conversation.py
+msgid "OMEMO encryption turned on for this room."
+msgstr "Cifrado OMEMO activado en esta sala."
+
+#: gui/base/Conversation.py
+msgid ""
+"This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
+msgstr ""
+"Esta sala no se puede cifrar con OMEMO. OMEMO cifra para los dispositivos de "
+"cada persona, así que la sala tiene que ser solo para miembros y mostrar las "
+"direcciones reales de los participantes (no anónima). Quien es dueño de la "
+"sala puede cambiarlo en su configuración."
 
 #: gui/base/Conversation.py
 msgid ""
@@ -742,6 +806,10 @@ msgstr "Cancelada"
 msgid "Checking whether this contact has OMEMO encryption..."
 msgstr "Revisando si este contacto tiene cifrado OMEMO..."
 
+#: gui/qt6ui/ConversationParts.py
+msgid "Checking whether this room allows OMEMO encryption..."
+msgstr "Revisando si esta sala permite cifrado OMEMO..."
+
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
 msgstr "Limpiar la conversación"
@@ -787,6 +855,14 @@ msgstr "Huellas de los dispositivos..."
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
 msgstr "Cifrado"
+
+#: gui/qt6ui/ConversationParts.py
+msgid ""
+"Encryption is on for this room but the room no longer allows it: messages "
+"will NOT be sent. Click to turn encryption off for this room."
+msgstr ""
+"El cifrado está activado en esta sala, pero la sala ya no lo permite: los "
+"mensajes NO se enviarán. Haz clic para desactivar el cifrado en esta sala."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
@@ -845,6 +921,14 @@ msgstr ""
 "Los mensajes se envían sin cifrar. Haz clic para activar el cifrado OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
+msgid ""
+"Messages to this room are sent without encryption. Click to turn OMEMO "
+"encryption on."
+msgstr ""
+"Los mensajes a esta sala se envían sin cifrar. Haz clic para activar el "
+"cifrado OMEMO."
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
 msgstr "Moderador"
 
@@ -863,6 +947,10 @@ msgstr "Ninguna"
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
 msgstr "El cifrado OMEMO no está disponible: instala slixmpp-omemo."
+
+#: gui/qt6ui/ConversationParts.py
+msgid "OMEMO encryption is on for this room. Click to turn it off."
+msgstr "Cifrado OMEMO activado en esta sala. Haz clic para desactivarlo."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
@@ -965,16 +1053,25 @@ msgstr ""
 "clic para exigir el cifrado de todos modos."
 
 #: gui/qt6ui/ConversationParts.py
+msgid ""
+"This room does not allow OMEMO encryption: it must be members-only and show "
+"the real addresses of its participants. Messages are sent without encryption."
+msgstr ""
+"Esta sala no permite cifrado OMEMO: tiene que ser solo para miembros y "
+"mostrar las direcciones reales de los participantes. Los mensajes se envían "
+"sin cifrar."
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
 msgstr "Transfiriendo"
 
 #: gui/qt6ui/ConversationParts.py
-msgid "Turn encryption off for this contact"
-msgstr "Desactivar el cifrado con este contacto"
+msgid "Turn encryption off"
+msgstr "Desactivar el cifrado"
 
 #: gui/qt6ui/ConversationParts.py
-msgid "Turn encryption on for this contact"
-msgstr "Activar el cifrado con este contacto"
+msgid "Turn encryption on"
+msgstr "Activar el cifrado"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
@@ -991,6 +1088,10 @@ msgstr "En espera"
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
 msgstr "Sitio web"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Why this room is not encrypted..."
+msgstr "Por qué esta sala no va cifrada..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
@@ -1581,6 +1682,10 @@ msgstr ""
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
 msgstr "Nuevo: espera tu decisión"
+
+#: gui/qt6ui/OmemoFingerprints.py
+msgid "Nobody else in this room has a device with OMEMO."
+msgstr "Nadie más en esta sala tiene un dispositivo con OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"

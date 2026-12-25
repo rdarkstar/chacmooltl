@@ -607,6 +607,7 @@ class Conversation(gui.Conversation, QWidget):
             message = e3.Message(e3.Message.TYPE_MESSAGE, item['body'],
                                  item['nick'], timestamp=item['stamp'])
             message.history = True
+            message.encrypted = bool(item.get('encrypted'))
             message.style.size = self.session.config.i_font_size
             if item['own']:
                 entries.append(('out', message, None, None, None))

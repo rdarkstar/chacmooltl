@@ -113,8 +113,9 @@ class Session(e3.Session):
         '''estado del candado para account (ver e3/xmpp/omemo.py), o
         None si esa conversación no puede llevar OMEMO'''
         omemo = self._omemo()
-        if self.is_muc_conversation(account):
-            return None   # salas: sin OMEMO por ahora
+        if self.is_muc_conversation(account) and \
+                not self.is_muc_room(account):
+            return None   # privado desde una sala: sin OMEMO
         if omemo is None:
             from .omemo import AVAILABLE
             return 'unknown' if AVAILABLE else 'unavailable'

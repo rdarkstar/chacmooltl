@@ -885,7 +885,7 @@ class Worker(e3.Worker):
                 self.muc.is_room_bare(r) for r in recipients):
             if message.type == e3.Message.TYPE_MESSAGE:
                 for room in recipients:
-                    self.muc.send_group_message(room, message.body)
+                    self.muc.send_group_message(room, message.body, cid)
             # en salas no se mandan "está escribiendo" ni zumbidos
             return
 

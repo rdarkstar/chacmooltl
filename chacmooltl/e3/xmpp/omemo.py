@@ -22,12 +22,22 @@ Estado de cada contacto (lo que muestra el candado):
   'unavailable'  falta slixmpp-omemo o no se pudo iniciar
   'unavailable-required'  igual, pero el cifrado está exigido para ese
                  contacto: los mensajes NO salen
+  'room-unsuitable'  sala pública o anónima: no se puede cifrar
+  'room-required'    el cifrado estaba activado pero la sala ya no lo
+                 permite: los mensajes NO salen
 
 Preferencia guardada por cuenta en session.config.d_omemo_contacts:
 {dirección: True/False}. Sin entrada = automático: en cuanto se ve que
 el contacto tiene OMEMO queda activado para él (como Conversations); así
 un error pasajero al consultar sus dispositivos no hace que el siguiente
 mensaje salga sin cifrar.
+
+Salas (MUC): solo se puede cifrar en salas privadas (solo miembros) que
+muestran las direcciones reales de los participantes, como exigen
+Conversations y Gajim: OMEMO cifra para los dispositivos de cada persona.
+Estado 'room-unsuitable' si la sala no cumple. Se cifra para los
+participantes presentes y para los miembros que el servidor deje ver.
+Una sala apta queda cifrada de forma automática (se puede apagar).
 
 Confianza (BTBV, como Conversations y Gajim): mientras no verifiques a
 mano ningún dispositivo de un contacto, se confía en todos los suyos
@@ -200,6 +210,7 @@ class OmemoManager(object):
         self.enabled = False         # complemento cargado
         self.ready = False           # llaves listas en el servidor
         self.support = {}            # dirección -> tiene OMEMO
+        self.room_ok = {}            # sala -> se puede cifrar en ella
         self._send_locks = {}
         self._decrypt_lock = asyncio.Lock()
         self._plaintexts = None
@@ -291,8 +302,23 @@ class OmemoManager(object):
             except Exception as ex:
                 log.debug('could not refresh the device lists: %s', ex)
         this_device, own_others = await manager.get_own_device_information()
-        theirs = await manager.get_device_information(account) \
-            if account != me else frozenset()
+        if self._is_room(account):
+            # una sala: los dispositivos de cada miembro
+            members = await self.room_members(account)
+            if refresh and members:
+                try:
+                    await self.plugin.refresh_device_lists(
+                        {slixmpp.JID(jid) for jid in members},
+                        force_download=True)
+                except Exception as ex:
+                    log.debug('could not refresh the device lists: %s', ex)
+            theirs = set()
+            for jid in members:
+                theirs.update(await manager.get_device_information(jid))
+        elif account != me:
+            theirs = await manager.get_device_information(account)
+        else:
+            theirs = frozenset()
 
         def describe(device, own, this=False):
             return {
@@ -349,7 +375,13 @@ class OmemoManager(object):
         if value and self.preference(account) is None:
             self.set_preference(account, True)
 
+    def _is_room(self, account):
+        muc = self.worker.muc
+        return muc is not None and muc.is_room_bare(account)
+
     def state(self, account):
+        if self._is_room(account):
+            return self.room_state(account)
         preference = self.preference(account)
         if not self.enabled:
             return 'unavailable-required' if preference else 'unavailable'
@@ -366,11 +398,157 @@ class OmemoManager(object):
         self.session.omemo_state(account, self.state(account))
 
     def check(self, account):
-        '''averigua (en segundo plano) si el contacto tiene OMEMO'''
-        if not self.enabled or self.worker._is_muc(account) or \
-                '/' in account:
+        '''averigua (en segundo plano) si el contacto tiene OMEMO, o si la
+        sala permite cifrar'''
+        if not self.enabled or '/' in account:
+            return
+        if self._is_room(account):
+            self.worker.loop.create_task(self._check_room(account))
+            return
+        if self.worker._is_muc(account):
             return
         self.worker.loop.create_task(self._check(account))
+
+    # --- salas ---
+
+    def room_state(self, room):
+        preference = self.preference(room)
+        if not self.enabled:
+            return 'unavailable-required' if preference else 'unavailable'
+        suitable = self.room_ok.get(room)
+        if suitable is None:
+            return 'unknown'
+        if preference is False:
+            return 'off'
+        if not suitable:
+            return 'room-required' if preference else 'room-unsuitable'
+        return 'on'
+
+    async def _check_room(self, room):
+        self.room_ok[room] = await self._room_suitable(room)
+        if self.room_ok[room] and self.preference(room) is None:
+            self.set_preference(room, True)
+        self.emit_state(room)
+
+    async def _room_suitable(self, room):
+        '''True si la sala es solo para miembros y deja ver las direcciones
+        reales (XEP-0045: muc_membersonly y muc_nonanonymous)'''
+        try:
+            iq = await self.client['xep_0030'].get_info(jid=room, timeout=15)
+            features = iq['disco_info']['features']
+        except Exception as ex:
+            log.debug('could not get the features of %s: %s', room, ex)
+            return False
+        return 'muc_membersonly' in features and \
+            'muc_nonanonymous' in features
+
+    async def room_members(self, room):
+        '''direcciones reales (sin recurso) de la gente de la sala: los
+        presentes y los miembros que el servidor deje ver'''
+        import slixmpp
+        me = self.client.boundjid.bare
+        members = set()
+        for info in self.worker.muc.get_occupants(room).values():
+            jid = info.get('jid')
+            if jid:
+                members.add(slixmpp.JID(jid).bare)
+        for affiliation in ('owner', 'admin', 'member'):
+            try:
+                jids = await self.client['xep_0045'].get_affiliation_list(
+                    slixmpp.JID(room), affiliation, timeout=10)
+                members.update(slixmpp.JID(jid).bare for jid in jids)
+            except Exception as ex:
+                log.debug('no %s list for %s: %s', affiliation, room, ex)
+        members.discard(me)
+        return members
+
+    def wants_room_encryption(self, room):
+        '''None: sin cifrar; True: cifrar (o avisar si no se puede);
+        'auto': averiguar primero si la sala permite cifrar'''
+        preference = self.preference(room)
+        if preference is False:
+            return None
+        if preference:
+            return True
+        if not self.enabled or self.room_ok.get(room) is False:
+            return None
+        return 'auto'
+
+    async def send_group(self, cid, room, body, mode=True):
+        lock = self._send_locks.setdefault(room, asyncio.Lock())
+        async with lock:
+            return await self._send_group(cid, room, body, mode)
+
+    async def _send_group(self, cid, room, body, mode):
+        import slixmpp
+        if mode == 'auto':
+            # aún no se sabía si la sala permite cifrar: averiguarlo antes
+            # de mandar nada (que el primer mensaje no salga en claro en
+            # una sala que sí se puede cifrar)
+            if self.room_ok.get(room) is None:
+                self.room_ok[room] = await self._room_suitable(room)
+            if not self.room_ok[room]:
+                self.emit_state(room)
+                self.worker.muc.send_plain_group_message(room, body)
+                return True
+            self.set_preference(room, True)
+            self.emit_state(room)
+        if not self.enabled:
+            self._warn(cid, room, _(
+                'The message was not sent: encryption is on for this '
+                'room but OMEMO is not available (install slixmpp-omemo, '
+                'or turn encryption off for this room).'))
+            return False
+        if self.room_ok.get(room) is None:
+            self.room_ok[room] = await self._room_suitable(room)
+            self.emit_state(room)
+        if not self.room_ok[room]:
+            self._warn(cid, room, _(
+                'The message was not sent: this room does not allow '
+                'OMEMO encryption (it must be members-only and show the '
+                'real addresses of its participants). Turn encryption off '
+                'for this room to send it without encryption.'))
+            return False
+        members = await self.room_members(room)
+        if not members:
+            self._warn(cid, room, _(
+                'The message was not sent: there is nobody else in the '
+                'room to encrypt it for.'))
+            return False
+        message = self.client.make_message(slixmpp.JID(room), body,
+                                           mtype='groupchat')
+        try:
+            encrypted, errors = await self.plugin.encrypt_message(
+                message, {slixmpp.JID(jid) for jid in members},
+                identifier=room)
+        except NoEligibleDevices as ex:
+            missing = ', '.join(sorted(
+                getattr(ex, 'bare_jids', None) or ())) or _('someone')
+            self._warn(cid, room, _(
+                'The message was not sent: %s has no device with OMEMO '
+                'encryption. Turn encryption off for this room to send it '
+                'without encryption.') % missing)
+            return False
+        except TrustDecisionFailed:
+            self._warn(cid, room, _(
+                'The message was not sent: there is a new device that you '
+                'have not decided on yet (see the device fingerprints, in '
+                'the menu of the lock).'))
+            return False
+        except Exception as ex:
+            log.warning('OMEMO group encryption failed: %s',
+                        ex.__class__.__name__)
+            self._warn(cid, room, _(
+                'The message was not sent: it could not be encrypted '
+                '(%s).') % ex.__class__.__name__)
+            return False
+        for error in errors or ():
+            log.info('OMEMO: skipped a device in %s', room)
+        if encrypted is None:
+            return False
+        encrypted.send()
+        self.remember(room, encrypted['id'], body)
+        return True
 
     async def _check(self, account):
         self._found_support(account, await self._has_devices(account))

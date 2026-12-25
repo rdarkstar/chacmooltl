@@ -91,6 +91,7 @@ class ConversationToolbar(QToolBar):
         self.session = session
         self.on_encryption = None      # lo pone la conversación
         self.on_fingerprints = None    # idem: ventana de huellas
+        self.encryption_is_room = False  # idem: textos de sala
         self._encryption_state = None
         self.setFocusPolicy(Qt.NoFocus)
         self.setToolButtonStyle(Qt.ToolButtonIconOnly)
@@ -272,12 +273,34 @@ class ConversationToolbar(QToolBar):
         'unavailable': (False, False,
                         _('OMEMO encryption is not available: install '
                           'slixmpp-omemo.')),
+        'room-unsuitable': (False, False,
+                            _('This room does not allow OMEMO encryption: '
+                              'it must be members-only and show the real '
+                              'addresses of its participants. Messages are '
+                              'sent without encryption.')),
+        'room-required': (True, True,
+                          _('Encryption is on for this room but the room '
+                            'no longer allows it: messages will NOT be '
+                            'sent. Click to turn encryption off for this '
+                            'room.')),
         'unavailable-required': (True, True,
                                  _('Encryption is required for this '
                                    'contact but OMEMO is not available: '
                                    'messages will NOT be sent. Install '
                                    'slixmpp-omemo or click to turn '
                                    'encryption off.')),
+    }
+
+    ROOM_ENCRYPTION_STATES = {
+        'on': (True, False,
+               _('OMEMO encryption is on for this room. Click to turn it '
+                 'off.')),
+        'off': (False, False,
+                _('Messages to this room are sent without encryption. '
+                  'Click to turn OMEMO encryption on.')),
+        'unknown': (False, False,
+                    _('Checking whether this room allows OMEMO '
+                      'encryption...')),
     }
 
     def set_encryption_state(self, state):
@@ -287,6 +310,8 @@ class ConversationToolbar(QToolBar):
         if action is None:
             return
         info = self.ENCRYPTION_STATES.get(state)
+        if self.encryption_is_room:
+            info = self.ROOM_ENCRYPTION_STATES.get(state, info)
         try:
             action.setVisible(info is not None)
         except RuntimeError:
@@ -302,10 +327,13 @@ class ConversationToolbar(QToolBar):
         if toggle is not None:
             if state == 'unavailable':
                 toggle.setText(_('How to enable OMEMO encryption...'))
-            elif state in ('on', 'required', 'unavailable-required'):
-                toggle.setText(_('Turn encryption off for this contact'))
+            elif state == 'room-unsuitable':
+                toggle.setText(_('Why this room is not encrypted...'))
+            elif state in ('on', 'required', 'unavailable-required',
+                           'room-required'):
+                toggle.setText(_('Turn encryption off'))
             else:
-                toggle.setText(_('Turn encryption on for this contact'))
+                toggle.setText(_('Turn encryption on'))
 
     def remove_subscriptions(self):
         self.session.config.unsubscribe(self._on_color_changed, 'font_color')
