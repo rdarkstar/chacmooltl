@@ -389,8 +389,7 @@ class MucOccupantList(QTreeWidget):
         self.room = room
         self._info_windows = []
         self.setRootIsDecorated(False)
-        self.setMinimumWidth(170)
-        self.setMaximumWidth(260)
+        self.setMinimumWidth(100)
         self.setHeaderLabels([_('Participants')])
         self.setContextMenuPolicy(Qt.CustomContextMenu)
         self.customContextMenuRequested.connect(self._on_menu)

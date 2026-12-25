@@ -136,17 +136,28 @@ class Conversation(gui.Conversation, QWidget):
         self.panel.setStretchFactor(0, 1)
         self.panel.setStretchFactor(1, 0)
         self.panel.splitterMoved.connect(self._on_input_panel_resize)
+        self.side_split = None
 
         self.hbox = QHBoxLayout()
         self.hbox.setContentsMargins(0, 0, 0, 0)
         if self._is_muc:
             self.info.hide()
-            self.hbox.addWidget(self.panel, 1)
             if self._is_muc_room:
                 from .ConversationParts import MucOccupantList
                 self.occupant_list = MucOccupantList(session,
                                                      self.members[0])
-                self.hbox.addWidget(self.occupant_list)
+                # separador arrastrable entre la conversación y la lista
+                self.side_split = QSplitter(Qt.Horizontal)
+                self.side_split.setChildrenCollapsible(False)
+                self.side_split.addWidget(self.panel)
+                self.side_split.addWidget(self.occupant_list)
+                self.side_split.setStretchFactor(0, 1)
+                self.side_split.setStretchFactor(1, 0)
+                self.side_split.splitterMoved.connect(
+                    self._on_occupants_resize)
+                self.hbox.addWidget(self.side_split, 1)
+            else:
+                self.hbox.addWidget(self.panel, 1)
         elif config.get_or_set('b_avatar_on_left', False):
             self.hbox.addWidget(self.info)
             self.hbox.addWidget(self.panel, 1)
@@ -189,17 +200,35 @@ class Conversation(gui.Conversation, QWidget):
 
     def showEvent(self, event):
         QWidget.showEvent(self, event)
-        # el cuadro para escribir ocupa el 20% de abajo (o lo que se dejó)
+        # las medidas se aplican cuando la ventana ya tiene su tamaño
+        # final; antes de eso los separadores todavía no saben cuánto miden
         if not getattr(self, '_panel_sized', False):
             self._panel_sized = True
-            total = max(self.panel.height(), 200)
-            position = self.session.config.get_or_set(
-                'i_input_panel_position', int(total * 0.8))
-            position = min(max(position, 80), total - 50)
-            self.panel.setSizes([position, total - position])
+            QTimer.singleShot(0, self._apply_sizes)
+
+    def _apply_sizes(self):
+        config = self.session.config
+        # el cuadro para escribir guarda su altura (no la posición del
+        # separador): así mide lo mismo en ventanas de distinto tamaño
+        total = sum(self.panel.sizes())
+        if total > 0:
+            minimum = self.input.parentWidget().minimumSizeHint().height()
+            height = config.get_or_set('i_input_height', 95)
+            height = min(max(height, minimum, 60), max(total // 2, 60))
+            self.panel.setSizes([total - height, height])
+        if self.side_split is not None:
+            total = sum(self.side_split.sizes())
+            if total > 0:
+                width = config.get_or_set('i_muc_occupants_width', 150)
+                width = min(max(width, 100), max(total // 2, 100))
+                self.side_split.setSizes([total - width, width])
 
     def _on_input_panel_resize(self, pos, index):
-        self.session.config.i_input_panel_position = pos
+        self.session.config.i_input_height = self.panel.sizes()[1]
+
+    def _on_occupants_resize(self, pos, index):
+        self.session.config.i_muc_occupants_width = \
+            self.side_split.sizes()[1]
 
     # --- colores ---
 
