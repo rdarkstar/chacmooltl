@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-24 21:57-0600\n"
+"POT-Creation-Date: 2026-12-24 22:24-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -201,6 +201,28 @@ msgid ""
 "encryption off for this contact to send it without encryption."
 msgstr ""
 
+#: e3/xmpp/upload.py
+#, python-format
+msgid "The file %s was not sent: %s"
+msgstr ""
+
+#: e3/xmpp/upload.py
+msgid "your server does not offer file uploads"
+msgstr ""
+
+#: e3/xmpp/upload.py
+msgid "the encryption library is missing"
+msgstr ""
+
+#: e3/xmpp/upload.py
+#, python-format
+msgid "the file is too big for your server (the limit is %s)"
+msgstr ""
+
+#: e3/xmpp/upload.py
+msgid "the server does not offer https uploads"
+msgstr ""
+
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
 #, python-format
@@ -357,6 +379,11 @@ msgstr ""
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
+msgstr ""
+
+#: gui/base/MarkupParser.py
+#, python-format
+msgid "Encrypted file: %s"
 msgstr ""
 
 #: gui/base/MarkupParser.py
@@ -607,6 +634,11 @@ msgstr ""
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer rejected by %s"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+#, python-format
+msgid "Sending of %s canceled"
 msgstr ""
 
 #: gui/qt6ui/Conversation.py
@@ -2071,6 +2103,20 @@ msgstr ""
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Could not save the encrypted file: %s"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Saved in %s"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Could not save the encrypted file: the encryption library is missing"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py

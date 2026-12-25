@@ -50,6 +50,8 @@ class Session(e3.Session):
     CAPABILITIES = [e3.Session.SERVICE_PROFILE_PICTURE,
                     e3.Session.SERVICE_CONTACT_NICK,
                     e3.Session.SERVICE_CONTACT_PM,
+                    # enviar archivos con subida HTTP (XEP-0363)
+                    e3.Session.SERVICE_FILETRANSFER,
                     # sin esto la interfaz esconde el selector de estado
                     e3.Session.SERVICE_STATUS]
 
@@ -129,6 +131,22 @@ class Session(e3.Session):
             return
         omemo.set_preference(account, enabled)
         self.add_action(e3.Action.ACTION_OMEMO_CHECK, (account,))
+
+    def filetransfer_invite(self, cid, account, filename, completepath,
+                            preview=None):
+        '''manda un archivo (subida HTTP); el avance llega con los eventos
+        filetransfer_* y la barra de transferencias de la conversación'''
+        import os
+        try:
+            size = os.path.getsize(completepath)
+        except OSError:
+            size = 0
+        contact = self.contacts.safe_get(account)
+        transfer = e3.base.FileTransfer(None, filename, contact, size,
+                                        preview, completepath=completepath)
+        transfer.cid = cid
+        self.add_action(e3.Action.ACTION_FT_INVITE, (transfer,))
+        return transfer
 
     def request_omemo_devices(self, account):
         '''pide los dispositivos OMEMO de account y los nuestros; llegan

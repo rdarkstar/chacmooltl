@@ -363,7 +363,39 @@ class OutputText(gui.base.OutputText, QTextBrowser):
 
     def _on_anchor_clicked(self, url):
         import gui.base.Desktop
-        gui.base.Desktop.open(url.toString())
+        link = url.toString()
+        if link.startswith('aesgcm://'):
+            self._save_encrypted(link)
+            return
+        gui.base.Desktop.open(link)
+
+    def _save_encrypted(self, link):
+        '''archivo cifrado (OMEMO): se baja, se descifra y se guarda en la
+        carpeta de descargas; las imágenes se abren, de lo demás se abre la
+        carpeta (no se ejecuta nada que haya llegado)'''
+        import extension
+        import gui.base.Desktop
+        from e3.common import aesgcm
+
+        def done(path, error):
+            dialog = extension.get_default('dialog')
+            if path is None:
+                dialog.error(_('Could not save the encrypted file: %s') %
+                             error)
+                return
+            lower = path.lower()
+            if lower.endswith(('.png', '.jpg', '.jpeg', '.gif', '.webp')):
+                gui.base.Desktop.open(path)
+            else:
+                gui.base.Desktop.open(os.path.dirname(path))
+            dialog.information(_('Saved in %s') % path)
+
+        if not aesgcm.available():
+            extension.get_default('dialog').error(
+                _('Could not save the encrypted file: the encryption '
+                  'library is missing'))
+            return
+        media.save_encrypted_file(link, done)
 
     def _image_at(self, pos):
         '''ruta de la imagen (emoticono) bajo el ratón, o None'''

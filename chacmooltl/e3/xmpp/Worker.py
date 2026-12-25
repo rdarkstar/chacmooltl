@@ -41,6 +41,7 @@ import e3
 from .muc import MucManager  # para manejar chats de grupo XMPP (XEP-0045)
 from .history import HistoryManager  # copias e historial (XEP-0280/0313)
 from .omemo import OmemoManager, has_encrypted_element, is_key_transport
+from .upload import UploadManager  # enviar archivos (XEP-0363)
 
 import Info
 
@@ -108,6 +109,7 @@ class Worker(e3.Worker):
         self.muc = None  # se crea al hacer login (necesita self.client)
         self.history = None  # copias e historial, también al hacer login
         self.omemo = None  # cifrado OMEMO, también al hacer login
+        self.upload = None  # subida de archivos, también al hacer login
         # modo invisible: activo, cómo se logró ('xep0186' o 'unavailable')
         # y si el servidor tiene XEP-0186 (None = aún no se sabe)
         self._invisible = False
@@ -626,6 +628,7 @@ class Worker(e3.Worker):
         # cifrado de extremo a extremo (si slixmpp-omemo está instalado)
         self.omemo = OmemoManager(self)
         self.omemo.register(client)
+        self.upload = UploadManager(self)
 
         client.add_event_handler('session_start', self._on_session_start)
         client.add_event_handler('changed_status', self._on_presence)
@@ -839,6 +842,17 @@ class Worker(e3.Worker):
             return
         self.omemo.emit_state(account)
         self.omemo.check(account)
+
+    def _handle_action_ft_invite(self, transfer):
+        '''handle Action.ACTION_FT_INVITE: subir y mandar un archivo'''
+        if getattr(self, 'upload', None) is None:
+            return
+        self.upload.send_file(transfer, getattr(transfer, 'cid', None),
+                              transfer.contact.account)
+
+    def _handle_action_ft_cancel(self, transfer):
+        '''handle Action.ACTION_FT_CANCEL: se corta la subida'''
+        transfer.canceled = True
 
     def _handle_action_omemo_devices(self, account):
         '''handle Action.ACTION_OMEMO_DEVICES: la lista llega con el

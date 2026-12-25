@@ -139,8 +139,21 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     prende o apaga, la flecha abre el menú con las huellas) lo maneja
     gui/base/Conversation.py (setup_encryption).
 
+  Archivos: e3/xmpp/upload.py manda archivos con subida HTTP (XEP-0363;
+  el lugar se pide con un IQ y se sube con requests, sin el complemento
+  xep_0363 de slixmpp, que necesita aiohttp) y avisa el avance con los
+  eventos filetransfer_* (barra de transferencias). Si la conversación va
+  cifrada, el archivo se cifra antes (e3/common/aesgcm.py, AES-256-GCM,
+  XEP-0454), se sube con un nombre al azar y se manda un enlace
+  aesgcm://...#vector+llave dentro del mensaje OMEMO. Al recibir, las
+  imágenes aesgcm:// se descargan y descifran para mostrarse (media.py) y
+  los demás archivos se descifran al darles clic y se guardan en la
+  carpeta de descargas (no se abre nada que no sea imagen).
+
   Para probar sin cuentas reales: un Prosody local (prosodyctl register)
-  y un cliente de slixmpp con el mismo complemento como contacto.
+  y un cliente de slixmpp con el mismo complemento como contacto. Para
+  la subida: mod_http_file_share con https y un certificado propio (y
+  SSL_CERT_FILE / REQUESTS_CA_BUNDLE apuntando a él, solo en la prueba).
 
 
 * Estructura del código (dentro de chacmooltl/)

@@ -41,7 +41,7 @@ dic_inv = {
     '&lt;'      :'<'
 }
 
-URL_REGEX_STR = '(http[s]?://|www\\.)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
+URL_REGEX_STR = '(http[s]?://|aesgcm://|www\\.)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
 URL_REGEX = re.compile(URL_REGEX_STR)
 SEARCH_REGEX_STR = '(search://)(?:[a-zA-Z]|[0-9]|[$\\-_@\\.&+]|[!*\"\'\\(\\),]|[=;/#?:]|(?:%[0-9a-fA-F][0-9a-fA-F])|[\\{\\}\\|\\[\\]\\\\^~])+'
 SEARCH_REGEX = re.compile(SEARCH_REGEX_STR)
@@ -199,6 +199,11 @@ def replace_urls(match):
     hurl = url = match.group()
     if url[:4] == 'www.':
         hurl = 'http://' + url
+    elif url.startswith('aesgcm://'):
+        # archivo cifrado (OMEMO): se muestra su nombre, no la llave
+        from e3.common import aesgcm
+        return '<a href="%s">%s</a>' % (
+            hurl, _('Encrypted file: %s') % escape(aesgcm.file_name(url)))
     return '<a href="%s">%s</a>' % (hurl, url)
 
 def replace_search_urls(match):

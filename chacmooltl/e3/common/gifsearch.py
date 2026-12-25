@@ -240,9 +240,11 @@ MEDIA_EXTENSIONS = ('.gif', '.webp', '.png', '.jpg', '.jpeg', '.mp4')
 
 
 def is_media_url(text):
-    '''True si text es solo una dirección https de una imagen o GIF'''
+    '''True si text es solo una dirección https de una imagen o GIF (o un
+    enlace aesgcm:// de una imagen cifrada, XEP-0454)'''
     text = (text or '').strip()
-    if not text.startswith('https://') or any(c.isspace() for c in text):
+    if not text.startswith(('https://', 'aesgcm://')) or \
+            any(c.isspace() for c in text):
         return False
     path = text.split('?', 1)[0].split('#', 1)[0].lower()
     return path.endswith(MEDIA_EXTENSIONS)

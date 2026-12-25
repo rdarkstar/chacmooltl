@@ -483,9 +483,17 @@ class Conversation(gui.Conversation, QWidget):
         if self.members and transfer.contact.account == self.members[0]:
             self.transfers_bar.add(transfer)
 
+    @staticmethod
+    def _is_upload(transfer):
+        '''un archivo que mandamos nosotros (subida HTTP): no hay nadie
+        que lo "acepte" o lo "cancele" del otro lado'''
+        return transfer.sender == 'Me'
+
     def on_filetransfer_accepted(self, transfer):
         if transfer in self.transfers_bar.transfers:
             self.transfers_bar.accepted(transfer)
+        if self._is_upload(transfer):
+            return   # empezó a subirse: la barra lo muestra
         self._transfer_info(transfer, _('File transfer accepted by %s') %
                             transfer.contact.display_name)
 
@@ -500,14 +508,23 @@ class Conversation(gui.Conversation, QWidget):
                             transfer.contact.display_name)
 
     def on_filetransfer_canceled(self, transfer):
+        # el estado se lee antes: la barra lo cambia a "cancelado"
+        canceled_by_user = transfer.state == transfer.CANCELED
         if transfer in self.transfers_bar.transfers:
             self.transfers_bar.canceled(transfer)
+        if self._is_upload(transfer):
+            if canceled_by_user:
+                self._transfer_info(transfer, _('Sending of %s canceled') %
+                                    transfer.filename)
+            return   # si falló, el núcleo ya dijo por qué
         self._transfer_info(transfer, _('File transfer canceled by %s') %
                             transfer.contact.display_name)
 
     def on_filetransfer_completed(self, transfer):
         if transfer in self.transfers_bar.transfers:
             self.transfers_bar.finished(transfer)
+        if self._is_upload(transfer):
+            return   # el enlace ya aparece en la conversación
         self._transfer_info(transfer, _('File transfer completed!'))
 
     # --- historial guardado en este equipo ---

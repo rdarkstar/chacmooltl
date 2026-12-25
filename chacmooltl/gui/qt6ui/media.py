@@ -10,6 +10,8 @@ hilo de la interfaz desde otro hilo'''
 
 import collections
 import logging
+import os
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from PySide6.QtCore import QByteArray, QBuffer, QIODevice
@@ -35,19 +37,60 @@ def init():
     mainloop.init()
 
 
-def download(url):
-    '''baja url (máximo MAX_MEDIA_BYTES) y devuelve los bytes'''
+def download(url, limit=MAX_MEDIA_BYTES):
+    '''baja url (máximo limit bytes) y devuelve los bytes. Un enlace
+    aesgcm:// (archivo cifrado de OMEMO, XEP-0454) se baja por https y se
+    descifra con la llave que trae.'''
     import requests
-    from e3.common import gifsearch
+    from e3.common import gifsearch, aesgcm
+    secret = None
+    if aesgcm.is_aesgcm_url(url):
+        url, iv, key = aesgcm.parse(url)
+        secret = (iv, key)
     response = requests.get(url, timeout=gifsearch.TIMEOUT, stream=True)
     response.raise_for_status()
     data = bytearray()
     for chunk in response.iter_content(65536):
         data.extend(chunk)
-        if len(data) > MAX_MEDIA_BYTES:
+        if len(data) > limit:
             response.close()
-            raise ValueError('image too big')
+            raise ValueError('file too big')
+    if secret is not None:
+        return aesgcm.decrypt(bytes(data), *secret)
     return bytes(data)
+
+
+SAVE_LIMIT = 512 * 1024 * 1024
+
+
+def save_encrypted_file(url, done):
+    '''baja y descifra un archivo aesgcm:// a la carpeta de descargas;
+    done(ruta o None, error) corre en el hilo de la interfaz'''
+    from PySide6.QtCore import QStandardPaths
+    from e3.common import aesgcm
+    folder = QStandardPaths.writableLocation(
+        QStandardPaths.DownloadLocation) or os.path.expanduser('~')
+    name = os.path.basename(aesgcm.file_name(url)) or 'archivo'
+    deliver = mainloop.hold(done)
+
+    def work():
+        try:
+            data = download(url, SAVE_LIMIT)
+            os.makedirs(folder, exist_ok=True)
+            base, ext = os.path.splitext(name)
+            path = os.path.join(folder, name)
+            count = 1
+            while os.path.exists(path):
+                path = os.path.join(folder, '%s (%d)%s' % (base, count, ext))
+                count += 1
+            with open(path, 'wb') as handle:
+                handle.write(data)
+            deliver(path, None)
+        except Exception as ex:
+            log.info('could not save %s: %s', name, ex)
+            deliver(None, str(ex) or ex.__class__.__name__)
+
+    threading.Thread(target=work, daemon=True).start()
 
 
 _executor = None
