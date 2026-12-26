@@ -523,6 +523,8 @@ class Conversation(object):
 
     def on_notify_attention(self):
         '''called when the nudge button is clicked'''
+        if not getattr(self.session, 'supports_attention', True):
+            return
         self.session.request_attention(self.cid)
         message = e3.Message(e3.Message.TYPE_NUDGE, '', None, None)
         message.body = _('You just sent a nudge!')

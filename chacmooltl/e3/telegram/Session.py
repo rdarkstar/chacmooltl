@@ -105,6 +105,8 @@ class Session(e3.Session):
     supports_replies = True
     # se borran mensajes de verdad (no hace falta «Limpiar la conversación»)
     supports_delete = True
+    # Telegram no tiene zumbidos: la ventana no muestra el botón
+    supports_attention = False
 
     def send_message(self, cid, text, style=None, cedict=None, celist=None,
                      reply_to=None):

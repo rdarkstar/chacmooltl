@@ -197,11 +197,12 @@ class ConversationToolbar(QToolBar):
             font = gif_button.font()
             font.setBold(True)
             gif_button.setFont(font)
-        self.nudge = self._add(_('Request attention'),
-                               handler.on_notify_attention_selected,
-                               self._icon(theme.tool_nudge,
-                                          fallback=self._emote_icon(':S'),
-                                          standard=QStyle.SP_MessageBoxWarning))
+        self.nudge = None
+        if getattr(self.session, 'supports_attention', True):
+            self.nudge = self._add(
+                _('Request attention'), handler.on_notify_attention_selected,
+                self._icon(theme.tool_nudge, fallback=self._emote_icon(':S'),
+                           standard=QStyle.SP_MessageBoxWarning))
 
         self.invite = self.invite_file_transfer = None
         if has(Session.SERVICE_CONTACT_INVITE):
