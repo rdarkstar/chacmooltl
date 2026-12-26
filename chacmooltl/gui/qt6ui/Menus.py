@@ -49,11 +49,11 @@ class StatusMenu(QMenu):
     AUTHOR = 'Chac Mool TL'
     WEBSITE = 'https://github.com/rdarkstar/chacmooltl/'
 
-    def __init__(self, on_status_selected, parent=None):
+    def __init__(self, on_status_selected, parent=None, statuses=None):
         QMenu.__init__(self, parent)
         self.on_status_selected = on_status_selected
         self.status = {}
-        for stat in e3.status.ORDERED:
+        for stat in statuses or e3.status.ORDERED:
             text = _('Invisible') if stat == e3.status.OFFLINE else \
                 e3.status.STATUS[stat]
             self.status[stat] = _action(
@@ -79,7 +79,8 @@ class MainMenu(QMenuBar):
     def _build_file(self, handler):
         menu = self.addMenu(_('_File').replace('_', '&'))
         if self.session.session_has_service(e3.Session.SERVICE_STATUS):
-            status = StatusMenu(handler.on_status_selected, menu)
+            status = StatusMenu(handler.on_status_selected, menu,
+                                getattr(self.session, 'STATUSES', None))
             status.setTitle(_('Status'))
             menu.addMenu(status)
         self.disconnect_action = _action(

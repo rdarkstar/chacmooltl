@@ -72,6 +72,17 @@ class Session(e3.Session):
                 _('Password (optional)'),
                 _('Two-step verification password (if any)'))
 
+    # Telegram solo dice «en línea» o no: disponible e invisible
+    STATUSES = [e3.status.ONLINE, e3.status.OFFLINE]
+
+    def set_status(self, status):
+        '''ocupado se toma como disponible; ausente e inactivo, como
+        invisible (así los trataba ya: Telegram no tiene esos estados)'''
+        if status not in self.STATUSES:
+            status = e3.status.ONLINE if status == e3.status.BUSY \
+                else e3.status.OFFLINE
+        e3.Session.set_status(self, status)
+
     CAPABILITIES = [e3.Session.SERVICE_STATUS,
                     # el mensaje personal es la biografía de Telegram
                     e3.Session.SERVICE_CONTACT_PM,

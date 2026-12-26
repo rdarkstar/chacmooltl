@@ -268,6 +268,9 @@ class Login(gui.LoginBase, LoginBaseUI):
         self.cmb_account.setToolTip(account_hint)
         self.txt_password.setPlaceholderText(password_hint)
         self.txt_password.setToolTip(password_tip)
+        # solo los estados que entiende el protocolo (Telegram: disponible
+        # e invisible)
+        self.btn_status.set_statuses(getattr(ext, 'STATUSES', None))
         self._update_connect_button()
 
     def _update_connect_button(self):

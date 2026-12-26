@@ -23,10 +23,26 @@ class StatusButton(QToolButton):
         from .Menus import StatusMenu
         self.session = session
         self.status = e3.status.ONLINE
+        self.statuses = list(getattr(session, 'STATUSES', None) or
+                             e3.status.ORDERED)
         self.setPopupMode(QToolButton.InstantPopup)
         self.setAutoRaise(True)
-        self.menu_ = StatusMenu(self._on_status_selected, self)
+        self.menu_ = StatusMenu(self._on_status_selected, self,
+                                self.statuses)
         self.setMenu(self.menu_)
+        self.set_status(self.status)
+
+    def set_statuses(self, statuses):
+        '''los estados que se ofrecen (los del protocolo elegido)'''
+        from .Menus import StatusMenu
+        statuses = list(statuses or e3.status.ORDERED)
+        if statuses == self.statuses:
+            return
+        self.statuses = statuses
+        old = self.menu_
+        self.menu_ = StatusMenu(self._on_status_selected, self, statuses)
+        self.setMenu(self.menu_)
+        old.deleteLater()
         self.set_status(self.status)
 
     def _on_status_selected(self, stat):
@@ -39,6 +55,9 @@ class StatusButton(QToolButton):
         '''muestra el ícono del estado stat'''
         if stat not in e3.status.STATUS:
             stat = e3.status.ONLINE
+        if stat not in self.statuses:
+            stat = e3.status.ONLINE if stat == e3.status.BUSY or \
+                e3.status.OFFLINE not in self.statuses else e3.status.OFFLINE
         self.status = stat
         self.setIcon(utils.status_icon(stat))
         if stat == e3.status.OFFLINE and self.session is not None:

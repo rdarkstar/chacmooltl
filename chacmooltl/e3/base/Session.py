@@ -27,6 +27,7 @@ from .Action import Action
 
 import e3
 from . import Logger
+from . import status as _status
 import extension
 from .ContactManager import ContactManager
 
@@ -214,6 +215,9 @@ class Session(object):
     def logout(self):
         '''close the session'''
         self.add_action(Action.ACTION_LOGOUT, ())
+
+    # los estados que el protocolo entiende (en el orden en que se ofrecen)
+    STATUSES = list(_status.ORDERED)
 
     def set_status(self, status):
         '''change the status of the session'''

@@ -91,6 +91,10 @@ class AutoAway(object):
         target = config.i_auto_away_status
         if target not in STATUSES:
             target = e3.status.AWAY
+        allowed = getattr(self.session, 'STATUSES', None) or STATUSES
+        if target not in allowed:
+            # el protocolo no tiene ausente ni inactivo (Telegram)
+            return
         log.info('auto away: idle %d s, changing to %s', idle, target)
         self.previous = current
         self.applied = target

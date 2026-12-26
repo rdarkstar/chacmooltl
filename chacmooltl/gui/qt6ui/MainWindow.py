@@ -29,7 +29,7 @@ class StatusCombo(QComboBox):
     def __init__(self, session, parent=None):
         QComboBox.__init__(self, parent)
         self.session = session
-        for stat in e3.status.ORDERED:
+        for stat in getattr(session, 'STATUSES', None) or e3.status.ORDERED:
             text = _('Invisible') if stat == e3.status.OFFLINE else \
                 e3.status.STATUS[stat]
             self.addItem(utils.status_icon(stat), text, stat)

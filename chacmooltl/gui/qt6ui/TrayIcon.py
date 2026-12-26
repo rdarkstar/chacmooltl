@@ -61,7 +61,9 @@ class TrayIcon(gui.BaseTray, QSystemTrayIcon):
                 self.handler.session.session_has_service(
                     e3.Session.SERVICE_STATUS):
             from .Menus import StatusMenu
-            status = StatusMenu(self.handler.on_status_selected, self.menu)
+            status = StatusMenu(self.handler.on_status_selected, self.menu,
+                                getattr(self.handler.session, 'STATUSES',
+                                        None))
             status.setTitle(_('Status'))
             self.menu.addMenu(status)
         if logged_in:
