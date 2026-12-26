@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 21:04-0600\n"
+"POT-Creation-Date: 2026-12-25 21:18-0600\n"
 "PO-Revision-Date: 2012-09-01 18:48+0000\n"
 "Last-Translator: Richard Sellam <Unknown>\n"
 "Language-Team: louiz' <louizatakk@gmail.com>, masterlolo <masterlolo@noos."
@@ -2419,10 +2419,6 @@ msgstr "Description"
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Emote theme"
-msgstr "Thème des émoticônes"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"

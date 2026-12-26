@@ -745,9 +745,6 @@ class ThemePage(Page):
         self.tabs.append_theme_tab(_('Sound theme'), gui.theme.sound_themes,
                                    'session.config.sound_theme',
                                    self._on_sound_changed)
-        self.tabs.append_theme_tab(_('Emote theme'), gui.theme.emote_themes,
-                                   'session.config.emote_theme',
-                                   self._on_emote_changed)
         self.box.addWidget(self.tabs, 1)
 
     def on_update(self):
@@ -756,10 +753,6 @@ class ThemePage(Page):
     def _on_sound_changed(self, property_name, value):
         self.set_attr(property_name, value)
         gui.theme.sound_theme = value
-
-    def _on_emote_changed(self, property_name, value):
-        self.set_attr(property_name, value)
-        gui.theme.emote_theme = gui.theme.emote_themes.get_theme(value)
 
 
 # categorías que se eligen en otra parte (o que no tiene caso elegir)

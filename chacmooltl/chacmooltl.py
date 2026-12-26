@@ -513,7 +513,9 @@ class Controller(object):
         self.session.load_config()
 
         image_name = self.session.config.get_or_set('image_theme', 'default')
-        emote_name = self.session.config.get_or_set('emote_theme', 'default')
+        # los emoticonos son los emojis Noto (ya no se elige otro tema)
+        emote_name = 'default'
+        self.session.config.emote_theme = emote_name
         sound_name = self.session.config.get_or_set('sound_theme', 'default')
         gui.theme.set_theme(image_name, emote_name, sound_name)
 

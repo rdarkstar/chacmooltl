@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 21:04-0600\n"
+"POT-Creation-Date: 2026-12-25 21:18-0600\n"
 "PO-Revision-Date: 2012-09-01 21:50+0000\n"
 "Last-Translator: Antonio <Unknown>\n"
 "Language-Team: català/valencià <anistenis@gmail.com>\n"
@@ -2387,10 +2387,6 @@ msgstr "Descripció"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Emote theme"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py

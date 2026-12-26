@@ -263,7 +263,7 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     last_seen_text. Un dato vacío no deja « · » ni un renglón en blanco.
 
 * Emojis
-  - El tema de emoticonos predeterminado (themes/emotes/
+  - El tema de emoticonos (el único; ya no se elige en Preferencias) (themes/emotes/
     default.AdiumEmoticonset) es Noto Emoji, armado con
     herramientas/emojis_noto.py. Cada entrada del plist tiene el emoji
     como primer atajo, luego sus nombres (:red-heart:, :heart:...), y
