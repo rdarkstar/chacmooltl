@@ -11,7 +11,8 @@ import os
 import logging
 import tempfile
 
-from PySide6.QtCore import Qt, QSize, QAbstractListModel, QModelIndex
+from PySide6.QtCore import Qt, QSize, QAbstractListModel, QModelIndex, \
+    QTimer
 from PySide6.QtGui import QCursor, QImage, QImageReader, QIcon, QPixmap
 from PySide6.QtWidgets import (QFrame, QGridLayout, QToolButton,
                                QVBoxLayout, QScrollArea, QWidget,
@@ -151,6 +152,18 @@ class CustomEmoticonDialog(QDialog):
 import gui
 
 from . import utils
+
+
+def _forget_later(window):
+    '''quita la ventana de la lista de diálogos, pero no dentro de su
+    propio evento: si era la última referencia de Python, PySide la
+    borraría ahí mismo'''
+    from . import Dialog
+
+    def forget():
+        if window in Dialog.dialogs:
+            Dialog.dialogs.remove(window)
+    QTimer.singleShot(0, forget)
 
 
 RECENT_KEY = 'l_recent_emoji'
@@ -299,24 +312,29 @@ class EmojiWindow(QFrame):
 
     def _on_clicked(self, index):
         shortcut = index.data(Qt.UserRole)
-        if not shortcut:
+        if not shortcut or self._answered:
             return
+        self._answered = True
+        # no se cierra ni se borra la ventana mientras Qt todavía atiende el
+        # clic en la lista (eso tumbaba el programa): se esconde y lo demás
+        # se hace en cuanto termina
+        self.hide()
+        QTimer.singleShot(0, lambda: self._finish(shortcut))
+
+    def _finish(self, shortcut):
         recent = [item for item in
                   self.session.config.get_or_set(RECENT_KEY, [])
                   if item != shortcut]
         setattr(self.session.config, RECENT_KEY,
                 ([shortcut] + recent)[:RECENT_MAX])
-        self._answered = True
         self.close()
         self.emote_selected(shortcut)
 
     popup_at_cursor = None    # se asigna abajo (igual que EmotesWindow)
 
     def closeEvent(self, event):
-        from . import Dialog
-        if self in Dialog.dialogs:
-            Dialog.dialogs.remove(self)
         QFrame.closeEvent(self, event)
+        _forget_later(self)
 
 
 class EmotesWindow(QFrame):
@@ -463,10 +481,8 @@ class EmotesWindow(QFrame):
         self.show()
 
     def closeEvent(self, event):
-        from . import Dialog
-        if self in Dialog.dialogs:
-            Dialog.dialogs.remove(self)
         QFrame.closeEvent(self, event)
+        _forget_later(self)
 
 
 EmojiWindow.popup_at_cursor = EmotesWindow.popup_at_cursor
