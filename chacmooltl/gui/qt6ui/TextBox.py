@@ -73,6 +73,7 @@ class _Entry(object):
         self.ref = None           # el mensaje en el protocolo (responder)
         self.who = ''
         self.plain = ''
+        self.own = False          # lo mandamos nosotros
 
 
 class OutputText(gui.base.OutputText, QTextBrowser):
@@ -106,6 +107,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._generation = 0
         self._scroll_end = False
         self._keep_anchor = None
+        self._selected = set()    # mensajes elegidos para borrar (ident)
 
         self._render_timer = QTimer(self)
         self._render_timer.setSingleShot(True)
@@ -145,6 +147,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             entry.ref = getattr(msg, 'ref', None)
             entry.who = msg.display_name or ''
             entry.plain = getattr(msg, 'plain_text', '') or ''
+            entry.own = not msg.incoming
             entry.html = self._with_reply_header(entry.html, msg)
         key = getattr(msg, 'receipt_key', None)
         if key is not None and entry.kind != 'info':
@@ -258,8 +261,71 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._keep_anchor = old_first
         self._schedule_render(False)
 
+    def remove_refs(self, refs):
+        '''quita los mensajes que ya no existen (se borraron)'''
+        refs = set(refs)
+        gone = [entry for entry in self._entries if entry.ref in refs]
+        if not gone:
+            return
+        for entry in gone:
+            self._selected.discard(entry.ident)
+        self._entries = [entry for entry in self._entries
+                         if entry.ref not in refs]
+        self._schedule_render(False)
+
+    # --- elegir varios mensajes (para borrarlos) ---
+
+    def _can_delete(self):
+        conversation = getattr(self.handler, 'conversation', None)
+        session = getattr(conversation, 'session', None)
+        return conversation is not None and \
+            hasattr(conversation, 'delete_messages') and \
+            getattr(session, 'supports_delete', False)
+
+    def toggle_selected(self, entry):
+        if entry.ident in self._selected:
+            self._selected.discard(entry.ident)
+        elif entry.ref:
+            self._selected.add(entry.ident)
+        self._schedule_render(False)
+
+    def clear_selection(self):
+        if self._selected:
+            self._selected = set()
+            self._schedule_render(False)
+
+    def selected_entries(self):
+        return [entry for entry in self._entries
+                if entry.ident in self._selected]
+
+    def _delete(self, entries):
+        items = [(entry.ref, entry.own) for entry in entries if entry.ref]
+        if items:
+            self.handler.conversation.delete_messages(
+                items, self.clear_selection)
+
+    def mouseReleaseEvent(self, event):
+        QTextBrowser.mouseReleaseEvent(self, event)
+        # eligiendo mensajes, un clic elige o quita otro (como Telegram)
+        if self._selected and event.button() == Qt.LeftButton and \
+                not self.textCursor().hasSelection() and \
+                not self.anchorAt(event.pos()):
+            entry = self._entry_at(event.pos())
+            if entry is not None and entry.kind != 'info':
+                self.toggle_selected(entry)
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape and self._selected:
+            self.clear_selection()
+            return
+        if event.key() == Qt.Key_Delete and self._selected:
+            self._delete(self.selected_entries())
+            return
+        QTextBrowser.keyPressEvent(self, event)
+
     def clear(self, *args, **kwargs):
         self._generation += 1
+        self._selected = set()
         self._entries = []
         self._boundary = None
         for movie, buffer in self._movies.values():
@@ -426,6 +492,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._scroll_end = False
         old_value = bar.value()
         incoming, outgoing, dim = self._colors()
+        chosen = _mix(self.palette().color(QPalette.Base),
+                      self.palette().color(QPalette.Highlight), 0.6).name()
 
         parts = []
         last_kind = None
@@ -437,6 +505,12 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                     # al final del texto del mensaje, antes de las imágenes
                     head, sep, tail = html.rpartition('</div>')
                     html = head + mark + sep + tail if sep else html + mark
+            selected = entry.ident in self._selected
+            if selected:
+                # palomita de «elegido» antes de la hora
+                match = re.search(r'\[\d{1,2}:\d{2}(?::\d{2})?\]', html)
+                where = match.start() if match else 0
+                html = html[:where] + u'<b>\u2714</b> ' + html[where:]
             content = html + ''.join(entry.extra)
             anchor = '<a name="e%d"></a>' % entry.ident
             if entry.kind == 'info':
@@ -445,12 +519,20 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                 last_kind = None
                 continue
             if entry.kind == 'plain':
-                parts.append('<div style="margin: 2px 6px">%s%s</div>' %
-                             (anchor, content))
+                if selected:
+                    parts.append('<table width="100%%" cellspacing="0" '
+                                 'cellpadding="2"><tr><td bgcolor="%s">%s%s'
+                                 '</td></tr></table>' % (chosen, anchor,
+                                                        content))
+                else:
+                    parts.append('<div style="margin: 2px 6px">%s%s</div>' %
+                                 (anchor, content))
                 last_kind = None
                 continue
             gap = 6 if (entry.first or entry.kind != last_kind) else 0
             color = incoming if entry.kind == 'in' else outgoing
+            if selected:
+                color = chosen
             bubble = '<td bgcolor="%s">%s%s</td>' % (color, anchor, content)
             spacer = '<td width="%d"></td>' % BUBBLE_SIDE
             cells = bubble + spacer if entry.kind == 'in' else spacer + bubble
@@ -585,10 +667,37 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                                                      entry.plain))
                 menu.addAction(_('Forward...')).triggered.connect(
                     lambda: conversation.forward_message(entry.ref))
-            menu.addSeparator()
-            clean = menu.addAction(_('Clean the conversation'))
-            clean.triggered.connect(lambda: self.handler.on_clean_selected())
+            if self._can_delete():
+                self._add_delete_actions(menu, entry)
+            else:
+                menu.addSeparator()
+                clean = menu.addAction(_('Clean the conversation'))
+                clean.triggered.connect(
+                    lambda: self.handler.on_clean_selected())
         menu.exec(event.globalPos())
+
+    def _add_delete_actions(self, menu, entry):
+        '''Seleccionar / Eliminar (Telegram)'''
+        selected = self.selected_entries()
+        usable = entry is not None and entry.kind != 'info' and entry.ref
+        if not usable and not selected:
+            return
+        menu.addSeparator()
+        if usable:
+            if entry.ident in self._selected:
+                menu.addAction(_('Unselect')).triggered.connect(
+                    lambda: self.toggle_selected(entry))
+            else:
+                menu.addAction(_('Select')).triggered.connect(
+                    lambda: self.toggle_selected(entry))
+        if selected:
+            menu.addAction(_('Delete %d selected...') % len(selected)) \
+                .triggered.connect(lambda: self._delete(selected))
+            menu.addAction(_('Clear selection')).triggered.connect(
+                self.clear_selection)
+        elif usable:
+            menu.addAction(_('Delete...')).triggered.connect(
+                lambda: self._delete([entry]))
 
     def createMimeDataFromSelection(self):
         '''al copiar, los emoticonos se vuelven su texto (":)")'''

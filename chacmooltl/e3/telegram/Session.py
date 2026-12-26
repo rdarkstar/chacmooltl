@@ -103,6 +103,8 @@ class Session(e3.Session):
 
     # la conversación ofrece «Responder» y «Reenviar...» en cada mensaje
     supports_replies = True
+    # se borran mensajes de verdad (no hace falta «Limpiar la conversación»)
+    supports_delete = True
 
     def send_message(self, cid, text, style=None, cedict=None, celist=None,
                      reply_to=None):
@@ -252,6 +254,20 @@ class Session(e3.Session):
         '''reenvía el mensaje ref a target; el resultado se avisa en la
         conversación cid'''
         self.add_action(e3.Action.ACTION_FORWARD_MESSAGE, (ref, target, cid))
+
+    def delete_options(self, account, all_own):
+        '''cómo se pueden borrar unos mensajes de esta conversación:
+        lista con 'me' (solo para mí) y/o 'all' (para todos); vacía si no
+        se pueden borrar. all_own: si todos son nuestros'''
+        worker = self.__worker
+        return worker.delete_options(account, all_own) \
+            if worker is not None else []
+
+    def delete_messages(self, account, refs, revoke):
+        '''borra los mensajes refs (para todos si revoke); el resultado
+        llega con el evento messages_deleted'''
+        self.add_action(e3.Action.ACTION_DELETE_MESSAGES,
+                        (account, list(refs), bool(revoke)))
 
     def display_account(self, account):
         '''cómo mostrar la cuenta de un contacto (su número de usuario no

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:42-0600\n"
+"POT-Creation-Date: 2026-12-25 18:52-0600\n"
 "PO-Revision-Date: 2012-08-31 16:03+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Friulian <fur@li.org>\n"
@@ -538,6 +538,31 @@ msgstr ""
 msgid "Are you sure you want to block this contact?"
 msgstr ""
 
+#: gui/base/Conversation.py gui/qt6ui/EmotesWindow.py
+msgid "Delete"
+msgstr "Elimine"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "Delete %d messages?"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete for everyone"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete for me"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete messages"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete this message?"
+msgstr ""
+
 #: gui/base/Conversation.py
 msgid "Error delivering message"
 msgstr ""
@@ -548,6 +573,14 @@ msgstr ""
 
 #: gui/base/Conversation.py
 msgid "Group chat"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "In this group you can only delete your own messages."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "It will be deleted for everyone in the group."
 msgstr ""
 
 #: gui/base/Conversation.py
@@ -571,6 +604,15 @@ msgid "OMEMO encryption turned on for this room."
 msgstr ""
 
 #: gui/base/Conversation.py
+#, python-format
+msgid "The messages could not be deleted: %s"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "They will be deleted for everyone in the group."
+msgstr ""
+
+#: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
 "each person, so the room must be members-only and show the real addresses of "
@@ -584,6 +626,14 @@ msgid ""
 "Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "You can delete it only for you, or for everyone in the chat."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "You can delete them only for you, or for everyone in the chat."
 msgstr ""
 
 #: gui/base/Handler.py
@@ -1448,6 +1498,10 @@ msgid "Preferences"
 msgstr "Preferencis"
 
 #: gui/qt6ui/Dialog.py
+msgid "Question"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
 msgid "Reject all"
 msgstr ""
 
@@ -1551,10 +1605,6 @@ msgstr ""
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr ""
-
-#: gui/qt6ui/EmotesWindow.py
-msgid "Delete"
-msgstr "Elimine"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
@@ -2447,6 +2497,10 @@ msgid "Add to my emoticons"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py
+msgid "Clear selection"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr ""
@@ -2458,6 +2512,15 @@ msgstr ""
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Delete %d selected..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Delete..."
 msgstr ""
 
 #: gui/qt6ui/TextBox.py
@@ -2476,6 +2539,14 @@ msgstr ""
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Select"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Unselect"
 msgstr ""
 
 #: gui/qt6ui/TrayIcon.py

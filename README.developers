@@ -219,6 +219,16 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     lo que se escribe va al tema que se ve (reply_to=tema). La marca de
     tema en reply_to (forum_topic sin reply_to_top_id) no es una
     respuesta y no se cita.
+  - Borrar mensajes: la sesión de Telegram tiene supports_delete = True,
+    y entonces la ventana no ofrece «Limpiar la conversación» (solo
+    escondía los mensajes). Clic derecho en un mensaje: Seleccionar /
+    Eliminar...; con mensajes elegidos, un clic elige o quita otro, Supr
+    los borra y Esc quita la selección. Session.delete_options(cuenta,
+    todos_nuestros) dice si se puede 'me' (solo para mí) y/o 'all' (para
+    todos): en supergrupos y canales solo 'all', y solo con mensajes
+    propios o siendo admin. Session.delete_messages → evento
+    messages_deleted(cuenta, refs, error), que también llega cuando otro
+    borra (events.MessageDeleted) y quita los mensajes de la ventana.
   - Fase 3, fotos y archivos: describe() en e3/telegram/Worker.py da
     (texto, imagen). La imagen va en Message.media_url como
     tgmedia://telegram/chat/mensaje/(inline|thumb)/nombre y los archivos

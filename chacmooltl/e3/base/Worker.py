@@ -85,6 +85,9 @@ EVENTS = (\
  'login input needed',
  # temas de un grupo con temas (Telegram): (sala, [temas], tema actual)
  'room topics',
+ # mensajes que ya no existen (cuenta, [refs], error): los borramos nosotros
+ # u otro; si error no está vacío, no se pudieron borrar
+ 'messages deleted',
  # estado de un mensaje nuestro (cid, clave, estado): 'pending' (saliendo),
  # 'sent' (llegó al servidor), 'read' (lo leyeron) o 'failed'
  'message receipt')
@@ -119,7 +122,9 @@ ACTIONS = (\
  # reenviar un mensaje (ref, destino, cid de donde se pidió)
  'forward message',
  # cambiar de tema en un grupo con temas (sala, id del tema)
- 'room topic')
+ 'room topic',
+ # borrar mensajes (cuenta, [refs], para todos: bool)
+ 'delete messages')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -217,6 +222,8 @@ class Worker(threading.Thread):
         dah[Action.ACTION_FORWARD_MESSAGE] = \
             self._handle_action_forward_message
         dah[Action.ACTION_ROOM_TOPIC] = self._handle_action_room_topic
+        dah[Action.ACTION_DELETE_MESSAGES] = \
+            self._handle_action_delete_messages
 
         self.action_handlers = dah
 
@@ -498,6 +505,10 @@ class Worker(threading.Thread):
 
     def _handle_action_room_topic(self, room, topic):
         '''handle Action.ACTION_ROOM_TOPIC'''
+        pass
+
+    def _handle_action_delete_messages(self, account, refs, revoke):
+        '''handle Action.ACTION_DELETE_MESSAGES'''
         pass
 
     def _handle_action_login_input(self, value):

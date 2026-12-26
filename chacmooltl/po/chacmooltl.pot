@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:42-0600\n"
+"POT-Creation-Date: 2026-12-25 18:52-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -527,6 +527,56 @@ msgstr ""
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "In this group you can only delete your own messages."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete this message?"
+msgstr ""
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "Delete %d messages?"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "It will be deleted for everyone in the group."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "They will be deleted for everyone in the group."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "You can delete it only for you, or for everyone in the chat."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "You can delete them only for you, or for everyone in the chat."
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete for everyone"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete for me"
+msgstr ""
+
+#: gui/base/Conversation.py gui/qt6ui/EmotesWindow.py
+msgid "Delete"
+msgstr ""
+
+#: gui/base/Conversation.py
+msgid "Delete messages"
+msgstr ""
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "The messages could not be deleted: %s"
 msgstr ""
 
 #: gui/base/Conversation.py
@@ -1366,6 +1416,10 @@ msgid "Confirm"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py
+msgid "Question"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
 msgid "Group name"
 msgstr ""
 
@@ -1570,10 +1624,6 @@ msgstr ""
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Change shortcut"
-msgstr ""
-
-#: gui/qt6ui/EmotesWindow.py
-msgid "Delete"
 msgstr ""
 
 #: gui/qt6ui/EmotesWindow.py
@@ -2480,6 +2530,27 @@ msgstr ""
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Unselect"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Select"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Delete %d selected..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Clear selection"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Delete..."
 msgstr ""
 
 #: gui/qt6ui/TrayIcon.py

@@ -124,6 +124,8 @@ class Conversation(object):
             self._on_local_history_needed)
         self.session.signals.message_receipt.subscribe(
             self._on_message_receipt)
+        self.session.signals.messages_deleted.subscribe(
+            self._on_messages_deleted)
         self.session.signals.omemo_trust_needed.subscribe(
             self._on_omemo_trust_needed)
 
@@ -174,6 +176,8 @@ class Conversation(object):
             self._on_local_history_needed)
         self.session.signals.message_receipt.unsubscribe(
             self._on_message_receipt)
+        self.session.signals.messages_deleted.unsubscribe(
+            self._on_messages_deleted)
         self.session.signals.omemo_trust_needed.unsubscribe(
             self._on_omemo_trust_needed)
 
@@ -218,6 +222,64 @@ class Conversation(object):
                 self.session.forward_message(ref, account, self.cid)
 
         chooser(_('Forward to...'), targets(), chosen)
+
+    def delete_messages(self, items, done=None):
+        '''pregunta cómo borrar los mensajes items ([(ref, es nuestro)]) y
+        los borra; done() se llama si se mandaron a borrar'''
+        if not items or not hasattr(self.session, 'delete_options'):
+            return
+        account = self.members[0]
+        dialog = extension.get_default('dialog')
+        options = self.session.delete_options(
+            account, all(own for _ref, own in items))
+        if not options:
+            dialog.error(_('In this group you can only delete your own '
+                           'messages.'))
+            return
+        count = len(items)
+        if count == 1:
+            question = _('Delete this message?')
+        else:
+            question = _('Delete %d messages?') % count
+        if options == ['all']:
+            question += ' ' + (
+                _('It will be deleted for everyone in the group.')
+                if count == 1 else
+                _('They will be deleted for everyone in the group.'))
+        elif options != ['me']:
+            question += ' ' + (
+                _('You can delete it only for you, or for everyone in the '
+                  'chat.') if count == 1 else
+                _('You can delete them only for you, or for everyone in the '
+                  'chat.'))
+        labels = {'me': _('Delete for me'), 'all': _('Delete for everyone')}
+        if options == ['me'] or options == ['all']:
+            labels = {options[0]: _('Delete')}
+        refs = [ref for ref, _own in items]
+
+        def chosen(option):
+            if option not in ('me', 'all'):
+                return
+            self.session.delete_messages(account, refs, option == 'all')
+            if done is not None:
+                done()
+
+        chooser = getattr(dialog, 'choice', None)
+        if chooser is None:
+            return
+        chooser(question, [(option, labels[option]) for option in options],
+                chosen, _('Delete messages'))
+
+    def _on_messages_deleted(self, account, refs, error):
+        if account not in self.members:
+            return
+        if error:
+            extension.get_default('dialog').error(
+                _('The messages could not be deleted: %s') % error)
+            return
+        remove = getattr(self.output, 'remove_refs', None)
+        if remove is not None and refs:
+            remove(refs)
 
     def _on_message_receipt(self, cid, key, state, ref=None):
         '''un mensaje nuestro cambió de estado (enviado, leído...); ref:

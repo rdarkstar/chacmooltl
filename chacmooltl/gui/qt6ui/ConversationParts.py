@@ -212,11 +212,15 @@ class ConversationToolbar(QToolBar):
                            theme_names=('document-send', 'go-up'),
                            standard=QStyle.SP_ArrowUp))
         self.addSeparator()
-        self.clean = self._add(_('Clean the conversation'),
-                               handler.on_clean_selected,
-                               self._icon(theme.tool_clean,
-                                          QStyle.SP_DialogResetButton,
-                                          ('edit-clear',)))
+        self.clean = None
+        # donde los mensajes se borran de verdad (Telegram) no se ofrece
+        # limpiar la ventana: solo los escondía hasta volver a abrirla
+        if not getattr(self.session, 'supports_delete', False):
+            self.clean = self._add(_('Clean the conversation'),
+                                   handler.on_clean_selected,
+                                   self._icon(theme.tool_clean,
+                                              QStyle.SP_DialogResetButton,
+                                              ('edit-clear',)))
         self.ublock = None
         if has(Session.SERVICE_CONTACT_BLOCK):
             self.ublock = self._add(_('Block/Unblock contact'),

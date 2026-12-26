@@ -259,6 +259,21 @@ class Dialog(object):
                              stock.YES)
 
     @classmethod
+    def choice(cls, message, options, response_cb, title=None):
+        '''pregunta con un botón por opción ([(clave, texto)]) y Cancelar;
+        response_cb(clave), o response_cb(stock.CANCEL/stock.CLOSE)'''
+        window = _Window(title or _('Question'), response_cb)
+        window.add_icon('question')
+        window.add_label(message)
+        window.add_button(stock.CANCEL, response_cb)
+        for index, (key, text) in enumerate(options):
+            window.add_button(key, response_cb, text=text,
+                              default=(index == len(options) - 1))
+        window.setModal(True)
+        window.show()
+        return window
+
+    @classmethod
     def accept_cancel(cls, message, response_cb, *args):
         return cls._question(message, response_cb,
                              (stock.CANCEL, stock.ACCEPT), args, stock.ACCEPT)

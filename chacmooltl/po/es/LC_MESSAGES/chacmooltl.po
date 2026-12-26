@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:42-0600\n"
+"POT-Creation-Date: 2026-12-25 18:52-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -582,6 +582,31 @@ msgstr "%s ha dejado la conversación"
 msgid "Are you sure you want to block this contact?"
 msgstr "¿Está seguro de bloquear este contacto?"
 
+#: gui/base/Conversation.py gui/qt6ui/EmotesWindow.py
+msgid "Delete"
+msgstr "Eliminar"
+
+#: gui/base/Conversation.py
+#, python-format
+msgid "Delete %d messages?"
+msgstr "¿Eliminar %d mensajes?"
+
+#: gui/base/Conversation.py
+msgid "Delete for everyone"
+msgstr "Eliminar para todos"
+
+#: gui/base/Conversation.py
+msgid "Delete for me"
+msgstr "Eliminar para mí"
+
+#: gui/base/Conversation.py
+msgid "Delete messages"
+msgstr "Eliminar mensajes"
+
+#: gui/base/Conversation.py
+msgid "Delete this message?"
+msgstr "¿Eliminar este mensaje?"
+
 #: gui/base/Conversation.py
 msgid "Error delivering message"
 msgstr "Error al enviar el mensaje"
@@ -593,6 +618,14 @@ msgstr "Reenviar a..."
 #: gui/base/Conversation.py
 msgid "Group chat"
 msgstr "Conversación en grupo"
+
+#: gui/base/Conversation.py
+msgid "In this group you can only delete your own messages."
+msgstr "En este grupo solo puedes eliminar tus propios mensajes."
+
+#: gui/base/Conversation.py
+msgid "It will be deleted for everyone in the group."
+msgstr "Se eliminará para todos en el grupo."
 
 #: gui/base/Conversation.py
 msgid ""
@@ -618,6 +651,15 @@ msgid "OMEMO encryption turned on for this room."
 msgstr "Cifrado OMEMO activado en esta sala."
 
 #: gui/base/Conversation.py
+#, python-format
+msgid "The messages could not be deleted: %s"
+msgstr "No se pudieron eliminar los mensajes: %s"
+
+#: gui/base/Conversation.py
+msgid "They will be deleted for everyone in the group."
+msgstr "Se eliminarán para todos en el grupo."
+
+#: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
 "each person, so the room must be members-only and show the real addresses of"
@@ -638,6 +680,14 @@ msgstr ""
 "Para cifrar las conversaciones con OMEMO, instala slixmpp-omemo y vuelve a abrir Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
+
+#: gui/base/Conversation.py
+msgid "You can delete it only for you, or for everyone in the chat."
+msgstr "Puedes eliminarlo solo para ti o para todos en el chat."
+
+#: gui/base/Conversation.py
+msgid "You can delete them only for you, or for everyone in the chat."
+msgstr "Puedes eliminarlos solo para ti o para todos en el chat."
 
 #: gui/base/Handler.py
 #, python-format
@@ -1592,6 +1642,10 @@ msgid "Preferences"
 msgstr "Preferencias"
 
 #: gui/qt6ui/Dialog.py
+msgid "Question"
+msgstr "Pregunta"
+
+#: gui/qt6ui/Dialog.py
 msgid "Reject all"
 msgstr "Rechazar todas"
 
@@ -1699,10 +1753,6 @@ msgstr "Cambiar atajo"
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr "No se pudo agregar el emoticono: el archivo no es una imagen válida"
-
-#: gui/qt6ui/EmotesWindow.py
-msgid "Delete"
-msgstr "Eliminar"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
@@ -2621,6 +2671,10 @@ msgid "Add to my emoticons"
 msgstr "Agregar a mis emoticonos"
 
 #: gui/qt6ui/TextBox.py
+msgid "Clear selection"
+msgstr "Deseleccionar todo"
+
+#: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "No se pudo guardar el archivo cifrado: %s"
@@ -2633,6 +2687,15 @@ msgstr "No se pudo guardar el archivo cifrado: falta la biblioteca de cifrado"
 #, python-format
 msgid "Could not save the file: %s"
 msgstr "No se pudo guardar el archivo: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Delete %d selected..."
+msgstr "Eliminar %d seleccionados..."
+
+#: gui/qt6ui/TextBox.py
+msgid "Delete..."
+msgstr "Eliminar..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
@@ -2651,6 +2714,14 @@ msgstr "Responder"
 #, python-format
 msgid "Saved in %s"
 msgstr "Guardado en %s"
+
+#: gui/qt6ui/TextBox.py
+msgid "Select"
+msgstr "Seleccionar"
+
+#: gui/qt6ui/TextBox.py
+msgid "Unselect"
+msgstr "Quitar selección"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"

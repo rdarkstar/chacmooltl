@@ -715,6 +715,7 @@ class Worker(e3.Worker):
 
         client.add_event_handler(self._on_new_message, events.NewMessage())
         client.add_event_handler(self._on_user_update, events.UserUpdate())
+        client.add_event_handler(self._on_deleted, events.MessageDeleted())
         client.add_event_handler(self._on_outbox_read,
                                  events.MessageRead(inbox=False))
         # el mismo aviso sin pasar por MessageRead, por si acaso
@@ -1823,6 +1824,63 @@ class Worker(e3.Worker):
             if item['id'] == topic:
                 item['unread'] = 0
         self._emit_topics(room)
+
+    # ------------------------------------------------------------------
+    # borrar mensajes
+
+    def delete_options(self, account, all_own):
+        from telethon.tl import types
+        if account == self._saved:
+            return ['me']
+        entity = self._rooms.get(account)
+        if entity is None:
+            return ['me', 'all']     # chat con una persona
+        rights = getattr(entity, 'admin_rights', None)
+        admin = bool(getattr(entity, 'creator', False) or
+                     getattr(rights, 'delete_messages', False))
+        if isinstance(entity, types.Channel):
+            # en supergrupos y canales lo borrado se borra para todos
+            return ['all'] if (all_own or admin) else []
+        return ['me', 'all'] if (all_own or admin) else ['me']
+
+    def _handle_action_delete_messages(self, account, refs, revoke):
+        self._spawn(self._delete_messages(account, refs, revoke))
+
+    async def _delete_messages(self, account, refs, revoke):
+        refs = [ref for ref in refs if self._ref_id(ref, account)]
+        ids = [self._ref_id(ref, account) for ref in refs]
+        if not ids:
+            return
+        try:
+            await self.client.delete_messages(int(account), ids,
+                                              revoke=bool(revoke))
+        except Exception as ex:
+            reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
+            log.info('could not delete %s in %s: %r', ids, account, ex)
+            self.session.messages_deleted(
+                account, [], reason or ex.__class__.__name__)
+            return
+        self.session.messages_deleted(account, refs, '')
+
+    async def _on_deleted(self, event):
+        '''alguien (o nosotros desde otro dispositivo) borró mensajes.
+        Telegram solo dice de qué chat en supergrupos y canales; en lo demás
+        los números de mensaje son de toda la cuenta, así que se buscan en
+        los chats abiertos que no son supergrupos ni canales.'''
+        ids = list(getattr(event, 'deleted_ids', None) or [])
+        if not ids:
+            return
+        chat = getattr(event, 'chat_id', None)
+        if chat is not None:
+            accounts = [str(chat)]
+        else:
+            accounts = [account for account in self.conversations
+                        if not account.startswith('-100')]
+        for account in accounts:
+            if account in self.conversations:
+                self.session.messages_deleted(
+                    account, ['tg:%s:%d' % (account, msg_id)
+                              for msg_id in ids], '')
 
     def _handle_action_forward_message(self, ref, target, cid):
         self._spawn(self._forward(ref, target, cid))
