@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 19:04-0600\n"
+"POT-Creation-Date: 2026-12-25 19:34-0600\n"
 "PO-Revision-Date: 2012-09-02 01:23+0000\n"
 "Last-Translator: Anthony Harrington <untaintableangel@ubuntu.com>\n"
 "Language-Team: German <ln@nells.eu>\n"
@@ -1692,8 +1692,16 @@ msgid "room@conference.server"
 msgstr ""
 
 #: gui/qt6ui/EmotesWindow.py
+msgid "Activities"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
 msgstr "Emoticon hinzufügen"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Animals and nature"
+msgstr ""
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
@@ -1717,12 +1725,36 @@ msgid "Empty shortcut"
 msgstr "Nicht festgelegtes Tastenkürzel"
 
 #: gui/qt6ui/EmotesWindow.py
+msgid "Flags"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Food and drink"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
 msgid "Image"
 msgstr "Bild"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "New shortcut"
 msgstr "Neues Tastenkürzel"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Objects"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "People"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Recently used"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Search emoji (in English)"
+msgstr ""
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -1735,6 +1767,18 @@ msgstr "Tastenkürzel wird bereits verwendet"
 #: gui/qt6ui/EmotesWindow.py
 msgid "Small (16x16)"
 msgstr "Klein (16×16)"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Smileys and emotions"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Symbols"
+msgstr ""
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Travel and places"
+msgstr ""
 
 #: gui/qt6ui/GifPicker.py
 #, python-format

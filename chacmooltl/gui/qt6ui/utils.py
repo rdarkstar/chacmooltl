@@ -11,7 +11,8 @@ import os
 import logging
 
 from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QIcon, QPixmap, QPainter, QPainterPath, QImage
+from PySide6.QtGui import QIcon, QPixmap, QPainter, QPainterPath, QImage, \
+    QImageReader
 
 import extension
 import gui
@@ -152,10 +153,58 @@ def markup_to_html(markup, emoticons=True):
     return html.replace('\n', '<br>')
 
 
+_SCALED = {}
+
+
+def scaled_image(path, size, ratio=1.0):
+    '''la imagen reducida con suavizado a size (en puntos de pantalla),
+    para las pantallas con más densidad (ratio)'''
+    key = (path, size, ratio)
+    image = _SCALED.get(key)
+    if image is None:
+        image = QImage(path)
+        pixels = int(round(size * ratio))
+        if not image.isNull() and max(image.width(),
+                                      image.height()) > pixels:
+            image = image.scaled(pixels, pixels, Qt.KeepAspectRatio,
+                                 Qt.SmoothTransformation)
+            image.setDevicePixelRatio(ratio)
+        _SCALED[key] = image
+    return image
+
+
+def scaled_file(path, size):
+    '''una copia reducida (con suavizado) de una imagen grande, para los
+    textos que Qt dibuja sin poder darle la imagen (etiquetas, lista de
+    contactos): así no se ve pixeleada'''
+    import tempfile
+    from PySide6.QtWidgets import QApplication
+    app = QApplication.instance()
+    ratio = app.devicePixelRatio() if app is not None else 1.0
+    pixels = int(round(size * ratio))
+    reader = QImageReader(path)
+    original = reader.size()
+    if not original.isValid() or max(original.width(),
+                                     original.height()) <= pixels * 1.5:
+        return path
+    folder = os.path.join(tempfile.gettempdir(),
+                          'chacmooltl-emoji-%d' % pixels)
+    target = os.path.join(folder, os.path.basename(path))
+    if not os.path.isfile(target):
+        try:
+            os.makedirs(folder, exist_ok=True)
+            image = reader.read().scaled(pixels, pixels, Qt.KeepAspectRatio,
+                                         Qt.SmoothTransformation)
+            image.save(target, 'PNG')
+        except Exception:
+            return path
+    return target
+
+
 def emote_img(path, size=16):
     '''etiqueta <img> para un emoticono'''
     from urllib.parse import quote
-    path = strip_file_uri(path)
+    path = scaled_file(strip_file_uri(path), size)
     return '<img src="file://%s" width="%d" height="%d" ' \
            'style="vertical-align: middle">' % (quote(path), size, size)
 

@@ -142,7 +142,13 @@ class ConversationToolbar(QToolBar):
         return QIcon(pixmap)
 
     def _emote_icon(self, shortcut):
-        path = gui.theme.emote_theme.emote_to_path(shortcut, True)
+        theme = gui.theme.emote_theme
+        path = theme.emote_to_path(shortcut, True)
+        if path is None:
+            # tema de emojis: la carita de texto se busca como emoji
+            from gui.base import Emoji
+            emoji = Emoji.ascii_to_emoji(shortcut)
+            path = theme.emote_to_path(emoji, True) if emoji else None
         return utils.icon(path) if path else None
 
     def _add(self, text, callback, icon=None):

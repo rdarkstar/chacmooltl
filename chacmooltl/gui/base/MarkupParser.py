@@ -150,30 +150,54 @@ def replace_shortcut_with_tag(string, short, tag):
     result = re.sub(token, lambda m: irreplaceable.pop(), result)
     return result
 
+def _emote_tag(path, eshort, sender, shortcut, size=None):
+    # creating sort of uid for image name since different users
+    # may have different images with the same shortcut
+    _id = base64.b64encode((sender+shortcut).encode('utf-8')).decode('ascii')
+    dimensions = ' width="%d" height="%d" style="vertical-align: middle"' \
+        % (size, size) if size else ''
+    return '<img src="%s" alt="%s" title="%s" name="%s"%s/>' % (
+        path, eshort, eshort, _id, dimensions)
+
 def replace_emotes(msgtext, cedict={}, cedir=None, sender=''):
     '''replace emotes with img tags to the images'''
     emote_theme = gui.theme.emote_theme
-    shortcuts = get_full_shortcuts_list(cedict)
 
-    for shortcut in shortcuts:
+    # emoticonos propios (pocos): uno por uno, del más largo al más corto
+    for shortcut in sorted(cedict or {}, key=len, reverse=True):
         eshort = escape(shortcut)
-        if eshort in msgtext:
-            if shortcut in emote_theme.shortcuts:
-                path = emote_theme.emote_to_path(shortcut)
-            else:
-                path = os.path.join(cedir, cedict[shortcut])
-                if os.name == "nt":
-                    path = path_to_url(path)
+        if eshort in msgtext and cedir is not None:
+            path = os.path.join(cedir, cedict[shortcut])
+            if os.name == "nt":
+                path = path_to_url(path)
+            msgtext = replace_shortcut_with_tag(
+                msgtext, eshort, _emote_tag(path, eshort, sender, shortcut))
 
-            if path is not None:
-                # creating sort of uid for image name since different users
-                # may have different images with the same shortcut
-                _id = base64.b64encode((sender+shortcut).encode('utf-8')).decode('ascii')
-                imgtag = '<img src="%s" alt="%s" title="%s" name="%s"/>' % (path, eshort, eshort, _id)
-                #msgtext = msgtext.replace(eshort, imgtag)
-                msgtext = replace_shortcut_with_tag(msgtext, eshort, imgtag)
+    # los del tema (pueden ser miles): se buscan de una pasada, fuera de
+    # las etiquetas y de los enlaces
+    token = '#IRREPLACEABLE#'
+    kept = []
 
-    return msgtext
+    def keep(match):
+        kept.append(match.group(0))
+        return token
+    protected = URL_REGEX.sub(keep, msgtext)
+    parts = []
+    last = 0
+    for start, end, shortcut in emote_theme.find(protected, escape):
+        path = emote_theme.emote_to_path(shortcut)
+        if path is None:
+            continue
+        parts.append(protected[last:start])
+        parts.append(_emote_tag(path, protected[start:end], sender,
+                                shortcut, emote_theme.display_size))
+        last = end
+    if not parts:
+        return msgtext
+    parts.append(protected[last:])
+    result = ''.join(parts)
+    kept.reverse()
+    return re.sub(token, lambda m: kept.pop(), result)
 
 def get_custom_emotes(message, cedict={}):
     ''' returns a list with the shortcuts of the
@@ -241,20 +265,16 @@ def path_to_url(path):
 def replace_emoticons(text):
     '''replace emotes with pixbufs'''
     emote_theme = gui.theme.emote_theme
-    shortcuts = emote_theme.shortcuts
     emoticon_list = []
-    for shortcut in shortcuts:
-        eshort = escape(shortcut)
-        if eshort in text:
-            path = emote_theme.emote_to_path(shortcut, remove_protocol=True)
-
-            if path is not None:
-                hclist = html_code_list(text)
-                pos = text.find(eshort)
-                while pos > -1:
-                    if pos not in hclist:
-                        emoticon_list.append([pos, eshort, path])
-                    pos = text.find(eshort, pos + 1)
+    hclist = None
+    for pos, end, shortcut in emote_theme.find(text, escape):
+        path = emote_theme.emote_to_path(shortcut, remove_protocol=True)
+        if path is None:
+            continue
+        if hclist is None:
+            hclist = html_code_list(text)
+        if pos not in hclist:
+            emoticon_list.append([pos, text[pos:end], path])
 
     emoticon_list.sort()
     parsed_pos = 0

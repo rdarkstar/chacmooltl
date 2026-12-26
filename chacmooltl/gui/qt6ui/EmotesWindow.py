@@ -11,13 +11,14 @@ import os
 import logging
 import tempfile
 
-from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QCursor, QImage, QImageReader
+from PySide6.QtCore import Qt, QSize, QAbstractListModel, QModelIndex
+from PySide6.QtGui import QCursor, QImage, QImageReader, QIcon, QPixmap
 from PySide6.QtWidgets import (QFrame, QGridLayout, QToolButton,
                                QVBoxLayout, QScrollArea, QWidget,
                                QApplication, QPushButton, QMenu, QDialog,
                                QFormLayout, QLineEdit, QComboBox,
-                               QHBoxLayout, QFileDialog, QLabel)
+                               QHBoxLayout, QFileDialog, QLabel,
+                               QListView, QTabWidget, QStackedWidget)
 
 import extension
 import e3
@@ -150,6 +151,172 @@ class CustomEmoticonDialog(QDialog):
 import gui
 
 from . import utils
+
+
+RECENT_KEY = 'l_recent_emoji'
+RECENT_MAX = 32
+EMOJI_SIZE = 28
+_ICONS = {}     # ruta -> QIcon (se cargan al verse y se reusan)
+
+
+def group_names():
+    '''nombres de las categorías del tema de emojis'''
+    return {
+        'smileys': _('Smileys and emotions'),
+        'people': _('People'),
+        'nature': _('Animals and nature'),
+        'food': _('Food and drink'),
+        'travel': _('Travel and places'),
+        'activities': _('Activities'),
+        'objects': _('Objects'),
+        'symbols': _('Symbols'),
+        'flags': _('Flags'),
+    }
+
+
+def emoji_icon(path):
+    icon = _ICONS.get(path)
+    if icon is None:
+        pixmap = QPixmap(path)
+        if not pixmap.isNull():
+            pixmap = pixmap.scaled(EMOJI_SIZE * 2, EMOJI_SIZE * 2,
+                                   Qt.KeepAspectRatio,
+                                   Qt.SmoothTransformation)
+        icon = QIcon(pixmap)
+        _ICONS[path] = icon
+    return icon
+
+
+class _EmojiModel(QAbstractListModel):
+    '''lista de emojis; las imágenes se cargan solo cuando se ven'''
+
+    def __init__(self, theme, shortcuts, parent=None):
+        QAbstractListModel.__init__(self, parent)
+        self.theme = theme
+        self.shortcuts = list(shortcuts)
+
+    def rowCount(self, parent=QModelIndex()):
+        return 0 if parent.isValid() else len(self.shortcuts)
+
+    def data(self, index, role=Qt.DisplayRole):
+        if not index.isValid():
+            return None
+        shortcut = self.shortcuts[index.row()]
+        if role == Qt.DecorationRole:
+            path = self.theme.emote_to_path(shortcut, True)
+            return emoji_icon(path) if path else None
+        if role == Qt.ToolTipRole:
+            name = self.theme.name_of(shortcut)
+            return ':%s:' % name if not name.startswith(':') else name
+        if role == Qt.UserRole:
+            return shortcut
+        return None
+
+
+class EmojiWindow(QFrame):
+    '''emojis por categorías, como en el celular, con los recientes y una
+    búsqueda por nombre (en inglés: :heart:, :smile:...)'''
+
+    def __init__(self, session, emote_selected):
+        QFrame.__init__(self, None, Qt.Popup)
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.setFrameShape(QFrame.StyledPanel)
+        self.session = session
+        self.emote_selected = emote_selected
+        self._answered = False
+        self.theme = gui.theme.emote_theme
+        names = group_names()
+
+        self.search = QLineEdit()
+        self.search.setPlaceholderText(_('Search emoji (in English)'))
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(self._on_search)
+
+        self.tabs = QTabWidget()
+        self.tabs.setDocumentMode(True)
+        self.tabs.setUsesScrollButtons(False)
+        recent = [shortcut for shortcut in
+                  session.config.get_or_set(RECENT_KEY, [])
+                  if self.theme.emote_to_path(shortcut, True)]
+        if recent:
+            self._add_tab(recent, _('Recently used'), recent[0])
+        for group, shortcuts in self.theme.groups.items():
+            self._add_tab(shortcuts, names.get(group, group), shortcuts[0])
+
+        self.results = self._make_view([])
+        self.stack = QStackedWidget()
+        self.stack.addWidget(self.tabs)
+        self.stack.addWidget(self.results)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(4, 4, 4, 4)
+        layout.setSpacing(4)
+        layout.addWidget(self.search)
+        layout.addWidget(self.stack, 1)
+        self.resize(9 * (EMOJI_SIZE + 10) + 34, 330)
+        self.search.setFocus()
+
+    def _make_view(self, shortcuts):
+        view = QListView()
+        view.setViewMode(QListView.IconMode)
+        view.setMovement(QListView.Static)
+        view.setResizeMode(QListView.Adjust)
+        view.setUniformItemSizes(True)
+        view.setIconSize(QSize(EMOJI_SIZE, EMOJI_SIZE))
+        view.setGridSize(QSize(EMOJI_SIZE + 10, EMOJI_SIZE + 10))
+        view.setSelectionMode(QListView.SingleSelection)
+        view.setFrameShape(QFrame.NoFrame)
+        view.setMouseTracking(True)
+        view.setModel(_EmojiModel(self.theme, shortcuts, view))
+        view.clicked.connect(self._on_clicked)
+        view.activated.connect(self._on_clicked)
+        return view
+
+    def _add_tab(self, shortcuts, title, icon_shortcut):
+        view = self._make_view(shortcuts)
+        path = self.theme.emote_to_path(icon_shortcut, True)
+        index = self.tabs.addTab(view, emoji_icon(path) if path else QIcon(),
+                                 '')
+        self.tabs.setTabToolTip(index, title)
+        self.tabs.setIconSize(QSize(20, 20))
+
+    def _on_search(self, text):
+        text = text.strip().lower().strip(':')
+        if not text:
+            self.stack.setCurrentWidget(self.tabs)
+            return
+        seen = set()
+        found = []
+        for shortcuts in self.theme.groups.values():
+            for shortcut in shortcuts:
+                name = self.theme.name_of(shortcut).lower()
+                if text in name and shortcut not in seen:
+                    seen.add(shortcut)
+                    found.append(shortcut)
+        self.results.setModel(_EmojiModel(self.theme, found[:300],
+                                          self.results))
+        self.stack.setCurrentWidget(self.results)
+
+    def _on_clicked(self, index):
+        shortcut = index.data(Qt.UserRole)
+        if not shortcut:
+            return
+        recent = [item for item in
+                  self.session.config.get_or_set(RECENT_KEY, [])
+                  if item != shortcut]
+        setattr(self.session.config, RECENT_KEY,
+                ([shortcut] + recent)[:RECENT_MAX])
+        self._answered = True
+        self.close()
+        self.emote_selected(shortcut)
+
+    popup_at_cursor = None    # se asigna abajo (igual que EmotesWindow)
+
+    def closeEvent(self, event):
+        from . import Dialog
+        if self in Dialog.dialogs:
+            Dialog.dialogs.remove(self)
+        QFrame.closeEvent(self, event)
 
 
 class EmotesWindow(QFrame):
@@ -300,3 +467,6 @@ class EmotesWindow(QFrame):
         if self in Dialog.dialogs:
             Dialog.dialogs.remove(self)
         QFrame.closeEvent(self, event)
+
+
+EmojiWindow.popup_at_cursor = EmotesWindow.popup_at_cursor

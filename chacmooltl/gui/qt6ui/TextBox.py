@@ -470,7 +470,18 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             self._images[name] = utils.lock_image(22)
             return self._images[name]
         if url.scheme() == 'file':
-            image = QImage(url.toLocalFile())
+            path = url.toLocalFile()
+            size = getattr(gui.theme.emote_theme, 'display_size', None)
+            theme_dir = os.path.normcase(os.path.abspath(
+                gui.theme.emote_theme.path))
+            if size and os.path.normcase(os.path.abspath(path)).startswith(
+                    theme_dir):
+                # emojis del tema (72 px): reducidos con suavizado al
+                # tamaño en que se ven
+                image = utils.scaled_image(path, size,
+                                           self.devicePixelRatioF())
+            else:
+                image = QImage(path)
             if not image.isNull():
                 return image
         return QTextBrowser.loadResource(self, kind, url)

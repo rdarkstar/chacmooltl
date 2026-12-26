@@ -715,6 +715,10 @@ class Conversation(object):
 
     def _on_send_message(self, text):
         '''method called when the user press enter on the input text'''
+        # :) o :heart: se mandan como emoji (lo que entienden los demás)
+        if self.session.config.get_or_set('b_emoji_convert', True):
+            from gui.base import Emoji
+            text = Emoji.to_unicode(text)
         cedict = self.emcache.parse()
         custom_emoticons = gui.base.MarkupParser.get_custom_emotes(text, cedict)
 

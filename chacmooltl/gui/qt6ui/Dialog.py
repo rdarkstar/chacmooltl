@@ -814,8 +814,12 @@ class Dialog(object):
     @classmethod
     def select_emote(cls, session, theme, callback, max_width=12):
         '''cuadro con los emoticonos; callback recibe el atajo elegido'''
-        from .EmotesWindow import EmotesWindow
-        window = EmotesWindow(session, callback, max_width)
+        from .EmotesWindow import EmotesWindow, EmojiWindow
+        if gui.theme.emote_theme.groups:
+            # tema de emojis (Noto): por categorías
+            window = EmojiWindow(session, callback)
+        else:
+            window = EmotesWindow(session, callback, max_width)
         dialogs.append(window)
         window.popup_at_cursor()
 

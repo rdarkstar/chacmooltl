@@ -108,3 +108,17 @@ Licencia / License: GNU GPL v3 o posterior / or later.
 ## Bibliotecas incluidas / Embedded libraries
 
 * [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (solo en los paquetes .deb, Flatpak y de Windows / only in the .deb, Flatpak and Windows packages, MIT)
+
+## Emojis
+
+Los emojis son de [Noto Emoji](https://github.com/googlefonts/noto-emoji)
+(Google, licencia Apache 2.0); las banderas de país, de
+[region-flags](https://github.com/behdad/region-flags) (dominio público), y
+las categorías y nombres (`:heart:`, `:thumbs-up:`...), de
+[emoji-metadata](https://github.com/googlefonts/emoji-metadata) (Apache
+2.0). Están en `chacmooltl/themes/emotes/default.AdiumEmoticonset` con su
+licencia; se arman con `herramientas/emojis_noto.py`.
+
+Emoji artwork: Noto Emoji by Google (Apache License 2.0); country flags from
+region-flags (public domain); emoji names and categories from Google's
+emoji-metadata (Apache License 2.0).

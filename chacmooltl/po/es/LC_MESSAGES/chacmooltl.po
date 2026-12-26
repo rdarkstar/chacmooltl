@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 19:04-0600\n"
+"POT-Creation-Date: 2026-12-25 19:34-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -1807,8 +1807,16 @@ msgid "room@conference.server"
 msgstr "sala@conference.servidor"
 
 #: gui/qt6ui/EmotesWindow.py
+msgid "Activities"
+msgstr "Actividades"
+
+#: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
 msgstr "Añadir emoticono"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Animals and nature"
+msgstr "Animales y naturaleza"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
@@ -1832,12 +1840,36 @@ msgid "Empty shortcut"
 msgstr "Atajo vacío"
 
 #: gui/qt6ui/EmotesWindow.py
+msgid "Flags"
+msgstr "Banderas"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Food and drink"
+msgstr "Comida y bebida"
+
+#: gui/qt6ui/EmotesWindow.py
 msgid "Image"
 msgstr "Imagen"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "New shortcut"
 msgstr "Nuevo atajo"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Objects"
+msgstr "Objetos"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "People"
+msgstr "Personas"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Recently used"
+msgstr "Usados recientemente"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Search emoji (in English)"
+msgstr "Buscar emoji (en inglés: heart, smile...)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -1850,6 +1882,18 @@ msgstr "El atajo ya está en uso"
 #: gui/qt6ui/EmotesWindow.py
 msgid "Small (16x16)"
 msgstr "Pequeño (16x16)"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Smileys and emotions"
+msgstr "Caritas y emociones"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Symbols"
+msgstr "Símbolos"
+
+#: gui/qt6ui/EmotesWindow.py
+msgid "Travel and places"
+msgstr "Viajes y lugares"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format

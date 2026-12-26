@@ -237,6 +237,23 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     después de @usuario o el teléfono, separado con « - ». La última vez
     sale del estado de Telegram (UserStatusOffline.was_online; si la
     persona la esconde: hace poco / la última semana / el último mes).
+
+* Emojis
+  - El tema de emoticonos predeterminado (themes/emotes/
+    default.AdiumEmoticonset) es Noto Emoji, armado con
+    herramientas/emojis_noto.py. Cada entrada del plist tiene el emoji
+    como primer atajo, luego sus nombres (:red-heart:, :heart:...), y
+    'Group' (categoría de la ventana de emoticonos); las que no traen
+    Group (tonos de piel, variantes) solo sirven para mostrar lo que
+    llega. 'EmoteSize' es el tamaño con que se ven en el texto.
+  - AdiumEmoteTheme.find() busca los atajos con un índice por primer
+    carácter (son miles); MarkupParser.replace_emotes y replace_emoticons
+    lo usan.
+  - Al enviar, gui/base/Emoji.to_unicode cambia las caritas de texto
+    sueltas (:) ;) :D <3...) y los :nombres: por el emoji (config
+    b_emoji_convert). Los códigos de MSN entre paréntesis ya no existen.
+  - La ventana de emoticonos (EmojiWindow) muestra el tema por categorías,
+    con los recientes (config l_recent_emoji) y una búsqueda por nombre.
   - Fase 3, fotos y archivos: describe() en e3/telegram/Worker.py da
     (texto, imagen). La imagen va en Message.media_url como
     tgmedia://telegram/chat/mensaje/(inline|thumb)/nombre y los archivos

@@ -1,0 +1,14 @@
+Noto Emoji
+==========
+
+Emojis de Noto Emoji (https://github.com/googlefonts/noto-emoji),
+Copyright Google Inc., con licencia Apache 2.0 (archivo LICENSE).
+
+Las banderas de país vienen de region-flags
+(https://github.com/behdad/region-flags), en dominio público.
+
+El orden, las categorías y los atajos (:nombre:) son de
+emoji-metadata (https://github.com/googlefonts/emoji-metadata),
+con licencia Apache 2.0.
+
+Se arma con herramientas/emojis_noto.py.
