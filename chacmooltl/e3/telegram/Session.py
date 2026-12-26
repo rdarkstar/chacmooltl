@@ -257,6 +257,19 @@ class Session(e3.Session):
         conversación cid'''
         self.add_action(e3.Action.ACTION_FORWARD_MESSAGE, (ref, target, cid))
 
+    supports_reactions = True
+
+    def available_reactions(self):
+        '''los emojis con que se puede reaccionar (los gratuitos de
+        Telegram, en su orden)'''
+        worker = self.__worker
+        return worker.available_reactions() if worker is not None else []
+
+    def react_message(self, account, ref, emoji):
+        '''reacciona con emoji al mensaje ref (None quita la reacción); el
+        resultado llega con el evento message_reactions'''
+        self.add_action(e3.Action.ACTION_REACT_MESSAGE, (account, ref, emoji))
+
     def delete_options(self, account, all_own):
         '''cómo se pueden borrar unos mensajes de esta conversación:
         lista con 'me' (solo para mí) y/o 'all' (para todos); vacía si no

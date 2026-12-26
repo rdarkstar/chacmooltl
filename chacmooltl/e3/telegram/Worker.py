@@ -123,6 +123,33 @@ def display_name(user):
     return str(user.id)
 
 
+# por si Telegram no da la lista (son los primeros de la suya)
+DEFAULT_REACTIONS = [u'\U0001f44d', u'\U0001f44e', u'\u2764', u'\U0001f525',
+                     u'\U0001f970', u'\U0001f44f', u'\U0001f601',
+                     u'\U0001f914', u'\U0001f92f', u'\U0001f631',
+                     u'\U0001f622', u'\U0001f389', u'\U0001f929',
+                     u'\U0001f64f', u'\U0001f44c']
+
+
+def reactions_of(reactions):
+    '''[(emoji, cuántos, si es nuestra)] de las reacciones de Telegram
+    (las de emojis Premium personalizados se cuentan como ⭐)'''
+    results = getattr(reactions, 'results', None)
+    if not results:
+        return None
+    found = []
+    for item in results:
+        reaction = getattr(item, 'reaction', None)
+        emoji = getattr(reaction, 'emoticon', None)
+        if emoji is None:
+            emoji = u'\u2b50' if reaction is not None else None
+        if emoji is None:
+            continue
+        found.append((emoji, int(getattr(item, 'count', 0) or 0),
+                      getattr(item, 'chosen_order', None) is not None))
+    return found or None
+
+
 def topic_of(msg):
     '''tema de un mensaje de un grupo con temas'''
     reply = getattr(msg, 'reply_to', None)
@@ -358,6 +385,7 @@ class Worker(e3.Worker):
         self._assumed_online = {}    # cuenta -> hasta cuándo (nos escribió)
         self._last_seen = {}         # cuenta -> último estado de Telegram
         self._forums = set()         # grupos con temas
+        self._reactions = []         # emojis para reaccionar (Telegram)
         self._topic = {}             # grupo con temas -> tema que se ve
         self._topics = {}            # grupo con temas -> [temas]
         self._profile_checked = {}   # cuenta -> cuándo se pidieron sus datos
@@ -753,7 +781,9 @@ class Worker(e3.Worker):
         # el mismo aviso sin pasar por MessageRead, por si acaso
         client.add_event_handler(self._on_raw_update, events.Raw(
             types=[types.UpdateReadHistoryOutbox,
-                   types.UpdateReadChannelOutbox]))
+                   types.UpdateReadChannelOutbox,
+                   types.UpdateMessageReactions]))
+        client.add_event_handler(self._on_edited, events.MessageEdited())
 
         self._logged_in = True
         self._apply_status()
@@ -764,6 +794,7 @@ class Worker(e3.Worker):
         self._spawn(self._poll_receipts())
         self._spawn(self._poll_statuses())
         self._spawn(self._poll_profiles())
+        self._spawn(self._load_reactions())
 
     async def _load_dialogs(self):
         '''(usuarios, grupos): la agenda de Telegram más los chats
@@ -1311,6 +1342,7 @@ class Worker(e3.Worker):
                 extras = e3.Message(e3.Message.TYPE_MESSAGE, '', '')
                 await self._add_extras(room, msg, extras)
                 result['messages'].append({
+                    'reactions': extras.reactions,
                     'quote': extras.quote,
                     'forwarded': extras.forwarded,
                     'ref': extras.ref,
@@ -1728,6 +1760,7 @@ class Worker(e3.Worker):
     async def _add_extras(self, chat, msg, msgobj):
         '''ref, cita del mensaje al que responde y «Reenviado de ...»'''
         msgobj.ref = 'tg:%s:%d' % (chat, msg.id)
+        msgobj.reactions = reactions_of(getattr(msg, 'reactions', None))
         msgobj.quote = None
         msgobj.forwarded = None
         reply = getattr(msg, 'reply_to', None)
@@ -1898,6 +1931,70 @@ class Worker(e3.Worker):
                 seen = last_seen(self._last_seen.get(account))
             rows.append((_('Last seen'), seen))
         return rows
+
+    # ------------------------------------------------------------------
+    # reacciones
+
+    def available_reactions(self):
+        return list(self._reactions or DEFAULT_REACTIONS)
+
+    async def _load_reactions(self):
+        '''los emojis con que se puede reaccionar sin Premium'''
+        from telethon import functions, types
+        try:
+            result = await self.client(
+                functions.messages.GetAvailableReactionsRequest(hash=0))
+        except Exception as ex:
+            log.debug('no available reactions: %r', ex)
+            return
+        reactions = []
+        for item in getattr(result, 'reactions', None) or ():
+            if isinstance(item, types.AvailableReaction) and \
+                    not item.inactive and not item.premium:
+                reactions.append(item.reaction)
+        if reactions:
+            self._reactions = reactions
+
+    def _emit_reactions(self, chat, msg_id, reactions):
+        if chat not in self.conversations:
+            return
+        self.session.message_reactions(chat, 'tg:%s:%d' % (chat, msg_id),
+                                       reactions_of(reactions) or [])
+
+    async def _on_edited(self, event):
+        '''un mensaje cambió (en los chats con una persona, las reacciones
+        llegan así)'''
+        msg = event.message
+        self._emit_reactions(str(event.chat_id), msg.id,
+                             getattr(msg, 'reactions', None))
+
+    def _handle_action_react_message(self, account, ref, emoji):
+        self._spawn(self._react(account, ref, emoji))
+
+    async def _react(self, account, ref, emoji):
+        from telethon import functions, types
+        msg_id = self._ref_id(ref, account)
+        if msg_id is None:
+            return
+        try:
+            result = await self.client(functions.messages.SendReactionRequest(
+                peer=await self.client.get_input_entity(int(account)),
+                msg_id=msg_id,
+                reaction=[types.ReactionEmoji(emoticon=emoji)] if emoji
+                else []))
+        except Exception as ex:
+            reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
+            log.info('could not react in %s: %r', account, ex)
+            cid = self.conversations.get(account)
+            if cid is not None:
+                text = _('Could not react to the message: %s') % (
+                    reason or ex.__class__.__name__)
+                self.session.conv_message(cid, account, e3.Message(
+                    e3.Message.TYPE_INFO, text, account))
+            return
+        for update in getattr(result, 'updates', None) or ():
+            if isinstance(update, types.UpdateMessageReactions):
+                self._emit_reactions(account, msg_id, update.reactions)
 
     def delete_options(self, account, all_own):
         from telethon.tl import types
@@ -2179,6 +2276,10 @@ class Worker(e3.Worker):
     async def _on_raw_update(self, update):
         from telethon import utils
         from telethon.tl import types
+        if isinstance(update, types.UpdateMessageReactions):
+            chat = str(utils.get_peer_id(update.peer))
+            self._emit_reactions(chat, update.msg_id, update.reactions)
+            return
         if isinstance(update, types.UpdateReadHistoryOutbox):
             chat = str(utils.get_peer_id(update.peer))
         elif isinstance(update, types.UpdateReadChannelOutbox):

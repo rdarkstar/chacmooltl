@@ -15,7 +15,7 @@ from PySide6.QtCore import Qt, QTimer, QUrl, QByteArray, QBuffer, \
     QIODevice, QSize
 from PySide6.QtGui import (QTextDocument, QPalette, QColor, QFont, QMovie,
                            QTextCursor, QImage, QTextTable, QPainter,
-                           QPainterPath)
+                           QPainterPath, QIcon)
 from PySide6.QtWidgets import QTextBrowser, QTextEdit, QFrame
 
 import e3
@@ -81,6 +81,7 @@ class _Entry(object):
         self.who = ''
         self.plain = ''
         self.own = False          # lo mandamos nosotros
+        self.reactions = None     # [(emoji, cuántos, nuestra)] (Telegram)
 
 
 class OutputText(gui.base.OutputText, QTextBrowser):
@@ -157,6 +158,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             entry.who = msg.display_name or ''
             entry.plain = getattr(msg, 'plain_text', '') or ''
             entry.own = not msg.incoming
+            entry.reactions = list(getattr(msg, 'reactions', None) or ()) \
+                or None
             entry.html = self._with_reply_header(entry.html, msg)
         key = getattr(msg, 'receipt_key', None)
         if key is not None and entry.kind != 'info':
@@ -269,6 +272,128 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._entries = new + self._entries
         self._keep_anchor = old_first
         self._schedule_render(False)
+
+    # --- reacciones (Telegram) ---
+
+    def set_reactions(self, ref, reactions):
+        changed = False
+        for entry in self._entries:
+            if entry.ref == ref:
+                entry.reactions = list(reactions or ()) or None
+                changed = True
+        if changed:
+            self._schedule_render(False)
+
+    @staticmethod
+    def emoji_path(emoji):
+        '''imagen del tema para un emoji (con o sin el selector FE0F)'''
+        theme = gui.theme.emote_theme
+        for form in (emoji, emoji + u'\ufe0f', emoji.replace(u'\ufe0f', '')):
+            path = theme.emote_to_path(form, True)
+            if path:
+                return path
+        return None
+
+    def _reactions_html(self, entry):
+        '''las reacciones debajo del mensaje; al darles clic se pone o se
+        quita la nuestra'''
+        if not entry.reactions:
+            return ''
+        from urllib.parse import quote
+        palette = self.palette()
+        pills = []
+        for index, (emoji, count, mine) in enumerate(entry.reactions):
+            path = self.emoji_path(emoji)
+            face = '<img src="file://%s" width="16" height="16" ' \
+                'style="vertical-align: middle">' % quote(path) if path \
+                else utils.escape(emoji)
+            # el fondo redondeado lo pinta _paint_pills
+            color = palette.color(QPalette.HighlightedText).name() if mine \
+                else palette.color(QPalette.Text).name()
+            pills.append(
+                '<a href="tgreact:%d:%d" style="text-decoration: none; '
+                'color: %s">&nbsp;%s&nbsp;%d&nbsp;</a>' % (
+                    entry.ident, index, color, face, count))
+        return '<div style="margin-top: 4px">%s</div>' % \
+            '&nbsp;&nbsp;'.join(pills)
+
+    def _entry_by_ident(self, ident):
+        for entry in self._entries:
+            if entry.ident == ident:
+                return entry
+        return None
+
+    def _on_reaction_clicked(self, link):
+        try:
+            _scheme, ident, index = link.split(':')
+            entry = self._entry_by_ident(int(ident))
+            emoji = entry.reactions[int(index)][0]
+        except (ValueError, AttributeError, IndexError, TypeError):
+            return
+        self.react(entry, emoji)
+
+    def _my_reaction(self, entry):
+        for emoji, _count, mine in entry.reactions or ():
+            if mine:
+                return emoji
+        return None
+
+    def react(self, entry, emoji):
+        conversation = getattr(self.handler, 'conversation', None)
+        if conversation is not None and entry.ref and \
+                hasattr(conversation, 'react'):
+            conversation.react(entry.ref, emoji, self._my_reaction(entry))
+
+    def _can_react(self):
+        conversation = getattr(self.handler, 'conversation', None)
+        return conversation is not None and getattr(
+            conversation.session, 'supports_reactions', False)
+
+    def _add_react_actions(self, menu, entry):
+        '''submenú «Reaccionar» con los más usados y «Más...»'''
+        session = self.handler.conversation.session
+        available = session.available_reactions()
+        if not available:
+            return
+        submenu = menu.addMenu(_('React'))
+        mine = self._my_reaction(entry)
+        for emoji in available[:8]:
+            path = self.emoji_path(emoji)
+            action = submenu.addAction(utils.icon(path) if path else
+                                       QIcon(), '' if path else emoji)
+            action.setToolTip(emoji)
+            if emoji == mine:
+                action.setCheckable(True)
+                action.setChecked(True)
+            action.triggered.connect(
+                lambda checked=False, emoji=emoji: self.react(entry, emoji))
+        if mine:
+            submenu.addAction(_('Remove my reaction')).triggered.connect(
+                lambda: self.react(entry, mine))
+        submenu.addSeparator()
+        submenu.addAction(_('More reactions...')).triggered.connect(
+            lambda: self._more_reactions(entry, available))
+
+    def _more_reactions(self, entry, available):
+        from .EmotesWindow import EmojiWindow
+        from . import Dialog
+        forms = {}
+        for emoji in available:
+            path = self.emoji_path(emoji)
+            if path:
+                theme = gui.theme.emote_theme
+                for form in (emoji, emoji + u'\ufe0f'):
+                    if theme.emote_to_path(form, True):
+                        forms[form] = emoji
+                        break
+
+        def chosen(form):
+            self.react(entry, forms.get(form, form))
+
+        window = EmojiWindow(self.handler.conversation.session, chosen,
+                             only=list(forms))
+        Dialog.dialogs.append(window)
+        window.popup_at_cursor()
 
     def remove_refs(self, refs):
         '''quita los mensajes que ya no existen (se borraron)'''
@@ -590,7 +715,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                 match = re.search(r'\[\d{1,2}:\d{2}(?::\d{2})?\]', html)
                 where = match.start() if match else 0
                 html = html[:where] + u'<b>\u2714</b> ' + html[where:]
-            content = html + ''.join(entry.extra)
+            content = html + ''.join(entry.extra) + \
+                self._reactions_html(entry)
             anchor = '<a name="e%d"></a>' % entry.ident
             if entry.kind == 'info':
                 parts.append('<p style="margin: 4px 8px; color: %s">%s%s'
@@ -658,7 +784,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         ends = following is None or following.kind != entry.kind or \
             following.first
         html = self._bubble_html(entry, entry.html, dim, group)
-        content = anchor + html + ''.join(entry.extra)
+        content = anchor + html + ''.join(entry.extra) + \
+            self._reactions_html(entry)
         cell = '<td>%s</td>' % content
         spacer = '<td width="%d"></td>' % self._side
         out = entry.kind == 'out'
@@ -769,7 +896,58 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             painter.drawPath(path.translated(0, 1))
             painter.setBrush(color)
             painter.drawPath(path)
+            self._paint_pills(painter, table, column, color)
         painter.end()
+
+    def _paint_pills(self, painter, table, column, bubble):
+        '''fondo redondeado de las reacciones (los enlaces tgreact:)'''
+        from PySide6.QtCore import QRectF
+        cell = table.cellAt(0, column)
+        if not cell.isValid():
+            return
+        layout = self.document().documentLayout()
+        palette = self.palette()
+        accent = palette.color(QPalette.Highlight)
+        block = cell.firstCursorPosition().block()
+        last = cell.lastCursorPosition().block()
+        while block.isValid():
+            it = block.begin()
+            spans = {}
+            while not it.atEnd():
+                fragment = it.fragment()
+                href = fragment.charFormat().anchorHref() \
+                    if fragment.isValid() else ''
+                if href.startswith('tgreact:'):
+                    start, end = spans.get(href, (fragment.position(),
+                                                  fragment.position()))
+                    spans[href] = (start, fragment.position() +
+                                   fragment.length())
+                it += 1
+            if spans:
+                origin = layout.blockBoundingRect(block).topLeft()
+                text_layout = block.layout()
+                for href, (start, end) in spans.items():
+                    line = text_layout.lineForTextPosition(
+                        start - block.position())
+                    if not line.isValid():
+                        continue
+                    x1 = line.cursorToX(start - block.position())[0]
+                    x2 = line.cursorToX(end - block.position())[0]
+                    rect = QRectF(origin.x() + x1, origin.y() + line.y(),
+                                  x2 - x1, line.height()).adjusted(0, 0, 0, 1)
+                    entry = self._entry_by_ident(int(href.split(':')[1]))
+                    try:
+                        mine = entry.reactions[int(href.split(':')[2])][2]
+                    except (AttributeError, IndexError, TypeError,
+                            ValueError):
+                        mine = False
+                    painter.setBrush(accent if mine else
+                                     _mix(bubble, accent, 0.3))
+                    painter.drawRoundedRect(rect, rect.height() / 2,
+                                            rect.height() / 2)
+            if block == last:
+                break
+            block = block.next()
 
     def resizeEvent(self, event):
         QTextBrowser.resizeEvent(self, event)
@@ -783,6 +961,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         link = url.toString()
         if link.startswith('aesgcm://'):
             self._save_encrypted(link)
+            return
+        if link.startswith('tgreact:'):
+            self._on_reaction_clicked(link)
             return
         if link.startswith(('tgmedia://', 'tgfile://')):
             self._save_protocol_file(link)
@@ -886,6 +1067,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                                                      entry.plain))
                 menu.addAction(_('Forward...')).triggered.connect(
                     lambda: conversation.forward_message(entry.ref))
+            if entry is not None and entry.ref and entry.kind != 'info' \
+                    and self._can_react():
+                self._add_react_actions(menu, entry)
             if self._can_delete():
                 self._add_delete_actions(menu, entry)
             else:

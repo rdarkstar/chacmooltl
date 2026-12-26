@@ -88,6 +88,8 @@ EVENTS = (\
  # mensajes que ya no existen (cuenta, [refs], error): los borramos nosotros
  # u otro; si error no está vacío, no se pudieron borrar
  'messages deleted',
+ # reacciones de un mensaje (cuenta, ref, [(emoji, cuántos, mía)])
+ 'message reactions',
  # estado de un mensaje nuestro (cid, clave, estado): 'pending' (saliendo),
  # 'sent' (llegó al servidor), 'read' (lo leyeron) o 'failed'
  'message receipt')
@@ -124,7 +126,9 @@ ACTIONS = (\
  # cambiar de tema en un grupo con temas (sala, id del tema)
  'room topic',
  # borrar mensajes (cuenta, [refs], para todos: bool)
- 'delete messages')
+ 'delete messages',
+ # reaccionar a un mensaje (cuenta, ref, emoji; None quita la nuestra)
+ 'react message')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -224,6 +228,7 @@ class Worker(threading.Thread):
         dah[Action.ACTION_ROOM_TOPIC] = self._handle_action_room_topic
         dah[Action.ACTION_DELETE_MESSAGES] = \
             self._handle_action_delete_messages
+        dah[Action.ACTION_REACT_MESSAGE] = self._handle_action_react_message
 
         self.action_handlers = dah
 
@@ -509,6 +514,10 @@ class Worker(threading.Thread):
 
     def _handle_action_delete_messages(self, account, refs, revoke):
         '''handle Action.ACTION_DELETE_MESSAGES'''
+        pass
+
+    def _handle_action_react_message(self, account, ref, emoji):
+        '''handle Action.ACTION_REACT_MESSAGE'''
         pass
 
     def _handle_action_login_input(self, value):

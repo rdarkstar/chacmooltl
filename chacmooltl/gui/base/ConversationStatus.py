@@ -47,6 +47,7 @@ class ConversationStatus(object):
         msg.quote = getattr(message, 'quote', None)
         msg.forwarded = getattr(message, 'forwarded', None)
         msg.ref = getattr(message, 'ref', None)
+        msg.reactions = getattr(message, 'reactions', None)
         msg.plain_text = message.body or ''
 
         show_media = self.config.get_or_set('b_show_media_inline', True)

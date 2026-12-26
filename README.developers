@@ -238,6 +238,17 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     sale del estado de Telegram (UserStatusOffline.was_online; si la
     persona la esconde: hace poco / la última semana / el último mes).
 
+  - Reacciones: los mensajes traen msgobj.reactions ([(emoji, cuántos,
+    nuestra)], de msg.reactions). Llegan al día con el evento
+    message_reactions(cuenta, ref, reacciones), que sale de
+    UpdateMessageReactions (Raw), de events.MessageEdited (en chats con
+    una persona) y de la respuesta a SendReactionRequest. Se reacciona con
+    Session.react_message(cuenta, ref, emoji) (None quita la nuestra);
+    Session.available_reactions() da los emojis gratuitos
+    (GetAvailableReactionsRequest). En la conversación salen como
+    pastillas debajo del mensaje (enlaces tgreact:, el fondo redondeado lo
+    pinta TextBox._paint_pills); clic derecho → Reaccionar.
+
 * Emojis
   - El tema de emoticonos predeterminado (themes/emotes/
     default.AdiumEmoticonset) es Noto Emoji, armado con

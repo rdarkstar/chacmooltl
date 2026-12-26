@@ -126,6 +126,8 @@ class Conversation(object):
             self._on_message_receipt)
         self.session.signals.messages_deleted.subscribe(
             self._on_messages_deleted)
+        self.session.signals.message_reactions.subscribe(
+            self._on_message_reactions)
         self.session.signals.omemo_trust_needed.subscribe(
             self._on_omemo_trust_needed)
 
@@ -178,6 +180,8 @@ class Conversation(object):
             self._on_message_receipt)
         self.session.signals.messages_deleted.unsubscribe(
             self._on_messages_deleted)
+        self.session.signals.message_reactions.unsubscribe(
+            self._on_message_reactions)
         self.session.signals.omemo_trust_needed.unsubscribe(
             self._on_omemo_trust_needed)
 
@@ -269,6 +273,22 @@ class Conversation(object):
             return
         chooser(question, [(option, labels[option]) for option in options],
                 chosen, _('Delete messages'))
+
+    def _on_message_reactions(self, account, ref, reactions):
+        if account not in self.members:
+            return
+        set_reactions = getattr(self.output, 'set_reactions', None)
+        if set_reactions is not None:
+            set_reactions(ref, reactions)
+
+    def react(self, ref, emoji, current=None):
+        '''reacciona al mensaje ref; si ya era nuestra reacción, la quita
+        (current: la reacción nuestra que tiene ahora)'''
+        if not getattr(self.session, 'supports_reactions', False):
+            return
+        if emoji is not None and emoji == current:
+            emoji = None
+        self.session.react_message(self.members[0], ref, emoji)
 
     def _on_messages_deleted(self, account, refs, error):
         if account not in self.members:

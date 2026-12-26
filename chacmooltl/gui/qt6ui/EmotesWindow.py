@@ -230,7 +230,7 @@ class EmojiWindow(QFrame):
     '''emojis por categorías, como en el celular, con los recientes y una
     búsqueda por nombre (en inglés: :heart:, :smile:...)'''
 
-    def __init__(self, session, emote_selected):
+    def __init__(self, session, emote_selected, only=None):
         QFrame.__init__(self, None, Qt.Popup)
         self.setAttribute(Qt.WA_DeleteOnClose)
         self.setFrameShape(QFrame.StyledPanel)
@@ -239,6 +239,20 @@ class EmojiWindow(QFrame):
         self._answered = False
         self.theme = gui.theme.emote_theme
         names = group_names()
+
+        self.only = only
+        if only is not None:
+            # solo estos (p. ej. las reacciones que permite Telegram)
+            self.search = None
+            self.tabs = None
+            view = self._make_view(only)
+            layout = QVBoxLayout(self)
+            layout.setContentsMargins(4, 4, 4, 4)
+            layout.addWidget(view)
+            rows = (len(only) + 7) // 8
+            self.resize(8 * (EMOJI_SIZE + 10) + 30,
+                        min(rows, 6) * (EMOJI_SIZE + 10) + 16)
+            return
 
         self.search = QLineEdit()
         self.search.setPlaceholderText(_('Search emoji (in English)'))
@@ -322,6 +336,10 @@ class EmojiWindow(QFrame):
         QTimer.singleShot(0, lambda: self._finish(shortcut))
 
     def _finish(self, shortcut):
+        if self.only is not None:
+            self.close()
+            self.emote_selected(shortcut)
+            return
         recent = [item for item in
                   self.session.config.get_or_set(RECENT_KEY, [])
                   if item != shortcut]

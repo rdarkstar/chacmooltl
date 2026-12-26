@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 19:34-0600\n"
+"POT-Creation-Date: 2026-12-25 20:05-0600\n"
 "PO-Revision-Date: 2013-01-06 10:36+0000\n"
 "Last-Translator: Samir Ribić <Unknown>\n"
 "Language-Team: Bosnian <bs@li.org>\n"
@@ -158,6 +158,11 @@ msgstr ""
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "Could not react to the message: %s"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -2644,6 +2649,18 @@ msgstr ""
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "More reactions..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "React"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Remove my reaction"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py
