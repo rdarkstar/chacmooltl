@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 20:05-0600\n"
+"POT-Creation-Date: 2026-12-25 21:04-0600\n"
 "PO-Revision-Date: 2012-08-31 20:02+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Franco-Provençal <frp@li.org>\n"
@@ -182,7 +182,7 @@ msgstr "General"
 msgid "Groups and channels"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
 msgstr ""
 
@@ -378,7 +378,7 @@ msgstr ""
 msgid "it is not a phone number or a @username"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
 msgstr ""
@@ -392,7 +392,7 @@ msgstr ""
 msgid "on %s at %s"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
 msgstr ""
 
@@ -444,7 +444,7 @@ msgstr ""
 msgid "within a week"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
 msgstr ""
@@ -871,7 +871,8 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr ""
 
@@ -950,7 +951,7 @@ msgstr ""
 msgid "Message history"
 msgstr ""
 
-#: gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 msgid "Nick"
 msgstr ""
 
@@ -991,9 +992,9 @@ msgstr ""
 msgid "Spreadsheet (CSV)"
 msgstr ""
 
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
-#: gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Ehtat"
 
@@ -1027,6 +1028,152 @@ msgstr ""
 
 #: gui/qt6ui/ContactList.py
 msgid "Online"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Account (@user or phone)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Add line"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Advanced: edit the format by hand"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+msgid "Apply"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "At work"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid ""
+"Available fields: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL] for names, [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
+"and their closing tags ([$/b]...)."
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Bold"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Choose color"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Choose color..."
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Classic"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+#, python-format
+msgid "Color: %s"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Compact"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Contacts: what each line shows"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Detailed"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Friends"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Group format"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Groups"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Italic"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Merry Christmas :)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Move down"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Move up"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
+msgid "Name"
+msgstr "Nom"
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Name (online)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Name (online/total)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Name only"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Nick format"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+msgid "Personal message"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Preview"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Quick style:"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+msgid "Reset"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Show it next to the previous one"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Small"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Telegram"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Theme color"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "same line"
 msgstr ""
 
 #: gui/qt6ui/Conversation.py
@@ -1293,10 +1440,6 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
 msgstr ""
-
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
-msgid "Name"
-msgstr "Nom"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1889,10 +2032,6 @@ msgstr ""
 msgid "Order by _status"
 msgstr ""
 
-#: gui/qt6ui/Menus.py
-msgid "Personal message"
-msgstr ""
-
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
 msgstr ""
@@ -2149,23 +2288,11 @@ msgid "Appearance"
 msgstr "Aspeyto"
 
 #: gui/qt6ui/Preferences.py
-msgid "Apply"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
 msgid "Author"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Available fields: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
-"[$BLOCKED] [$NL] for names, [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT] for "
-"groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] and their closing "
-"tags ([$/b]...)."
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
@@ -2273,10 +2400,6 @@ msgid "General:"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
-msgid "Group format"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -2344,10 +2467,6 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Nick format"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
@@ -2420,10 +2539,6 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Reset"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py

@@ -381,18 +381,10 @@ class MainWindowPage(Page):
         self.append_markup('<b>%s</b>' % _('Contact list:'))
         self.append_range(_('Contact list avatar size'),
                           'session.config.i_avatar_size', 18, 64)
-        self.append_entry_default(_('Nick format'),
-                                  'session.config.nick_template_clist',
-                                  ContactList.NICK_TPL)
-        self.append_entry_default(_('Group format'),
-                                  'session.config.group_template',
-                                  ContactList.GROUP_TPL)
-        self.append_note(_('Available fields: [$DISPLAY_NAME] [$NICK] '
-                           '[$ACCOUNT] [$MESSAGE] [$STATUS] [$BLOCKED] '
-                           '[$NL] for names, [$NAME] [$ONLINE_COUNT] '
-                           '[$TOTAL_COUNT] for groups; format with [$b] '
-                           '[$i] [$small] [$COLOR=#rrggbb] and their '
-                           'closing tags ([$/b]...).'))
+        from .ContactListEditor import ContactListEditor
+        self.list_editor = ContactListEditor(session, ContactList.NICK_TPL,
+                                             ContactList.GROUP_TPL)
+        self.append_row(self.list_editor)
         from e3.common import UpdateCheck
         if not UpdateCheck.updates_managed_elsewhere():
             session.config.get_or_set('b_notify_new_version', True)
@@ -400,6 +392,9 @@ class MainWindowPage(Page):
             self.append_check(_('Notify when a new version is available'),
                               'session.config.b_notify_new_version')
         self.finish()
+
+    def remove_subscriptions(self):
+        self.list_editor.remove_subscriptions()
 
 
 class ConversationPage(Page):

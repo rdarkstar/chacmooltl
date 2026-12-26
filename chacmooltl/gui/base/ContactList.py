@@ -17,9 +17,40 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
+import re
+
 import e3
 import extension
 from e3.py3compat import cmp
+
+_TAGS = r'((?:\[\$/?(?:b|i|small|COLOR(?:=#[0-9a-fA-F]{6})?)\])*)'
+_EMPTY_AFTER_SEPARATOR = re.compile(u' \u00b7 ' + _TAGS + r'(?=\n|$)')
+_EMPTY_LINE = re.compile(r'\n' + _TAGS + r'(?=\n|$)')
+
+
+def fill_nick_template(template, values, escaper, escape_tags):
+    '''el formato de los contactos con los datos de uno (values: NICK,
+    ACCOUNT, MESSAGE, STATUS, DISPLAY_NAME, LAST_SEEN, BLOCKED)'''
+    template = template.replace('[$NICK]', escaper(values.get('NICK', '')))
+    template = template.replace('[$ACCOUNT]',
+                                escape_tags(values.get('ACCOUNT', '')))
+    template = template.replace('[$MESSAGE]',
+                                escaper(values.get('MESSAGE', '')))
+    template = template.replace('[$STATUS]',
+                                escape_tags(values.get('STATUS', '')))
+    template = template.replace('[$LAST_SEEN]',
+                                escape_tags(values.get('LAST_SEEN', '')))
+    template = template.replace('[$DISPLAY_NAME]',
+                                escaper(values.get('DISPLAY_NAME', '')))
+    #people shouldn't be allowed to have \n in their name/pm
+    template = template.replace('\n', ' ')
+    template = template.replace('[$NL]', '\n')
+    # un dato vacío no deja «Nombre · » ni un renglón en blanco
+    template = _EMPTY_AFTER_SEPARATOR.sub(r'\1', template)
+    template = _EMPTY_LINE.sub(r'\1', template)
+    template = template.replace('[$BLOCKED]', values.get('BLOCKED', ''))
+    return template
+
 
 class ContactList(object):
     '''an abstract class that defines the api that the contact list should
@@ -429,27 +460,26 @@ class ContactList(object):
         # + NL
         '''
 
-        template = self.nick_template
-        template = template.replace('[$NICK]', self.escaper(contact.nick))
-        template = template.replace('[$ACCOUNT]',
-                self.escape_tags(contact.account))
-        template = template.replace('[$MESSAGE]',
-                self.escaper(contact.message) if contact.media == '' else self.escaper(contact.media))
-        template = template.replace('[$STATUS]',
-                self.escape_tags(e3.status.STATUS[contact.status]))
-        template = template.replace('[$DISPLAY_NAME]', self.escaper(contact.display_name))
-        #people shouldn't be allowed to have \n in their name/pm
-        template = template.replace('\n', ' ')
-        template = template.replace('[$NL]', '\n')
-
-        blocked_text = ''
-
-        if contact.blocked:
-            blocked_text = _('Blocked')
-
-        template = template.replace('[$BLOCKED]', blocked_text)
-
-        return template
+        session = self.session
+        display = getattr(session, 'display_account', None)
+        seen = getattr(session, 'last_seen_text', None)
+        if callable(display):
+            # Telegram: @usuario o teléfono (el número interno no dice nada)
+            account = display(contact.account) or ''
+        else:
+            account = contact.account
+        values = {
+            'NICK': contact.nick,
+            'ACCOUNT': account,
+            'MESSAGE': contact.message if contact.media == ''
+            else contact.media,
+            'STATUS': e3.status.STATUS[contact.status],
+            'DISPLAY_NAME': contact.display_name,
+            'LAST_SEEN': seen(contact.account) if callable(seen) else '',
+            'BLOCKED': _('Blocked') if contact.blocked else '',
+        }
+        return fill_nick_template(self.nick_template, values, self.escaper,
+                                  self.escape_tags)
 
     def format_group(self, group):
         '''replace the appearance of the template vars using the values of

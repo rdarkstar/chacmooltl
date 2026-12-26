@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 20:05-0600\n"
+"POT-Creation-Date: 2026-12-25 21:04-0600\n"
 "PO-Revision-Date: 2012-08-31 09:49+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Basque <eu@li.org>\n"
@@ -182,7 +182,7 @@ msgstr "Orokorra"
 msgid "Groups and channels"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
 msgstr ""
 
@@ -378,7 +378,7 @@ msgstr ""
 msgid "it is not a phone number or a @username"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
 msgstr ""
@@ -392,7 +392,7 @@ msgstr ""
 msgid "on %s at %s"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
 msgstr ""
 
@@ -444,7 +444,7 @@ msgstr ""
 msgid "within a week"
 msgstr ""
 
-#: e3/telegram/Worker.py
+#: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
 msgstr ""
@@ -873,7 +873,8 @@ msgstr "Ez da irudirik hautatu"
 msgid "OK"
 msgstr ""
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr ""
 
@@ -952,7 +953,7 @@ msgstr "Mezua"
 msgid "Message history"
 msgstr "Mezu historia"
 
-#: gui/qt6ui/ContactInformation.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 msgid "Nick"
 msgstr "Ezizena"
 
@@ -993,9 +994,9 @@ msgstr "Bilatu:"
 msgid "Spreadsheet (CSV)"
 msgstr ""
 
-#: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
-#: gui/qt6ui/Login.py gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
-#: gui/qt6ui/TrayIcon.py
+#: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Status"
 msgstr "Egoera"
 
@@ -1030,6 +1031,152 @@ msgstr "Talderik gabe"
 #: gui/qt6ui/ContactList.py
 msgid "Online"
 msgstr "Konektatuta"
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Account (@user or phone)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Add line"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Advanced: edit the format by hand"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+msgid "Apply"
+msgstr "Aplikatu"
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "At work"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid ""
+"Available fields: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL] for names, [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
+"and their closing tags ([$/b]...)."
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Bold"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Choose color"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Choose color..."
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Classic"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+#, python-format
+msgid "Color: %s"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Compact"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Contacts: what each line shows"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Detailed"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Friends"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Group format"
+msgstr "Talde formatua"
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Groups"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Italic"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Merry Christmas :)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Move down"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Move up"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
+msgid "Name"
+msgstr "Izena"
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Name (online)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Name (online/total)"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Name only"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Nick format"
+msgstr "Ezizenaren formatua"
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+msgid "Personal message"
+msgstr "Mezu pertsonala"
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Preview"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Quick style:"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+msgid "Reset"
+msgstr "Berrezarri"
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Show it next to the previous one"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Small"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Telegram"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "Theme color"
+msgstr ""
+
+#: gui/qt6ui/ContactListEditor.py
+msgid "same line"
+msgstr ""
 
 #: gui/qt6ui/Conversation.py
 #, python-format
@@ -1295,10 +1442,6 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
 msgstr ""
-
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
-msgid "Name"
-msgstr "Izena"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1891,10 +2034,6 @@ msgstr "_Taldearen arabera antolatu"
 msgid "Order by _status"
 msgstr "_Egoeraren arabera antolatu"
 
-#: gui/qt6ui/Menus.py
-msgid "Personal message"
-msgstr "Mezu pertsonala"
-
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
 msgstr "Irten"
@@ -2151,24 +2290,12 @@ msgid "Appearance"
 msgstr "Itxura"
 
 #: gui/qt6ui/Preferences.py
-msgid "Apply"
-msgstr "Aplikatu"
-
-#: gui/qt6ui/Preferences.py
 msgid "Author"
 msgstr "Egilea"
 
 #: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Detekzio automatikoa"
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Available fields: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
-"[$BLOCKED] [$NL] for names, [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT] for "
-"groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] and their closing "
-"tags ([$/b]...)."
-msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Avatar on conversation left side"
@@ -2275,10 +2402,6 @@ msgid "General:"
 msgstr "Nagusia:"
 
 #: gui/qt6ui/Preferences.py
-msgid "Group format"
-msgstr "Talde formatua"
-
-#: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
 msgstr ""
 
@@ -2347,10 +2470,6 @@ msgstr "Soinuak isildu"
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
 msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Nick format"
-msgstr "Ezizenaren formatua"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notifications"
@@ -2423,10 +2542,6 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
 msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Reset"
-msgstr "Berrezarri"
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"

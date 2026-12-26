@@ -249,6 +249,19 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     pastillas debajo del mensaje (enlaces tgreact:, el fondo redondeado lo
     pinta TextBox._paint_pills); clic derecho → Reaccionar.
 
+* Lista de contactos
+  - Preferencias → Ventana principal usa gui/qt6ui/ContactListEditor.py:
+    renglones (dato, negrita, cursiva, chico, color, «misma línea»),
+    grupos (contador, negrita, color), estilos rápidos y vista previa.
+    Arma los mismos formatos de siempre (nick_template_clist,
+    group_template); «Avanzado» los deja escribir a mano. Los datos de un
+    renglón se separan con « · » y los renglones con [$NL]; si un formato
+    no se puede representar, se abre en modo avanzado.
+  - gui/base/ContactList.fill_nick_template llena el formato (también lo
+    usa la vista previa). [$ACCOUNT] es @usuario o teléfono si la sesión
+    tiene display_account (Telegram); [$LAST_SEEN] viene de
+    last_seen_text. Un dato vacío no deja « · » ni un renglón en blanco.
+
 * Emojis
   - El tema de emoticonos predeterminado (themes/emotes/
     default.AdiumEmoticonset) es Noto Emoji, armado con
