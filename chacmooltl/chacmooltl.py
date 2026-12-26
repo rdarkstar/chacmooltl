@@ -613,6 +613,9 @@ class Controller(object):
         Telegram ("code") o la contraseña de dos pasos ("password")'''
         session = self.session
         dialog = extension.get_default('dialog')
+        if kind in ('qr', 'qr_done'):
+            self._show_login_qr(kind, message)
+            return
         if kind == 'password':
             title = _('Two-step verification')
         else:
@@ -631,6 +634,32 @@ class Controller(object):
         if kind == 'password' and hasattr(window, 'entry'):
             window.entry.setEchoMode(window.entry.EchoMode.Password)
         window.show()
+
+    def _show_login_qr(self, kind, url):
+        '''el código QR para entrar a Telegram desde la app del celular (se
+        renueva cada ~30 segundos); qr_done lo cierra'''
+        window = getattr(self, '_login_qr_window', None)
+        if kind == 'qr_done':
+            if window is not None:
+                self._login_qr_window = None
+                window.close_quietly()
+            return
+        if window is not None:
+            window.set_url(url)
+            return
+        session = self.session
+
+        def canceled():
+            self._login_qr_window = None
+            if session is self.session:
+                session.login_input(None)
+
+        dialog = extension.get_default('dialog')
+        self._login_qr_window = dialog.qr_window(
+            _('Log in with a QR code'),
+            _('Telegram does not send the login code to this program. On '
+              'your phone, open Telegram, go to Settings > Devices > Link '
+              'Desktop Device and scan this code.'), url, canceled)
 
     def on_login_failed(self, reason):
         '''callback called when login fails'''

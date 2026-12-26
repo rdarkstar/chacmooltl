@@ -136,6 +136,42 @@ class _Window(QDialog):
         self.activateWindow()
 
 
+def _qr_matrix(text):
+    '''módulos del código QR de text (lista de filas de bool), con la
+    biblioteca qrcode o segno; None si no hay ninguna'''
+    try:
+        import qrcode
+        code = qrcode.QRCode(border=4)
+        code.add_data(text)
+        code.make(fit=True)
+        return code.get_matrix()
+    except ImportError:
+        pass
+    try:
+        import segno
+        code = segno.make(text, error='m')
+        return [[bool(cell) for cell in row]
+                for row in code.matrix_iter(scale=1, border=4)]
+    except ImportError:
+        return None
+
+
+def _qr_pixmap(text, size=280):
+    from PySide6.QtGui import QImage, QPixmap, QColor
+    matrix = _qr_matrix(text)
+    if not matrix:
+        return None
+    count = len(matrix)
+    image = QImage(count, count, QImage.Format_RGB32)
+    black = QColor(0, 0, 0).rgb()
+    white = QColor(255, 255, 255).rgb()
+    for y, row in enumerate(matrix):
+        for x, cell in enumerate(row):
+            image.setPixel(x, y, black if cell else white)
+    scale = max(1, size // count)
+    return QPixmap.fromImage(image.scaled(count * scale, count * scale))
+
+
 class Dialog(object):
     '''los diálogos del programa'''
     NAME = 'Dialog'
@@ -344,6 +380,52 @@ class Dialog(object):
         window.add_button(stock.ADD, answer, default=True, check=check)
         window.show()
         entry.setFocus()
+
+    @classmethod
+    def qr_window(cls, title, message, url, canceled):
+        '''ventana con un código QR (inicio de sesión de Telegram);
+        canceled() si el usuario la cierra. Devuelve la ventana, con
+        set_url(url) para cambiar el código y close_quietly() para cerrarla
+        sin avisar.'''
+        window = _Window(title, None)
+        label = QLabel(message)
+        label.setWordWrap(True)
+        image = QLabel()
+        image.setAlignment(Qt.AlignCenter)
+        image.setMinimumSize(280, 280)
+        box = QVBoxLayout()
+        box.addWidget(label)
+        box.addWidget(image, 1)
+        window.content.addLayout(box, 1)
+        state = {'quiet': False}
+
+        def set_url(new_url):
+            pixmap = _qr_pixmap(new_url)
+            if pixmap is None:
+                image.setText(_('To show the code install the qrcode '
+                                'library (package python3-qrcode, or: pip '
+                                'install qrcode).'))
+                image.setWordWrap(True)
+            else:
+                image.setPixmap(pixmap)
+
+        def close_quietly():
+            state['quiet'] = True
+            window.close()
+
+        def answer(response):
+            if not state['quiet']:
+                state['quiet'] = True
+                canceled()
+
+        window.finished.connect(lambda *args: answer(None))
+        window.add_button(stock.CANCEL, answer)
+        window.set_url = set_url
+        window.close_quietly = close_quietly
+        set_url(url)
+        window.resize(380, 460)
+        window.show()
+        return window
 
     @classmethod
     def choose_contact(cls, title, items, callback):

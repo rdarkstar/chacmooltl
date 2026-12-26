@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 13:25-0600\n"
+"POT-Creation-Date: 2026-12-25 18:20-0600\n"
 "PO-Revision-Date: 2012-09-27 20:52+0000\n"
 "Last-Translator: Davide Pizzetti <pizzo1988@hotmail.it>\n"
 "Language-Team: Lithuanian <lt@li.org>\n"
@@ -25,7 +25,17 @@ msgid "Could not add %s: %s"
 msgstr ""
 
 #: chacmooltl.py
+msgid "Log in with a QR code"
+msgstr ""
+
+#: chacmooltl.py
 msgid "Login code"
+msgstr ""
+
+#: chacmooltl.py
+msgid ""
+"Telegram does not send the login code to this program. On your phone, open "
+"Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
 
 #: chacmooltl.py
@@ -1468,6 +1478,12 @@ msgstr ""
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid ""
+"To show the code install the qrcode library (package python3-qrcode, or: pip "
+"install qrcode)."
 msgstr ""
 
 #: gui/qt6ui/Dialog.py

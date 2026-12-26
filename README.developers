@@ -168,6 +168,11 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   Session.login_input(texto o None) (acción login input); los muestra
   Controller.on_login_input_needed.
 
+  - Si Telegram rechaza mandar el código (UPDATE_APP_TO_LOGIN: a
+    programas de terceros no les manda códigos por SMS), se entra con
+    código QR (client.qr_login): login_input_needed('qr', url) muestra la
+    ventana (Dialog.qr_window, dibujada con qrcode o segno) y se
+    renueva cada ~30 s; 'qr_done' la cierra.
   - api_id y api_hash (my.telegram.org) NO van en el repositorio:
     e3/telegram/apikeys.py los busca en las variables
     CHACMOOLTL_TELEGRAM_API_ID / _API_HASH, en

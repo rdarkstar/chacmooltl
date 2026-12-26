@@ -33,6 +33,9 @@ Opcional, para sonidos con GStreamer: `python3-gi gir1.2-gstreamer-1.0`.
 Opcional, para ver animados los GIF y stickers de video de Telegram
 (Telegram los manda como video): `ffmpeg`.
 
+Opcional, para entrar a Telegram con código QR (cuando Telegram no le manda
+el código a Chac Mool): `python3-qrcode` (o `pip install qrcode`).
+
 Opcional, para cifrar las conversaciones de XMPP con OMEMO (el mismo que
 usan Conversations, Gajim, Dino y Monal):
 

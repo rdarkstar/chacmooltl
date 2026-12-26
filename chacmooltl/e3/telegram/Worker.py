@@ -568,7 +568,13 @@ class Worker(e3.Worker):
         '''pide el código (y la contraseña de dos pasos si hace falta)'''
         from telethon import errors
         from telethon.tl import types
-        sent = await self.client.send_code_request(phone)
+        try:
+            sent = await self.client.send_code_request(phone)
+        except errors.UpdateAppToLoginError:
+            # Telegram no le manda el código a programas como este (p. ej.
+            # cuando solo podría ir por SMS): se entra con el código QR
+            log.info('telegram refuses the login code, trying a QR code')
+            return await self._qr_login(password)
         if isinstance(sent.type, types.auth.SentCodeTypeApp):
             message = _('Telegram sent you a code in its app (look at your '
                         'phone or other device). Write it here:')
@@ -598,6 +604,36 @@ class Worker(e3.Worker):
                 self._fail(_('That number has no Telegram account. Create '
                              'it first in the Telegram app.'))
                 return False
+
+    async def _qr_login(self, password):
+        '''inicio de sesión escaneando un código QR desde la app de Telegram
+        de un celular donde la cuenta ya está abierta'''
+        from telethon import errors
+        qr = await self.client.qr_login()
+        try:
+            while True:
+                future = self.loop.create_future()
+                self._input = future
+                self.session.login_input_needed('qr', qr.url)
+                waiting = asyncio.ensure_future(qr.wait())
+                done, _pending = await asyncio.wait(
+                    {waiting, future}, return_when=asyncio.FIRST_COMPLETED)
+                if future in done or self._quitting:
+                    waiting.cancel()
+                    self._fail(_('Login canceled'))
+                    return False
+                future.cancel()
+                try:
+                    waiting.result()
+                    return True
+                except asyncio.TimeoutError:
+                    await qr.recreate()     # el código vence cada ~30 s
+                except errors.SessionPasswordNeededError:
+                    self.session.login_input_needed('qr_done', '')
+                    return await self._password(password)
+        finally:
+            self._input = None
+            self.session.login_input_needed('qr_done', '')
 
     async def _password(self, password):
         '''verificación en dos pasos: primero se intenta la contraseña de la
