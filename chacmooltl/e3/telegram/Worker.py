@@ -59,6 +59,8 @@ BIO_LIMIT = 70
 NAME_LIMIT = 64
 
 PHOTOS_FILE = 'telegram-photos.json'
+# en los grupos con temas, «General» siempre es el tema 1
+GENERAL_TOPIC = 1
 # respuesta a la ventana del código: entrar con código QR
 USE_QR = '\x00qr'
 MEDIA_DIR = 'telegram-media'
@@ -119,6 +121,15 @@ def display_name(user):
     if getattr(user, 'phone', None):
         return '+' + user.phone
     return str(user.id)
+
+
+def topic_of(msg):
+    '''tema de un mensaje de un grupo con temas'''
+    reply = getattr(msg, 'reply_to', None)
+    if reply is not None and getattr(reply, 'forum_topic', False):
+        return getattr(reply, 'reply_to_top_id', None) or \
+            getattr(reply, 'reply_to_msg_id', None) or GENERAL_TOPIC
+    return GENERAL_TOPIC
 
 
 def is_room_entity(entity):
@@ -316,6 +327,9 @@ class Worker(e3.Worker):
         self._read_outbox = {}       # chat -> último mensaje nuestro leído
         self._outbox = {}            # chat -> [(id, clave)] aún sin leer
         self._assumed_online = {}    # cuenta -> hasta cuándo (nos escribió)
+        self._forums = set()         # grupos con temas
+        self._topic = {}             # grupo con temas -> tema que se ve
+        self._topics = {}            # grupo con temas -> [temas]
         self._profile_checked = {}   # cuenta -> cuándo se pidieron sus datos
         self._msgs = collections.OrderedDict()   # (chat, id) -> mensaje
 
@@ -764,6 +778,9 @@ class Worker(e3.Worker):
         self._rooms[account] = entity
         if getattr(entity, 'broadcast', False):
             self._broadcast.add(account)
+        if getattr(entity, 'forum', False):
+            self._forums.add(account)
+            self._topic.setdefault(account, GENERAL_TOPIC)
         contact = self._contact(account)
         old_nick = contact.nick
         contact.nick = getattr(entity, 'title', None) or account
@@ -1021,8 +1038,23 @@ class Worker(e3.Worker):
                 pass
             who = sender_name(msg, title)
 
-        self._set_preview(room, who, message_text(msg))
+        topic = topic_of(msg) if room in self._forums else None
+        preview_who = who
+        if topic is not None:
+            title_of_topic = self._topic_title(room, topic)
+            preview_who = '%s \u00b7 %s' % (title_of_topic, who) \
+                if who else title_of_topic
+        self._set_preview(room, preview_who, message_text(msg))
         mentioned = bool(getattr(msg, 'mentioned', False))
+        if topic is not None and (
+                room not in self.conversations or
+                topic != self._topic.get(room, GENERAL_TOPIC)):
+            # otro tema: solo cuenta como no leído en su tema
+            if not msg.out:
+                self._count_topic_unread(room, topic)
+            if room not in self.conversations and mentioned:
+                self._open_conversation(room)
+            return
         if room not in self.conversations and not mentioned:
             return
         if mentioned and self.is_room_hidden(room):
@@ -1110,11 +1142,28 @@ class Worker(e3.Worker):
         self._pending.setdefault(account, [])
         self._spawn(self._load_history(account, cid))
 
+    async def _get_room_messages(self, room, offset_date=None):
+        '''últimos mensajes; en un grupo con temas, los del tema que se ve
+        («General» no tiene hilo propio: se filtra el historial)'''
+        if room not in self._forums:
+            return list(await self.client.get_messages(
+                int(room), limit=HISTORY_MESSAGES, offset_date=offset_date))
+        topic = self._topic.get(room, GENERAL_TOPIC)
+        if topic != GENERAL_TOPIC:
+            return list(await self.client.get_messages(
+                int(room), limit=HISTORY_MESSAGES, offset_date=offset_date,
+                reply_to=topic))
+        messages = await self.client.get_messages(
+            int(room), limit=HISTORY_MESSAGES * 4, offset_date=offset_date)
+        return [msg for msg in messages
+                if topic_of(msg) == GENERAL_TOPIC][:HISTORY_MESSAGES]
+
     async def _load_history(self, account, cid):
         await self._ensure_read_outbox(account, force=True)
+        if account in self._forums:
+            await self._load_topics(account)
         try:
-            messages = list(await self.client.get_messages(
-                int(account), limit=HISTORY_MESSAGES))
+            messages = await self._get_room_messages(account)
         except Exception as ex:
             log.info('no history for %s: %r', account, ex)
             messages = []
@@ -1215,8 +1264,7 @@ class Worker(e3.Worker):
         try:
             stamp = before.replace(tzinfo=datetime.timezone.utc) \
                 if before else None
-            messages = list(await self.client.get_messages(
-                int(room), limit=HISTORY_MESSAGES, offset_date=stamp))
+            messages = await self._get_room_messages(room, stamp)
             result['complete'] = len(messages) < HISTORY_MESSAGES
             title = self._contact(room).nick
             for msg in messages:
@@ -1423,7 +1471,9 @@ class Worker(e3.Worker):
         self._expect_echo(account, key)
         try:
             sent = await self.client.send_file(int(account), path,
-                                               progress_callback=progress)
+                                               progress_callback=progress,
+                                               reply_to=self._topic_reply(
+                                                   account))
             self._sent(account, key, sent)
         except _Canceled:
             self._forget_echo(account, key)
@@ -1465,6 +1515,10 @@ class Worker(e3.Worker):
 
     async def _mark_read(self, account):
         self._unread.discard(account)
+        topic = self._topic.get(account, GENERAL_TOPIC)
+        if account in self._forums and topic != GENERAL_TOPIC:
+            await self._mark_topic_read(account, topic)
+            return
         try:
             await self.client.send_read_acknowledge(int(account))
         except Exception as ex:
@@ -1546,6 +1600,8 @@ class Worker(e3.Worker):
 
     async def _send_text(self, cid, account, message):
         reply_to = self._ref_id(getattr(message, 'reply_to', None), account)
+        if reply_to is None:
+            reply_to = self._topic_reply(account)
         try:
             sent = await self.client.send_message(int(account), message.body,
                                                   parse_mode=None,
@@ -1591,6 +1647,9 @@ class Worker(e3.Worker):
         for msg in messages:
             reply = getattr(msg, 'reply_to', None)
             parent = getattr(reply, 'reply_to_msg_id', None)
+            if getattr(reply, 'forum_topic', False) and \
+                    not getattr(reply, 'reply_to_top_id', None):
+                continue
             if parent and not getattr(reply, 'reply_to_peer_id', None) and \
                     (chat, parent) not in self._msgs:
                 missing.add(parent)
@@ -1639,6 +1698,9 @@ class Worker(e3.Worker):
         msgobj.forwarded = None
         reply = getattr(msg, 'reply_to', None)
         parent_id = getattr(reply, 'reply_to_msg_id', None)
+        if getattr(reply, 'forum_topic', False) and \
+                not getattr(reply, 'reply_to_top_id', None):
+            parent_id = None    # solo dice en qué tema va, no responde
         if parent_id:
             quote_text = getattr(reply, 'quote_text', None)
             parent = None
@@ -1667,6 +1729,100 @@ class Worker(e3.Worker):
             if not name and getattr(forward, 'saved_from_peer', None):
                 name = await self._peer_name(forward.saved_from_peer)
             msgobj.forwarded = name or _('someone')
+
+    # ------------------------------------------------------------------
+    # grupos con temas
+
+    def is_forum(self, room):
+        return room in self._forums
+
+    def get_topics(self, room):
+        if room not in self._forums:
+            return None
+        return [dict(topic) for topic in self._topics.get(room, [])]
+
+    def current_topic(self, room):
+        return self._topic.get(room, GENERAL_TOPIC)
+
+    def _topic_title(self, room, topic):
+        for item in self._topics.get(room, []):
+            if item['id'] == topic:
+                return item['title']
+        return _('General') if topic == GENERAL_TOPIC else _('Topic')
+
+    def _topic_reply(self, room):
+        '''a qué responder para que el mensaje vaya en el tema que se ve'''
+        if room in self._forums:
+            topic = self._topic.get(room, GENERAL_TOPIC)
+            if topic != GENERAL_TOPIC:
+                return topic
+        return None
+
+    def _emit_topics(self, room):
+        self.session.room_topics(room, self.get_topics(room),
+                                 self.current_topic(room))
+
+    async def _load_topics(self, room):
+        from telethon import functions, types
+        try:
+            peer = await self.client.get_input_entity(int(room))
+            result = await self.client(
+                functions.messages.GetForumTopicsRequest(
+                    peer=peer, offset_date=None, offset_id=0,
+                    offset_topic=0, limit=100))
+        except Exception as ex:
+            log.info('no topics for %s: %r', room, ex)
+            return
+        topics = []
+        for topic in getattr(result, 'topics', []):
+            if not isinstance(topic, types.ForumTopic) or \
+                    getattr(topic, 'hidden', False) and \
+                    topic.id != GENERAL_TOPIC:
+                continue
+            topics.append({'id': topic.id, 'title': topic.title,
+                           'unread': topic.unread_count or 0,
+                           'pinned': bool(topic.pinned),
+                           'closed': bool(topic.closed)})
+        if not any(item['id'] == GENERAL_TOPIC for item in topics):
+            topics.insert(0, {'id': GENERAL_TOPIC, 'title': _('General'),
+                              'unread': 0, 'pinned': True, 'closed': False})
+        # fijados primero; los demás como los ordena Telegram (por el
+        # último mensaje)
+        topics.sort(key=lambda item: not item['pinned'])
+        current = self._topic.get(room, GENERAL_TOPIC)
+        for item in topics:
+            if item['id'] == current:
+                item['unread'] = 0    # se está leyendo
+        self._topics[room] = topics
+        self._emit_topics(room)
+
+    def _count_topic_unread(self, room, topic):
+        for item in self._topics.get(room, []):
+            if item['id'] == topic:
+                item['unread'] += 1
+                self._emit_topics(room)
+                return
+
+    async def _mark_topic_read(self, room, topic):
+        from telethon import functions
+        try:
+            last = await self.client.get_messages(int(room), limit=1,
+                                                  reply_to=topic)
+            if last:
+                await self.client(functions.messages.ReadDiscussionRequest(
+                    peer=await self.client.get_input_entity(int(room)),
+                    msg_id=topic, read_max_id=last[0].id))
+        except Exception as ex:
+            log.debug('could not mark topic %s read: %r', topic, ex)
+
+    def _handle_action_room_topic(self, room, topic):
+        if room not in self._forums:
+            return
+        self._topic[room] = topic
+        for item in self._topics.get(room, []):
+            if item['id'] == topic:
+                item['unread'] = 0
+        self._emit_topics(room)
 
     def _handle_action_forward_message(self, ref, target, cid):
         self._spawn(self._forward(ref, target, cid))

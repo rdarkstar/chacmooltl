@@ -208,6 +208,17 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     grupo. «Quitar de la lista» oculta el grupo (config
     l_telegram_hidden_rooms), no se sale de él. Participantes: hasta 200,
     no en canales. «Mensajes guardados» = chat con nuestro propio id.
+  - Grupos con temas (entity.forum): la ventana muestra la lista de
+    temas encima de los participantes (Session.get_room_topics /
+    current_room_topic / set_room_topic; evento room_topics(sala, temas,
+    actual), acción ACTION_ROOM_TOPIC). La ventana ve un tema a la vez:
+    al cambiar se borra la conversación y se vuelve a pedir el historial,
+    que ya es el del tema (get_messages(reply_to=tema); «General» es el
+    tema 1 y no tiene hilo propio, así que se filtra el historial con
+    topic_of). Lo que llega a otro tema suma a su contador de no leídos;
+    lo que se escribe va al tema que se ve (reply_to=tema). La marca de
+    tema en reply_to (forum_topic sin reply_to_top_id) no es una
+    respuesta y no se cita.
   - Fase 3, fotos y archivos: describe() en e3/telegram/Worker.py da
     (texto, imagen). La imagen va en Message.media_url como
     tgmedia://telegram/chat/mensaje/(inline|thumb)/nombre y los archivos

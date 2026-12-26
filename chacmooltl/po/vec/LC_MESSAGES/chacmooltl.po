@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:26-0600\n"
+"POT-Creation-Date: 2026-12-25 18:42-0600\n"
 "PO-Revision-Date: 2012-08-31 09:14+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Venetian <vec@li.org>\n"
@@ -169,6 +169,10 @@ msgstr ""
 msgid "Deleted account"
 msgstr ""
 
+#: e3/telegram/Worker.py gui/qt6ui/Preferences.py
+msgid "General"
+msgstr ""
+
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
 msgstr ""
@@ -256,6 +260,10 @@ msgstr ""
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Topic"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -983,6 +991,14 @@ msgstr ""
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Topic:"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Topics"
 msgstr ""
 
 #: gui/qt6ui/ConversationManager.py
@@ -2085,10 +2101,6 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "General"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py

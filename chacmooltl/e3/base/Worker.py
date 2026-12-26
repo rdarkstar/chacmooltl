@@ -83,6 +83,8 @@ EVENTS = (\
  # el inicio de sesión necesita un dato más del usuario (Telegram: el
  # código que llega a la app, o la contraseña de verificación en dos pasos)
  'login input needed',
+ # temas de un grupo con temas (Telegram): (sala, [temas], tema actual)
+ 'room topics',
  # estado de un mensaje nuestro (cid, clave, estado): 'pending' (saliendo),
  # 'sent' (llegó al servidor), 'read' (lo leyeron) o 'failed'
  'message receipt')
@@ -115,7 +117,9 @@ ACTIONS = (\
  # el usuario ya vio la conversación (Telegram: marcar como leído)
  'conversation read',
  # reenviar un mensaje (ref, destino, cid de donde se pidió)
- 'forward message')
+ 'forward message',
+ # cambiar de tema en un grupo con temas (sala, id del tema)
+ 'room topic')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -212,6 +216,7 @@ class Worker(threading.Thread):
             self._handle_action_conversation_read
         dah[Action.ACTION_FORWARD_MESSAGE] = \
             self._handle_action_forward_message
+        dah[Action.ACTION_ROOM_TOPIC] = self._handle_action_room_topic
 
         self.action_handlers = dah
 
@@ -489,6 +494,10 @@ class Worker(threading.Thread):
 
     def _handle_action_forward_message(self, ref, target, cid):
         '''handle Action.ACTION_FORWARD_MESSAGE'''
+        pass
+
+    def _handle_action_room_topic(self, room, topic):
+        '''handle Action.ACTION_ROOM_TOPIC'''
         pass
 
     def _handle_action_login_input(self, value):

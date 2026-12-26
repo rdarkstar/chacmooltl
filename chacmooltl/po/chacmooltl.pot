@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:26-0600\n"
+"POT-Creation-Date: 2026-12-25 18:42-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -340,6 +340,14 @@ msgstr ""
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
+msgstr ""
+
+#: e3/telegram/Worker.py gui/qt6ui/Preferences.py
+msgid "General"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Topic"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -959,6 +967,14 @@ msgstr ""
 
 #: gui/qt6ui/Conversation.py
 msgid "File transfer completed!"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Topics"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Topic:"
 msgstr ""
 
 #: gui/qt6ui/Conversation.py
@@ -2396,10 +2412,6 @@ msgstr ""
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "General"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py

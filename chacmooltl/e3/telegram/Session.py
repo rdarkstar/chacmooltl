@@ -203,6 +203,22 @@ class Session(e3.Session):
         self.new_conversation(account, cid)
         self.conv_first_action(cid, [account], False)
 
+    def get_room_topics(self, room):
+        '''temas de un grupo con temas ([{'id', 'title', 'unread',
+        'pinned', 'closed'}]) o None si el grupo no tiene temas; la lista
+        llega (y se actualiza) con el evento room_topics'''
+        worker = self.__worker
+        return worker.get_topics(room) if worker is not None else None
+
+    def current_room_topic(self, room):
+        worker = self.__worker
+        return worker.current_topic(room) if worker is not None else None
+
+    def set_room_topic(self, room, topic):
+        '''ver otro tema del grupo; después la interfaz pide el historial
+        (request_conversation_history), que ya es el del tema'''
+        self.add_action(e3.Action.ACTION_ROOM_TOPIC, (room, topic))
+
     def muc_load_older(self, room, before):
         '''mensajes anteriores de un grupo; llegan con el evento
         muc_older_messages'''

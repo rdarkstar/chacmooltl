@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:26-0600\n"
+"POT-Creation-Date: 2026-12-25 18:42-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -181,6 +181,10 @@ msgstr "No se pudo iniciar Telegram: %s"
 msgid "Deleted account"
 msgstr "Cuenta eliminada"
 
+#: e3/telegram/Worker.py gui/qt6ui/Preferences.py
+msgid "General"
+msgstr "General"
+
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
 msgstr "Grupos y canales"
@@ -277,6 +281,10 @@ msgid ""
 msgstr ""
 "Para usar Telegram instala la biblioteca Telethon (paquete python3-telethon,"
 " o: pip install telethon)."
+
+#: e3/telegram/Worker.py
+msgid "Topic"
+msgstr "Tema"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
@@ -1108,6 +1116,14 @@ msgstr "No hay mensajes más antiguos"
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
 msgstr "Esta sala no guarda mensajes en el servidor"
+
+#: gui/qt6ui/Conversation.py
+msgid "Topic:"
+msgstr "Tema:"
+
+#: gui/qt6ui/Conversation.py
+msgid "Topics"
+msgstr "Temas"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
@@ -2249,10 +2265,6 @@ msgstr "GIF"
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
 msgstr "GIPHY (requiere tu propia clave)"
-
-#: gui/qt6ui/Preferences.py
-msgid "General"
-msgstr "General"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"

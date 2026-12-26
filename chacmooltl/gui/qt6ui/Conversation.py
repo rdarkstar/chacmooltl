@@ -14,7 +14,8 @@ import os
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QSplitter,
-                               QPushButton, QLabel, QFrame)
+                               QPushButton, QLabel, QFrame, QListWidget,
+                               QListWidgetItem)
 
 import e3
 import gui
@@ -134,6 +135,16 @@ class Conversation(gui.Conversation, QWidget):
             output_layout.addWidget(self.older_bar)
             session.signals.muc_older_messages.subscribe(
                 self._on_muc_older_messages)
+        # grupos con temas (Telegram): el tema que se está viendo
+        self.topic_list = None
+        self.topic_title = None
+        self._current_topic = None
+        topics_of = getattr(session, 'get_room_topics', None)
+        if self._is_muc_room and callable(topics_of) and \
+                topics_of(self.members[0]) is not None:
+            self.topic_title = QLabel()
+            self.topic_title.setTextFormat(Qt.RichText)
+            output_layout.addWidget(self.topic_title)
         output_layout.addWidget(self.output, 1)
         self.typing_bar = QLabel()
         self.typing_bar.setTextFormat(Qt.RichText)
@@ -167,7 +178,10 @@ class Conversation(gui.Conversation, QWidget):
                 self.side_split = QSplitter(Qt.Horizontal)
                 self.side_split.setChildrenCollapsible(False)
                 self.side_split.addWidget(self.panel)
-                self.side_split.addWidget(self.occupant_list)
+                if self.topic_title is not None:
+                    self.side_split.addWidget(self._build_topics_panel())
+                else:
+                    self.side_split.addWidget(self.occupant_list)
                 self.side_split.setStretchFactor(0, 1)
                 self.side_split.setStretchFactor(1, 0)
                 self.side_split.splitterMoved.connect(
@@ -609,6 +623,76 @@ class Conversation(gui.Conversation, QWidget):
             self.prepend_messages(entries)
             QTimer.singleShot(150, self.output.scroll_to_end)
 
+    # --- temas de un grupo (Telegram) ---
+
+    def _build_topics_panel(self):
+        '''la lista de temas arriba y la de participantes abajo'''
+        box = QWidget()
+        layout = QVBoxLayout(box)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(2)
+        label = QLabel('<b>%s</b>' % utils.escape(_('Topics')))
+        self.topic_list = QListWidget()
+        self.topic_list.itemClicked.connect(self._on_topic_clicked)
+        self.topic_list.itemActivated.connect(self._on_topic_clicked)
+        layout.addWidget(label)
+        layout.addWidget(self.topic_list, 1)
+        split = QSplitter(Qt.Vertical)
+        split.setChildrenCollapsible(False)
+        split.addWidget(box)
+        split.addWidget(self.occupant_list)
+        split.setStretchFactor(0, 1)
+        split.setStretchFactor(1, 1)
+        self.session.signals.room_topics.subscribe(self._on_room_topics)
+        topics = self.session.get_room_topics(self.members[0]) or []
+        current = self.session.current_room_topic(self.members[0])
+        if topics:
+            self._on_room_topics(self.members[0], topics, current)
+        return split
+
+    def _on_room_topics(self, room, topics, current):
+        if self.topic_list is None or str(room) != str(self.members[0]):
+            return
+        self._current_topic = current
+        self.topic_list.blockSignals(True)
+        self.topic_list.clear()
+        for topic in topics or []:
+            text = topic['title']
+            if topic.get('closed'):
+                text = u'\U0001f512 ' + text
+            if topic.get('unread'):
+                text += '  (%d)' % topic['unread']
+            item = QListWidgetItem(text)
+            item.setData(Qt.UserRole, topic['id'])
+            if topic.get('unread'):
+                font = item.font()
+                font.setBold(True)
+                item.setFont(font)
+            self.topic_list.addItem(item)
+            if topic['id'] == current:
+                self.topic_list.setCurrentItem(item)
+                self.topic_title.setText('%s <b>%s</b>' % (
+                    utils.escape(_('Topic:')), utils.escape(topic['title'])))
+        self.topic_list.blockSignals(False)
+
+    def _on_topic_clicked(self, item):
+        topic = item.data(Qt.UserRole)
+        if topic is None or topic == self._current_topic:
+            return
+        room = self.members[0]
+        self._current_topic = topic
+        self.session.set_room_topic(room, topic)
+        # la conversación muestra ahora solo los mensajes de ese tema
+        self.cancel_reply()
+        self.output.clear()
+        self.conv_status.clear()
+        self._transcript = []
+        if self.older_bar is not None:
+            self.older_button.setEnabled(True)
+            self.older_button.show()
+            self.older_label.setText('')
+        self.session.request_conversation_history(room, self.cid)
+
     # --- mensajes anteriores de una sala ---
 
     def _build_older_bar(self):
@@ -695,6 +779,9 @@ class Conversation(gui.Conversation, QWidget):
                 self._on_muc_older_messages)
         if self.occupant_list is not None:
             self.occupant_list.unsubscribe()
+        if self.topic_list is not None:
+            self.session.signals.room_topics.unsubscribe(
+                self._on_room_topics)
         self._typing_bar_timer.stop()
         self._typing_icon_timer.stop()
         picker = getattr(self, '_gif_picker', None)
