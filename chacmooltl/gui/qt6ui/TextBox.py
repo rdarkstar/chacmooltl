@@ -14,7 +14,8 @@ import re
 from PySide6.QtCore import Qt, QTimer, QUrl, QByteArray, QBuffer, \
     QIODevice, QSize
 from PySide6.QtGui import (QTextDocument, QPalette, QColor, QFont, QMovie,
-                           QTextCursor, QImage)
+                           QTextCursor, QImage, QTextTable, QPainter,
+                           QPainterPath)
 from PySide6.QtWidgets import QTextBrowser, QTextEdit, QFrame
 
 import e3
@@ -26,7 +27,13 @@ from . import media
 
 log = logging.getLogger('qt6ui.TextBox')
 
-BUBBLE_SIDE = 56    # espacio libre del lado contrario, en píxeles
+BUBBLE_SIDE = 56    # espacio libre mínimo del lado contrario, en píxeles
+BUBBLE_RADIUS = 12
+# colores de los nombres en los grupos (como Telegram)
+NAME_COLORS = ('#d9534f', '#e8873a', '#8e6fd8', '#4fa83d', '#2f9fa3',
+               '#3d86c6', '#d6538c')
+TIME_RE = re.compile(r'\s*\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*')
+NAME_RE = re.compile(r'^(<div[^>]*>)\s*<b>(.*?)</b>:<br\s*/?>')
 MEDIA_MAX = 300     # tamaño máximo de GIF e imágenes en la conversación
 PREVIEW_TEXT_W = 240
 
@@ -108,6 +115,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._scroll_end = False
         self._keep_anchor = None
         self._selected = set()    # mensajes elegidos para borrar (ident)
+        self._bubbles = []        # cómo pintar cada tabla de la conversación
+        self._side = BUBBLE_SIDE
 
         self._render_timer = QTimer(self)
         self._render_timer.setSingleShot(True)
@@ -497,6 +506,58 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             self._scroll_end = True
         self._render_timer.start()
 
+    def _bubbles_on(self):
+        return self.config.get_or_set('b_conversation_bubbles', True)
+
+    def _bubble_colors(self):
+        '''fondo, burbuja recibida, burbuja enviada, elegida, sombra'''
+        palette = self.palette()
+        base = palette.color(QPalette.Base)
+        accent = palette.color(QPalette.Highlight)
+        text = palette.color(QPalette.Text)
+        dark = base.lightness() < 128
+        background = _mix(base, accent, 0.10 if not dark else 0.06)
+        incoming = base if not dark else _mix(base, text, 0.08)
+        outgoing = _mix(base, accent, 0.22 if not dark else 0.30)
+        chosen = _mix(base, accent, 0.55)
+        shadow = QColor(0, 0, 0, 40 if not dark else 90)
+        return background, incoming, outgoing, chosen, shadow
+
+    def _is_group(self):
+        conversation = getattr(self.handler, 'conversation', None)
+        return bool(getattr(conversation, '_is_muc', False) or
+                    len(getattr(conversation, 'members', ()) or ()) > 1)
+
+    def _bubble_html(self, entry, html, dim, group):
+        '''el mensaje como en Telegram: el nombre solo en grupos (en color)
+        y la hora con las palomitas al final, chica'''
+        match = NAME_RE.match(html)
+        if match:
+            name = match.group(2)
+            if entry.kind == 'in' and group:
+                import zlib
+                color = NAME_COLORS[zlib.crc32(name.encode('utf-8')) %
+                                    len(NAME_COLORS)]
+                html = '%s<b style="color: %s">%s</b><br>' % (
+                    match.group(1), color, name) + html[match.end():]
+            else:
+                html = match.group(1) + html[match.end():]
+        stamp = ''
+        found = TIME_RE.search(html)
+        if found:
+            stamp = found.group(1)
+            html = html[:found.start()] + html[found.end():]
+        tail = ''
+        if entry.ident in self._selected:
+            tail += u' <b>\u2714</b>'
+        if stamp:
+            tail += '&nbsp;&nbsp;<span style="color: %s; font-size: small">' \
+                    '%s</span>' % (dim, stamp)
+        if entry.receipt_key is not None:
+            tail += self._receipt_html(entry)
+        head, sep, rest = html.rpartition('</div>')
+        return head + tail + sep + rest if sep else html + tail
+
     def _render(self):
         bar = self.verticalScrollBar()
         to_end = self._scroll_end or self._at_end()
@@ -508,7 +569,14 @@ class OutputText(gui.base.OutputText, QTextBrowser):
 
         parts = []
         last_kind = None
-        for entry in self._entries:
+        bubbles = self._bubbles_on()
+        self._bubbles = []
+        if bubbles:
+            group = self._is_group()
+            self._side = max(BUBBLE_SIDE, self.viewport().width() // 4)
+            for index, entry in enumerate(self._entries):
+                parts.append(self._bubble_entry(index, entry, dim, group))
+        for entry in self._entries if not bubbles else ():
             html = entry.html
             if entry.receipt_key is not None:
                 mark = self._receipt_html(entry)
@@ -553,6 +621,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             last_kind = entry.kind
 
         self.setHtml('<html><body>%s</body></html>' % ''.join(parts))
+        # con burbujas, lugar a los lados para el piquito
+        self.document().setDocumentMargin(10 if bubbles else 4)
+        self._paint_background(bubbles)
         for name, image in self._images.items():
             self.document().addResource(QTextDocument.ImageResource,
                                         QUrl(name), image)
@@ -569,6 +640,143 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                 bar.setValue(old_value)
         restore()
         QTimer.singleShot(0, restore)
+
+    def _bubble_entry(self, index, entry, dim, group):
+        anchor = '<a name="e%d"></a>' % entry.ident
+        if entry.kind == 'info':
+            self._bubbles.append(('info', False, entry.ident))
+            return ('<div style="font-size: 3px">&nbsp;</div>'
+                    '<table align="center" cellspacing="0" cellpadding="5">'
+                    '<tr><td><span style="color: %s">%s%s</span></td></tr>'
+                    '</table>' % (dim, anchor, entry.html +
+                                  ''.join(entry.extra)))
+        previous = self._entries[index - 1] if index else None
+        following = self._entries[index + 1] \
+            if index + 1 < len(self._entries) else None
+        starts = entry.first or previous is None or \
+            previous.kind != entry.kind
+        ends = following is None or following.kind != entry.kind or \
+            following.first
+        html = self._bubble_html(entry, entry.html, dim, group)
+        content = anchor + html + ''.join(entry.extra)
+        cell = '<td>%s</td>' % content
+        spacer = '<td width="%d"></td>' % self._side
+        out = entry.kind == 'out'
+        self._bubbles.append((entry.kind, ends, entry.ident))
+        gap = '<div style="font-size: %dpx">&nbsp;</div>' % (5 if starts
+                                                              else 1)
+        # Qt no respeta el margen del documento en las tablas alineadas a
+        # la derecha: se les da uno propio (y lugar para el piquito)
+        if out:
+            return gap + '<table align="right" cellspacing="0" ' \
+                'cellpadding="8" style="margin-right: 20px"><tr>%s%s' \
+                '</tr></table>' % (spacer, cell)
+        return gap + '<table align="left" cellspacing="0" cellpadding="8">' \
+            '<tr>%s%s</tr></table>' % (cell, spacer)
+
+    def _paint_background(self, bubbles):
+        '''con burbujas, el fondo lo pinta paintEvent'''
+        viewport = self.viewport()
+        palette = viewport.palette()
+        if bubbles:
+            palette.setColor(QPalette.Base, QColor(0, 0, 0, 0))
+        else:
+            palette.setColor(QPalette.Base, self.palette().color(QPalette.Base))
+        viewport.setPalette(palette)
+
+    def _cell_rect(self, table, column):
+        '''lo que ocupa el contenido de una celda (con su relleno)'''
+        from PySide6.QtCore import QRectF
+        layout = self.document().documentLayout()
+        cell = table.cellAt(0, column)
+        if not cell.isValid():
+            return None
+        block = cell.firstCursorPosition().block()
+        last = cell.lastCursorPosition().block()
+        rect = QRectF()
+        while block.isValid():
+            rect = rect.united(layout.blockBoundingRect(block))
+            if block == last:
+                break
+            block = block.next()
+        return rect if not rect.isEmpty() else None
+
+    def paintEvent(self, event):
+        if self._bubbles and self._bubbles_on():
+            self._paint_bubbles(event)
+        QTextBrowser.paintEvent(self, event)
+
+    def _paint_bubbles(self, event):
+        background, incoming, outgoing, chosen, shadow = \
+            self._bubble_colors()
+        painter = QPainter(self.viewport())
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.fillRect(self.viewport().rect(), background)
+        dx = self.horizontalScrollBar().value()
+        dy = self.verticalScrollBar().value()
+        painter.translate(-dx, -dy)
+        visible = event.rect().translated(dx, dy)
+        layout = self.document().documentLayout()
+        tables = [frame for frame in self.document().rootFrame().childFrames()
+                  if isinstance(frame, QTextTable)]
+        if len(tables) != len(self._bubbles):
+            painter.end()
+            return
+        painter.setPen(Qt.NoPen)
+        for table, (kind, tail, ident) in zip(tables, self._bubbles):
+            frame = layout.frameBoundingRect(table)
+            if frame.bottom() < visible.top() - 20 or \
+                    frame.top() > visible.bottom() + 20:
+                continue
+            column = 1 if kind == 'out' else 0
+            rect = self._cell_rect(table, column)
+            if rect is None:
+                continue
+            if kind == 'info':
+                rect = rect.adjusted(-8, -2, 8, 2)
+                pill = QPainterPath()
+                pill.addRoundedRect(rect, rect.height() / 2,
+                                    rect.height() / 2)
+                color = QColor(incoming)
+                color.setAlpha(200)
+                painter.setBrush(color)
+                painter.drawPath(pill)
+                continue
+            rect = rect.adjusted(-6, -3, 6, 3)
+            path = QPainterPath()
+            path.addRoundedRect(rect, BUBBLE_RADIUS, BUBBLE_RADIUS)
+            if tail:
+                # el piquito abajo, del lado de quien escribe
+                hook = QPainterPath()
+                bottom = rect.bottom()
+                if kind == 'out':
+                    x = rect.right()
+                    hook.moveTo(x - BUBBLE_RADIUS, bottom)
+                    hook.lineTo(x + 7, bottom)
+                    hook.quadTo(x + 1, bottom - 3, x, bottom - 13)
+                else:
+                    x = rect.left()
+                    hook.moveTo(x + BUBBLE_RADIUS, bottom)
+                    hook.lineTo(x - 7, bottom)
+                    hook.quadTo(x - 1, bottom - 3, x, bottom - 13)
+                hook.closeSubpath()
+                path = path.united(hook)
+            if ident in self._selected:
+                color = chosen
+            else:
+                color = outgoing if kind == 'out' else incoming
+            painter.setBrush(shadow)
+            painter.drawPath(path.translated(0, 1))
+            painter.setBrush(color)
+            painter.drawPath(path)
+        painter.end()
+
+    def resizeEvent(self, event):
+        QTextBrowser.resizeEvent(self, event)
+        # el ancho máximo de las burbujas sigue al de la ventana
+        if self._bubbles and abs(max(BUBBLE_SIDE, self.viewport().width() //
+                                     4) - self._side) > 24:
+            self._schedule_render(False)
 
     def _on_anchor_clicked(self, url):
         import gui.base.Desktop
