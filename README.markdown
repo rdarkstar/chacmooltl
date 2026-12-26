@@ -4,21 +4,66 @@
 
 Chac Mool TL es un cliente de **Telegram** para escritorio (Linux y Windows)
 al estilo de los mensajeros clásicos de los 2000: lista de contactos con
-estados, avatares, mensajes personales y emoticonos.
+estados, avatares y mensajes personales, y conversaciones en ventanas con
+pestañas. También se conecta a **XMPP** (Jabber).
 
 Está basado en [Chac Mool Messenger](https://github.com/rdarkstar/ChacMool),
 el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 [emesene](https://github.com/emesene/emesene) (2008–2014), portado a
-**Python 3** y ahora con interfaz en **Qt 6**. Se conserva todo su historial y el reconocimiento a
-sus autores (ver [Créditos](#créditos--credits)); el código sigue bajo la
-misma licencia GPL.
+**Python 3** y con interfaz en **Qt 6**. Se conserva todo su historial y el
+reconocimiento a sus autores (ver [Créditos](#créditos--credits)); el código
+sigue bajo la misma licencia GPL.
 
-> **Estado:** en desarrollo, todavía no hay versión para usar. Ya no incluye
-> el protocolo de MSN (Escargot). Se conecta a XMPP y, en pruebas, a
-> Telegram.
+> **Estado:** en desarrollo, todavía no hay versión empaquetada para usar.
+> Se puede probar desde el código. Ya no incluye el protocolo de MSN
+> (Escargot).
 
 Chac Mool TL se instala aparte de Chac Mool Messenger y no comparte con él
 cuentas ni configuración: se pueden usar los dos al mismo tiempo.
+
+## Qué hace
+
+**Telegram**
+
+* Inicio de sesión con número de teléfono y código, verificación en dos
+  pasos, o código QR desde la app del celular.
+* Lista de contactos con estado (en línea o «últ. vez…»), foto, nombre y
+  biografía como mensaje personal; agregar contactos (por teléfono o
+  @usuario) y quitarlos.
+* Estados Disponible e Invisible (los únicos que entiende Telegram); el
+  nombre y la biografía propios se cambian desde Chac Mool.
+* Conversaciones uno a uno con historial, «escribiendo…» y palomitas de
+  enviado y leído.
+* Grupos, supergrupos y canales con su lista de participantes, mensajes
+  anteriores y **temas** (los grupos con subtemas).
+* Fotos, stickers, GIF animados y archivos: verlos, bajarlos y mandarlos.
+* Responder, reenviar y **eliminar** mensajes (para mí o para todos), uno o
+  varios.
+* **Reacciones** con emojis: verlas y ponerlas.
+* «Mensajes guardados».
+* Información del contacto con teléfono (si lo comparte) y última vez que
+  se conectó.
+
+**XMPP**
+
+* Conversaciones y salas (MUC), con cifrado **OMEMO** (el mismo de
+  Conversations, Gajim, Dino y Monal), también en salas y en archivos.
+* Envío de archivos por subida HTTP, con barra de avance.
+
+**Para todos**
+
+* Conversaciones con burbujas redondeadas, como en Telegram.
+* **Emojis** (Noto Emoji) por categorías, con recientes y búsqueda. Las
+  caritas de siempre (`:)`, `;)`, `:D`, `<3`…) y los nombres como
+  `:heart:` se mandan como emoji.
+* Búsqueda de GIF (GIPHY o KLIPY) y vistas previas de enlaces.
+* Editor visual de cómo se ve la lista de contactos (Preferencias → Ventana
+  principal): qué dato va en cada renglón, con qué estilo y color, y una
+  vista previa.
+* Temas de imagen y de sonido, notificaciones, estado automático de ausente
+  (en XMPP), historial guardado en el equipo y complementos.
+
+Todavía no hay llamadas ni videollamadas.
 
 ## Desde el código: requisitos (Ubuntu / Debian)
 
@@ -28,32 +73,29 @@ sudo apt install python3 python3-requests python3-pyasn1 \
 pip install --user --break-system-packages PySide6-Essentials
 ```
 
-Opcional, para sonidos con GStreamer: `python3-gi gir1.2-gstreamer-1.0`.
-
-Opcional, para ver animados los GIF y stickers de video de Telegram
-(Telegram los manda como video): `ffmpeg`.
-
-Opcional, para entrar a Telegram con código QR (cuando Telegram no le manda
-el código a Chac Mool): `python3-qrcode` (o `pip install qrcode`).
-
-Opcional, para cifrar las conversaciones de XMPP con OMEMO (el mismo que
-usan Conversations, Gajim, Dino y Monal):
+Para Telegram, la biblioteca Telethon. Instálala con pip: la versión de
+los repositorios de Ubuntu y Debian es vieja y Telegram puede negarse a
+mandarle el código de inicio de sesión.
 
 ```bash
-pip install --user --break-system-packages slixmpp-omemo
+pip install --user --break-system-packages -U telethon
 ```
 
-Para Telegram (en pruebas: por ahora solo conversaciones uno a uno con
-texto), la biblioteca Telethon:
+Opcionales:
 
-```bash
-pip install --user --break-system-packages telethon
-```
+* Sonidos con GStreamer: `python3-gi gir1.2-gstreamer-1.0`.
+* GIF y stickers de video de Telegram animados (Telegram los manda como
+  video): `ffmpeg`.
+* Entrar a Telegram con código QR: `python3-qrcode` (o
+  `pip install qrcode`).
+* Cifrado OMEMO en XMPP:
+  `pip install --user --break-system-packages slixmpp-omemo`.
 
 Telegram también pide que cada programa tenga su identificación
-(`api_id` y `api_hash`). Se sacan en <https://my.telegram.org>, en
-«API development tools», y se guardan en `~/.config/chacmooltl/telegram.ini`
-(con `chmod 600`):
+(`api_id` y `api_hash`). Desde el código, se sacan en
+<https://my.telegram.org>, en «API development tools», y se guardan en
+`~/.config/chacmooltl/telegram.ini` (con `chmod 600`; no los compartas ni
+los subas a ningún repositorio):
 
 ```ini
 [api]
@@ -75,23 +117,44 @@ La configuración se guarda en `~/.config/chacmooltl` (en Windows,
 ## English
 
 Chac Mool TL is a desktop **Telegram** client (Linux and Windows) in the style
-of the classic messengers of the 2000s: contact list with statuses, avatars,
-personal messages and emoticons.
+of the classic messengers of the 2000s: contact list with statuses, avatars
+and personal messages, and tabbed conversation windows. It also connects to
+**XMPP** (Jabber).
 
 It is based on [Chac Mool Messenger](https://github.com/rdarkstar/ChacMool),
 the Escargot (MSN) and XMPP client, which in turn continues the development
 of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
-**Python 3** and now with a **Qt 6** interface. Its full history and credit to its authors are
-kept; the code remains under the same GPL license.
+**Python 3** with a **Qt 6** interface. Its full history and credit to its
+authors are kept; the code remains under the same GPL license.
 
-> **Status:** in development, there is no usable release yet. The MSN
-> (Escargot) protocol has been removed; for now it only connects to XMPP, to
-> test the interface while the Telegram connection is built.
+> **Status:** in development, there is no packaged release yet; it can be
+> tried from source. The MSN (Escargot) protocol has been removed.
 
 Chac Mool TL installs separately from Chac Mool Messenger and shares no
 accounts or settings with it: both can be used at the same time.
 
-To run it from source, install the packages listed above, then
+**Telegram:** login with phone and code, two-step verification or QR code;
+contacts with status, last seen, photo and bio; adding and removing
+contacts; Available and Invisible statuses; one-to-one chats with history,
+typing notifications and sent/read checkmarks; groups, supergroups and
+channels with participants, older messages and forum topics; photos,
+stickers, animated GIFs and files; reply, forward and delete messages (for
+me or for everyone); emoji reactions; Saved Messages; contact information
+with phone and last seen.
+
+**XMPP:** chats and group chats (MUC) with OMEMO encryption (also in group
+chats and files), and HTTP file upload.
+
+**For both:** rounded chat bubbles, Noto emoji picker with categories,
+recents and search (classic smileys and `:names:` are sent as emoji), GIF
+search (GIPHY or KLIPY), link previews, a visual editor for the contact list layout,
+image and sound themes, notifications, local history and plugins. Voice and
+video calls are not available yet.
+
+To run it from source, install the packages listed above (install Telethon
+with pip: the distribution package is too old for Telegram's login), put
+your own `api_id` and `api_hash` from <https://my.telegram.org> in
+`~/.config/chacmooltl/telegram.ini`, then
 `git clone https://github.com/rdarkstar/chacmooltl.git`,
 `cd chacmooltl/chacmooltl` and `./chacmooltl`. Settings live in
 `~/.config/chacmooltl` (on Windows, `%APPDATA%\chacmooltl`).
