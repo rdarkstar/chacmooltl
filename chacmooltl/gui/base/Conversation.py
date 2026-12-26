@@ -561,7 +561,11 @@ class Conversation(object):
         # @usuario o su teléfono
         display = getattr(self.session, 'display_account', None)
         if callable(display):
-            account = MarkupParser.escape(display(account) or '')
+            seen = getattr(self.session, 'last_seen_text', None)
+            parts = [display(account) or '',
+                     seen(account) if callable(seen) else '']
+            account = MarkupParser.escape(
+                ' - '.join(part for part in parts if part))
         self.header.information = (message, account)
         self.info.update_single(self.members)
         self.update_tab()
@@ -604,6 +608,10 @@ class Conversation(object):
         ''' called when contacts change their attributes'''
         if account in self.members and what in ('status', 'nick'):
             self.update_tab()
+            # Telegram: la última vez que se conectó va junto a su cuenta
+            if what == 'status' and len(self.members) == 1 and \
+                    hasattr(self.session, 'last_seen_text'):
+                self.update_data()
         else:
             if what == 'media':
                 self.update_data()

@@ -49,8 +49,18 @@ class InformationWidget(QWidget):
         self.blocked = QLabel()
         for label in (self.nick, self.mail, self.message):
             label.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.session = session
+        self.account = account
+        self.form = form
+        self.details = None
         form.addRow(_('Nick'), self.nick)
-        form.addRow(_('E-Mail'), self.mail)
+        if callable(getattr(session, 'contact_details', None)):
+            # Telegram: usuario, teléfono y última vez en vez de la
+            # dirección (su número de usuario no le dice nada a nadie)
+            self.details = {}
+            self.details_at = 1
+        else:
+            form.addRow(_('E-Mail'), self.mail)
         form.addRow(_('Status'), self.status)
         form.addRow(_('Message'), self.message)
         form.addRow(_('Blocked'), self.blocked)
@@ -78,6 +88,24 @@ class InformationWidget(QWidget):
             utils.escape(contact.message)))
         self.image.set_from_file(contact.picture, contact.blocked)
         self.blocked.setText(_('Yes') if contact.blocked else _('No'))
+        if self.details is not None:
+            self._update_details()
+
+    def _update_details(self):
+        rows = self.session.contact_details(self.account) or []
+        for index, (label, value) in enumerate(rows):
+            field = self.details.get(label)
+            if field is None:
+                field = QLabel()
+                field.setTextInteractionFlags(Qt.TextSelectableByMouse)
+                self.form.insertRow(self.details_at + len(self.details),
+                                    label, field)
+                self.details[label] = field
+            field.setText(utils.escape(value))
+
+    def on_contact_changed(self, account, *args):
+        if account == self.account:
+            self.update_information()
 
 
 class ListWidget(QTreeWidget):
@@ -312,11 +340,19 @@ class ContactInformation(gui.base.ContactInformation, QWidget):
         QWidget.__init__(self, None, Qt.Window)
         gui.base.ContactInformation.__init__(self, session, account)
         self.setAttribute(Qt.WA_DeleteOnClose)
-        self.setWindowTitle(_('Contact information (%s)') % account)
+        shown = account
+        if callable(getattr(session, 'display_account', None)):
+            contact = session.contacts.get(account)
+            shown = session.display_account(account) or \
+                (contact.display_name if contact else account)
+        self.setWindowTitle(_('Contact information (%s)') % shown)
         self.setWindowIcon(utils.app_icon())
         self.resize(680, 420)
         self.tabs = QTabWidget()
         self.info = InformationWidget(session, account)
+        # al día: estado, última vez...
+        session.signals.contact_attr_changed.subscribe(
+            self.info.on_contact_changed)
         self.tabs.addTab(self.info, _('Information'))
         self.nicks = self.messages = None
         if session.session_has_service(e3.Session.SERVICE_CONTACT_NICK):
@@ -356,5 +392,10 @@ class ContactInformation(gui.base.ContactInformation, QWidget):
         self.activateWindow()
 
     def closeEvent(self, event):
+        try:
+            self.session.signals.contact_attr_changed.unsubscribe(
+                self.info.on_contact_changed)
+        except Exception:
+            pass
         _open.discard(self)
         QWidget.closeEvent(self, event)

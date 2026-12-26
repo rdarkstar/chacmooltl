@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:52-0600\n"
+"POT-Creation-Date: 2026-12-25 19:04-0600\n"
 "PO-Revision-Date: 2012-09-27 20:52+0000\n"
 "Last-Translator: Davide Pizzetti <pizzo1988@hotmail.it>\n"
 "Language-Team: Lithuanian <lt@li.org>\n"
@@ -178,12 +178,36 @@ msgid "Groups and channels"
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "Last seen"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Link"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid "Login canceled"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Members"
 msgstr ""
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Not visible"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Online now"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Phone"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -271,6 +295,10 @@ msgid "Unknown"
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "Username"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
 msgstr ""
@@ -338,11 +366,33 @@ msgid "[Voice message]"
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "a long time ago"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
 msgstr ""
 
 #: e3/telegram/Worker.py
+#, python-format
+msgid "last seen %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid "not connected to Telegram"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "on %s at %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "online"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "recently"
 msgstr ""
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
@@ -374,6 +424,24 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "today at %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "within a month"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "within a week"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "yesterday at %s"
 msgstr ""
 
 #: e3/xmpp/Worker.py

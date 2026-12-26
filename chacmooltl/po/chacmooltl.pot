@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:52-0600\n"
+"POT-Creation-Date: 2026-12-25 19:04-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -159,6 +159,37 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "today at %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "yesterday at %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "on %s at %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "recently"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "within a week"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "within a month"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "a long time ago"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -348,6 +379,43 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "Topic"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "online"
+msgstr ""
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "last seen %s"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Link"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Members"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Username"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Phone"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Not visible"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Online now"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Last seen"
 msgstr ""
 
 #: e3/telegram/Worker.py

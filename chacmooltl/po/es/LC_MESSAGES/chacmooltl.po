@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:52-0600\n"
+"POT-Creation-Date: 2026-12-25 19:04-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -190,13 +190,37 @@ msgid "Groups and channels"
 msgstr "Grupos y canales"
 
 #: e3/telegram/Worker.py
+msgid "Last seen"
+msgstr "Última vez"
+
+#: e3/telegram/Worker.py
+msgid "Link"
+msgstr "Enlace"
+
+#: e3/telegram/Worker.py
 msgid "Login canceled"
 msgstr "Se canceló el inicio de sesión"
+
+#: e3/telegram/Worker.py
+msgid "Members"
+msgstr "Miembros"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
 msgstr "Mensaje reenviado a %s"
+
+#: e3/telegram/Worker.py
+msgid "Not visible"
+msgstr "No visible"
+
+#: e3/telegram/Worker.py
+msgid "Online now"
+msgstr "En línea ahora"
+
+#: e3/telegram/Worker.py
+msgid "Phone"
+msgstr "Teléfono"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -291,6 +315,10 @@ msgid "Unknown"
 msgstr "Desconocido"
 
 #: e3/telegram/Worker.py
+msgid "Username"
+msgstr "Usuario"
+
+#: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
 msgstr "Escribe tu teléfono con la lada del país, por ejemplo +5215512345678"
@@ -358,12 +386,34 @@ msgid "[Voice message]"
 msgstr "[Mensaje de voz]"
 
 #: e3/telegram/Worker.py
+msgid "a long time ago"
+msgstr "hace mucho tiempo"
+
+#: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
 msgstr "no es un número de teléfono ni un @usuario"
 
 #: e3/telegram/Worker.py
+#, python-format
+msgid "last seen %s"
+msgstr "últ. vez %s"
+
+#: e3/telegram/Worker.py
 msgid "not connected to Telegram"
 msgstr "no hay conexión con Telegram"
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "on %s at %s"
+msgstr "el %s a las %s"
+
+#: e3/telegram/Worker.py
+msgid "online"
+msgstr "en línea"
+
+#: e3/telegram/Worker.py
+msgid "recently"
+msgstr "hace poco"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
@@ -396,6 +446,24 @@ msgstr "el mensaje ya no existe"
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
 msgstr "no hay ningún usuario de Telegram con ese nombre"
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "today at %s"
+msgstr "hoy a las %s"
+
+#: e3/telegram/Worker.py
+msgid "within a month"
+msgstr "el último mes"
+
+#: e3/telegram/Worker.py
+msgid "within a week"
+msgstr "la última semana"
+
+#: e3/telegram/Worker.py
+#, python-format
+msgid "yesterday at %s"
+msgstr "ayer a las %s"
 
 #: e3/xmpp/Worker.py
 msgid ""

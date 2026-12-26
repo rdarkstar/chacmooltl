@@ -165,6 +165,35 @@ def status_of(user_status):
     return e3.status.OFFLINE
 
 
+def last_seen(user_status, now=None):
+    '''cuándo se conectó por última vez, como lo dice Telegram: «hoy a las
+    14:32», «ayer a las ...», «el 23/12/2026 a las ...», o «hace poco» /
+    «la última semana»... si la persona esconde la hora exacta'''
+    from telethon.tl import types
+    if isinstance(user_status, types.UserStatusOffline) and \
+            user_status.was_online is not None:
+        when = user_status.was_online
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=datetime.timezone.utc)
+        when = when.astimezone()      # hora de este equipo
+        today = (now or datetime.datetime.now().astimezone()).date()
+        hour = when.strftime('%H:%M')
+        if when.date() == today:
+            return _('today at %s') % hour
+        if when.date() == today - datetime.timedelta(days=1):
+            return _('yesterday at %s') % hour
+        return _('on %s at %s') % (when.strftime('%d/%m/%Y'), hour)
+    if isinstance(user_status, types.UserStatusOnline):
+        return _('recently')
+    if isinstance(user_status, types.UserStatusRecently):
+        return _('recently')
+    if isinstance(user_status, types.UserStatusLastWeek):
+        return _('within a week')
+    if isinstance(user_status, types.UserStatusLastMonth):
+        return _('within a month')
+    return _('a long time ago')
+
+
 def describe_media(msg):
     '''texto que representa lo que no es texto ([Foto], [Archivo: ...])'''
     if getattr(msg, 'web_preview', None) is not None:
@@ -327,6 +356,7 @@ class Worker(e3.Worker):
         self._read_outbox = {}       # chat -> último mensaje nuestro leído
         self._outbox = {}            # chat -> [(id, clave)] aún sin leer
         self._assumed_online = {}    # cuenta -> hasta cuándo (nos escribió)
+        self._last_seen = {}         # cuenta -> último estado de Telegram
         self._forums = set()         # grupos con temas
         self._topic = {}             # grupo con temas -> tema que se ve
         self._topics = {}            # grupo con temas -> [temas]
@@ -400,6 +430,8 @@ class Worker(e3.Worker):
         status = getattr(user, 'status', None)
         if status is not None or account not in self._users:
             contact.status = status_of(status)
+        if status is not None:
+            self._last_seen[account] = status
         if not contact.picture:
             avatars = self.session.caches.get_avatar_cache(account)
             if 'last' in avatars:
@@ -945,6 +977,7 @@ class Worker(e3.Worker):
         new = status_of(user_status)
         contact = self._contact(account)
         old = contact.status
+        self._last_seen[account] = user_status
         if new == e3.status.ONLINE:
             self._check_profile(account)
         if old == new:
@@ -1828,6 +1861,44 @@ class Worker(e3.Worker):
     # ------------------------------------------------------------------
     # borrar mensajes
 
+    # ------------------------------------------------------------------
+    # información del contacto
+
+    def last_seen_text(self, account):
+        '''«en línea», «últ. vez hoy a las 14:32»...; vacío en grupos'''
+        if account in self._rooms or account == self._saved or \
+                account not in self.session.contacts.contacts:
+            return ''
+        if self._contact(account).status == e3.status.ONLINE:
+            return _('online')
+        return _('last seen %s') % last_seen(self._last_seen.get(account))
+
+    def contact_details(self, account):
+        '''renglones de la ventana de información: [(etiqueta, valor)]'''
+        if account in self._rooms:
+            entity = self._rooms[account]
+            rows = []
+            if getattr(entity, 'username', None):
+                rows.append((_('Link'), 't.me/' + entity.username))
+            count = getattr(entity, 'participants_count', None)
+            if count:
+                rows.append((_('Members'), str(count)))
+            return rows
+        user = self._users.get(account)
+        rows = []
+        if getattr(user, 'username', None):
+            rows.append((_('Username'), '@' + user.username))
+        phone = getattr(user, 'phone', None)
+        rows.append((_('Phone'), '+' + phone if phone else
+                     _('Not visible')))
+        if account != self._saved:
+            if self._contact(account).status == e3.status.ONLINE:
+                seen = _('Online now')
+            else:
+                seen = last_seen(self._last_seen.get(account))
+            rows.append((_('Last seen'), seen))
+        return rows
+
     def delete_options(self, account, all_own):
         from telethon.tl import types
         if account == self._saved:
@@ -2071,7 +2142,10 @@ class Worker(e3.Worker):
         for account, until in list(self._assumed_online.items()):
             if account not in seen and until < now:
                 del self._assumed_online[account]
-                self._set_user_status(account, types.UserStatusEmpty())
+                # se le vio cuando escribió (se supuso en línea 5 minutos)
+                self._set_user_status(account, types.UserStatusOffline(
+                    was_online=datetime.datetime.fromtimestamp(
+                        until - 5 * 60, datetime.timezone.utc)))
 
     async def _poll_receipts(self):
         '''cada tanto, en las conversaciones abiertas con mensajes nuestros

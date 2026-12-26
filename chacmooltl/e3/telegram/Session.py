@@ -269,6 +269,19 @@ class Session(e3.Session):
         self.add_action(e3.Action.ACTION_DELETE_MESSAGES,
                         (account, list(refs), bool(revoke)))
 
+    def last_seen_text(self, account):
+        '''«en línea» o «últ. vez hoy a las 14:32» (para la ventana de
+        conversación); vacío si no aplica'''
+        worker = self.__worker
+        return worker.last_seen_text(account) if worker is not None else ''
+
+    def contact_details(self, account):
+        '''renglones para la ventana de información del contacto, en lugar
+        de la dirección: [(etiqueta, valor)] (usuario, teléfono, última
+        vez...)'''
+        worker = self.__worker
+        return worker.contact_details(account) if worker is not None else []
+
     def display_account(self, account):
         '''cómo mostrar la cuenta de un contacto (su número de usuario no
         le dice nada a nadie): @usuario, o el teléfono si lo comparte'''
