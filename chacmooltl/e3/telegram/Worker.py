@@ -499,7 +499,9 @@ class Worker(e3.Worker):
 
     async def _login(self, account, password):
         try:
+            import telethon
             from telethon import TelegramClient, errors
+            log.info('telethon %s', getattr(telethon, '__version__', '?'))
         except ImportError:
             self._fail(_('To use Telegram install the Telethon library '
                          '(package python3-telethon, or: pip install '
@@ -576,9 +578,11 @@ class Worker(e3.Worker):
             # Telegram no le manda el código a programas como este (p. ej.
             # cuando solo podría ir por SMS): se entra con el código QR.
             # Telethon a veces lo da como RPCError genérico (406).
-            if not isinstance(ex, errors.UpdateAppToLoginError) and \
-                    'UPDATE_APP_TO_LOGIN' not in str(ex) and \
-                    getattr(ex, 'message', '') != 'UPDATE_APP_TO_LOGIN':
+            # (las versiones viejas de Telethon no tienen la clase
+            # UpdateAppToLoginError: se reconoce por el texto)
+            if 'UPDATE_APP_TO_LOGIN' not in str(ex) and \
+                    getattr(ex, 'message', '') != 'UPDATE_APP_TO_LOGIN' and \
+                    type(ex).__name__ != 'UpdateAppToLoginError':
                 raise
             log.info('telegram refuses the login code, trying a QR code')
             return await self._qr_login(password)
