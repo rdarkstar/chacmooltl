@@ -624,7 +624,9 @@ class Controller(object):
         def answer(response, text=''):
             if session is not self.session:
                 return
-            if response == gui.stock.ACCEPT and text.strip():
+            if response == 'qr':
+                session.login_input('\x00qr')    # entrar con código QR
+            elif response == gui.stock.ACCEPT and text.strip():
                 session.login_input(text if kind == 'password'
                                     else text.strip())
             else:
@@ -633,6 +635,10 @@ class Controller(object):
         window = dialog.entry_window(message, '', answer, title)
         if kind == 'password' and hasattr(window, 'entry'):
             window.entry.setEchoMode(window.entry.EchoMode.Password)
+        if kind == 'code' and hasattr(window, 'add_button'):
+            # si el código no llega: escanear un QR desde el celular
+            window.add_button('qr', lambda response: answer('qr'),
+                              text=_('Use a QR code instead'))
         window.show()
 
     def _show_login_qr(self, kind, url):

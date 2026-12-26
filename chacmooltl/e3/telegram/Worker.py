@@ -59,6 +59,8 @@ BIO_LIMIT = 70
 NAME_LIMIT = 64
 
 PHOTOS_FILE = 'telegram-photos.json'
+# respuesta a la ventana del código: entrar con código QR
+USE_QR = '\x00qr'
 MEDIA_DIR = 'telegram-media'
 # cada cuánto se pregunta si ya leyeron (si no llegó el aviso)
 RECEIPT_POLL = 30
@@ -570,9 +572,14 @@ class Worker(e3.Worker):
         from telethon.tl import types
         try:
             sent = await self.client.send_code_request(phone)
-        except errors.UpdateAppToLoginError:
+        except Exception as ex:
             # Telegram no le manda el código a programas como este (p. ej.
-            # cuando solo podría ir por SMS): se entra con el código QR
+            # cuando solo podría ir por SMS): se entra con el código QR.
+            # Telethon a veces lo da como RPCError genérico (406).
+            if not isinstance(ex, errors.UpdateAppToLoginError) and \
+                    'UPDATE_APP_TO_LOGIN' not in str(ex) and \
+                    getattr(ex, 'message', '') != 'UPDATE_APP_TO_LOGIN':
+                raise
             log.info('telegram refuses the login code, trying a QR code')
             return await self._qr_login(password)
         if isinstance(sent.type, types.auth.SentCodeTypeApp):
@@ -587,6 +594,8 @@ class Worker(e3.Worker):
             if code is None or self._quitting:
                 self._fail(_('Login canceled'))
                 return False
+            if code == USE_QR:
+                return await self._qr_login(password)
             code = re.sub(r'\D', '', code)
             try:
                 await self.client.sign_in(

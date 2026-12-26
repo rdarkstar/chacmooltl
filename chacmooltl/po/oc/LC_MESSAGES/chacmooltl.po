@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 18:20-0600\n"
+"POT-Creation-Date: 2026-12-25 18:26-0600\n"
 "PO-Revision-Date: 2012-09-02 08:53+0000\n"
 "Last-Translator: Cédric VALMARY (Tot en òc) <cvalmary@yahoo.fr>\n"
 "Language-Team: Occitan (post 1500) <oc@li.org>\n"
@@ -40,6 +40,10 @@ msgstr ""
 
 #: chacmooltl.py
 msgid "Two-step verification"
+msgstr ""
+
+#: chacmooltl.py
+msgid "Use a QR code instead"
 msgstr ""
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
