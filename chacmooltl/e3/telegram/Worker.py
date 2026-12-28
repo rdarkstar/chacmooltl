@@ -2545,6 +2545,88 @@ class Worker(e3.Worker):
     def _handle_action_logout(self):
         self._stop()
 
+    # --- grupos nuevos ---
+
+    def group_candidates(self):
+        result = []
+        for account, user in list(self._users.items()):
+            if account == self._saved or getattr(user, 'bot', False) or \
+                    getattr(user, 'deleted', False):
+                continue
+            contact = self.session.contacts.contacts.get(account)
+            name = (contact.nick if contact is not None else '') or account
+            result.append((account, name))
+        result.sort(key=lambda item: item[1].lstrip('@').lower())
+        return result
+
+    def _handle_action_create_group(self, title, accounts, photo):
+        self._spawn(self._create_group(title, accounts, photo))
+
+    async def _create_group(self, title, accounts, photo):
+        from telethon import functions, types
+        users = []
+        for account in accounts:
+            try:
+                users.append(await self.client.get_input_entity(
+                    int(account)))
+            except Exception as ex:
+                log.info('could not find %s for the group: %r', account, ex)
+        missing = []
+        try:
+            if users:
+                # grupo normal, como el «Nuevo grupo» de Telegram (él solo
+                # lo convierte en supergrupo cuando hace falta)
+                result = await self.client(functions.messages.CreateChatRequest(
+                    users=users, title=title))
+                updates = getattr(result, 'updates', result)
+                for item in getattr(result, 'missing_invitees', None) or ():
+                    account = str(getattr(item, 'user_id', ''))
+                    contact = self.session.contacts.contacts.get(account)
+                    missing.append(contact.nick if contact is not None
+                                   else account)
+            else:
+                # sin nadie todavía: Telegram pide un supergrupo
+                updates = await self.client(
+                    functions.channels.CreateChannelRequest(
+                        title=title, about='', megagroup=True))
+        except Exception as ex:
+            log.info('could not create the group %r: %r', title, ex)
+            self.session.group_created(None, str(ex), [])
+            return
+        chats = getattr(updates, 'chats', None) or []
+        if not chats:
+            self.session.group_created(None, _('Telegram did not return the '
+                                               'new group'), [])
+            return
+        chat = chats[0]
+        room = self._room_account(chat)
+        self._add_room(chat, listed=False)
+        if photo and await self._set_group_photo(chat, photo):
+            try:
+                with open(photo, 'rb') as handle:
+                    self._store_avatar(room, handle.read())
+            except OSError:
+                pass
+        self._list_in_group(self._contact(room), rooms_group(), notify=True)
+        self.session.contact_add_succeed(room)
+        self.session.group_created(room, '', missing)
+
+    async def _set_group_photo(self, chat, path):
+        from telethon import functions, types
+        try:
+            uploaded = await self.client.upload_file(path)
+            photo = types.InputChatUploadedPhoto(file=uploaded)
+            if isinstance(chat, types.Channel):
+                await self.client(functions.channels.EditPhotoRequest(
+                    channel=chat, photo=photo))
+            else:
+                await self.client(functions.messages.EditChatPhotoRequest(
+                    chat_id=chat.id, photo=photo))
+        except Exception as ex:
+            log.info('could not set the group photo: %r', ex)
+            return False
+        return True
+
     # --- llamadas ---
 
     async def _start_calls(self):

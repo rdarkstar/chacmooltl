@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 12:46-0600\n"
+"POT-Creation-Date: 2026-12-28 14:00-0600\n"
 "PO-Revision-Date: 2012-09-05 10:08+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Slovak <sk@li.org>\n"
@@ -270,6 +270,10 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Telegram did not return the new group"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -893,7 +897,7 @@ msgid "Avatar chooser"
 msgstr "Výber avatara"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
-#: gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py
+#: gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Cancel"
 msgstr "Zrušiť"
 
@@ -1107,7 +1111,7 @@ msgid "Save conversation history"
 msgstr ""
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
-#: gui/qt6ui/MucRoomBrowser.py
+#: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
 msgstr ""
 
@@ -1799,7 +1803,7 @@ msgstr "Výnimka"
 msgid "Group"
 msgstr "Skupina"
 
-#: gui/qt6ui/Dialog.py
+#: gui/qt6ui/Dialog.py gui/qt6ui/NewGroupDialog.py
 msgid "Group name"
 msgstr "Názov skupiny"
 
@@ -2160,6 +2164,10 @@ msgid "Move to group"
 msgstr ""
 
 #: gui/qt6ui/Menus.py
+msgid "New group..."
+msgstr ""
+
+#: gui/qt6ui/Menus.py
 msgid "Order by _group"
 msgstr "Zoradiť podľa _skupín"
 
@@ -2292,6 +2300,51 @@ msgstr ""
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+msgid "Choose a photo for the group"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+msgid "Create"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+msgid "Creating the group..."
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+msgid "Images"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+#, python-format
+msgid "Members: %d chosen"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+msgid "Members: choose who to add"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+msgid "New group"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+msgid "That file is not an image"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+#, python-format
+msgid "The group could not be created: %s"
+msgstr ""
+
+#: gui/qt6ui/NewGroupDialog.py
+#, python-format
+msgid ""
+"The group was created, but these people could not be added because of their "
+"privacy settings: %s"
 msgstr ""
 
 #: gui/qt6ui/OmemoFingerprints.py

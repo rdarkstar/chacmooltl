@@ -120,6 +120,11 @@ class MainMenu(QMenuBar):
         account.setIcon(utils.icon(gui.theme.image_theme.chat))
         menu.addMenu(account)
 
+        if callable(getattr(self.session, 'create_group', None)):
+            menu.addSeparator()
+            _action(menu, _('New group...'), self._on_new_group,
+                    utils.icon(gui.theme.image_theme.group_chat), 'Ctrl+G')
+
         if callable(getattr(self.session, 'join_room', None)):
             menu.addSeparator()
             _action(menu, _('Join group chat...'),
@@ -167,6 +172,25 @@ class MainMenu(QMenuBar):
         _action(menu, _('Check for updates'),
                 handler.on_check_update_selected,
                 _std_icon(QStyle.SP_BrowserReload))
+
+    def _on_new_group(self):
+        from .NewGroupDialog import NewGroupDialog
+        window = self.window()
+        main = self.parentWidget()
+        while main is not None and \
+                not hasattr(main, 'on_new_conversation_requested'):
+            main = main.parentWidget()
+
+        def open_room(room):
+            if main is not None:
+                try:
+                    main.on_new_conversation_requested(room)
+                except RuntimeError:
+                    pass       # ya se cerró la ventana
+
+        dialog = NewGroupDialog(self.session, open_room, window)
+        dialog.show()
+        dialog.name.setFocus()
 
     def set_accels(self, *args):
         '''los atajos ya van en las opciones del menú'''

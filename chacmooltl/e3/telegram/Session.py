@@ -289,6 +289,22 @@ class Session(e3.Session):
         return worker.delete_options(account, all_own) \
             if worker is not None else []
 
+    # --- grupos nuevos ---
+
+    def create_group(self, title, accounts, photo=None):
+        '''crea un grupo llamado title con las personas accounts (y la
+        foto photo, una ruta, si se da); el resultado llega con el evento
+        group_created'''
+        self.add_action(e3.Action.ACTION_CREATE_GROUP,
+                        (title, list(accounts), photo))
+
+    def group_candidates(self):
+        '''[(cuenta, nombre)] de las personas que se pueden agregar a un
+        grupo: los contactos de Telegram (sin grupos, canales ni Mensajes
+        guardados)'''
+        worker = self.__worker
+        return worker.group_candidates() if worker is not None else []
+
     # --- llamadas (con py-tgcalls; si no está, no hay) ---
 
     def supports_calls(self, account=None):

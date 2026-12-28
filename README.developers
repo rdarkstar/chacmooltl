@@ -262,6 +262,19 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     tiene display_account (Telegram); [$LAST_SEEN] viene de
     last_seen_text. Un dato vacío no deja « · » ni un renglón en blanco.
 
+* Nuevo grupo (Telegram)
+  - Acciones → «Nuevo grupo...» (Ctrl+G) sale si la sesión tiene
+    create_group; gui/qt6ui/NewGroupDialog.py pide nombre, foto
+    (recortada cuadrada, JPEG de hasta 640) y miembros
+    (session.group_candidates(): las personas conocidas, sin bots ni
+    Mensajes guardados).
+  - Acción create group (nombre, [cuentas], foto): con miembros,
+    messages.CreateChatRequest (grupo normal, como la app); sin nadie,
+    channels.CreateChannelRequest(megagroup=True). La foto se pone
+    después (EditChatPhotoRequest / channels.EditPhotoRequest). Evento
+    group_created (sala o None, error, [nombres que su privacidad no dejó
+    agregar]); el diálogo abre la conversación del grupo.
+
 * Llamadas (Telegram)
   - e3/telegram/calls.py con py-tgcalls (NTgCalls, WebRTC), opcional: si
     no se importa o PyTgCalls no arranca, worker.calls queda en None,

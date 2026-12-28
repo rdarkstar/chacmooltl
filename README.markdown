@@ -36,6 +36,8 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
   enviado y leído.
 * Grupos, supergrupos y canales con su lista de participantes, mensajes
   anteriores y **temas** (los grupos con subtemas).
+* **Nuevo grupo** (Acciones → Nuevo grupo…): nombre, foto y miembros, como
+  en la app de Telegram.
 * Fotos, stickers, GIF animados y archivos: verlos, bajarlos y mandarlos.
 * Responder, reenviar y **eliminar** mensajes (para mí o para todos), uno o
   varios.
@@ -144,7 +146,8 @@ accounts or settings with it: both can be used at the same time.
 contacts with status, last seen, photo and bio; adding and removing
 contacts; Available and Invisible statuses; one-to-one chats with history,
 typing notifications and sent/read checkmarks; groups, supergroups and
-channels with participants, older messages and forum topics; photos,
+channels with participants, older messages and forum topics; creating
+new groups (name, photo and members); photos,
 stickers, animated GIFs and files; reply, forward and delete messages (for
 me or for everyone); emoji reactions; Saved Messages; contact information
 with phone and last seen; one-to-one voice and video calls (optional: needs

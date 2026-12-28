@@ -95,6 +95,9 @@ EVENTS = (\
  'call state',
  # ya se pueden hacer llamadas (Telegram, con py-tgcalls)
  'calls ready',
+ # grupo nuevo (cuenta del grupo o None, error, [nombres que no se pudieron
+ # agregar])
+ 'group created',
  # estado de un mensaje nuestro (cid, clave, estado): 'pending' (saliendo),
  # 'sent' (llegó al servidor), 'read' (lo leyeron) o 'failed'
  'message receipt')
@@ -136,7 +139,9 @@ ACTIONS = (\
  'react message',
  # llamadas de Telegram: llamar (cuenta, video), contestar (cuenta, video),
  # colgar o rechazar (cuenta), silenciar el micrófono (cuenta, bool)
- 'call start', 'call answer', 'call hangup', 'call mute')
+ 'call start', 'call answer', 'call hangup', 'call mute',
+ # crear un grupo (nombre, [cuentas], foto o None)
+ 'create group')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -241,6 +246,7 @@ class Worker(threading.Thread):
         dah[Action.ACTION_CALL_ANSWER] = self._handle_action_call_answer
         dah[Action.ACTION_CALL_HANGUP] = self._handle_action_call_hangup
         dah[Action.ACTION_CALL_MUTE] = self._handle_action_call_mute
+        dah[Action.ACTION_CREATE_GROUP] = self._handle_action_create_group
 
         self.action_handlers = dah
 
@@ -546,6 +552,10 @@ class Worker(threading.Thread):
 
     def _handle_action_call_mute(self, account, muted):
         '''handle Action.ACTION_CALL_MUTE'''
+        pass
+
+    def _handle_action_create_group(self, title, accounts, photo):
+        '''handle Action.ACTION_CREATE_GROUP'''
         pass
 
     def _handle_action_login_input(self, value):
