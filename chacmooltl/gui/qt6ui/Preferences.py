@@ -204,6 +204,7 @@ class GeneralPage(Page):
 
         self._add_gif_settings()
         self._add_auto_away_settings()
+        self._add_tray_settings()
 
         # idioma
         self.append_markup('<b>%s</b>' % _('Language'))
@@ -240,6 +241,33 @@ class GeneralPage(Page):
         self.append_row(self.labeled(_('Save files to:'), self.folder_button,
                                      True))
         self.finish()
+
+    def _add_tray_settings(self):
+        '''el ícono junto al reloj (antes en Extensiones: el de Qt o
+        ninguno)'''
+        choices = extension.get_extensions('tray icon')
+        self._tray_ids = {}
+        for identifier, cls in choices.items():
+            key = 'none' if cls.__name__ == 'NoTrayIcon' else 'icon'
+            self._tray_ids.setdefault(key, identifier)
+        if 'none' not in self._tray_ids or 'icon' not in self._tray_ids:
+            return
+        self.append_markup('<b>%s</b>' % _('Icon next to the clock'))
+        check = QCheckBox(_('Show the Chac Mool icon next to the clock'))
+        current = extension.get_default('tray icon')
+        check.setChecked(getattr(current, '__name__', '') != 'NoTrayIcon')
+        check.toggled.connect(self._on_tray_toggled)
+        self.append_row(check)
+        self.append_note(_('From the icon you can open the window, change '
+                           'your status or quit.'))
+
+    def _on_tray_toggled(self, shown):
+        identifier = self._tray_ids['icon' if shown else 'none']
+        if extension.set_default_by_id('tray icon', identifier):
+            config = self.session.config
+            if config.d_extensions is None:
+                config.d_extensions = {}
+            config.d_extensions['tray icon'] = identifier
 
     def _choose_folder(self):
         config = self.session.config
@@ -760,7 +788,9 @@ class ThemePage(Page):
 # categorías que se eligen en otra parte (o que no tiene caso elegir)
 HIDDEN_CATEGORIES = ('conversation output', 'history exporter',
                      'nick renderer', 'notificationGUI', 'notificationImage',
-                     'nice bar', 'smiley label')
+                     'nice bar', 'smiley label',
+                     # el ícono junto al reloj se elige en General
+                     'tray icon')
 
 
 def category_label(category):
@@ -773,6 +803,13 @@ def category_label(category):
         'tray icon': _('Icon next to the clock'),
     }
     return labels.get(category, category)
+
+
+def extension_categories():
+    '''las partes que se pueden elegir en Extensiones'''
+    return sorted([category for category in
+                   extension.get_multiextension_categories()
+                   if category not in HIDDEN_CATEGORIES], key=category_label)
 
 
 class ExtensionPage(Page):
@@ -811,10 +848,7 @@ class ExtensionPage(Page):
     def on_update(self):
         self.categories.blockSignals(True)
         self.categories.clear()
-        self.category_ids = sorted(
-            [category for category in
-             extension.get_multiextension_categories()
-             if category not in HIDDEN_CATEGORIES], key=category_label)
+        self.category_ids = extension_categories()
         for category in self.category_ids:
             self.categories.addItem(category_label(category))
         self.categories.blockSignals(False)
@@ -1002,6 +1036,10 @@ class Preferences(QWidget):
             (QStyle.SP_ComputerIcon, _('Extensions'), ExtensionPage),
             (QStyle.SP_DriveNetIcon, _('Plugins'), PluginPage),
         ]
+        # Extensiones solo si queda algo que elegir (los complementos
+        # pueden agregar versiones de alguna parte)
+        if not extension_categories():
+            pages = [page for page in pages if page[2] is not ExtensionPage]
         self.list = QListWidget()
         self.list.setIconSize(QSize(22, 22))
         self.list.setMaximumWidth(190)
@@ -1030,10 +1068,16 @@ class Preferences(QWidget):
         escape.activated.connect(self.close)
         self.list.setCurrentRow(0)
 
+    def _page(self, cls):
+        for page in self.pages:
+            if isinstance(page, cls):
+                return page
+        return None
+
     # páginas con nombre, como en la de GTK
-    general = property(lambda self: self.pages[0])
-    theme = property(lambda self: self.pages[5])
-    plugins = property(lambda self: self.pages[7])
+    general = property(lambda self: self._page(GeneralPage))
+    theme = property(lambda self: self._page(ThemePage))
+    plugins = property(lambda self: self._page(PluginPage))
 
     def set_page(self, index):
         if 0 <= index < len(self.pages):

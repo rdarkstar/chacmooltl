@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 14:13-0600\n"
+"POT-Creation-Date: 2026-12-28 14:33-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -2806,6 +2806,10 @@ msgid "File transfers"
 msgstr "Transferencia de archivos"
 
 #: gui/qt6ui/Preferences.py
+msgid "From the icon you can open the window, change your status or quit."
+msgstr "Desde el ícono puedes abrir la ventana, cambiar tu estado o salir."
+
+#: gui/qt6ui/Preferences.py
 msgid "GIFs"
 msgstr "GIF"
 
@@ -3034,6 +3038,10 @@ msgstr "Mostrarme como"
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
 msgstr "Mostrar los mensajes en burbujas de color"
+
+#: gui/qt6ui/Preferences.py
+msgid "Show the Chac Mool icon next to the clock"
+msgstr "Mostrar el ícono de Chac Mool junto al reloj"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
