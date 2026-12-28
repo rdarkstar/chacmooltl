@@ -555,7 +555,9 @@ class SoundPage(_MutePage):
         add(_('Play sound on sent message'), 'b_play_send')
         add(_('Play sound on first received message'), 'b_play_first_send')
         add(_('Play sound on received message'), 'b_play_type')
-        add(_('Play sound on nudge'), 'b_play_nudge')
+        # Telegram no tiene zumbidos
+        if getattr(session, 'supports_attention', True):
+            add(_('Play sound on nudge'), 'b_play_nudge')
         add(_('Mute sounds when the conversation has focus'),
             'b_mute_sounds_when_focussed')
         self._on_mute_changed(session.config.b_mute_sounds)
