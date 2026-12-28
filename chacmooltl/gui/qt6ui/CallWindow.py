@@ -16,8 +16,9 @@ video del otro, si manda).
 import os
 import time
 
-from PySide6.QtCore import Qt, QTimer, QSize
-from PySide6.QtGui import QImage, QPixmap, QPainter, QColor
+from PySide6.QtCore import Qt, QTimer, QSize, QRect, QRectF
+from PySide6.QtGui import (QImage, QPixmap, QPainter, QColor, QPainterPath,
+                           QPen)
 from PySide6.QtWidgets import (QWidget, QLabel, QPushButton, QVBoxLayout,
                                QHBoxLayout, QSizePolicy, QApplication)
 
@@ -79,11 +80,14 @@ def frame_to_image(width, height, data):
 
 
 class VideoView(QWidget):
-    '''el video del otro, escalado sin deformarlo, en fondo negro'''
+    '''el video del otro, escalado sin deformarlo, en fondo negro, y en
+    una esquina tu cámara (cómo te ve el otro). Mientras no llega video
+    del otro, tu cámara ocupa todo'''
 
     def __init__(self, parent=None):
         QWidget.__init__(self, parent)
         self.image = QImage()
+        self.preview = QImage()
         self.setMinimumSize(320, 180)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
 
@@ -91,16 +95,43 @@ class VideoView(QWidget):
         self.image = image
         self.update()
 
+    def set_preview(self, image):
+        self.preview = image
+        self.update()
+
+    def _draw(self, painter, image, area):
+        size = image.size().scaled(area.size(), Qt.KeepAspectRatio)
+        x = area.x() + (area.width() - size.width()) // 2
+        y = area.y() + (area.height() - size.height()) // 2
+        target = QRect(x, y, size.width(), size.height())
+        painter.drawImage(target, image)
+        return target
+
     def paintEvent(self, event):
         painter = QPainter(self)
+        painter.setRenderHint(QPainter.SmoothPixmapTransform)
+        painter.setRenderHint(QPainter.Antialiasing)
         painter.fillRect(self.rect(), QColor('#101010'))
         if not self.image.isNull():
-            size = self.image.size().scaled(self.size(), Qt.KeepAspectRatio)
-            x = (self.width() - size.width()) // 2
-            y = (self.height() - size.height()) // 2
-            painter.setRenderHint(QPainter.SmoothPixmapTransform)
-            painter.drawImage(x, y, self.image.scaled(
-                size, Qt.IgnoreAspectRatio, Qt.SmoothTransformation))
+            self._draw(painter, self.image, self.rect())
+            if not self.preview.isNull():
+                # la esquina de abajo a la derecha, con un marco
+                width = max(110, self.width() // 4)
+                height = width * self.preview.height() // max(
+                    1, self.preview.width())
+                margin = 10
+                area = QRect(self.width() - width - margin,
+                             self.height() - height - margin, width, height)
+                path = QPainterPath()
+                path.addRoundedRect(QRectF(area), 8, 8)
+                painter.save()
+                painter.setClipPath(path)
+                painter.drawImage(area, self.preview)
+                painter.restore()
+                painter.setPen(QPen(QColor(255, 255, 255, 200), 2))
+                painter.drawPath(path)
+        elif not self.preview.isNull():
+            self._draw(painter, self.preview, self.rect())
         painter.end()
 
 
@@ -116,6 +147,7 @@ class CallWindow(QWidget):
         self.state = None
         self.finished = False
         self._frame_number = None
+        self._preview_stamp = None
         self.setAttribute(Qt.WA_DeleteOnClose)
         self.setWindowIcon(utils.app_icon())
         contact = self.session.contacts.safe_get(account)
@@ -211,6 +243,8 @@ class CallWindow(QWidget):
             self.setWindowTitle(_('Call - %s') % self.name)
             self.status.setText(_('Calling...'))
             self._start_ring('ringback.wav', RINGBACK_EVERY)
+            if self.info.get('preview') and not self.frames.isActive():
+                self.frames.start(FRAME_EVERY)     # tu cámara, ya
         elif state == 'active':
             self.setWindowTitle(_('Call - %s') % self.name)
             self.ring.stop()
@@ -262,6 +296,7 @@ class CallWindow(QWidget):
         self.status.setText(text)
 
     def _check_frame(self):
+        self._check_preview()
         frame = self.session.call_frame(self.account)
         if frame is None or frame[3] == self._frame_number:
             return
@@ -269,16 +304,38 @@ class CallWindow(QWidget):
         image = frame_to_image(frame[0], frame[1], frame[2])
         if image.isNull():
             return
-        if not self.video.isVisible():
-            self.avatar.hide()
-            self.video.show()
-            # el video se queda con todo el espacio que sobra
-            self.layout_.setStretch(0, 1)
-            self.layout_.setStretch(1, 0)
-            self.layout_.setStretch(5, 0)
-            if self.width() < 640:
-                self.resize(QSize(720, 560))
+        self._show_video()
         self.video.set_image(image)
+
+    def _check_preview(self):
+        '''tu cámara: la foto chica que ffmpeg va sobrescribiendo'''
+        path = self.info.get('preview')
+        if not path:
+            return
+        try:
+            stamp = os.stat(path).st_mtime_ns
+        except OSError:
+            return
+        if stamp == self._preview_stamp:
+            return
+        image = QImage(path)
+        if image.isNull():
+            return          # a medio escribir: la próxima vez
+        self._preview_stamp = stamp
+        self._show_video()
+        self.video.set_preview(image)
+
+    def _show_video(self):
+        if self.video.isVisible() or self.finished:
+            return
+        self.avatar.hide()
+        self.video.show()
+        # el video se queda con todo el espacio que sobra
+        self.layout_.setStretch(0, 1)
+        self.layout_.setStretch(1, 0)
+        self.layout_.setStretch(5, 0)
+        if self.width() < 640:
+            self.resize(QSize(720, 560))
 
     # --- sonidos ---
 

@@ -110,7 +110,36 @@ class Calls(object):
 
     # --- dispositivos ---
 
-    def _stream(self, video):
+    def _camera_stream(self, preview):
+        '''la cámara leída con ffmpeg (Linux), que además deja en preview
+        la foto chica para la ventana; None si no se puede (entonces la
+        lee NTgCalls, sin vista propia)'''
+        from ntgcalls import MediaSource
+        from pytgcalls.types.raw import VideoParameters, VideoStream
+        from e3.telegram import camera
+        relay = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             'mic_relay.py')
+        python = self._python()
+        if os.name != 'posix' or not shutil.which('ffmpeg') or \
+                not python or not os.path.exists(relay):
+            return None
+        device = camera.find_camera()
+        if device is None:
+            return None
+        command, width, height, fps = camera.command(device, preview)
+        command = [python, '-I', relay, '--frames',
+                   str(width * height * 3 // 2)] + command
+        return VideoStream(MediaSource.SHELL,
+                           ' '.join(shlex.quote(part) for part in command),
+                           VideoParameters(width, height, fps))
+
+    def _preview_path(self, account):
+        import tempfile
+        base = os.environ.get('XDG_RUNTIME_DIR') or tempfile.gettempdir()
+        return os.path.join(base, 'chacmooltl-camara-%d-%s.jpg'
+                            % (os.getpid(), account))
+
+    def _stream(self, video, preview=None):
         from ntgcalls import MediaSource
         from pytgcalls import MediaDevices
         from pytgcalls.types import MediaStream
@@ -118,7 +147,9 @@ class Calls(object):
 
         audio = AudioParameters(SAMPLE_RATE, CHANNELS)
         camera_stream = None
-        if video:
+        if video and preview:
+            camera_stream = self._camera_stream(preview)
+        if video and camera_stream is None:
             try:
                 cameras = list(MediaDevices.camera_devices())
             except Exception as ex:
@@ -227,11 +258,15 @@ class Calls(object):
             return
         if self.current:
             return               # ya hay una llamada
+        preview = self._preview_path(account) if video else None
         self.current[account] = {'video': bool(video), 'outgoing': True,
-                                 'start': None}
+                                 'start': None, 'preview': preview}
         self._emit(account, 'outgoing')
         try:
-            await self.calls.play(int(account), self._stream(video),
+            # en otro hilo: revisar la cámara con ffmpeg tarda un poco
+            stream = await asyncio.get_running_loop().run_in_executor(
+                None, self._stream, video, preview)
+            await self.calls.play(int(account), stream,
                                   CallConfig(timeout=ANSWER_TIMEOUT))
             if account not in self.current:
                 await self._discard(account)    # colgamos mientras sonaba
@@ -265,9 +300,13 @@ class Calls(object):
     async def answer(self, account, video):
         if account not in self.current:
             return
+        preview = self._preview_path(account) if video else None
         self.current[account]['video'] = bool(video)
+        self.current[account]['preview'] = preview
         try:
-            await self.calls.play(int(account), self._stream(video))
+            stream = await asyncio.get_running_loop().run_in_executor(
+                None, self._stream, video, preview)
+            await self.calls.play(int(account), stream)
             if account not in self.current:
                 await self._discard(account)
                 return
@@ -320,10 +359,25 @@ class Calls(object):
             else 0
         with self._frame_lock:
             self._frames.pop(account, None)
+        if info.get('preview'):
+            self._remove_preview(info['preview'])
+            # ffmpeg puede escribir una vez más antes de cerrarse
+            try:
+                asyncio.get_running_loop().call_later(
+                    3, self._remove_preview, info['preview'])
+            except RuntimeError:
+                pass
         data = dict(info, reason=reason, duration=duration)
         if error:
             data['error'] = error
         self.worker.session.call_state(account, 'ended', data)
+
+    @staticmethod
+    def _remove_preview(path):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
 
     # --- video recibido ---
 

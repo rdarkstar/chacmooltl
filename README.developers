@@ -291,6 +291,15 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     se guarda el último cuadro (I420) y la ventana lo pide cada 40 ms
     (session.call_frame); gui/qt6ui/CallWindow.frame_to_image lo pasa a
     RGB con numpy (sin numpy, en gris).
+  - Cámara en Linux: e3/telegram/camera.py la lee con ffmpeg (V4L2; la
+    primera /dev/videoN con index 0, el tamaño que prefiere sale de
+    -list_formats: 720p en MJPEG si hay). Un solo ffmpeg saca el video
+    para NTgCalls (yuv420p por «mic_relay.py --frames», que guarda solo
+    los 2 últimos cuadros) y una foto chica en espejo que sobrescribe
+    (image2 -update -atomic_writing) en XDG_RUNTIME_DIR; su ruta va en
+    datos['preview'] y CallWindow la muestra en la esquina (o completa
+    mientras no llega video del otro). La cámara no se abre dos veces.
+    Sin ffmpeg o sin /dev/video*, la lee NTgCalls y no hay vista propia.
   - NTgCalls trae su propia GLib: chacmooltl.py lo importa antes que
     GStreamer (gi), si no el programa se cae al cargarlo.
   - gui/qt6ui/CallWindow.py: CallManager (lo crea chacmooltl.py en
