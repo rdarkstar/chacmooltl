@@ -416,6 +416,8 @@ class Worker(e3.Worker):
         self._forums = set()         # grupos con temas
         self._reactions = []         # emojis para reaccionar (Telegram)
         self.calls = None            # llamadas (calls.Calls), si se puede
+        self._names = {}             # nombres de gente fuera de la lista
+        self._group_calls = {}       # sala -> (hay videochat, cuántos)
         self._topic = {}             # grupo con temas -> tema que se ve
         self._topics = {}            # grupo con temas -> [temas]
         self._profile_checked = {}   # cuenta -> cuándo se pidieron sus datos
@@ -814,6 +816,8 @@ class Worker(e3.Worker):
                    types.UpdateReadChannelOutbox,
                    types.UpdateMessageReactions]))
         client.add_event_handler(self._on_edited, events.MessageEdited())
+        client.add_event_handler(self._on_group_call_update, events.Raw(
+            types=[types.UpdateGroupCall]))
 
         self._logged_in = True
         self._apply_status()
@@ -2653,6 +2657,143 @@ class Worker(e3.Worker):
         if self.calls is None:
             return None
         return self.calls.last_frame(account)
+
+    # --- videochats de grupo ---
+
+    def my_id(self):
+        return self._me_id
+
+    def display_name(self, account):
+        '''nombre de una persona para el videochat'''
+        if str(account) == str(self._me_id):
+            return _('You')
+        contact = self.session.contacts.contacts.get(str(account))
+        if contact is not None and contact.nick and \
+                contact.nick != str(account):
+            return contact.nick
+        name = self._names.get(str(account))
+        return name or str(account)
+
+    async def load_names(self, ids):
+        '''busca los nombres de quienes no conocemos (participantes de un
+        videochat que no están en la lista)'''
+        for uid in ids:
+            account = str(uid)
+            if account in self._names or account == str(self._me_id) or \
+                    account in self.session.contacts.contacts:
+                continue
+            try:
+                entity = await self.client.get_entity(int(uid))
+            except Exception:
+                self._names[account] = account
+                continue
+            name = ' '.join(part for part in (
+                getattr(entity, 'first_name', None),
+                getattr(entity, 'last_name', None)) if part) or \
+                getattr(entity, 'title', None) or \
+                ('@' + entity.username if getattr(entity, 'username', None)
+                 else account)
+            self._names[account] = name
+
+    def can_manage_calls(self, room):
+        '''si podemos iniciar (y terminar) el videochat de room'''
+        entity = self._rooms.get(room)
+        if entity is None:
+            return False
+        if getattr(entity, 'creator', False):
+            return True
+        rights = getattr(entity, 'admin_rights', None)
+        return bool(rights is not None and getattr(rights, 'manage_call',
+                                                   False))
+
+    def supports_group_call(self, room):
+        entity = self._rooms.get(room)
+        return entity is not None and not getattr(entity, 'broadcast', False)
+
+    def group_call_status(self, room):
+        '''(hay videochat, cuántos están) según lo último que se supo'''
+        return self._group_calls.get(room, (False, 0))
+
+    async def _input_group_call(self, room):
+        from telethon import functions, types
+        entity = self._rooms.get(room)
+        if entity is None:
+            return None
+        if isinstance(entity, types.Channel):
+            full = await self.client(functions.channels.GetFullChannelRequest(
+                channel=entity))
+        else:
+            full = await self.client(functions.messages.GetFullChatRequest(
+                chat_id=entity.id))
+        return getattr(full.full_chat, 'call', None)
+
+    async def _check_group_call(self, room):
+        from telethon import functions
+        try:
+            call = await self._input_group_call(room)
+            count = 0
+            if call is not None:
+                result = await self.client(functions.phone.GetGroupCallRequest(
+                    call=call, limit=1))
+                count = getattr(result.call, 'participants_count', 0) or 0
+        except Exception as ex:
+            log.debug('group call of %s: %r', room, ex)
+            return
+        self._set_group_call(room, call is not None, count)
+
+    def _set_group_call(self, room, active, count):
+        if self._group_calls.get(room) == (active, count):
+            return
+        self._group_calls[room] = (active, count)
+        self.session.group_call_changed(room, active, count)
+
+    async def _on_group_call_update(self, update):
+        '''alguien inició, terminó o cambió el videochat de un grupo'''
+        chat_id = getattr(update, 'chat_id', None)
+        if chat_id is None:
+            peer = getattr(update, 'peer', None)
+            chat_id = getattr(peer, 'channel_id', None) or \
+                getattr(peer, 'chat_id', None)
+        room = None
+        for candidate in ('-100%s' % chat_id, '-%s' % chat_id):
+            if candidate in self._rooms:
+                room = candidate
+                break
+        if room is None:
+            return
+        call = update.call
+        if type(call).__name__ == 'GroupCallDiscarded':
+            self._set_group_call(room, False, 0)
+        else:
+            self._set_group_call(room, True,
+                                 getattr(call, 'participants_count', 0) or 0)
+
+    async def discard_group_call(self, room):
+        from telethon import functions
+        try:
+            call = await self._input_group_call(room)
+            if call is not None:
+                await self.client(functions.phone.DiscardGroupCallRequest(
+                    call=call))
+        except Exception as ex:
+            log.info('could not end the video chat of %s: %r', room, ex)
+
+    def group_call_frames(self, room):
+        if self.calls is None:
+            return {}
+        return self.calls.group_frames(room)
+
+    def _handle_action_call_video(self, account, video):
+        if self.calls is not None:
+            self._spawn(self.calls.group_video(account, video))
+
+    def _handle_action_call_end_all(self, room):
+        if self.calls is not None:
+            self._spawn(self.calls.group_end(room))
+
+    def _handle_action_group_call_check(self, room):
+        if self._logged_in:
+            self._spawn(self._check_group_call(room))
 
     def _handle_action_call_start(self, account, video):
         if self.calls is None:

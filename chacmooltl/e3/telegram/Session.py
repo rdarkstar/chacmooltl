@@ -334,6 +334,38 @@ class Session(e3.Session):
     def call_mute(self, account, muted):
         self.add_action(e3.Action.ACTION_CALL_MUTE, (account, bool(muted)))
 
+    def supports_group_call(self, room):
+        '''si el grupo room tiene videochats (no los canales)'''
+        worker = self.__worker
+        return bool(worker is not None and worker.calls_available() and
+                    worker.supports_group_call(room))
+
+    def can_start_group_call(self, room):
+        worker = self.__worker
+        return bool(worker is not None and worker.can_manage_calls(room))
+
+    def group_call_status(self, room):
+        '''(hay videochat en curso, cuántos están), lo último que se supo;
+        group_call_check lo pregunta y avisa con group_call_changed'''
+        worker = self.__worker
+        return worker.group_call_status(room) if worker is not None \
+            else (False, 0)
+
+    def group_call_check(self, room):
+        self.add_action(e3.Action.ACTION_GROUP_CALL_CHECK, (room,))
+
+    def call_video(self, account, video):
+        '''prende o apaga nuestra cámara en un videochat de grupo'''
+        self.add_action(e3.Action.ACTION_CALL_VIDEO, (account, bool(video)))
+
+    def call_end_all(self, room):
+        '''termina el videochat de room para todos (administradores)'''
+        self.add_action(e3.Action.ACTION_CALL_END_ALL, (room,))
+
+    def group_call_frames(self, room):
+        worker = self.__worker
+        return worker.group_call_frames(room) if worker is not None else {}
+
     def call_info(self, account):
         worker = self.__worker
         return worker.call_info(account) if worker is not None else None

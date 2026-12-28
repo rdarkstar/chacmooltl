@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 14:00-0600\n"
+"POT-Creation-Date: 2026-12-28 14:13-0600\n"
 "PO-Revision-Date: 2012-09-01 20:52+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Bulgarian <bg@li.org>\n"
@@ -356,6 +356,10 @@ msgid ""
 "Write your phone number with the country code, for example +5215512345678"
 msgstr ""
 
+#: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
+msgid "You"
+msgstr ""
+
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
 msgstr ""
@@ -499,6 +503,10 @@ msgstr ""
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
+msgstr ""
+
+#: e3/telegram/calls.py gui/qt6ui/Conversation.py
+msgid "There is no video chat in this group. Only its admins can start one."
 msgstr ""
 
 #: e3/xmpp/Worker.py
@@ -954,6 +962,11 @@ msgstr ""
 msgid "Used"
 msgstr "Използвано"
 
+#: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
+#, python-format
+msgid "%d participants"
+msgstr ""
+
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
@@ -962,6 +975,10 @@ msgstr ""
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
+msgid "1 participant"
 msgstr ""
 
 #: gui/qt6ui/CallWindow.py
@@ -995,7 +1012,20 @@ msgid "Connecting..."
 msgstr ""
 
 #: gui/qt6ui/CallWindow.py
+msgid "Could not join the video chat"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
 msgid "Decline"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "End for everyone"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+#, python-format
+msgid "End the video chat for everyone in %s?"
 msgstr ""
 
 #: gui/qt6ui/CallWindow.py
@@ -1016,6 +1046,10 @@ msgid "Incoming video call..."
 msgstr ""
 
 #: gui/qt6ui/CallWindow.py
+msgid "Leave"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
 msgid "Mute"
 msgstr ""
 
@@ -1024,7 +1058,32 @@ msgid "The call failed"
 msgstr ""
 
 #: gui/qt6ui/CallWindow.py
+msgid "The video chat ended"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Turn camera off"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Turn camera on"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
 msgid "Unmute"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+#, python-format
+msgid "Video chat - %s"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "You left the video chat"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "You were removed from the video chat"
 msgstr ""
 
 #: gui/qt6ui/CallWindow.py
@@ -1359,12 +1418,20 @@ msgid ""
 "General."
 msgstr ""
 
+#: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
+msgid "Join"
+msgstr ""
+
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
 msgstr ""
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
+msgstr ""
+
+#: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
+msgid "Open"
 msgstr ""
 
 #: gui/qt6ui/Conversation.py
@@ -1398,6 +1465,10 @@ msgstr ""
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
+msgstr ""
+
+#: gui/qt6ui/Conversation.py
+msgid "Video chat in progress"
 msgstr ""
 
 #: gui/qt6ui/ConversationManager.py
@@ -1711,6 +1782,10 @@ msgid "Video call"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Video chat"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
 msgstr ""
 
@@ -1830,10 +1905,6 @@ msgstr "Ново име на група"
 #: gui/qt6ui/Dialog.py
 msgid "Nick:"
 msgstr "Псевдоним:"
-
-#: gui/qt6ui/Dialog.py
-msgid "Open"
-msgstr ""
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
@@ -2275,10 +2346,6 @@ msgstr ""
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
-
-#: gui/qt6ui/MucRoomBrowser.py
-msgid "Join"
 msgstr ""
 
 #: gui/qt6ui/MucRoomBrowser.py

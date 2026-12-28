@@ -98,6 +98,8 @@ EVENTS = (\
  # grupo nuevo (cuenta del grupo o None, error, [nombres que no se pudieron
  # agregar])
  'group created',
+ # videochat de un grupo (sala, hay uno en curso: bool, cuántos están)
+ 'group call changed',
  # estado de un mensaje nuestro (cid, clave, estado): 'pending' (saliendo),
  # 'sent' (llegó al servidor), 'read' (lo leyeron) o 'failed'
  'message receipt')
@@ -141,7 +143,10 @@ ACTIONS = (\
  # colgar o rechazar (cuenta), silenciar el micrófono (cuenta, bool)
  'call start', 'call answer', 'call hangup', 'call mute',
  # crear un grupo (nombre, [cuentas], foto o None)
- 'create group')
+ 'create group',
+ # videochats de grupo: prender o apagar la cámara (sala, bool), terminarlo
+ # para todos (sala), revisar si hay uno en curso (sala)
+ 'call video', 'call end all', 'group call check')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -247,6 +252,10 @@ class Worker(threading.Thread):
         dah[Action.ACTION_CALL_HANGUP] = self._handle_action_call_hangup
         dah[Action.ACTION_CALL_MUTE] = self._handle_action_call_mute
         dah[Action.ACTION_CREATE_GROUP] = self._handle_action_create_group
+        dah[Action.ACTION_CALL_VIDEO] = self._handle_action_call_video
+        dah[Action.ACTION_CALL_END_ALL] = self._handle_action_call_end_all
+        dah[Action.ACTION_GROUP_CALL_CHECK] = \
+            self._handle_action_group_call_check
 
         self.action_handlers = dah
 
@@ -556,6 +565,18 @@ class Worker(threading.Thread):
 
     def _handle_action_create_group(self, title, accounts, photo):
         '''handle Action.ACTION_CREATE_GROUP'''
+        pass
+
+    def _handle_action_call_video(self, account, video):
+        '''handle Action.ACTION_CALL_VIDEO'''
+        pass
+
+    def _handle_action_call_end_all(self, room):
+        '''handle Action.ACTION_CALL_END_ALL'''
+        pass
+
+    def _handle_action_group_call_check(self, room):
+        '''handle Action.ACTION_GROUP_CALL_CHECK'''
         pass
 
     def _handle_action_login_input(self, value):

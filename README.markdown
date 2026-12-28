@@ -47,8 +47,10 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
   se conectó.
 * **Llamadas de voz y videollamadas** uno a uno: llamar, contestar o
   rechazar (con timbre), silenciar el micrófono, colgar y ver el video del
-  otro. Necesita py-tgcalls (ver «Opcionales»). Todavía no hay llamadas de
-  grupo.
+  otro, con tu cámara en pequeño. Necesita py-tgcalls (ver «Opcionales»).
+* **Videochats de grupo:** unirse (o iniciarlo, si eres administrador),
+  ver a los participantes con su video, silenciarse, prender la cámara,
+  salir o terminarlo para todos. Los grupos avisan cuando hay uno en curso.
 
 **XMPP**
 
@@ -150,8 +152,8 @@ channels with participants, older messages and forum topics; creating
 new groups (name, photo and members); photos,
 stickers, animated GIFs and files; reply, forward and delete messages (for
 me or for everyone); emoji reactions; Saved Messages; contact information
-with phone and last seen; one-to-one voice and video calls (optional: needs
-`py-tgcalls`, `numpy` and `ffmpeg`; no group calls yet).
+with phone and last seen; one-to-one voice and video calls and group video
+chats (optional: needs `py-tgcalls`, `numpy` and `ffmpeg`).
 
 **XMPP:** chats and group chats (MUC) with OMEMO encryption (also in group
 chats and files), and HTTP file upload.

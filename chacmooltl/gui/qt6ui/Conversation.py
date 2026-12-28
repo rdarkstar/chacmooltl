@@ -145,6 +145,10 @@ class Conversation(gui.Conversation, QWidget):
             self.topic_title = QLabel()
             self.topic_title.setTextFormat(Qt.RichText)
             output_layout.addWidget(self.topic_title)
+        # «Videochat en curso · 3 participantes [Unirse]» (grupos de
+        # Telegram); se muestra solo cuando hay uno
+        self.group_call_bar = self._build_group_call_bar()
+        output_layout.addWidget(self.group_call_bar)
         output_layout.addWidget(self.output, 1)
         self.typing_bar = QLabel()
         self.typing_bar.setTextFormat(Qt.RichText)
@@ -226,21 +230,37 @@ class Conversation(gui.Conversation, QWidget):
 
     def setup_calls(self):
         self.toolbar.on_call = self._on_call_clicked
+        self.toolbar.on_group_call = self._on_group_call_clicked
         self._update_calls()
+
+    _CALL_SIGNALS = (('calls_ready', '_update_calls'),
+                     ('group_call_changed', '_on_group_call_changed'),
+                     ('call_state', '_on_call_state_for_bar'))
 
     def subscribe_signals(self):
         gui.Conversation.subscribe_signals(self)
-        signal = getattr(self.session.signals, 'calls_ready', None)
-        if signal is not None:
-            signal.subscribe(self._update_calls)
+        for name, method in self._CALL_SIGNALS:
+            signal = getattr(self.session.signals, name, None)
+            if signal is not None:
+                signal.subscribe(getattr(self, method))
         if getattr(self, 'toolbar', None) is not None:
             self._update_calls()      # al volver a conectarse
 
     def unsubscribe_signals(self):
         gui.Conversation.unsubscribe_signals(self)
-        signal = getattr(self.session.signals, 'calls_ready', None)
-        if signal is not None:
-            signal.unsubscribe(self._update_calls)
+        for name, method in self._CALL_SIGNALS:
+            signal = getattr(self.session.signals, name, None)
+            if signal is not None:
+                signal.unsubscribe(getattr(self, method))
+
+    def _is_group_call_room(self):
+        method = getattr(self.session, 'supports_group_call', None)
+        if method is None or len(self.members) != 1 or not self._is_muc_room:
+            return False
+        try:
+            return bool(method(self.members[0]))
+        except Exception:
+            return False
 
     def _update_calls(self, *args):
         method = getattr(self.session, 'supports_calls', None)
@@ -252,6 +272,79 @@ class Conversation(gui.Conversation, QWidget):
             except Exception:
                 visible = False
         self.toolbar.set_calls_visible(visible)
+        group = self._is_group_call_room()
+        self.toolbar.set_group_call_visible(group)
+        if group:
+            self.session.group_call_check(self.members[0])
+            self._refresh_group_call_bar()
+
+    # --- videochat del grupo ---
+
+    def _build_group_call_bar(self):
+        bar = QFrame()
+        bar.setObjectName('groupCallBar')
+        bar.setStyleSheet('#groupCallBar { background: palette(highlight);'
+                          ' border-radius: 6px; } #groupCallBar QLabel {'
+                          ' color: palette(highlighted-text); }')
+        layout = QHBoxLayout(bar)
+        layout.setContentsMargins(10, 4, 4, 4)
+        self.group_call_label = QLabel()
+        self.group_call_button = QPushButton(_('Join'))
+        self.group_call_button.setFocusPolicy(Qt.NoFocus)
+        self.group_call_button.clicked.connect(self._on_group_call_clicked)
+        layout.addWidget(self.group_call_label, 1)
+        layout.addWidget(self.group_call_button)
+        bar.hide()
+        return bar
+
+    def _refresh_group_call_bar(self):
+        if not self.members or not self._is_group_call_room():
+            self.group_call_bar.hide()
+            return
+        room = self.members[0]
+        active, count = self.session.group_call_status(room)
+        info = self.session.call_info(room)
+        joined = info is not None and info.get('group')
+        if joined:
+            count = max(count, len(info.get('participants') or ()))
+        if not active and not joined:
+            self.group_call_bar.hide()
+            return
+        text = u'\U0001f50a ' + _('Video chat in progress')
+        if count:
+            text += u' \u00b7 ' + (_('1 participant') if count == 1 else
+                                    _('%d participants') % count)
+        self.group_call_label.setText(text)
+        self.group_call_button.setText(_('Open') if joined else _('Join'))
+        self.group_call_bar.show()
+
+    def _on_group_call_changed(self, room, active, count):
+        if self.members and str(room) == str(self.members[0]):
+            self._refresh_group_call_bar()
+
+    def _on_call_state_for_bar(self, account, state, info):
+        if self.members and str(account) == str(self.members[0]) and \
+                info.get('group'):
+            self._refresh_group_call_bar()
+
+    def _on_group_call_clicked(self):
+        if not self.members:
+            return
+        room = self.members[0]
+        info = self.session.call_info(room)
+        if info is not None:
+            # ya estamos: traer su ventana
+            manager = getattr(self.session, 'call_windows', None)
+            if manager is not None:
+                manager.raise_window(room)
+            return
+        active, count = self.session.group_call_status(room)
+        if not active and not self.session.can_start_group_call(room):
+            Dialog = extension.get_default('dialog')
+            Dialog.information(_('There is no video chat in this group. '
+                                 'Only its admins can start one.'))
+            return
+        self.session.call_start(room, False)
 
     def _on_call_clicked(self, video):
         if not self.members:

@@ -92,7 +92,9 @@ class ConversationToolbar(QToolBar):
         self.on_encryption = None      # lo pone la conversación
         self.on_fingerprints = None    # idem: ventana de huellas
         self.on_call = None            # idem: llamar (con video: bool)
+        self.on_group_call = None      # idem: videochat del grupo
         self._calls_visible = False
+        self._group_call_visible = False
         self.encryption_is_room = False  # idem: textos de sala
         self._encryption_state = None
         self.setFocusPolicy(Qt.NoFocus)
@@ -217,7 +219,12 @@ class ConversationToolbar(QToolBar):
             _('Video call'), lambda: self._on_call(True),
             self._icon(None, theme_names=('camera-web', 'camera-video'),
                        fallback=self._emote_icon(u'\U0001f4f9')))
+        self.group_call = self._add(
+            _('Video chat'), self._on_group_call,
+            self._icon(None, theme_names=('call-start', 'phone'),
+                       fallback=self._emote_icon(u'\U0001f4de')))
         self.set_calls_visible(self._calls_visible)
+        self.set_group_call_visible(self._group_call_visible)
 
         self.invite = self.invite_file_transfer = None
         if has(Session.SERVICE_CONTACT_INVITE):
@@ -272,6 +279,19 @@ class ConversationToolbar(QToolBar):
     def _on_call(self, video):
         if self.on_call is not None:
             self.on_call(video)
+
+    def _on_group_call(self):
+        if self.on_group_call is not None:
+            self.on_group_call()
+
+    def set_group_call_visible(self, visible):
+        self._group_call_visible = bool(visible)
+        action = getattr(self, 'group_call', None)
+        if action is not None:
+            try:
+                action.setVisible(self._group_call_visible)
+            except RuntimeError:
+                pass
 
     def set_calls_visible(self, visible):
         '''muestra u oculta los botones de llamar'''

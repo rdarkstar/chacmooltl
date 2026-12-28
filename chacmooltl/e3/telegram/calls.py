@@ -60,6 +60,8 @@ class Calls(object):
         self._incoming_video = {}
         self._frame_lock = threading.Lock()
         self._frames = {}        # cuenta -> (ancho, alto, bytes, número)
+        self._group_frames = {}  # grupo -> {persona: (ancho, alto, ...)}
+        self._ssrc = {}          # grupo -> {ssrc del video: persona}
 
     # --- arranque ---
 
@@ -88,8 +90,20 @@ class Calls(object):
         @self.calls.on_update(filters.chat_update(
             ChatUpdate.Status.LEFT_CALL))
         async def _left(_client, update):
+            account = str(update.chat_id)
+            if self.current.get(account, {}).get('group'):
+                closed = bool(update.status &
+                              ChatUpdate.Status.CLOSED_VOICE_CHAT)
+                kicked = bool(update.status & ChatUpdate.Status.KICKED)
+                self._ended(account, 'closed' if closed else
+                            'kicked' if kicked else 'left')
+                return
             busy = bool(update.status & ChatUpdate.Status.BUSY_CALL)
-            self._ended(str(update.chat_id), 'busy' if busy else None)
+            self._ended(account, 'busy' if busy else None)
+
+        @self.calls.on_update(filters.call_participant())
+        async def _participant(_client, update):
+            await self._on_participant(update)
 
         @self.calls.on_update(filters.stream_frame(Direction.INCOMING,
                                                    Device.CAMERA))
@@ -258,6 +272,9 @@ class Calls(object):
             return
         if self.current:
             return               # ya hay una llamada
+        if account.startswith('-'):
+            await self.group_join(account, video)
+            return
         preview = self._preview_path(account) if video else None
         self.current[account] = {'video': bool(video), 'outgoing': True,
                                  'start': None, 'preview': preview}
@@ -322,8 +339,11 @@ class Calls(object):
         info = self.current.get(account)
         if info is None:
             return
-        reason = 'hangup' if info.get('start') else (
-            'declined' if not info.get('outgoing') else 'hangup')
+        if info.get('group'):
+            reason = 'left'
+        else:
+            reason = 'hangup' if info.get('start') else (
+                'declined' if not info.get('outgoing') else 'hangup')
         self._ended(account, reason)
         await self._discard(account)
 
@@ -359,6 +379,7 @@ class Calls(object):
             else 0
         with self._frame_lock:
             self._frames.pop(account, None)
+            self._group_frames.pop(account, None)
         if info.get('preview'):
             self._remove_preview(info['preview'])
             # ffmpeg puede escribir una vez más antes de cerrarse
@@ -372,6 +393,134 @@ class Calls(object):
             data['error'] = error
         self.worker.session.call_state(account, 'ended', data)
 
+    # --- videochats de grupo ---
+
+    async def group_join(self, room, video):
+        '''entra al videochat del grupo room (lo inicia si no hay y somos
+        administradores)'''
+        from pytgcalls.types import GroupCallConfig
+        preview = self._preview_path(room) if video else None
+        self.current[room] = {'group': True, 'video': bool(video),
+                              'outgoing': True, 'start': None,
+                              'preview': preview, 'muted': False,
+                              'participants': [],
+                              'admin': self.worker.can_manage_calls(room)}
+        self._emit(room, 'outgoing')
+        try:
+            stream = await asyncio.get_running_loop().run_in_executor(
+                None, self._stream, video, preview)
+            await self.calls.play(int(room), stream, GroupCallConfig(
+                auto_start=self.current[room]['admin']))
+            if room not in self.current:
+                await self._discard(room)
+                return
+            self.current[room]['start'] = time.time()
+            self._emit(room, 'active')
+            await self._start_record(room)
+            await self._load_participants(room)
+        except Exception as ex:
+            name = type(ex).__name__
+            log.info('could not join the video chat of %s: %r', room, ex)
+            if name == 'NoActiveGroupCall':
+                self._ended(room, 'failed', _(
+                    'There is no video chat in this group. Only its '
+                    'admins can start one.'))
+            else:
+                self._ended(room, 'failed', str(ex))
+            await self._discard(room)
+
+    async def group_video(self, room, video):
+        '''prende o apaga nuestra cámara en el videochat'''
+        info = self.current.get(room)
+        if info is None or not info.get('group') or \
+                bool(info.get('video')) == bool(video):
+            return
+        preview = self._preview_path(room) if video else None
+        try:
+            stream = await asyncio.get_running_loop().run_in_executor(
+                None, self._stream, video, preview)
+            await self.calls.play(int(room), stream)
+        except Exception as ex:
+            log.info('could not change the camera in %s: %r', room, ex)
+            self._emit(room, 'active')        # la ventana vuelve a como estaba
+            return
+        if info.get('preview') and not video:
+            self._remove_preview(info['preview'])
+        info['video'] = bool(video)
+        info['preview'] = preview
+        if info.get('muted'):
+            # un micrófono nuevo empieza abierto
+            try:
+                await self.calls.mute(int(room))
+            except Exception:
+                pass
+        self._emit(room, 'active')
+
+    async def group_end(self, room):
+        '''termina el videochat para todos (administradores)'''
+        await self.worker.discard_group_call(room)
+        await self.hangup(room)
+
+    def _participant_info(self, room, item):
+        account = str(item.user_id)
+        return {'account': account,
+                'name': self.worker.display_name(account),
+                'muted': bool(item.muted),
+                'video': bool(item.video_camera or item.video),
+                'screen': bool(item.screen_sharing),
+                'hand': bool(item.raised_hand),
+                'me': account == str(self.worker.my_id())}
+
+    def _remember_sources(self, room, item):
+        info = getattr(item, 'video_info', None)
+        sources = self._ssrc.setdefault(room, {})
+        for group in getattr(info, 'sources', None) or ():
+            for ssrc in getattr(group, 'ssrcs', None) or ():
+                sources[ssrc] = str(item.user_id)
+
+    async def _load_participants(self, room):
+        try:
+            items = await self.calls.get_participants(int(room)) or []
+        except Exception as ex:
+            log.debug('participants of %s: %r', room, ex)
+            return
+        info = self.current.get(room)
+        if info is None:
+            return
+        await self.worker.load_names([item.user_id for item in items])
+        for item in items:
+            self._remember_sources(room, item)
+        info['participants'] = [self._participant_info(room, item)
+                                for item in items]
+        self._emit(room, 'active')
+
+    async def _on_participant(self, update):
+        from pytgcalls.types import GroupCallParticipant
+        room = str(update.chat_id)
+        info = self.current.get(room)
+        if info is None or not info.get('group'):
+            return
+        item = update.participant
+        account = str(item.user_id)
+        await self.worker.load_names([item.user_id])
+        self._remember_sources(room, item)
+        people = [p for p in info.get('participants', [])
+                  if p['account'] != account]
+        gone = update.action & (GroupCallParticipant.Action.LEFT |
+                                GroupCallParticipant.Action.KICKED)
+        if not gone:
+            people.append(self._participant_info(room, item))
+        else:
+            with self._frame_lock:
+                self._group_frames.get(room, {}).pop(account, None)
+        info['participants'] = people
+        self._emit(room, 'active')
+
+    def group_frames(self, room):
+        '''{persona: (ancho, alto, I420, número)} del videochat'''
+        with self._frame_lock:
+            return dict(self._group_frames.get(room, {}))
+
     @staticmethod
     def _remove_preview(path):
         try:
@@ -383,6 +532,18 @@ class Calls(object):
 
     def _on_frames(self, update):
         account = str(update.chat_id)
+        if self.current.get(account, {}).get('group'):
+            sources = self._ssrc.get(account, {})
+            with self._frame_lock:
+                frames = self._group_frames.setdefault(account, {})
+                for frame in update.frames:
+                    who = sources.get(frame.ssrc)
+                    if who is None:
+                        continue
+                    number = frames.get(who, (0, 0, b'', 0))[3] + 1
+                    frames[who] = (frame.info.width, frame.info.height,
+                                   frame.frame, number)
+            return
         for frame in update.frames:
             with self._frame_lock:
                 number = self._frames.get(account, (0, 0, b'', 0))[3] + 1

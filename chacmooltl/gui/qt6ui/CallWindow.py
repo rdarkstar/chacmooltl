@@ -20,7 +20,9 @@ from PySide6.QtCore import Qt, QTimer, QSize, QRect, QRectF
 from PySide6.QtGui import (QImage, QPixmap, QPainter, QColor, QPainterPath,
                            QPen)
 from PySide6.QtWidgets import (QWidget, QLabel, QPushButton, QVBoxLayout,
-                               QHBoxLayout, QSizePolicy, QApplication)
+                               QHBoxLayout, QSizePolicy, QApplication,
+                               QGridLayout, QScrollArea, QFrame)
+import math
 
 import e3
 import extension
@@ -378,6 +380,314 @@ class CallWindow(QWidget):
         QWidget.closeEvent(self, event)
 
 
+class Tile(QWidget):
+    '''una persona del videochat: su video o su foto, y su nombre'''
+
+    def __init__(self, name, picture, me=False, parent=None):
+        QWidget.__init__(self, parent)
+        self.name = name
+        self.me = me
+        self.muted = False
+        self.hand = False
+        self.image = QImage()
+        self.avatar = utils.avatar_pixmap(picture, 96, radius_factor=0.5)
+        self.setMinimumSize(200, 140)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+
+    def set_image(self, image):
+        self.image = image
+        self.update()
+
+    def set_state(self, muted, hand):
+        if (muted, hand) != (self.muted, self.hand):
+            self.muted, self.hand = muted, hand
+            self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setRenderHint(QPainter.SmoothPixmapTransform)
+        area = QRectF(self.rect()).adjusted(2, 2, -2, -2)
+        path = QPainterPath()
+        path.addRoundedRect(area, 10, 10)
+        painter.setClipPath(path)
+        painter.fillRect(self.rect(), QColor('#1e2530'))
+        if not self.image.isNull():
+            size = self.image.size().scaled(self.size(), Qt.KeepAspectRatio)
+            target = QRect((self.width() - size.width()) // 2,
+                           (self.height() - size.height()) // 2,
+                           size.width(), size.height())
+            painter.drawImage(target, self.image)
+        else:
+            side = min(96, int(min(self.width(), self.height()) * 0.55))
+            painter.drawPixmap(QRect((self.width() - side) // 2,
+                                     (self.height() - side) // 2 - 10,
+                                     side, side), self.avatar)
+        # el nombre abajo, sobre una franja oscura
+        band = QRect(0, self.height() - 28, self.width(), 28)
+        painter.fillRect(band, QColor(0, 0, 0, 120))
+        text = self.name
+        if self.hand:
+            text = u'\u270b ' + text
+        if self.muted:
+            text += u'  \U0001f507'
+        painter.setPen(QColor('white'))
+        painter.drawText(band.adjusted(10, 0, -10, 0),
+                         Qt.AlignVCenter | Qt.AlignLeft, text)
+        painter.end()
+
+
+class GroupCallWindow(QWidget):
+    '''el videochat de un grupo'''
+
+    def __init__(self, manager, room, info):
+        QWidget.__init__(self, None, Qt.Window)
+        self.manager = manager
+        self.session = manager.session
+        self.account = room
+        self.info = dict(info)
+        self.state = None
+        self.finished = False
+        self.tiles = {}
+        self._numbers = {}
+        self._preview_stamp = None
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.setWindowIcon(utils.app_icon())
+        contact = self.session.contacts.safe_get(room)
+        self.name = contact.display_name or room
+        self.setWindowTitle(_('Video chat - %s') % self.name)
+
+        self.title = QLabel(self.name)
+        self.title.setTextFormat(Qt.PlainText)
+        font = self.title.font()
+        font.setPointSizeF(font.pointSizeF() * 1.25)
+        font.setBold(True)
+        self.title.setFont(font)
+        self.status = QLabel(_('Connecting...'))
+
+        self.grid_box = QWidget()
+        self.grid = QGridLayout(self.grid_box)
+        self.grid.setSpacing(6)
+        self.grid.setContentsMargins(0, 0, 0, 0)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setWidget(self.grid_box)
+
+        self.mute = QPushButton(_('Mute'))
+        self.mute.setCheckable(True)
+        self.mute.setMinimumHeight(34)
+        self.mute.clicked.connect(self._toggle_mute)
+        self.camera = QPushButton(_('Turn camera on'))
+        self.camera.setCheckable(True)
+        self.camera.setMinimumHeight(34)
+        self.camera.clicked.connect(self._toggle_camera)
+        self.end_all = QPushButton(_('End for everyone'))
+        self.end_all.setMinimumHeight(34)
+        self.end_all.clicked.connect(self._end_all)
+        self.leave = QPushButton(_('Leave'))
+        self.leave.setMinimumHeight(34)
+        self.leave.setStyleSheet(
+            'QPushButton { background: #d64541; color: white; border: none;'
+            ' border-radius: 17px; padding: 4px 18px; font-weight: bold; }'
+            ' QPushButton:hover { background: #e0605c; }')
+        self.leave.clicked.connect(self._leave)
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        for button in (self.mute, self.camera, self.end_all, self.leave):
+            button.setFocusPolicy(Qt.TabFocus)
+            buttons.addWidget(button)
+        buttons.addStretch(1)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(14, 12, 14, 12)
+        layout.addWidget(self.title)
+        layout.addWidget(self.status)
+        layout.addWidget(scroll, 1)
+        layout.addLayout(buttons)
+        self.resize(720, 540)
+
+        self.clock = QTimer(self)
+        self.clock.timeout.connect(self._tick)
+        self.clock.start(1000)
+        self.frames = QTimer(self)
+        self.frames.timeout.connect(self._check_frames)
+        self.frames.start(80)
+        self._update_buttons()
+
+    # --- estados ---
+
+    def set_state(self, state, info):
+        self.info.update(info)
+        self.state = state
+        if state == 'active':
+            self._update_tiles()
+            self._tick()
+        self._update_buttons()
+
+    def _update_buttons(self):
+        active = self.state == 'active' and not self.finished
+        muted = bool(self.info.get('muted'))
+        video = bool(self.info.get('video'))
+        self.mute.setEnabled(active)
+        self.camera.setEnabled(active)
+        self.mute.setChecked(muted)
+        self.mute.setText(_('Unmute') if muted else _('Mute'))
+        self.camera.setChecked(video)
+        self.camera.setText(_('Turn camera off') if video
+                            else _('Turn camera on'))
+        self.end_all.setVisible(bool(self.info.get('admin')) and
+                                not self.finished)
+        self.end_all.setEnabled(active)
+        self.leave.setVisible(not self.finished)
+
+    def _people(self):
+        '''los participantes, nosotros primero'''
+        people = list(self.info.get('participants') or ())
+        mine = [p for p in people if p.get('me')]
+        if not mine:
+            mine = [{'account': 'me', 'name': _('You'), 'me': True,
+                     'muted': bool(self.info.get('muted'))}]
+        return mine[:1] + [p for p in people if not p.get('me')]
+
+    def _update_tiles(self):
+        people = self._people()
+        wanted = [p['account'] for p in people]
+        changed = wanted != list(self.tiles)
+        if changed:
+            for tile in self.tiles.values():
+                tile.setParent(None)
+                tile.deleteLater()
+            self.tiles = {}
+            for person in people:
+                if person.get('me'):
+                    picture = self.session.contacts.me.picture
+                    name = _('You')
+                else:
+                    picture = self.session.contacts.safe_get(
+                        person['account']).picture
+                    name = person.get('name') or person['account']
+                self.tiles[person['account']] = Tile(name, picture,
+                                                     person.get('me'))
+            columns = max(1, int(math.ceil(math.sqrt(len(self.tiles)))))
+            for index, tile in enumerate(self.tiles.values()):
+                self.grid.addWidget(tile, index // columns, index % columns)
+        for person in people:
+            tile = self.tiles.get(person['account'])
+            if tile is None:
+                continue
+            if not person.get('me'):
+                tile.name = person.get('name') or person['account']
+            muted = bool(self.info.get('muted')) if person.get('me') \
+                else bool(person.get('muted'))
+            tile.set_state(muted, bool(person.get('hand')))
+            if not person.get('video') and not person.get('me'):
+                tile.set_image(QImage())
+        if not self.info.get('video'):
+            for tile in self.tiles.values():
+                if tile.me:
+                    tile.set_image(QImage())
+
+    def _tick(self):
+        if self.finished:
+            return
+        if self.state != 'active':
+            return
+        start = self.info.get('start')
+        parts = []
+        if start:
+            parts.append(format_duration(time.time() - start))
+        count = len(self.info.get('participants') or ())
+        if count:
+            parts.append(_('1 participant') if count == 1
+                         else _('%d participants') % count)
+        if self.info.get('muted'):
+            parts.append(_('microphone muted'))
+        self.status.setText(u' \u00b7 '.join(parts))
+
+    def _check_frames(self):
+        if self.finished:
+            return
+        # nuestra cámara
+        path = self.info.get('preview') if self.info.get('video') else None
+        if path:
+            try:
+                stamp = os.stat(path).st_mtime_ns
+            except OSError:
+                stamp = None
+            if stamp is not None and stamp != self._preview_stamp:
+                image = QImage(path)
+                if not image.isNull():
+                    self._preview_stamp = stamp
+                    for tile in self.tiles.values():
+                        if tile.me:
+                            tile.set_image(image)
+        # los demás
+        for account, frame in self.session.group_call_frames(
+                self.account).items():
+            tile = self.tiles.get(account)
+            if tile is None or self._numbers.get(account) == frame[3]:
+                continue
+            self._numbers[account] = frame[3]
+            image = frame_to_image(frame[0], frame[1], frame[2])
+            if not image.isNull():
+                tile.set_image(image)
+
+    def ended(self, info):
+        self.info.update(info)
+        self.finished = True
+        self.frames.stop()
+        self.clock.stop()
+        reason = info.get('reason')
+        texts = {'left': _('You left the video chat'),
+                 'closed': _('The video chat ended'),
+                 'kicked': _('You were removed from the video chat')}
+        if reason == 'failed':
+            text = _('Could not join the video chat')
+            if info.get('error'):
+                text += ': ' + str(info['error'])
+        else:
+            text = texts.get(reason, _('The video chat ended'))
+        self.status.setText(text)
+        self.status.setWordWrap(True)
+        self._update_buttons()
+        self.mute.hide()
+        self.camera.hide()
+        QTimer.singleShot(CLOSE_AFTER if reason != 'failed' else 6000,
+                          self.close)
+
+    # --- botones ---
+
+    def _toggle_mute(self):
+        self.session.call_mute(self.account, self.mute.isChecked())
+
+    def _toggle_camera(self):
+        self.camera.setEnabled(False)       # hasta que responda
+        self.session.call_video(self.account, self.camera.isChecked())
+
+    def _leave(self):
+        if not self.finished:
+            self.session.call_hangup(self.account)
+
+    def _end_all(self):
+        Dialog = extension.get_default('dialog')
+
+        def answer(response, *args):
+            from gui.base import stock
+            if response == stock.YES:
+                self.session.call_end_all(self.account)
+        Dialog.yes_no(_('End the video chat for everyone in %s?')
+                      % self.name, answer)
+
+    def closeEvent(self, event):
+        if not self.finished:
+            self.session.call_hangup(self.account)
+        self.frames.stop()
+        self.clock.stop()
+        self.manager.forget(self.account, self)
+        QWidget.closeEvent(self, event)
+
+
 class CallManager(object):
     '''abre y lleva las ventanas de las llamadas de una sesión'''
 
@@ -390,6 +700,7 @@ class CallManager(object):
         except Exception:
             self.sound_player = None
         session.signals.call_state.subscribe(self._on_call_state)
+        session.call_windows = self
 
     def _on_call_state(self, account, state, info):
         window = self.windows.get(account)
@@ -414,10 +725,18 @@ class CallManager(object):
         if old is not None:
             old.finished = True
             old.close()
-        window = CallWindow(self, account, info)
+        cls = GroupCallWindow if info.get('group') else CallWindow
+        window = cls(self, account, info)
         self.windows[account] = window
         window.show()
         return window
+
+    def raise_window(self, account):
+        window = self.windows.get(account)
+        if window is not None:
+            window.show()
+            window.raise_()
+            window.activateWindow()
 
     def forget(self, account, window):
         if self.windows.get(account) is window:

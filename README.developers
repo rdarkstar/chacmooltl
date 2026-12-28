@@ -318,6 +318,19 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   - gui/qt6ui/CallWindow.py: CallManager (lo crea chacmooltl.py en
     on_contact_list_ready) abre una CallWindow por llamada. Timbres en
     data/sounds (herramientas/sonidos_llamada.py los genera).
+  - Videochats de grupo: las mismas acciones (call start/hangup/mute con
+    la cuenta del grupo, que empieza con «-») más call video (prender o
+    apagar la cámara: vuelve a llamar play(), que reabre la fuente) y call
+    end all (phone.DiscardGroupCallRequest). calls.group_join usa
+    GroupCallConfig(auto_start=can_manage_calls). datos['group'] = True,
+    'participants' ([{account, name, muted, video, hand, me}], de
+    get_participants y el filtro call_participant) y 'admin'. El video de
+    cada quien se reconoce por el ssrc de su video_info
+    (session.group_call_frames). Si hay videochat en curso: GetFullChat /
+    GetFullChannel (full_chat.call) + phone.GetGroupCall, y UpdateGroupCall;
+    evento group_call_changed (sala, hay, cuántos). La conversación del
+    grupo muestra la barra «Videochat en curso · N [Entrar]» y el botón
+    Videochat; gui/qt6ui/CallWindow.GroupCallWindow pinta los mosaicos.
   - El historial: Telegram deja un mensaje de servicio
     MessageActionPhoneCall que describe_call() convierte en «Llamada
     saliente (3:24)», «Llamada perdida»...
