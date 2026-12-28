@@ -27,6 +27,7 @@ import logging
 import os
 import shlex
 import shutil
+import sys
 import threading
 import time
 
@@ -135,6 +136,12 @@ class Calls(object):
                        '-i', 'default', '-f', 's16le', '-ac', str(CHANNELS),
                        '-ar', str(SAMPLE_RATE), '-flush_packets', '1',
                        'pipe:1']
+            # por el puente, que tira lo viejo: mientras la llamada suena
+            # nadie lee el micrófono, y eso se oía después con retraso
+            relay = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 'mic_relay.py')
+            if sys.executable and os.path.exists(relay):
+                command = [sys.executable, '-I', relay] + command
             microphone = AudioStream(
                 MediaSource.SHELL,
                 ' '.join(shlex.quote(part) for part in command), audio)
@@ -190,10 +197,8 @@ class Calls(object):
             if account not in self.current:
                 await self._discard(account)    # colgamos mientras sonaba
                 return
-            # mientras sonaba, ffmpeg ya estaba grabando y nadie leía: todo
-            # eso se quedaba en cola y el otro nos oía con segundos de
-            # retraso. Se vuelve a abrir el micrófono para empezar al día
-            await self.calls.play(int(account), self._stream(video))
+            self.current[account]['start'] = time.time()
+            self._emit(account, 'active')
             await self._start_record(account)
         except Exception as ex:
             name = type(ex).__name__
@@ -205,9 +210,6 @@ class Calls(object):
                         else None)
             await self._discard(account)
             return
-        if account in self.current:
-            self.current[account]['start'] = time.time()
-            self._emit(account, 'active')
 
     async def _on_incoming(self, chat_id):
         account = str(chat_id)
@@ -230,15 +232,13 @@ class Calls(object):
             if account not in self.current:
                 await self._discard(account)
                 return
+            self.current[account]['start'] = time.time()
+            self._emit(account, 'active')
             await self._start_record(account)
         except Exception as ex:
             log.info('could not answer %s: %r', account, ex)
             self._ended(account, 'failed', str(ex))
             await self._discard(account)
-            return
-        if account in self.current:
-            self.current[account]['start'] = time.time()
-            self._emit(account, 'active')
 
     async def hangup(self, account):
         info = self.current.get(account)

@@ -275,7 +275,11 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     y al terminar reason ('hangup', 'declined', 'busy', 'missed',
     'no-answer', 'failed'), duration y error.
   - Micrófono en Linux: ffmpeg -f pulse como MediaSource.SHELL (la
-    captura propia de NTgCalls metía clicks en lo que oye el otro). En
+    captura propia de NTgCalls metía clicks en lo que oye el otro), por
+    medio de e3/telegram/mic_relay.py, que guarda solo los últimos 100 ms:
+    mientras la llamada suena nadie lee, y sin el puente eso se oía
+    después con segundos de retraso. No se vuelve a llamar play() en una
+    llamada abierta: reabre también la cámara y el video se congela. En
     Windows, la de NTgCalls. Bocinas: RecordStream con el primer
     SpeakerDevice; video recibido: filtro stream_frame (INCOMING, CAMERA),
     se guarda el último cuadro (I420) y la ventana lo pide cada 40 ms
