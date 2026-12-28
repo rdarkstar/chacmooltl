@@ -43,6 +43,10 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
 * «Mensajes guardados».
 * Información del contacto con teléfono (si lo comparte) y última vez que
   se conectó.
+* **Llamadas de voz y videollamadas** uno a uno: llamar, contestar o
+  rechazar (con timbre), silenciar el micrófono, colgar y ver el video del
+  otro. Necesita py-tgcalls (ver «Opcionales»). Todavía no hay llamadas de
+  grupo.
 
 **XMPP**
 
@@ -63,7 +67,6 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
 * Temas de imagen y de sonido, notificaciones, estado automático de ausente
   (en XMPP), historial guardado en el equipo y complementos.
 
-Todavía no hay llamadas ni videollamadas.
 
 ## Desde el código: requisitos (Ubuntu / Debian)
 
@@ -90,6 +93,10 @@ Opcionales:
   `pip install qrcode`).
 * Cifrado OMEMO en XMPP:
   `pip install --user --break-system-packages slixmpp-omemo`.
+* Llamadas de Telegram:
+  `pip install --user --break-system-packages py-tgcalls numpy` y `ffmpeg`
+  (el micrófono se lee con ffmpeg; numpy hace que el video se vea a
+  color). Sin py-tgcalls no aparecen los botones de llamar.
 
 Telegram también pide que cada programa tenga su identificación
 (`api_id` y `api_hash`). Desde el código, se sacan en
@@ -140,7 +147,8 @@ typing notifications and sent/read checkmarks; groups, supergroups and
 channels with participants, older messages and forum topics; photos,
 stickers, animated GIFs and files; reply, forward and delete messages (for
 me or for everyone); emoji reactions; Saved Messages; contact information
-with phone and last seen.
+with phone and last seen; one-to-one voice and video calls (optional: needs
+`py-tgcalls`, `numpy` and `ffmpeg`; no group calls yet).
 
 **XMPP:** chats and group chats (MUC) with OMEMO encryption (also in group
 chats and files), and HTTP file upload.
@@ -148,8 +156,7 @@ chats and files), and HTTP file upload.
 **For both:** rounded chat bubbles, Noto emoji picker with categories,
 recents and search (classic smileys and `:names:` are sent as emoji), GIF
 search (GIPHY or KLIPY), link previews, a visual editor for the contact list layout,
-image and sound themes, notifications, local history and plugins. Voice and
-video calls are not available yet.
+image and sound themes, notifications, local history and plugins.
 
 To run it from source, install the packages listed above (install Telethon
 with pip: the distribution package is too old for Telegram's login), put

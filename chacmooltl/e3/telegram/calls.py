@@ -1,0 +1,301 @@
+# -*- coding: utf-8 -*-
+#    This file is part of Chac Mool TL.
+#
+#    Chac Mool TL is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation; either version 3 of the License, or
+#    (at your option) any later version.
+'''Llamadas de voz y de video de Telegram (uno a uno).
+
+Usa py-tgcalls (NTgCalls, WebRTC), que es opcional: si no está instalado,
+Chac Mool TL funciona igual pero sin llamadas. Todo corre en el bucle de
+asyncio del worker de Telegram.
+
+En Linux el micrófono se lee con ffmpeg desde PulseAudio/PipeWire (la
+captura propia de NTgCalls metía clicks en lo que oye el otro); el sonido
+que llega va a las bocinas con NTgCalls, y el video recibido se guarda como
+el último cuadro, que la ventana de la llamada va pidiendo.
+
+Estados que se avisan con el evento call_state(cuenta, estado, datos):
+'outgoing' (llamando), 'incoming' (nos llaman), 'active' (en llamada),
+'ended' (terminó; datos['reason']: 'hangup', 'declined', 'busy',
+'missed', 'no-answer', 'failed'; datos['duration'] en segundos).
+'''
+
+import asyncio
+import logging
+import os
+import shlex
+import shutil
+import threading
+import time
+
+log = logging.getLogger('telegram.calls')
+
+ANSWER_TIMEOUT = 45          # segundos que suena una llamada nuestra
+SAMPLE_RATE = 48000          # el micrófono, en mono (los micrófonos lo son)
+CHANNELS = 1
+
+
+def available():
+    '''si se pueden hacer llamadas (py-tgcalls instalado)'''
+    try:
+        import pytgcalls  # noqa: F401
+        import ntgcalls  # noqa: F401
+    except Exception:
+        return False
+    return True
+
+
+class Calls(object):
+    '''las llamadas de una sesión de Telegram'''
+
+    def __init__(self, worker):
+        self.worker = worker
+        self.client = worker.client
+        self.calls = None
+        self.started = False
+        self.current = {}        # cuenta -> datos de la llamada
+        self._incoming_video = {}
+        self._frame_lock = threading.Lock()
+        self._frames = {}        # cuenta -> (ancho, alto, bytes, número)
+
+    # --- arranque ---
+
+    async def start(self):
+        try:
+            from pytgcalls import PyTgCalls, filters
+            from pytgcalls.types import ChatUpdate, Device, Direction
+            from telethon import events
+            from telethon.tl import types
+        except Exception as ex:
+            log.info('calls not available: %r', ex)
+            return False
+        try:
+            self.calls = PyTgCalls(self.client)
+            await self.calls.start()
+        except Exception as ex:
+            log.warning('could not start calls: %r', ex)
+            self.calls = None
+            return False
+
+        @self.calls.on_update(filters.chat_update(
+            ChatUpdate.Status.INCOMING_CALL))
+        async def _incoming(_client, update):
+            await self._on_incoming(update.chat_id)
+
+        @self.calls.on_update(filters.chat_update(
+            ChatUpdate.Status.LEFT_CALL))
+        async def _left(_client, update):
+            busy = bool(update.status & ChatUpdate.Status.BUSY_CALL)
+            self._ended(str(update.chat_id), 'busy' if busy else None)
+
+        @self.calls.on_update(filters.stream_frame(Direction.INCOMING,
+                                                   Device.CAMERA))
+        async def _frames(_client, update):
+            self._on_frames(update)
+
+        # si la llamada que llega es de video (py-tgcalls no lo dice)
+        self.client.add_event_handler(
+            self._on_phone_call, events.Raw(types=[types.UpdatePhoneCall]))
+        self.started = True
+        return True
+
+    async def _on_phone_call(self, update):
+        call = update.phone_call
+        if type(call).__name__ == 'PhoneCallRequested':
+            self._incoming_video[str(call.admin_id)] = bool(
+                getattr(call, 'video', False))
+
+    # --- dispositivos ---
+
+    def _stream(self, video):
+        from ntgcalls import MediaSource
+        from pytgcalls import MediaDevices
+        from pytgcalls.types import MediaStream
+        from pytgcalls.types.raw import AudioParameters, AudioStream, Stream
+
+        audio = AudioParameters(SAMPLE_RATE, CHANNELS)
+        camera_stream = None
+        if video:
+            try:
+                cameras = list(MediaDevices.camera_devices())
+            except Exception as ex:
+                log.info('no cameras: %r', ex)
+                cameras = []
+            if cameras:
+                camera_stream = MediaStream(
+                    cameras[0], audio_flags=MediaStream.Flags.IGNORE).camera
+        if os.name == 'posix' and shutil.which('ffmpeg'):
+            command = ['ffmpeg', '-hide_banner', '-loglevel', 'error',
+                       '-fflags', 'nobuffer', '-f', 'pulse',
+                       '-fragment_size',
+                       str(SAMPLE_RATE // 50 * 2 * CHANNELS),
+                       '-i', 'default', '-f', 's16le', '-ac', str(CHANNELS),
+                       '-ar', str(SAMPLE_RATE), 'pipe:1']
+            microphone = AudioStream(
+                MediaSource.SHELL,
+                ' '.join(shlex.quote(part) for part in command), audio)
+            return Stream(microphone=microphone, camera=camera_stream)
+        # Windows (o sin ffmpeg): la captura de NTgCalls
+        microphones = list(MediaDevices.microphone_devices())
+        if not microphones:
+            raise RuntimeError(_('No microphone was found'))
+        stream = MediaStream(microphones[0], audio_parameters=audio,
+                             video_flags=MediaStream.Flags.IGNORE)
+        return Stream(microphone=stream.microphone, camera=camera_stream)
+
+    def _record(self, video):
+        from pytgcalls import MediaDevices
+        from pytgcalls.types import RecordStream
+        from pytgcalls.types.raw import AudioParameters
+        speakers = list(MediaDevices.speaker_devices())
+        if not speakers:
+            raise RuntimeError(_('No speakers were found'))
+        return RecordStream(audio=speakers[0],
+                            audio_parameters=AudioParameters(SAMPLE_RATE, 2),
+                            camera=bool(video))
+
+    async def _start_record(self, account):
+        '''el sonido del otro a las bocinas, y su video si manda'''
+        try:
+            await self.calls.record(int(account), self._record(True))
+        except Exception as ex:
+            log.info('record with camera failed (%r), audio only', ex)
+            await self.calls.record(int(account), self._record(False))
+
+    # --- llamar, contestar, colgar ---
+
+    def _emit(self, account, state, **data):
+        info = dict(self.current.get(account, {}))
+        info.update(data)
+        self.worker.session.call_state(account, state, info)
+
+    async def call(self, account, video):
+        from pytgcalls.types import CallConfig
+        if not self.started:
+            self._emit(account, 'ended', reason='failed',
+                       error=_('Calls are not available'))
+            return
+        if self.current:
+            return               # ya hay una llamada
+        self.current[account] = {'video': bool(video), 'outgoing': True,
+                                 'start': None}
+        self._emit(account, 'outgoing')
+        try:
+            await self.calls.play(int(account), self._stream(video),
+                                  CallConfig(timeout=ANSWER_TIMEOUT))
+            if account not in self.current:
+                await self._discard(account)    # colgamos mientras sonaba
+                return
+            await self._start_record(account)
+        except Exception as ex:
+            name = type(ex).__name__
+            reason = {'CallDeclined': 'declined', 'CallBusy': 'busy',
+                      'TimedOutAnswer': 'no-answer',
+                      'TimeoutError': 'no-answer'}.get(name, 'failed')
+            log.info('call to %s failed: %r', account, ex)
+            self._ended(account, reason, str(ex) if reason == 'failed'
+                        else None)
+            await self._discard(account)
+            return
+        if account in self.current:
+            self.current[account]['start'] = time.time()
+            self._emit(account, 'active')
+
+    async def _on_incoming(self, chat_id):
+        account = str(chat_id)
+        if self.current:
+            # ya estamos en otra llamada: Telegram le dice «ocupado»
+            await self._discard(account)
+            return
+        await asyncio.sleep(0.2)     # que llegue el aviso de si es video
+        self.current[account] = {
+            'video': self._incoming_video.pop(account, False),
+            'outgoing': False, 'start': None}
+        self._emit(account, 'incoming')
+
+    async def answer(self, account, video):
+        if account not in self.current:
+            return
+        self.current[account]['video'] = bool(video)
+        try:
+            await self.calls.play(int(account), self._stream(video))
+            if account not in self.current:
+                await self._discard(account)
+                return
+            await self._start_record(account)
+        except Exception as ex:
+            log.info('could not answer %s: %r', account, ex)
+            self._ended(account, 'failed', str(ex))
+            await self._discard(account)
+            return
+        if account in self.current:
+            self.current[account]['start'] = time.time()
+            self._emit(account, 'active')
+
+    async def hangup(self, account):
+        info = self.current.get(account)
+        if info is None:
+            return
+        reason = 'hangup' if info.get('start') else (
+            'declined' if not info.get('outgoing') else 'hangup')
+        self._ended(account, reason)
+        await self._discard(account)
+
+    async def _discard(self, account):
+        try:
+            await self.calls.leave_call(int(account))
+        except Exception as ex:
+            log.debug('leave_call %s: %r', account, ex)
+
+    async def mute(self, account, muted):
+        if account not in self.current:
+            return
+        try:
+            if muted:
+                await self.calls.mute(int(account))
+            else:
+                await self.calls.unmute(int(account))
+        except Exception as ex:
+            log.debug('mute %s: %r', account, ex)
+            return
+        self.current[account]['muted'] = bool(muted)
+        self._emit(account, 'active')
+
+    def _ended(self, account, reason, error=None):
+        info = self.current.pop(account, None)
+        if info is None:
+            return
+        if reason is None:
+            # colgó el otro, o no contestamos a tiempo
+            reason = 'hangup' if info.get('start') else (
+                'missed' if not info.get('outgoing') else 'declined')
+        duration = int(time.time() - info['start']) if info.get('start') \
+            else 0
+        with self._frame_lock:
+            self._frames.pop(account, None)
+        data = dict(info, reason=reason, duration=duration)
+        if error:
+            data['error'] = error
+        self.worker.session.call_state(account, 'ended', data)
+
+    # --- video recibido ---
+
+    def _on_frames(self, update):
+        account = str(update.chat_id)
+        for frame in update.frames:
+            with self._frame_lock:
+                number = self._frames.get(account, (0, 0, b'', 0))[3] + 1
+                self._frames[account] = (frame.info.width,
+                                         frame.info.height,
+                                         frame.frame, number)
+
+    def last_frame(self, account):
+        '''(ancho, alto, bytes I420, número) del último cuadro recibido'''
+        with self._frame_lock:
+            return self._frames.get(account)
+
+    async def stop(self):
+        for account in list(self.current):
+            await self.hangup(account)

@@ -289,6 +289,43 @@ class Session(e3.Session):
         return worker.delete_options(account, all_own) \
             if worker is not None else []
 
+    # --- llamadas (con py-tgcalls; si no está, no hay) ---
+
+    def supports_calls(self, account=None):
+        '''si se puede llamar (a account, si se da): solo a personas, no
+        a grupos ni a Mensajes guardados'''
+        worker = self.__worker
+        if worker is None or not worker.calls_available():
+            return False
+        if account is None:
+            return True
+        if account == getattr(worker, '_saved', None):
+            return False
+        return account.isdigit()       # los grupos van con «-»
+
+    def call_start(self, account, video=False):
+        '''llama a account (con video si video); el avance llega con el
+        evento call_state'''
+        self.add_action(e3.Action.ACTION_CALL_START, (account, bool(video)))
+
+    def call_answer(self, account, video=False):
+        self.add_action(e3.Action.ACTION_CALL_ANSWER, (account, bool(video)))
+
+    def call_hangup(self, account):
+        '''cuelga, cancela o rechaza la llamada con account'''
+        self.add_action(e3.Action.ACTION_CALL_HANGUP, (account,))
+
+    def call_mute(self, account, muted):
+        self.add_action(e3.Action.ACTION_CALL_MUTE, (account, bool(muted)))
+
+    def call_info(self, account):
+        worker = self.__worker
+        return worker.call_info(account) if worker is not None else None
+
+    def call_frame(self, account):
+        worker = self.__worker
+        return worker.call_frame(account) if worker is not None else None
+
     def delete_messages(self, account, refs, revoke):
         '''borra los mensajes refs (para todos si revoke); el resultado
         llega con el evento messages_deleted'''

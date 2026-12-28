@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-25 21:18-0600\n"
+"POT-Creation-Date: 2026-12-28 12:46-0600\n"
 "PO-Revision-Date: 2012-09-01 18:48+0000\n"
 "Last-Translator: Richard Sellam <Unknown>\n"
 "Language-Team: louiz' <louizatakk@gmail.com>, masterlolo <masterlolo@noos."
@@ -155,6 +155,18 @@ msgstr ""
 msgid "(message not available)"
 msgstr ""
 
+#: e3/telegram/Worker.py e3/telegram/calls.py
+msgid "Calls are not available"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Canceled call"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Canceled video call"
+msgstr ""
+
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
 msgstr ""
@@ -179,6 +191,14 @@ msgid "Could not start Telegram: %s"
 msgstr ""
 
 #: e3/telegram/Worker.py
+msgid "Declined call"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Declined video call"
+msgstr ""
+
+#: e3/telegram/Worker.py
 msgid "Deleted account"
 msgstr ""
 
@@ -188,6 +208,14 @@ msgstr "Général"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Incoming call"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Incoming video call"
 msgstr ""
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
@@ -211,12 +239,28 @@ msgstr ""
 msgid "Message forwarded to %s"
 msgstr ""
 
+#: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
+msgid "Missed call"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Missed video call"
+msgstr ""
+
 #: e3/telegram/Worker.py
 msgid "Not visible"
 msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "Online now"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Outgoing call"
+msgstr ""
+
+#: e3/telegram/Worker.py
+msgid "Outgoing video call"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -322,10 +366,6 @@ msgstr ""
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
-
-#: e3/telegram/Worker.py
-msgid "[Call]"
 msgstr ""
 
 #: e3/telegram/Worker.py
@@ -457,6 +497,14 @@ msgstr ""
 msgid "yesterday at %s"
 msgstr ""
 
+#: e3/telegram/calls.py
+msgid "No microphone was found"
+msgstr ""
+
+#: e3/telegram/calls.py
+msgid "No speakers were found"
+msgstr ""
+
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
@@ -496,7 +544,7 @@ msgstr ""
 msgid "%s answered with an error: %s"
 msgstr ""
 
-#: e3/xmpp/muc.py
+#: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
 msgstr ""
@@ -948,6 +996,83 @@ msgstr ""
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
 msgstr "Utilisés"
+
+#: gui/qt6ui/CallWindow.py
+#, python-format
+msgid "%s declined the call"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+#, python-format
+msgid "%s is busy on another call"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Answer"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Answer with video"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+#, python-format
+msgid "Call - %s"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Call ended"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+#, python-format
+msgid "Call ended (%s)"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Calling..."
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Connecting..."
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Decline"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Hang up"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+#, python-format
+msgid "Incoming call - %s"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Incoming call..."
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Incoming video call..."
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Mute"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "The call failed"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "Unmute"
+msgstr ""
+
+#: gui/qt6ui/CallWindow.py
+msgid "microphone muted"
+msgstr ""
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
@@ -1625,7 +1750,15 @@ msgid "Unblock contact"
 msgstr "Débloque le contact"
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Video call"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Voice call"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py

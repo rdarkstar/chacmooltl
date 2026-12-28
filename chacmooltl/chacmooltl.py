@@ -41,6 +41,15 @@ try:
 except Exception:
     pass
 
+# llamadas de Telegram: NTgCalls (py-tgcalls) trae su propia GLib, y si se
+# carga después de la del sistema (GStreamer, para los sonidos) el programa
+# se cae; cargado primero, las dos conviven. Si no está, no hay llamadas.
+if sys.platform.startswith('linux'):
+    try:
+        import ntgcalls  # noqa: F401
+    except Exception:
+        pass
+
 # Python versions before 3.0 do not use UTF-8 encoding
 # by default. To ensure that Unicode is handled properly
 # we will set the default encoding ourselves to UTF-8.
@@ -454,6 +463,9 @@ class Controller(object):
             if getattr(self, 'auto_away', None) is not None:
                 self.auto_away.stop()
                 self.auto_away = None
+            if getattr(self, 'calls_ui', None) is not None:
+                self.calls_ui.close()
+                self.calls_ui = None
             if self.tray_icon:
                 self.tray_icon.unsubscribe()
             self.window.on_disconnect(self.close_session)
@@ -786,6 +798,14 @@ class Controller(object):
         # Ausente automático por inactividad
         from gui.common.AutoAway import AutoAway
         self.auto_away = AutoAway(self.session)
+        # ventanas de las llamadas (Telegram, si py-tgcalls está)
+        self.calls_ui = None
+        if hasattr(self.session, 'supports_calls'):
+            try:
+                from gui.qt6ui.CallWindow import CallManager
+                self.calls_ui = CallManager(self.session)
+            except Exception:
+                log.exception('could not set up the call windows')
         self._check_new_version()
 
     def _check_new_version(self):

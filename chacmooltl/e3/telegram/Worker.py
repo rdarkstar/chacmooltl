@@ -252,8 +252,37 @@ def describe_media(msg):
     action = getattr(msg, 'action', None)
     if action is not None and \
             type(action).__name__ == 'MessageActionPhoneCall':
-        return _('[Call]')
+        return '[%s]' % describe_call(action, getattr(msg, 'out', False))
     return None
+
+
+def describe_call(action, outgoing):
+    '''«Llamada saliente (3:24)», «Videollamada perdida»...'''
+    video = bool(getattr(action, 'video', False))
+    duration = getattr(action, 'duration', None) or 0
+    reason = type(getattr(action, 'reason', None)).__name__
+    if duration:
+        if video:
+            text = _('Outgoing video call') if outgoing \
+                else _('Incoming video call')
+        else:
+            text = _('Outgoing call') if outgoing else _('Incoming call')
+        minutes, seconds = divmod(int(duration), 60)
+        if minutes >= 60:
+            length = '%d:%02d:%02d' % (minutes // 60, minutes % 60, seconds)
+        else:
+            length = '%d:%02d' % (minutes, seconds)
+        return '%s (%s)' % (text, length)
+    if reason == 'PhoneCallDiscardReasonMissed':
+        if outgoing:
+            return _('Canceled video call') if video else _('Canceled call')
+        return _('Missed video call') if video else _('Missed call')
+    if reason == 'PhoneCallDiscardReasonBusy':
+        return _('Declined video call') if video else _('Declined call')
+    if video:
+        return _('Outgoing video call') if outgoing \
+            else _('Incoming video call')
+    return _('Outgoing call') if outgoing else _('Incoming call')
 
 
 def message_text(msg):
@@ -386,6 +415,7 @@ class Worker(e3.Worker):
         self._last_seen = {}         # cuenta -> último estado de Telegram
         self._forums = set()         # grupos con temas
         self._reactions = []         # emojis para reaccionar (Telegram)
+        self.calls = None            # llamadas (calls.Calls), si se puede
         self._topic = {}             # grupo con temas -> tema que se ve
         self._topics = {}            # grupo con temas -> [temas]
         self._profile_checked = {}   # cuenta -> cuándo se pidieron sus datos
@@ -795,6 +825,7 @@ class Worker(e3.Worker):
         self._spawn(self._poll_statuses())
         self._spawn(self._poll_profiles())
         self._spawn(self._load_reactions())
+        self._spawn(self._start_calls())
 
     async def _load_dialogs(self):
         '''(usuarios, grupos): la agenda de Telegram más los chats
@@ -968,6 +999,11 @@ class Worker(e3.Worker):
         client = self.client
         if client is None:
             return
+        if self.calls is not None:
+            try:
+                await asyncio.wait_for(self.calls.stop(), 3)
+            except Exception:
+                pass
         if send_offline and self._logged_in:
             from telethon import functions
             try:
@@ -2508,6 +2544,53 @@ class Worker(e3.Worker):
 
     def _handle_action_logout(self):
         self._stop()
+
+    # --- llamadas ---
+
+    async def _start_calls(self):
+        from e3.telegram import calls
+        if not calls.available():
+            return
+        manager = calls.Calls(self)
+        if await manager.start():
+            self.calls = manager
+            self.session.calls_ready()
+
+    def calls_available(self):
+        return self.calls is not None
+
+    def call_info(self, account):
+        '''datos de la llamada con account, o None si no hay'''
+        if self.calls is None:
+            return None
+        return self.calls.current.get(account)
+
+    def call_frame(self, account):
+        '''(ancho, alto, I420, número) del último cuadro de video que
+        llegó en la llamada con account, o None'''
+        if self.calls is None:
+            return None
+        return self.calls.last_frame(account)
+
+    def _handle_action_call_start(self, account, video):
+        if self.calls is None:
+            self.session.call_state(account, 'ended', {
+                'reason': 'failed', 'duration': 0, 'video': video,
+                'outgoing': True, 'error': _('Calls are not available')})
+            return
+        self._spawn(self.calls.call(account, video))
+
+    def _handle_action_call_answer(self, account, video):
+        if self.calls is not None:
+            self._spawn(self.calls.answer(account, video))
+
+    def _handle_action_call_hangup(self, account):
+        if self.calls is not None:
+            self._spawn(self.calls.hangup(account))
+
+    def _handle_action_call_mute(self, account, muted):
+        if self.calls is not None:
+            self._spawn(self.calls.mute(account, muted))
 
     def _handle_action_quit(self):
         self._stop()

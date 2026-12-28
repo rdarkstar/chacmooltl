@@ -90,6 +90,11 @@ EVENTS = (\
  'messages deleted',
  # reacciones de un mensaje (cuenta, ref, [(emoji, cuántos, mía)])
  'message reactions',
+ # llamada de Telegram (cuenta, estado, datos): 'outgoing', 'incoming',
+ # 'active' o 'ended'; datos: video, muted, start, reason, duration...
+ 'call state',
+ # ya se pueden hacer llamadas (Telegram, con py-tgcalls)
+ 'calls ready',
  # estado de un mensaje nuestro (cid, clave, estado): 'pending' (saliendo),
  # 'sent' (llegó al servidor), 'read' (lo leyeron) o 'failed'
  'message receipt')
@@ -128,7 +133,10 @@ ACTIONS = (\
  # borrar mensajes (cuenta, [refs], para todos: bool)
  'delete messages',
  # reaccionar a un mensaje (cuenta, ref, emoji; None quita la nuestra)
- 'react message')
+ 'react message',
+ # llamadas de Telegram: llamar (cuenta, video), contestar (cuenta, video),
+ # colgar o rechazar (cuenta), silenciar el micrófono (cuenta, bool)
+ 'call start', 'call answer', 'call hangup', 'call mute')
 
 Event.set_constants(EVENTS)
 Action.set_constants(ACTIONS)
@@ -229,6 +237,10 @@ class Worker(threading.Thread):
         dah[Action.ACTION_DELETE_MESSAGES] = \
             self._handle_action_delete_messages
         dah[Action.ACTION_REACT_MESSAGE] = self._handle_action_react_message
+        dah[Action.ACTION_CALL_START] = self._handle_action_call_start
+        dah[Action.ACTION_CALL_ANSWER] = self._handle_action_call_answer
+        dah[Action.ACTION_CALL_HANGUP] = self._handle_action_call_hangup
+        dah[Action.ACTION_CALL_MUTE] = self._handle_action_call_mute
 
         self.action_handlers = dah
 
@@ -518,6 +530,22 @@ class Worker(threading.Thread):
 
     def _handle_action_react_message(self, account, ref, emoji):
         '''handle Action.ACTION_REACT_MESSAGE'''
+        pass
+
+    def _handle_action_call_start(self, account, video):
+        '''handle Action.ACTION_CALL_START'''
+        pass
+
+    def _handle_action_call_answer(self, account, video):
+        '''handle Action.ACTION_CALL_ANSWER'''
+        pass
+
+    def _handle_action_call_hangup(self, account):
+        '''handle Action.ACTION_CALL_HANGUP'''
+        pass
+
+    def _handle_action_call_mute(self, account, muted):
+        '''handle Action.ACTION_CALL_MUTE'''
         pass
 
     def _handle_action_login_input(self, value):

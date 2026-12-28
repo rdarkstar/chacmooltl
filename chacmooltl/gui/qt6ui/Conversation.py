@@ -220,6 +220,45 @@ class Conversation(gui.Conversation, QWidget):
         self._load_style()
         self.subscribe_signals()
         self.setup_encryption()
+        self.setup_calls()
+
+    # --- llamadas (Telegram) ---
+
+    def setup_calls(self):
+        self.toolbar.on_call = self._on_call_clicked
+        self._update_calls()
+
+    def subscribe_signals(self):
+        gui.Conversation.subscribe_signals(self)
+        signal = getattr(self.session.signals, 'calls_ready', None)
+        if signal is not None:
+            signal.subscribe(self._update_calls)
+        if getattr(self, 'toolbar', None) is not None:
+            self._update_calls()      # al volver a conectarse
+
+    def unsubscribe_signals(self):
+        gui.Conversation.unsubscribe_signals(self)
+        signal = getattr(self.session.signals, 'calls_ready', None)
+        if signal is not None:
+            signal.unsubscribe(self._update_calls)
+
+    def _update_calls(self, *args):
+        method = getattr(self.session, 'supports_calls', None)
+        visible = False
+        if method is not None and len(self.members) == 1 and \
+                not self.is_group_chat and not self._is_muc:
+            try:
+                visible = bool(method(self.members[0]))
+            except Exception:
+                visible = False
+        self.toolbar.set_calls_visible(visible)
+
+    def _on_call_clicked(self, video):
+        if not self.members:
+            return
+        info = self.session.call_info(self.members[0])
+        if info is None:
+            self.session.call_start(self.members[0], video)
 
     def _ask_session(self, name):
         method = getattr(self.session, name, None)

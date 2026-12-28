@@ -262,6 +262,34 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     tiene display_account (Telegram); [$LAST_SEEN] viene de
     last_seen_text. Un dato vacío no deja « · » ni un renglón en blanco.
 
+* Llamadas (Telegram)
+  - e3/telegram/calls.py con py-tgcalls (NTgCalls, WebRTC), opcional: si
+    no se importa o PyTgCalls no arranca, worker.calls queda en None,
+    supports_calls() da False y no hay botones. Arranca después de la
+    lista de contactos (evento calls_ready). Solo llamadas uno a uno
+    (cuentas numéricas, no Mensajes guardados).
+  - Acciones call start (cuenta, video), call answer (cuenta, video),
+    call hangup (cuenta; también rechaza o cancela) y call mute (cuenta,
+    bool). Evento call_state (cuenta, estado, datos): 'outgoing',
+    'incoming', 'active', 'ended'; datos: video, outgoing, start, muted,
+    y al terminar reason ('hangup', 'declined', 'busy', 'missed',
+    'no-answer', 'failed'), duration y error.
+  - Micrófono en Linux: ffmpeg -f pulse como MediaSource.SHELL (la
+    captura propia de NTgCalls metía clicks en lo que oye el otro). En
+    Windows, la de NTgCalls. Bocinas: RecordStream con el primer
+    SpeakerDevice; video recibido: filtro stream_frame (INCOMING, CAMERA),
+    se guarda el último cuadro (I420) y la ventana lo pide cada 40 ms
+    (session.call_frame); gui/qt6ui/CallWindow.frame_to_image lo pasa a
+    RGB con numpy (sin numpy, en gris).
+  - NTgCalls trae su propia GLib: chacmooltl.py lo importa antes que
+    GStreamer (gi), si no el programa se cae al cargarlo.
+  - gui/qt6ui/CallWindow.py: CallManager (lo crea chacmooltl.py en
+    on_contact_list_ready) abre una CallWindow por llamada. Timbres en
+    data/sounds (herramientas/sonidos_llamada.py los genera).
+  - El historial: Telegram deja un mensaje de servicio
+    MessageActionPhoneCall que describe_call() convierte en «Llamada
+    saliente (3:24)», «Llamada perdida»...
+
 * Emojis
   - El tema de emoticonos (el único; ya no se elige en Preferencias) (themes/emotes/
     default.AdiumEmoticonset) es Noto Emoji, armado con

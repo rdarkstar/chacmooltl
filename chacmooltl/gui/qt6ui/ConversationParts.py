@@ -91,6 +91,8 @@ class ConversationToolbar(QToolBar):
         self.session = session
         self.on_encryption = None      # lo pone la conversación
         self.on_fingerprints = None    # idem: ventana de huellas
+        self.on_call = None            # idem: llamar (con video: bool)
+        self._calls_visible = False
         self.encryption_is_room = False  # idem: textos de sala
         self._encryption_state = None
         self.setFocusPolicy(Qt.NoFocus)
@@ -204,6 +206,19 @@ class ConversationToolbar(QToolBar):
                 self._icon(theme.tool_nudge, fallback=self._emote_icon(':S'),
                            standard=QStyle.SP_MessageBoxWarning))
 
+        # llamadas de Telegram: solo en chats con una persona y si
+        # py-tgcalls está instalado (los muestra la conversación)
+        self.addSeparator()
+        self.call = self._add(
+            _('Voice call'), lambda: self._on_call(False),
+            self._icon(None, theme_names=('call-start', 'phone'),
+                       fallback=self._emote_icon(u'\U0001f4de')))
+        self.video_call = self._add(
+            _('Video call'), lambda: self._on_call(True),
+            self._icon(None, theme_names=('camera-web', 'camera-video'),
+                       fallback=self._emote_icon(u'\U0001f4f9')))
+        self.set_calls_visible(self._calls_visible)
+
         self.invite = self.invite_file_transfer = None
         if has(Session.SERVICE_CONTACT_INVITE):
             self.addSeparator()
@@ -253,6 +268,21 @@ class ConversationToolbar(QToolBar):
         self.toggle_avatar = self._add(_('Hide/Show avatar'),
                                        handler.on_toggle_avatar_selected)
         self.update_toggle_avatar_icon(self.session.config.b_show_info)
+
+    def _on_call(self, video):
+        if self.on_call is not None:
+            self.on_call(video)
+
+    def set_calls_visible(self, visible):
+        '''muestra u oculta los botones de llamar'''
+        self._calls_visible = bool(visible)
+        for action in (getattr(self, 'call', None),
+                       getattr(self, 'video_call', None)):
+            if action is not None:
+                try:
+                    action.setVisible(self._calls_visible)
+                except RuntimeError:
+                    pass       # la conversación ya se cerró
 
     def _on_encryption(self):
         if self.on_encryption is not None:

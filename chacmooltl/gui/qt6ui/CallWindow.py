@@ -1,0 +1,376 @@
+# -*- coding: utf-8 -*-
+#    This file is part of Chac Mool TL.
+#
+#    Chac Mool TL is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation; either version 3 of the License, or
+#    (at your option) any later version.
+'''Ventana de las llamadas de voz y de video (Telegram).
+
+CallManager escucha el evento call_state de la sesión y abre una ventana
+por llamada: la que llega (Contestar / Rechazar, con timbre), la nuestra
+mientras suena y la que está en curso (duración, silenciar, colgar y el
+video del otro, si manda).
+'''
+
+import os
+import time
+
+from PySide6.QtCore import Qt, QTimer, QSize
+from PySide6.QtGui import QImage, QPixmap, QPainter, QColor
+from PySide6.QtWidgets import (QWidget, QLabel, QPushButton, QVBoxLayout,
+                               QHBoxLayout, QSizePolicy, QApplication)
+
+import e3
+import extension
+
+from . import utils
+
+SOUNDS = os.path.join(os.path.dirname(os.path.abspath(e3.__file__)), '..',
+                      'data', 'sounds')
+RING_EVERY = 3000          # ms entre timbres
+RINGBACK_EVERY = 4000      # ms entre tonos de «está sonando»
+CLOSE_AFTER = 2500         # ms que se ve por qué terminó la llamada
+FRAME_EVERY = 40           # ms entre revisiones del video
+
+
+def format_duration(seconds):
+    seconds = int(seconds)
+    if seconds >= 3600:
+        return '%d:%02d:%02d' % (seconds // 3600, seconds // 60 % 60,
+                                 seconds % 60)
+    return '%d:%02d' % (seconds // 60, seconds % 60)
+
+
+def frame_to_image(width, height, data):
+    '''QImage de un cuadro de video: I420 (lo normal) o RGBA. Con numpy se
+    ve a color; sin numpy, en blanco y negro (solo la luminancia)'''
+    if width <= 0 or height <= 0 or not data:
+        return QImage()
+    data = bytes(data)
+    if len(data) == width * height * 4:
+        return QImage(data, width, height, width * 4,
+                      QImage.Format_RGBA8888).copy()
+    luma = width * height
+    chroma_w, chroma_h = (width + 1) // 2, (height + 1) // 2
+    chroma = chroma_w * chroma_h
+    if len(data) < luma + 2 * chroma:
+        return QImage()
+    try:
+        import numpy
+    except ImportError:
+        return QImage(data[:luma], width, height, width,
+                      QImage.Format_Grayscale8).copy()
+    y = numpy.frombuffer(data, numpy.uint8, luma).reshape(height, width)
+    u = numpy.frombuffer(data, numpy.uint8, chroma, luma).reshape(
+        chroma_h, chroma_w)
+    v = numpy.frombuffer(data, numpy.uint8, chroma, luma + chroma).reshape(
+        chroma_h, chroma_w)
+    u = u.repeat(2, 0).repeat(2, 1)[:height, :width].astype(numpy.int32) - 128
+    v = v.repeat(2, 0).repeat(2, 1)[:height, :width].astype(numpy.int32) - 128
+    c = (y.astype(numpy.int32) - 16) * 298
+    rgb = numpy.empty((height, width, 3), numpy.uint8)
+    rgb[..., 0] = numpy.clip((c + 409 * v + 128) >> 8, 0, 255)
+    rgb[..., 1] = numpy.clip((c - 100 * u - 208 * v + 128) >> 8, 0, 255)
+    rgb[..., 2] = numpy.clip((c + 516 * u + 128) >> 8, 0, 255)
+    buffer = rgb.tobytes()
+    return QImage(buffer, width, height, width * 3,
+                  QImage.Format_RGB888).copy()
+
+
+class VideoView(QWidget):
+    '''el video del otro, escalado sin deformarlo, en fondo negro'''
+
+    def __init__(self, parent=None):
+        QWidget.__init__(self, parent)
+        self.image = QImage()
+        self.setMinimumSize(320, 180)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+
+    def set_image(self, image):
+        self.image = image
+        self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), QColor('#101010'))
+        if not self.image.isNull():
+            size = self.image.size().scaled(self.size(), Qt.KeepAspectRatio)
+            x = (self.width() - size.width()) // 2
+            y = (self.height() - size.height()) // 2
+            painter.setRenderHint(QPainter.SmoothPixmapTransform)
+            painter.drawImage(x, y, self.image.scaled(
+                size, Qt.IgnoreAspectRatio, Qt.SmoothTransformation))
+        painter.end()
+
+
+class CallWindow(QWidget):
+    '''una llamada con una persona'''
+
+    def __init__(self, manager, account, info):
+        QWidget.__init__(self, None, Qt.Window)
+        self.manager = manager
+        self.session = manager.session
+        self.account = account
+        self.info = dict(info)
+        self.state = None
+        self.finished = False
+        self._frame_number = None
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.setWindowIcon(utils.app_icon())
+        contact = self.session.contacts.safe_get(account)
+        self.name = contact.display_name or account
+
+        self.avatar = QLabel()
+        self.avatar.setAlignment(Qt.AlignCenter)
+        self.avatar.setPixmap(utils.avatar_pixmap(contact.picture, 112,
+                                                  radius_factor=0.5))
+        self.title = QLabel(self.name)
+        self.title.setTextFormat(Qt.PlainText)
+        self.title.setAlignment(Qt.AlignCenter)
+        font = self.title.font()
+        font.setPointSizeF(font.pointSizeF() * 1.4)
+        font.setBold(True)
+        self.title.setFont(font)
+        self.status = QLabel()
+        self.status.setAlignment(Qt.AlignCenter)
+        self.video = VideoView()
+        self.video.hide()
+
+        self.answer = self._button(_('Answer'), '#2e9e4f',
+                                   lambda: self._answer(False))
+        self.answer_video = self._button(_('Answer with video'), '#2e9e4f',
+                                         lambda: self._answer(True))
+        self.decline = self._button(_('Decline'), '#d64541', self._hangup)
+        self.mute = self._button(_('Mute'), None, self._toggle_mute)
+        self.mute.setCheckable(True)
+        self.hangup = self._button(_('Hang up'), '#d64541', self._hangup)
+
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        for button in (self.answer, self.answer_video, self.decline,
+                       self.mute, self.hangup):
+            buttons.addWidget(button)
+        buttons.addStretch(1)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setSpacing(10)
+        layout.addWidget(self.video, 0)
+        layout.addStretch(1)
+        layout.addWidget(self.avatar)
+        layout.addWidget(self.title)
+        layout.addWidget(self.status)
+        layout.addStretch(1)
+        layout.addLayout(buttons)
+        self.layout_ = layout
+        self.resize(380, 360)
+
+        self.clock = QTimer(self)
+        self.clock.timeout.connect(self._tick)
+        self.clock.start(1000)
+        self.frames = QTimer(self)
+        self.frames.timeout.connect(self._check_frame)
+        self.ring = QTimer(self)
+        self.ring.timeout.connect(self._ring)
+
+    def _button(self, text, color, callback):
+        button = QPushButton(text)
+        button.setMinimumHeight(34)
+        button.setFocusPolicy(Qt.TabFocus)
+        if color:
+            button.setStyleSheet(
+                'QPushButton { background: %s; color: white; border: none;'
+                ' border-radius: 17px; padding: 4px 16px; font-weight: bold;'
+                ' } QPushButton:hover { background: %s; }'
+                % (color, QColor(color).lighter(115).name()))
+        button.clicked.connect(lambda *args: callback())
+        return button
+
+    # --- estados ---
+
+    def set_state(self, state, info):
+        self.info.update(info)
+        self.state = state
+        video = bool(self.info.get('video'))
+        incoming = state == 'incoming'
+        self.answer.setVisible(incoming)
+        self.answer_video.setVisible(incoming and video)
+        self.decline.setVisible(incoming)
+        self.mute.setVisible(state in ('outgoing', 'active'))
+        self.hangup.setVisible(state in ('outgoing', 'active'))
+        self.mute.setChecked(bool(self.info.get('muted')))
+        self.mute.setText(_('Unmute') if self.info.get('muted')
+                          else _('Mute'))
+        if incoming:
+            self.setWindowTitle(_('Incoming call - %s') % self.name)
+            self.status.setText(_('Incoming video call...') if video
+                                else _('Incoming call...'))
+            self._start_ring('ring.wav', RING_EVERY)
+        elif state == 'outgoing':
+            self.setWindowTitle(_('Call - %s') % self.name)
+            self.status.setText(_('Calling...'))
+            self._start_ring('ringback.wav', RINGBACK_EVERY)
+        elif state == 'active':
+            self.setWindowTitle(_('Call - %s') % self.name)
+            self.ring.stop()
+            self._tick()
+            if not self.frames.isActive():
+                self.frames.start(FRAME_EVERY)
+
+    def ended(self, info):
+        self.info.update(info)
+        self.finished = True
+        self.ring.stop()
+        self.frames.stop()
+        self.clock.stop()
+        for button in (self.answer, self.answer_video, self.decline,
+                       self.mute, self.hangup):
+            button.hide()
+        reason = info.get('reason')
+        duration = info.get('duration') or 0
+        texts = {
+            'declined': _('%s declined the call') % self.name,
+            'busy': _('%s is busy on another call') % self.name,
+            'no-answer': _('%s did not answer') % self.name,
+            'missed': _('Missed call'),
+        }
+        if reason == 'failed':
+            text = _('The call failed')
+            if info.get('error'):
+                text += '\n' + str(info['error'])
+        elif duration:
+            text = _('Call ended (%s)') % format_duration(duration)
+        else:
+            text = texts.get(reason, _('Call ended'))
+        self.status.setText(text)
+        self.video.hide()
+        self.avatar.show()
+        self.layout_.setStretch(0, 0)
+        self.layout_.setStretch(1, 1)
+        self.layout_.setStretch(5, 1)
+        QTimer.singleShot(CLOSE_AFTER if reason != 'failed' else 6000,
+                          self.close)
+
+    def _tick(self):
+        if self.state != 'active' or self.finished:
+            return
+        start = self.info.get('start')
+        text = format_duration(time.time() - start) if start else ''
+        if self.info.get('muted'):
+            text += ' - ' + _('microphone muted')
+        self.status.setText(text)
+
+    def _check_frame(self):
+        frame = self.session.call_frame(self.account)
+        if frame is None or frame[3] == self._frame_number:
+            return
+        self._frame_number = frame[3]
+        image = frame_to_image(frame[0], frame[1], frame[2])
+        if image.isNull():
+            return
+        if not self.video.isVisible():
+            self.avatar.hide()
+            self.video.show()
+            # el video se queda con todo el espacio que sobra
+            self.layout_.setStretch(0, 1)
+            self.layout_.setStretch(1, 0)
+            self.layout_.setStretch(5, 0)
+            if self.width() < 640:
+                self.resize(QSize(720, 560))
+        self.video.set_image(image)
+
+    # --- sonidos ---
+
+    def _start_ring(self, name, every):
+        self._ring_path = os.path.join(SOUNDS, name)
+        self._ring()
+        self.ring.start(every)
+
+    def _ring(self):
+        player = self.manager.sound_player
+        if player is not None and os.path.exists(self._ring_path):
+            try:
+                player.play(self._ring_path)
+            except Exception:
+                pass
+
+    # --- botones ---
+
+    def _answer(self, video):
+        self.ring.stop()
+        self.answer.setEnabled(False)
+        self.answer_video.setEnabled(False)
+        self.status.setText(_('Connecting...'))
+        self.session.call_answer(self.account, video)
+
+    def _hangup(self):
+        if not self.finished:
+            self.session.call_hangup(self.account)
+
+    def _toggle_mute(self):
+        self.session.call_mute(self.account, self.mute.isChecked())
+
+    def closeEvent(self, event):
+        if not self.finished:
+            self.session.call_hangup(self.account)
+        self.ring.stop()
+        self.frames.stop()
+        self.clock.stop()
+        self.manager.forget(self.account, self)
+        QWidget.closeEvent(self, event)
+
+
+class CallManager(object):
+    '''abre y lleva las ventanas de las llamadas de una sesión'''
+
+    def __init__(self, session):
+        self.session = session
+        self.windows = {}
+        try:
+            self.sound_player = extension.get_and_instantiate('sound',
+                                                              session)
+        except Exception:
+            self.sound_player = None
+        session.signals.call_state.subscribe(self._on_call_state)
+
+    def _on_call_state(self, account, state, info):
+        window = self.windows.get(account)
+        if state == 'ended':
+            if window is None:
+                if info.get('reason') not in ('failed',):
+                    return
+                window = self._open(account, info)
+            window.ended(info)
+            return
+        if window is None or window.finished:
+            window = self._open(account, info)
+        window.set_state(state, info)
+        if state == 'incoming':
+            window.show()
+            window.raise_()
+            window.activateWindow()
+            QApplication.alert(window)
+
+    def _open(self, account, info):
+        old = self.windows.pop(account, None)
+        if old is not None:
+            old.finished = True
+            old.close()
+        window = CallWindow(self, account, info)
+        self.windows[account] = window
+        window.show()
+        return window
+
+    def forget(self, account, window):
+        if self.windows.get(account) is window:
+            del self.windows[account]
+
+    def close(self):
+        try:
+            self.session.signals.call_state.unsubscribe(self._on_call_state)
+        except Exception:
+            pass
+        for window in list(self.windows.values()):
+            window.close()
+        self.windows = {}
