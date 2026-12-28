@@ -74,11 +74,17 @@ class Session(e3.Session):
 
     # Telegram solo dice «en línea» o no: disponible e invisible
     STATUSES = [e3.status.ONLINE, e3.status.OFFLINE]
+    # el estado automático por inactividad: «Inactivo», que para Telegram
+    # es desconectado (los demás ven «últ. vez...», como en sus apps); no
+    # se elige a mano
+    AUTO_AWAY_STATUSES = [e3.status.IDLE]
 
     def set_status(self, status):
-        '''ocupado se toma como disponible; ausente e inactivo, como
-        invisible (así los trataba ya: Telegram no tiene esos estados)'''
-        if status not in self.STATUSES:
+        '''ocupado se toma como disponible; ausente, como invisible
+        (Telegram no tiene esos estados). Inactivo solo lo pone el estado
+        automático'''
+        if status not in self.STATUSES and \
+                status not in self.AUTO_AWAY_STATUSES:
             status = e3.status.ONLINE if status == e3.status.BUSY \
                 else e3.status.OFFLINE
         e3.Session.set_status(self, status)

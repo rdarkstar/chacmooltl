@@ -30,6 +30,11 @@ GRACE_SECONDS = 20
 STATUSES = (e3.status.AWAY, e3.status.IDLE)
 
 
+def auto_statuses(session):
+    '''los estados que puede poner el estado automático en esta sesión'''
+    return list(getattr(session, 'AUTO_AWAY_STATUSES', None) or STATUSES)
+
+
 def setup_config(config):
     config.get_or_set('b_auto_away', True)
     config.get_or_set('i_auto_away_minutes', 5)
@@ -91,9 +96,13 @@ class AutoAway(object):
         target = config.i_auto_away_status
         if target not in STATUSES:
             target = e3.status.AWAY
-        allowed = getattr(self.session, 'STATUSES', None) or STATUSES
+        automatic = auto_statuses(self.session)
+        if target not in automatic:
+            # Telegram: solo Inactivo
+            target = automatic[0]
+        allowed = list(getattr(self.session, 'STATUSES', None) or
+                       STATUSES) + list(automatic)
         if target not in allowed:
-            # el protocolo no tiene ausente ni inactivo (Telegram)
             return
         log.info('auto away: idle %d s, changing to %s', idle, target)
         self.previous = current

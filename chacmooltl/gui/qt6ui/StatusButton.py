@@ -55,7 +55,8 @@ class StatusButton(QToolButton):
         '''muestra el ícono del estado stat'''
         if stat not in e3.status.STATUS:
             stat = e3.status.ONLINE
-        if stat not in self.statuses:
+        automatic = getattr(self.session, 'AUTO_AWAY_STATUSES', None) or ()
+        if stat not in self.statuses and stat not in automatic:
             stat = e3.status.ONLINE if stat == e3.status.BUSY or \
                 e3.status.OFFLINE not in self.statuses else e3.status.OFFLINE
         self.status = stat

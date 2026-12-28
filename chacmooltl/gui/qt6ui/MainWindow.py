@@ -44,10 +44,24 @@ class StatusCombo(QComboBox):
             self._on_status_changed)
 
     def _select(self, stat):
-        index = self.findData(stat)
-        if index >= 0:
-            self.blockSignals(True)
-            self.setCurrentIndex(index)
+        automatic = getattr(self.session, 'AUTO_AWAY_STATUSES', None) or ()
+        regular = getattr(self.session, 'STATUSES', None) or \
+            e3.status.ORDERED
+        self.blockSignals(True)
+        try:
+            # el estado automático (Telegram: Inactivo) no se elige a mano:
+            # se muestra mientras dura y luego se quita
+            for row in reversed(range(self.count())):
+                if self.itemData(row) not in regular and \
+                        self.itemData(row) != stat:
+                    self.removeItem(row)
+            if self.findData(stat) < 0 and stat in automatic:
+                self.addItem(utils.status_icon(stat),
+                             e3.status.STATUS[stat], stat)
+            index = self.findData(stat)
+            if index >= 0:
+                self.setCurrentIndex(index)
+        finally:
             self.blockSignals(False)
 
     def _on_changed(self, index):

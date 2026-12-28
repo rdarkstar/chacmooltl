@@ -334,11 +334,15 @@ class GeneralPage(Page):
         check = self.append_check(_('Change my status when I am inactive'),
                                   'session.config.b_auto_away')
         statuses = [(e3.status.AWAY, _('Away')), (e3.status.IDLE, _('Idle'))]
+        # Telegram: solo Inactivo
+        automatic = AutoAway.auto_statuses(self.session)
         combo = QComboBox()
         for stat, label in statuses:
-            combo.addItem(utils.status_icon(stat), label, stat)
+            if stat in automatic:
+                combo.addItem(utils.status_icon(stat), label, stat)
         combo.setCurrentIndex(max(0, combo.findData(
             config.i_auto_away_status)))
+        combo.setEnabled(combo.count() > 1)
         combo.currentIndexChanged.connect(
             lambda i: setattr(config, 'i_auto_away_status',
                               combo.itemData(i)))
