@@ -128,11 +128,13 @@ class Calls(object):
                     cameras[0], audio_flags=MediaStream.Flags.IGNORE).camera
         if os.name == 'posix' and shutil.which('ffmpeg'):
             command = ['ffmpeg', '-hide_banner', '-loglevel', 'error',
-                       '-fflags', 'nobuffer', '-f', 'pulse',
+                       '-fflags', 'nobuffer', '-probesize', '32',
+                       '-analyzeduration', '0', '-f', 'pulse',
                        '-fragment_size',
                        str(SAMPLE_RATE // 50 * 2 * CHANNELS),
                        '-i', 'default', '-f', 's16le', '-ac', str(CHANNELS),
-                       '-ar', str(SAMPLE_RATE), 'pipe:1']
+                       '-ar', str(SAMPLE_RATE), '-flush_packets', '1',
+                       'pipe:1']
             microphone = AudioStream(
                 MediaSource.SHELL,
                 ' '.join(shlex.quote(part) for part in command), audio)
@@ -188,6 +190,10 @@ class Calls(object):
             if account not in self.current:
                 await self._discard(account)    # colgamos mientras sonaba
                 return
+            # mientras sonaba, ffmpeg ya estaba grabando y nadie leía: todo
+            # eso se quedaba en cola y el otro nos oía con segundos de
+            # retraso. Se vuelve a abrir el micrófono para empezar al día
+            await self.calls.play(int(account), self._stream(video))
             await self._start_record(account)
         except Exception as ex:
             name = type(ex).__name__
