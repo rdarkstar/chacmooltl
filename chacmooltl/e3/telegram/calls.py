@@ -140,8 +140,9 @@ class Calls(object):
             # nadie lee el micrófono, y eso se oía después con retraso
             relay = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                  'mic_relay.py')
-            if sys.executable and os.path.exists(relay):
-                command = [sys.executable, '-I', relay] + command
+            python = self._python()
+            if python and os.path.exists(relay):
+                command = [python, '-I', relay] + command
             microphone = AudioStream(
                 MediaSource.SHELL,
                 ' '.join(shlex.quote(part) for part in command), audio)
@@ -153,6 +154,19 @@ class Calls(object):
         stream = MediaStream(microphones[0], audio_parameters=audio,
                              video_flags=MediaStream.Flags.IGNORE)
         return Stream(microphone=stream.microphone, camera=camera_stream)
+
+    @staticmethod
+    def _python():
+        '''nombre de este Python para el comando del micrófono. NTgCalls
+        busca el programa en el PATH y no acepta rutas completas
+        («/usr/bin/python3» da «No existe el archivo»); None si este
+        Python no se encuentra así'''
+        here = os.path.realpath(sys.executable or '')
+        for name in (os.path.basename(sys.executable or ''), 'python3'):
+            found = shutil.which(name) if name else None
+            if found and os.path.realpath(found) == here:
+                return name
+        return None
 
     def _record(self, video):
         from pytgcalls import MediaDevices
