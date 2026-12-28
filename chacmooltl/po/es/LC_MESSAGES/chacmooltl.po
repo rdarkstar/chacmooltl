@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 14:33-0600\n"
+"POT-Creation-Date: 2026-12-28 15:26-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -1014,6 +1014,14 @@ msgstr "No muestra ningún ícono junto al reloj."
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
 msgstr "Sin ícono"
+
+#: gui/qt6ui/Appearance.py
+msgid "Luna (classic)"
+msgstr "Luna (clásico)"
+
+#: gui/qt6ui/Appearance.py
+msgid "System"
+msgstr "Del sistema"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
@@ -2858,6 +2866,14 @@ msgid "Left"
 msgstr "Izquierda"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Luna gives the windows the colors of the classic messengers: beige windows, "
+"blue selection and rounded buttons."
+msgstr ""
+"Luna les da a las ventanas los colores de los mensajeros clásicos: ventanas "
+"beige, selección azul y botones redondeados."
+
+#: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "Ventana principal"
 
@@ -3096,8 +3112,8 @@ msgid "The language changes the next time you open the program."
 msgstr "El idioma cambia la próxima vez que abras el programa."
 
 #: gui/qt6ui/Preferences.py
-msgid "Theme"
-msgstr "Tema"
+msgid "Theme and appearance"
+msgstr "Tema y apariencia"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
@@ -3142,6 +3158,10 @@ msgstr "Panel de usuario:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Eventos del usuario:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Window colors and style:"
+msgstr "Colores y estilo de las ventanas:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"

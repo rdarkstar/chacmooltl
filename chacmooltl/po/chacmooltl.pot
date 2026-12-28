@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 14:33-0600\n"
+"POT-Creation-Date: 2026-12-28 15:26-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -892,6 +892,14 @@ msgstr ""
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
+msgstr ""
+
+#: gui/qt6ui/Appearance.py
+msgid "Luna (classic)"
+msgstr ""
+
+#: gui/qt6ui/Appearance.py
+msgid "System"
 msgstr ""
 
 #: gui/qt6ui/AvatarChooser.py
@@ -2904,6 +2912,16 @@ msgid "Seconds:"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
+msgid "Window colors and style:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"Luna gives the windows the colors of the classic messengers: beige windows, "
+"blue selection and rounded buttons."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
 msgid "Image theme"
 msgstr ""
 
@@ -2970,7 +2988,7 @@ msgid "Notifications"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
-msgid "Theme"
+msgid "Theme and appearance"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py

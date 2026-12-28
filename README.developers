@@ -342,6 +342,16 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     MessageActionPhoneCall que describe_call() convierte en «Llamada
     saliente (3:24)», «Llamada perdida»...
 
+* Apariencia
+  - gui/qt6ui/Appearance.py: «system» (el estilo y la paleta con que
+    arrancó Qt) o «luna» (Fusion + paleta + hoja de estilos de Qt, con los
+    colores del tema Luna). Las flechas, la palomita y el punto de las
+    casillas se dibujan con QPainter al aplicarla (en la carpeta de caché,
+    luna-1/): no hay gráficos ajenos. Es de todo el programa: config
+    «appearance» del programa (para la ventana de entrar) y de la cuenta
+    (la que cambia Preferencias → Tema y apariencia; chacmooltl.py la
+    copia al programa y la aplica al momento).
+
 * Emojis
   - El tema de emoticonos (el único; ya no se elige en Preferencias) (themes/emotes/
     default.AdiumEmoticonset) es Noto Emoji, armado con

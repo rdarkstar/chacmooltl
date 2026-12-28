@@ -68,6 +68,9 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
 * Editor visual de cómo se ve la lista de contactos (Preferencias → Ventana
   principal): qué dato va en cada renglón, con qué estilo y color, y una
   vista previa.
+* Apariencia **Luna** (Preferencias → Tema y apariencia): ventanas beige,
+  selección azul y botones redondeados, como los mensajeros clásicos; o la
+  del sistema.
 * Temas de imagen y de sonido, notificaciones, estado automático de ausente
   (en XMPP), historial guardado en el equipo y complementos.
 

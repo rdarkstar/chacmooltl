@@ -263,6 +263,13 @@ class Controller(object):
 
     def start(self, account=None):
         '''the entry point to the class'''
+        # la apariencia elegida (del sistema o Luna), desde la ventana de
+        # entrar
+        try:
+            from gui.qt6ui import Appearance
+            Appearance.apply(self.config.get_or_set('appearance', 'system'))
+        except Exception:
+            log.exception('could not apply the appearance')
         windowcls = extension.get_default('window frame')
         self.window = windowcls(self.close_session) # main window
         self._set_location(self.window)
@@ -436,6 +443,8 @@ class Controller(object):
             try:
                 self.session.config.unsubscribe(self._on_image_theme_changed,
                                                 'image_theme')
+                self.session.config.unsubscribe(self._on_appearance_changed,
+                                                'appearance')
             except Exception:
                 pass  # no se llegó a suscribir (no inició sesión)
             signals = self.session.signals
@@ -545,6 +554,23 @@ class Controller(object):
         # cambiar el tema de imágenes en Preferencias se aplica en el momento
         self.session.config.subscribe(self._on_image_theme_changed,
                                       'image_theme')
+        # la apariencia (del sistema o Luna) es de todo el programa: la que
+        # se elija en Preferencias queda también para la ventana de entrar
+        self.session.config.get_or_set(
+            'appearance', self.config.get_or_set('appearance', 'system'))
+        self._on_appearance_changed(self.session.config.appearance)
+        self.session.config.subscribe(self._on_appearance_changed,
+                                      'appearance')
+
+    def _on_appearance_changed(self, name):
+        try:
+            from gui.qt6ui import Appearance
+            Appearance.apply(name)
+            if self.config.appearance != name:
+                self.config.appearance = name
+                self.config.save(self.config_path)
+        except Exception:
+            log.exception('could not change the appearance')
 
     def _on_image_theme_changed(self, image_name):
         '''aplica el tema de imágenes nuevo a la lista de contactos, al botón

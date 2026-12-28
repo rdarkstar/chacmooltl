@@ -773,6 +773,22 @@ class ThemeList(QTabWidget):
 class ThemePage(Page):
     def __init__(self, session):
         Page.__init__(self, session)
+        # apariencia de las ventanas: la del sistema o Luna
+        from . import Appearance
+        self.appearance = QComboBox()
+        for key, label in Appearance.labels():
+            self.appearance.addItem(label, key)
+        self.appearance.setCurrentIndex(max(0, self.appearance.findData(
+            session.config.get_or_set('appearance', Appearance.current()))))
+        self.appearance.currentIndexChanged.connect(
+            lambda i: setattr(session.config, 'appearance',
+                              self.appearance.itemData(i)))
+        self.append_markup('<b>%s</b>' % _('Appearance'))
+        self.append_row(self.labeled(_('Window colors and style:'),
+                                     self.appearance))
+        self.append_note(_('Luna gives the windows the colors of the classic '
+                           'messengers: beige windows, blue selection and '
+                           'rounded buttons.'))
         self.tabs = ThemeList(self)
         self.tabs.append_theme_tab(_('Image theme'), gui.theme.image_themes,
                                    'session.config.image_theme')
@@ -1036,7 +1052,7 @@ class Preferences(QWidget):
             (QStyle.SP_MediaVolume, _('Sounds'), SoundPage),
             (QStyle.SP_MessageBoxInformation, _('Notifications'),
              NotificationPage),
-            (QStyle.SP_DirIcon, _('Theme'), ThemePage),
+            (QStyle.SP_DirIcon, _('Theme and appearance'), ThemePage),
             (QStyle.SP_ComputerIcon, _('Extensions'), ExtensionPage),
             (QStyle.SP_DriveNetIcon, _('Plugins'), PluginPage),
         ]

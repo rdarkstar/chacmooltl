@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 14:33-0600\n"
+"POT-Creation-Date: 2026-12-28 15:26-0600\n"
 "PO-Revision-Date: 2012-12-20 10:49+0000\n"
 "Last-Translator: Natan Juszkiewicz <Unknown>\n"
 "Language-Team: hebrew <LL@li.org>\n"
@@ -901,6 +901,14 @@ msgstr ""
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
+msgstr ""
+
+#: gui/qt6ui/Appearance.py
+msgid "Luna (classic)"
+msgstr ""
+
+#: gui/qt6ui/Appearance.py
+msgid "System"
 msgstr ""
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
@@ -2700,6 +2708,12 @@ msgid "Left"
 msgstr "שמאל"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Luna gives the windows the colors of the classic messengers: beige windows, "
+"blue selection and rounded buttons."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "חלון ראשי"
 
@@ -2934,8 +2948,8 @@ msgid "The language changes the next time you open the program."
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
-msgid "Theme"
-msgstr "ערכת עיצוב"
+msgid "Theme and appearance"
+msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
@@ -2977,6 +2991,10 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "אירועי משתמשים:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Window colors and style:"
+msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
