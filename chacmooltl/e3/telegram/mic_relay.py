@@ -5,14 +5,18 @@
 #    it under the terms of the GNU General Public License as published by
 #    the Free Software Foundation; either version 3 of the License, or
 #    (at your option) any later version.
-'''Puente del micrófono para las llamadas (Linux).
+'''Puente del sonido de las llamadas (Linux), sin colas que atrasen.
 
-Uso: python3 mic_relay.py ffmpeg [opciones de ffmpeg...]
+Micrófono:  python3 mic_relay.py ffmpeg [opciones...]
+    Corre ffmpeg y pasa su sonido (PCM) a la salida. Lee a ffmpeg todo el
+    tiempo y guarda solo lo último (unos 100 ms): si NTgCalls todavía no
+    lee (la llamada está sonando) o se atrasa, lo viejo se tira en lugar
+    de oírse después con segundos de retraso.
 
-Corre ffmpeg y pasa su sonido (PCM) a la salida, pero sin dejar que se
-haga cola: lee a ffmpeg todo el tiempo y guarda solo lo último (unos 100
-ms). Así, si NTgCalls todavía no lee (la llamada está sonando) o se atrasa,
-lo viejo se tira en lugar de oírse después con segundos de retraso.
+Bocinas:    python3 mic_relay.py --play BYTES ffmpeg [opciones...]
+    Al revés: lee el sonido que llega (de NTgCalls, por la entrada) y se
+    lo pasa a ffmpeg, que lo toca. Si se junta más de ~200 ms (pedazos de
+    BYTES), lo viejo se tira.
 
 No importa nada de Chac Mool TL: NTgCalls lo corre como programa aparte.
 '''
@@ -26,18 +30,30 @@ import threading
 
 CHUNK = 1920          # 20 ms de 48 kHz, mono, 16 bits
 KEEP = 5              # pedazos que se guardan (100 ms)
+PLAY_KEEP = 10        # para las bocinas, un poco más (200 ms): la red
+                      # entrega a tirones
 F_SETPIPE_SZ = 1031   # Linux: tamaño del tubo hacia NTgCalls
 
 
-def main(command):
+def main(command, play=False, chunk=CHUNK):
+    if play:
+        # tocar: ntgcalls -> (entrada) -> nosotros -> ffmpeg
+        process = subprocess.Popen(command, stdin=subprocess.PIPE,
+                                   stdout=subprocess.DEVNULL, bufsize=0)
+        source, target = 0, process.stdin.fileno()
+        keep = PLAY_KEEP
+    else:
+        # grabar: ffmpeg -> nosotros -> (salida) -> ntgcalls
+        process = subprocess.Popen(command, stdout=subprocess.PIPE,
+                                   stdin=subprocess.DEVNULL, bufsize=0)
+        source, target = process.stdout.fileno(), 1
+        keep = KEEP
     try:
         import fcntl
-        fcntl.fcntl(1, F_SETPIPE_SZ, 4096)    # lo menos posible en el tubo
+        fcntl.fcntl(target, F_SETPIPE_SZ, 4096)  # lo menos posible en el tubo
     except Exception:
         pass
-    process = subprocess.Popen(command, stdout=subprocess.PIPE,
-                               stdin=subprocess.DEVNULL, bufsize=0)
-    queue = collections.deque(maxlen=KEEP)
+    queue = collections.deque(maxlen=keep)
     ready = threading.Condition()
     state = {'done': False}
 
@@ -45,20 +61,21 @@ def main(command):
         pending = b''
         try:
             while True:
-                data = os.read(process.stdout.fileno(), 65536)
+                data = os.read(source, 65536)
                 if not data:
                     break
                 pending += data
-                while len(pending) >= CHUNK:
+                while len(pending) >= chunk:
                     with ready:
-                        queue.append(pending[:CHUNK])
+                        queue.append(pending[:chunk])
                         ready.notify()
-                    pending = pending[CHUNK:]
+                    pending = pending[chunk:]
         except OSError:
             pass
-        with ready:
-            state['done'] = True
-            ready.notify()
+        finally:
+            with ready:
+                state['done'] = True
+                ready.notify()
 
     thread = threading.Thread(target=read, daemon=True)
     thread.start()
@@ -69,22 +86,37 @@ def main(command):
                     ready.wait()
                 if not queue:
                     break
-                chunk = queue.popleft()
-            view = memoryview(chunk)
+                piece = queue.popleft()
+            view = memoryview(piece)
             while view:
-                written = os.write(1, view)
+                written = os.write(target, view)
                 view = view[written:]
     except (OSError, KeyboardInterrupt):
-        pass                  # NTgCalls cerró el tubo: terminó la llamada
+        pass                  # se cerró el tubo: terminó la llamada
     finally:
         try:
-            process.send_signal(signal.SIGTERM)
-            process.wait(2)
+            if play:
+                process.stdin.close()
+        except Exception:
+            pass
+        try:
+            if play:
+                process.wait(1)        # que toque lo que le queda
+        except Exception:
+            pass
+        try:
+            if process.poll() is None:
+                process.send_signal(signal.SIGTERM)
+                process.wait(2)
         except Exception:
             process.kill()
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
-        sys.exit('uso: mic_relay.py ffmpeg [opciones...]')
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    if args[:1] == ['--play'] and len(args) > 2:
+        main(args[2:], play=True, chunk=int(args[1]))
+    elif args:
+        main(args)
+    else:
+        sys.exit('uso: mic_relay.py [--play BYTES] ffmpeg [opciones...]')

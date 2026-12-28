@@ -283,7 +283,10 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     MediaSource.SHELL busca el programa en el PATH: no acepta rutas
     completas, así que el puente se llama con «python3» (o el nombre de
     sys.executable), no con /usr/bin/python3. En
-    Windows, la de NTgCalls. Bocinas: RecordStream con el primer
+    Windows, la de NTgCalls. Bocinas en Linux: MediaSource.SHELL hacia
+    «mic_relay.py --play», que pasa el sonido a ffmpeg -f pulse con
+    -buffer_duration 60 y tira lo que se junte de más de 200 ms (con el
+    SpeakerDevice de NTgCalls se oía 3-4 s tarde); en Windows, el primer
     SpeakerDevice; video recibido: filtro stream_frame (INCOMING, CAMERA),
     se guarda el último cuadro (I420) y la ventana lo pide cada 40 ms
     (session.call_frame); gui/qt6ui/CallWindow.frame_to_image lo pasa a

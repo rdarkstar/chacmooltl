@@ -172,6 +172,31 @@ class Calls(object):
         from pytgcalls import MediaDevices
         from pytgcalls.types import RecordStream
         from pytgcalls.types.raw import AudioParameters
+        relay = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             'mic_relay.py')
+        python = self._python()
+        if os.name == 'posix' and shutil.which('ffmpeg') and python and \
+                os.path.exists(relay):
+            # el sonido que llega lo toca ffmpeg con un búfer chico: con
+            # las bocinas de NTgCalls se oía con 3 o 4 segundos de retraso
+            from ntgcalls import MediaSource
+            from pytgcalls.types.raw import AudioStream, Stream
+            rate, channels = SAMPLE_RATE, 2
+            command = [python, '-I', relay, '--play',
+                       str(rate // 50 * 2 * channels),
+                       'ffmpeg', '-hide_banner', '-loglevel', 'error',
+                       '-fflags', 'nobuffer', '-probesize', '32',
+                       '-analyzeduration', '0', '-f', 's16le',
+                       '-ar', str(rate), '-ac', str(channels), '-i', 'pipe:0',
+                       '-f', 'pulse', '-buffer_duration', '60',
+                       '-name', 'Chac Mool TL', '-stream_name',
+                       'Telegram', 'default']
+            speaker = AudioStream(
+                MediaSource.SHELL,
+                ' '.join(shlex.quote(part) for part in command),
+                AudioParameters(rate, channels))
+            record = RecordStream(camera=bool(video))
+            return Stream(microphone=speaker, camera=record.camera)
         speakers = list(MediaDevices.speaker_devices())
         if not speakers:
             raise RuntimeError(_('No speakers were found'))
