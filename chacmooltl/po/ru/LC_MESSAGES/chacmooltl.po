@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 18:29-0600\n"
+"POT-Creation-Date: 2026-12-28 18:58-0600\n"
 "PO-Revision-Date: 2012-06-09 11:09+0000\n"
 "Last-Translator: Eugene Marshal <Unknown>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -1273,7 +1273,7 @@ msgid ""
 "and their closing tags ([$/b]...)."
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
 msgstr ""
 
@@ -1318,7 +1318,7 @@ msgstr "Составление группы"
 msgid "Groups"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
 msgstr ""
 
@@ -1625,6 +1625,10 @@ msgid "Failed"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
+msgid "Format the selected text (bold, italic, spoiler...)"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
 msgstr ""
 
@@ -1727,6 +1731,10 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
 msgstr "Отклонить передачу"
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Remove formatting"
+msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
@@ -3059,7 +3067,15 @@ msgid "Forwarded from %s"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py
+msgid "Monospace"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
 msgid "More reactions..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Quote"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py
@@ -3081,6 +3097,18 @@ msgstr ""
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Spoiler"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Strikethrough"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Underline"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py

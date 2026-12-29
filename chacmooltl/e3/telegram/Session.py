@@ -125,14 +125,26 @@ class Session(e3.Session):
     # Telegram no tiene zumbidos: la ventana no muestra el botón
     supports_attention = False
 
+    # negrita, cursiva, subrayado, tachado, monoespaciado, spoiler y cita
+    supports_formatting = True
+
+    def formatted_html(self, text, ranges):
+        '''el HTML de un mensaje con formatos [(formato, inicio, fin)]'''
+        from e3.telegram import formatting
+        # cada mensaje con sus propios spoilers (se destapan por separado)
+        self._own_spoilers = getattr(self, '_own_spoilers', 0) + 1
+        return formatting.to_html(text, formatting.from_ranges(text, ranges),
+                                  'own%d' % self._own_spoilers)
+
     def send_message(self, cid, text, style=None, cedict=None, celist=None,
-                     reply_to=None):
+                     reply_to=None, ranges=None):
         '''manda un mensaje (reply_to: ref del mensaje al que responde);
         devuelve la clave con que se avisará su estado (evento
         message_receipt: saliendo, enviado, leído o no enviado)'''
         account = self.account.account
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, account, style)
         message.reply_to = reply_to
+        message.ranges = ranges
         self._receipt_count = getattr(self, '_receipt_count', 0) + 1
         message.receipt_key = 'local:%d' % self._receipt_count
         self.add_action(e3.Action.ACTION_SEND_MESSAGE, (cid, message))

@@ -176,3 +176,46 @@ def message_html(msg, text, chat):
     spoiler_id = '%s:%s' % (chat, getattr(msg, 'id', 0))
     return escape(text[:at]) + to_html(raw, entities, spoiler_id) + \
         escape(text[at + len(raw):])
+
+
+# los formatos del cuadro de escribir → entidades de Telegram
+RANGE_ENTITIES = {
+    'bold': 'MessageEntityBold', 'italic': 'MessageEntityItalic',
+    'underline': 'MessageEntityUnderline', 'strike': 'MessageEntityStrike',
+    'code': 'MessageEntityCode', 'spoiler': 'MessageEntitySpoiler',
+    'quote': 'MessageEntityBlockquote',
+}
+_CLASSES = {}
+
+
+def _entity_class(name):
+    '''una clase sencilla con el nombre de la entidad (para to_html sin
+    Telethon)'''
+    if name not in _CLASSES:
+        _CLASSES[name] = type(name, (object,), {
+            '__init__': lambda self, offset, length:
+                self.__dict__.update(offset=offset, length=length)})
+    return _CLASSES[name]
+
+
+def from_ranges(text, ranges):
+    '''[(formato, inicio, fin)] en caracteres → entidades en UTF-16'''
+    result = []
+    for name, start, end in ranges or ():
+        entity_name = RANGE_ENTITIES.get(name)
+        if entity_name is None or end <= start:
+            continue
+        offset = len(add_surrogate(text[:start]))
+        length = len(add_surrogate(text[start:end]))
+        result.append(_entity_class(entity_name)(offset, length))
+    return result
+
+
+def telethon_entities(text, ranges):
+    '''las entidades de Telethon para mandar text con esos formatos'''
+    if not ranges:
+        return []
+    from telethon.tl import types
+    return [getattr(types, type(entity).__name__)(
+        offset=entity.offset, length=entity.length)
+        for entity in from_ranges(text, ranges)]

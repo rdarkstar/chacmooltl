@@ -1711,9 +1711,11 @@ class Worker(e3.Worker):
         if reply_to is None:
             reply_to = self._topic_reply(account)
         try:
-            sent = await self.client.send_message(int(account), message.body,
-                                                  parse_mode=None,
-                                                  reply_to=reply_to)
+            entities = formatting.telethon_entities(
+                message.body, getattr(message, 'ranges', None))
+            sent = await self.client.send_message(
+                int(account), message.body, parse_mode=None,
+                formatting_entities=entities or None, reply_to=reply_to)
             self._sent(account, message.body, sent)
         except Exception as ex:
             self._forget_echo(account, message.body)

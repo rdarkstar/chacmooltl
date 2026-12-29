@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 18:29-0600\n"
+"POT-Creation-Date: 2026-12-28 18:58-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1288,11 +1288,11 @@ msgstr ""
 msgid "Show it next to the previous one"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
 msgstr ""
 
@@ -1499,6 +1499,14 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Remove formatting"
+msgstr ""
+
+#: gui/qt6ui/ConversationParts.py
+msgid "Format the selected text (bold, italic, spoiler...)"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
@@ -3074,6 +3082,26 @@ msgstr ""
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Strikethrough"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Underline"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Monospace"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Spoiler"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Quote"
 msgstr ""
 
 #: gui/qt6ui/TrayIcon.py

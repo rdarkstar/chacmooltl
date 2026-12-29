@@ -737,10 +737,19 @@ class Conversation(object):
 
     def _on_send_message(self, text):
         '''method called when the user press enter on the input text'''
+        # negrita, cursiva... en partes del texto (Telegram): [(formato,
+        # inicio, fin)]
+        ranges = getattr(getattr(self, 'input', None), 'last_ranges', None)
+        if not getattr(self.session, 'supports_formatting', False):
+            ranges = None
         # :) o :heart: se mandan como emoji (lo que entienden los demás)
         if self.session.config.get_or_set('b_emoji_convert', True):
             from gui.base import Emoji
-            text = Emoji.to_unicode(text)
+            if ranges:
+                text, ranges = convert_keeping_ranges(text, ranges,
+                                                      Emoji.to_unicode)
+            else:
+                text = Emoji.to_unicode(text)
         cedict = self.emcache.parse()
         custom_emoticons = gui.base.MarkupParser.get_custom_emotes(text, cedict)
 
@@ -748,16 +757,21 @@ class Conversation(object):
         # send_message devuelve la clave con que avisará (message_receipt)
         reply = self._reply if getattr(self.session, 'supports_replies',
                                        False) else None
+        extra = {'ranges': ranges} if ranges else {}
         if reply is not None:
             receipt_key = self.session.send_message(
                 self.cid, text, self.cstyle, cedict, custom_emoticons,
-                reply_to=reply[0])
+                reply_to=reply[0], **extra)
             self.cancel_reply()
         else:
             receipt_key = self.session.send_message(
-                self.cid, text, self.cstyle, cedict, custom_emoticons)
+                self.cid, text, self.cstyle, cedict, custom_emoticons,
+                **extra)
 
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, None, self.cstyle)
+        if ranges:
+            # se ve con su formato también aquí
+            message.html = self.session.formatted_html(text, ranges)
         message.encrypted = self.is_encrypting()
         if reply is not None:
             message.quote = (reply[1], self.quote_text(reply[2]))
@@ -1157,3 +1171,21 @@ class Conversation(object):
         """
         raise NotImplementedError("Method not implemented")
 
+
+
+def convert_keeping_ranges(text, ranges, convert):
+    '''aplica convert (p. ej. «:)» → emoji) por pedazos, sin cruzar los
+    bordes de los formatos, y corrige sus posiciones'''
+    edges = sorted({0, len(text)} | {edge for _name, start, end in ranges
+                                     for edge in (start, end)})
+    new_text = []
+    moved = {}
+    length = 0
+    for left, right in zip(edges, edges[1:]):
+        moved[left] = length
+        piece = convert(text[left:right])
+        new_text.append(piece)
+        length += len(piece)
+    moved[len(text)] = length
+    return ''.join(new_text), [(name, moved[start], moved[end])
+                               for name, start, end in ranges]

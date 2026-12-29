@@ -39,6 +39,10 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
 * Los mensajes que llegan se ven con su formato: **negrita**, *cursiva*,
   subrayado, tachado, `monoespaciado`, citas, enlaces con texto y spoilers
   (tapados hasta darles clic).
+* **Mandar con formato:** el botón **B** de la conversación (o Ctrl+B,
+  Ctrl+I, Ctrl+U, Ctrl+Shift+X tachado, Ctrl+Shift+M monoespaciado,
+  Ctrl+Shift+P spoiler, Ctrl+Shift+. cita, Ctrl+Shift+N quitar) da formato
+  al texto elegido en el cuadro de escribir.
 * **Nuevo grupo** (Acciones → Nuevo grupo…): nombre, foto y miembros, como
   en la app de Telegram.
 * Fotos, stickers, GIF animados y archivos: verlos, bajarlos y mandarlos.

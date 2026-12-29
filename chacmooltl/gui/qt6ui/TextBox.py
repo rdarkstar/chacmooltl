@@ -15,7 +15,8 @@ from PySide6.QtCore import Qt, QTimer, QUrl, QByteArray, QBuffer, \
     QIODevice, QSize
 from PySide6.QtGui import (QTextDocument, QPalette, QColor, QFont, QMovie,
                            QTextCursor, QImage, QTextTable, QPainter,
-                           QPainterPath, QIcon)
+                           QPainterPath, QIcon, QTextCharFormat,
+                           QTextFormat)
 from PySide6.QtWidgets import QTextBrowser, QTextEdit, QFrame
 
 import e3
@@ -55,6 +56,28 @@ _COLOR_RE = re.compile(r'(?<![-\w])color\s*:\s*[^;"\']+;?', re.I)
 _FONT_COLOR_RE = re.compile(r'(<font\b[^>]*?)\scolor\s*=\s*("[^"]*"|\'[^\']*\'|'
                             r'[^\s>]+)', re.I)
 _HREF_RE = re.compile(r'<a\s+(?![^>]*tgreact:)([^>]*href=[^>]*)>', re.I)
+
+
+_STYLE_OPEN_RE = re.compile(
+    r'((?:<[bius]>)+)(<span style="color: #[0-9a-fA-F]{6}; '
+    r'(?:font-family: [^;"]*; )?">)')
+
+
+def _unstyle(html):
+    '''sin la negrita, cursiva, subrayado y tachado de la letra que se
+    eligió para todos los mensajes (botón A): en la burbuja oscura de Luna
+    M el texto va normal, así se nota la negrita que sí trae el mensaje
+    (formato de Telegram, que va por dentro)'''
+    match = _STYLE_OPEN_RE.search(html)
+    if match is None:
+        return html
+    tags = re.findall(r'<([bius])>', match.group(1))
+    closers = ''.join('</%s>' % tag for tag in reversed(tags))
+    end = html.find('</span>' + closers, match.end())
+    if end < 0:
+        return html
+    return html[:match.start()] + match.group(2) + \
+        html[match.end():end + 7] + html[end + 7 + len(closers):]
 
 
 def _recolor(html, theme):
@@ -877,7 +900,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         if dark_out:
             # burbuja oscura: el texto en claro, sin los colores del mensaje
             dim = theme['outgoing_dim']
-        source = _recolor(entry.html, theme) if dark_out else entry.html
+        source = _recolor(_unstyle(entry.html), theme) if dark_out \
+            else entry.html
         source = self._spoilers(source)
         html = self._bubble_html(entry, source, dim, group)
         content = anchor + html + ''.join(entry.extra) + \
@@ -1224,6 +1248,41 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         gui.base.OutputText.unlock(self)
 
 
+FORMAT_PROPERTY = QTextFormat.UserProperty + 7
+
+# los formatos que se pueden mandar (Telegram), con su atajo
+FORMATS = (
+    ('bold', 'Ctrl+B'), ('italic', 'Ctrl+I'), ('underline', 'Ctrl+U'),
+    ('strike', 'Ctrl+Shift+X'), ('code', 'Ctrl+Shift+M'),
+    ('spoiler', 'Ctrl+Shift+P'), ('quote', 'Ctrl+Shift+.'),
+)
+CLEAR_FORMAT_KEY = 'Ctrl+Shift+N'
+
+
+def format_labels():
+    return {'bold': _('Bold'), 'italic': _('Italic'),
+            'underline': _('Underline'), 'strike': _('Strikethrough'),
+            'code': _('Monospace'), 'spoiler': _('Spoiler'),
+            'quote': _('Quote')}
+
+
+def format_for_key(event):
+    '''el formato de un atajo (None: quitar todos), o False si no es uno'''
+    from PySide6.QtGui import QKeySequence
+    combo = QKeySequence(event.keyCombination())
+    for name, key in FORMATS:
+        if combo.matches(QKeySequence(key)) == QKeySequence.ExactMatch:
+            return name
+    if combo.matches(QKeySequence(CLEAR_FORMAT_KEY)) == \
+            QKeySequence.ExactMatch:
+        return None
+    # Ctrl+Shift+. llega como Ctrl+> en algunos teclados
+    if event.key() in (Qt.Key_Greater, Qt.Key_Period) and \
+            event.modifiers() & Qt.ShiftModifier:
+        return 'quote'
+    return False
+
+
 class InputText(QTextEdit):
     '''el cuadro para escribir mensajes'''
     NAME = 'Input Text'
@@ -1254,6 +1313,123 @@ class InputText(QTextEdit):
     def _set_text(self, text):
         self.setPlainText(text or '')
         self.moveCursor(QTextCursor.End)
+        self.setCurrentCharFormat(self._plain_format())
+
+    # --- formato (Telegram): negrita, cursiva... en partes del texto ---
+
+    def _plain_format(self):
+        fmt = QTextCharFormat()
+        return fmt
+
+    @staticmethod
+    def _names(fmt):
+        value = fmt.property(FORMAT_PROPERTY)
+        return set(value.split(',')) - {''} if value else set()
+
+    @staticmethod
+    def _with_names(fmt, names):
+        '''el formato fmt con los formatos names, y cómo se ven'''
+        fmt = QTextCharFormat(fmt)
+        fmt.setProperty(FORMAT_PROPERTY, ','.join(sorted(names)))
+        if 'bold' in names:
+            fmt.setFontWeight(QFont.Bold)
+        else:
+            fmt.clearProperty(QTextFormat.FontWeight)
+        if 'italic' in names:
+            fmt.setFontItalic(True)
+        else:
+            fmt.clearProperty(QTextFormat.FontItalic)
+        if 'underline' in names:
+            fmt.setFontUnderline(True)
+        else:
+            fmt.clearProperty(QTextFormat.TextUnderlineStyle)
+            fmt.clearProperty(QTextFormat.FontUnderline)
+        if 'strike' in names:
+            fmt.setFontStrikeOut(True)
+        else:
+            fmt.clearProperty(QTextFormat.FontStrikeOut)
+        if 'code' in names:
+            fmt.setFontFamilies(['monospace'])
+            fmt.setFontFixedPitch(True)
+        else:
+            fmt.clearProperty(QTextFormat.FontFamilies)
+            fmt.clearProperty(QTextFormat.FontFixedPitch)
+        if 'spoiler' in names:
+            fmt.setBackground(QColor('#c3c7cc'))
+        elif 'quote' in names:
+            fmt.setBackground(QColor('#dbe6fb'))
+        else:
+            fmt.clearBackground()
+        return fmt
+
+    def _char_format(self, position):
+        cursor = QTextCursor(self.document())
+        cursor.setPosition(position + 1)
+        return cursor.charFormat()
+
+    def toggle_format(self, name):
+        '''pone o quita un formato a lo elegido (o a lo que se escriba
+        después, si no hay nada elegido); name None quita todos'''
+        cursor = self.textCursor()
+        if not cursor.hasSelection():
+            fmt = self.currentCharFormat()
+            names = self._names(fmt)
+            if name is None:
+                names = set()
+            elif name in names:
+                names.discard(name)
+            else:
+                names.add(name)
+            self.setCurrentCharFormat(self._with_names(fmt, names))
+            return
+        start, end = cursor.selectionStart(), cursor.selectionEnd()
+        doc = self.document()
+        positions = [p for p in range(start, end)
+                     if doc.characterAt(p) not in ('\u2029', '\u2028')]
+        everywhere = bool(positions) and name is not None and all(
+            name in self._names(self._char_format(p)) for p in positions)
+        work = QTextCursor(doc)
+        work.beginEditBlock()
+        for position in positions:
+            work.setPosition(position)
+            work.setPosition(position + 1, QTextCursor.KeepAnchor)
+            fmt = work.charFormat()
+            names = self._names(fmt)
+            if name is None:
+                names = set()
+            elif everywhere:
+                names.discard(name)
+            else:
+                names.add(name)
+            work.setCharFormat(self._with_names(fmt, names))
+        work.endEditBlock()
+
+    def formatted(self):
+        '''(texto, [(formato, inicio, fin)]) del cuadro: las posiciones en
+        caracteres del texto'''
+        text = self.toPlainText()
+        ranges = []
+        open_at = {}
+        doc = self.document()
+        for position in range(len(text) + 1):
+            if position < len(text) and text[position] != '\n':
+                names = self._names(self._char_format(position))
+            elif position < len(text):
+                # un salto de línea sigue dentro de una cita si lo que hay
+                # antes y después es cita
+                before = self._names(self._char_format(position - 1)) \
+                    if position else set()
+                after = self._names(self._char_format(position + 1)) \
+                    if position + 1 < len(text) else set()
+                names = before & after & {'quote'}
+            else:
+                names = set()
+            for name in list(open_at):
+                if name not in names:
+                    ranges.append((name, open_at.pop(name), position))
+            for name in names:
+                open_at.setdefault(name, position)
+        return text, sorted(ranges, key=lambda item: (item[1], item[0]))
 
     text = property(_get_text, _set_text)
 
@@ -1265,10 +1441,15 @@ class InputText(QTextEdit):
         self.enter_sends = enter_sends
 
     def send(self):
-        text = self.text
+        text, ranges = self.formatted()
         if text.strip() == '':
             return
-        self.on_send_message(text)
+        # el formato lo toma la conversación al mandar (solo Telegram)
+        self.last_ranges = ranges or None
+        try:
+            self.on_send_message(text)
+        finally:
+            self.last_ranges = None
         self.text = ''
 
     def grab_focus(self):
@@ -1345,6 +1526,11 @@ class InputText(QTextEdit):
                 return
             self.insertPlainText('\n')
             return
+        if control and getattr(self.session, 'supports_formatting', False):
+            name = format_for_key(event)
+            if name is not False:
+                self.toggle_format(name)
+                return
         if control and key in (Qt.Key_Up, Qt.Key_P):
             self.on_cycle_history()
             return

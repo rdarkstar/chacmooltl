@@ -155,6 +155,67 @@ class ConversationToolbar(QToolBar):
             path = theme.emote_to_path(emoji, True) if emoji else None
         return utils.icon(path) if path else None
 
+    def _build_format_button(self):
+        '''«B»: negrita, cursiva, subrayado... para lo elegido en el cuadro
+        de escribir (Telegram)'''
+        from PySide6.QtGui import QKeySequence
+        from PySide6.QtWidgets import QMenu
+        from .TextBox import FORMATS, CLEAR_FORMAT_KEY, format_labels
+        labels = format_labels()
+        menu = QMenu(self)
+        for name, key in FORMATS:
+            action = menu.addAction(labels[name])
+            action.setShortcut(QKeySequence(key))
+            action.setShortcutContext(Qt.WidgetShortcut)
+            action.triggered.connect(
+                lambda checked=False, n=name: self._on_format(n))
+            font = action.font()
+            if name == 'bold':
+                font.setBold(True)
+            elif name == 'italic':
+                font.setItalic(True)
+            elif name == 'underline':
+                font.setUnderline(True)
+            elif name == 'strike':
+                font.setStrikeOut(True)
+            elif name == 'code':
+                font.setFamilies(['monospace'])
+            action.setFont(font)
+        menu.addSeparator()
+        clear = menu.addAction(_('Remove formatting'))
+        clear.setShortcut(QKeySequence(CLEAR_FORMAT_KEY))
+        clear.setShortcutContext(Qt.WidgetShortcut)
+        clear.triggered.connect(lambda checked=False: self._on_format(None))
+        action = QAction('B', self)
+        action.setToolTip(_('Format the selected text (bold, italic, '
+                            'spoiler...)'))
+        action.setMenu(menu)
+        action.triggered.connect(lambda *args: self._show_format_menu())
+        self.addAction(action)
+        button = self.widgetForAction(action)
+        if isinstance(button, QToolButton):
+            button.setToolButtonStyle(Qt.ToolButtonTextOnly)
+            button.setPopupMode(QToolButton.InstantPopup)
+            font = button.font()
+            font.setBold(True)
+            font.setFamilies(['serif'])
+            font.setPointSizeF(font.pointSizeF() * 1.15)
+            button.setFont(font)
+        self._format_menu = menu
+        return action
+
+    def _show_format_menu(self):
+        button = self.widgetForAction(self.format)
+        if button is not None:
+            button.showMenu()
+
+    def _on_format(self, name):
+        conversation = getattr(self.handler, 'conversation', None)
+        box = getattr(conversation, 'input', None)
+        if box is not None and hasattr(box, 'toggle_format'):
+            box.toggle_format(name)
+            box.setFocus()
+
     def _add(self, text, callback, icon=None):
         action = QAction(text, self)
         if icon is not None:
@@ -187,6 +248,9 @@ class ConversationToolbar(QToolBar):
                                handler.on_color_selected,
                                self._icon(theme.tool_font_color,
                                           fallback=self._letter_icon(color)))
+        self.format = None
+        if getattr(self.session, 'supports_formatting', False):
+            self.format = self._build_format_button()
         self.addSeparator()
         self.emotes = self._add(_('Send an emoticon'),
                                 handler.on_emotes_selected,

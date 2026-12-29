@@ -282,6 +282,19 @@ README.markdown; aquí va lo necesario para trabajar en el código.
   - TextBox: _quote_blocks pone la raya a las citas, _spoilers los tapa
     (bloque gris, sin sus emojis) y al darles clic los destapa
     (self._revealed).
+  - Al mandar: InputText guarda los formatos como propiedad de cada letra
+    (FORMAT_PROPERTY, nombres separados por comas) y los dibuja
+    (_with_names); toggle_format los pone o quita en lo elegido;
+    formatted() da (texto, [(formato, inicio, fin)]). El botón «B» de
+    ConversationToolbar (si session.supports_formatting) y los atajos
+    (format_for_key) llaman a toggle_format. gui/base/Conversation pasa
+    los rangos a session.send_message(ranges=...) (los «:)» se vuelven
+    emoji por pedazos, convert_keeping_ranges) y muestra lo propio con
+    session.formatted_html; el worker los manda como formatting_entities
+    (formatting.telethon_entities, en UTF-16).
+  - Luna M: en la burbuja oscura se quita también la negrita/cursiva/...
+    de la letra elegida para todo (TextBox._unstyle), para que se note la
+    del formato.
 
 * Nuevo grupo (Telegram)
   - Acciones → «Nuevo grupo...» (Ctrl+G) sale si la sesión tiene
