@@ -875,6 +875,7 @@ class Conversation(gui.Conversation, QWidget):
             message.forwarded = item.get('forwarded')
             message.ref = item.get('ref')
             message.reactions = item.get('reactions')
+            message.html = item.get('html')
             message.style.size = self.session.config.i_font_size
             if item['own']:
                 entries.append(('out', message, None, None, None))

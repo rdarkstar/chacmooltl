@@ -38,6 +38,10 @@ MEDIA_MAX = 300     # tamaño máximo de GIF e imágenes en la conversación
 PREVIEW_TEXT_W = 240
 
 
+SPOILER = '#9aa0a6'     # el color del bloque que tapa un spoiler
+SPOILER_RE = re.compile(r'<a href="(tgspoiler:[^"]+)"[^>]*>(.*?)</a>', re.S)
+
+
 def _bubble_theme():
     '''colores de burbujas de la apariencia (Luna M), o None'''
     try:
@@ -154,6 +158,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._scroll_end = False
         self._keep_anchor = None
         self._selected = set()    # mensajes elegidos para borrar (ident)
+        self._revealed = set()    # spoilers destapados (su tgspoiler:)
         self._bubbles = []        # cómo pintar cada tabla de la conversación
         self._side = BUBBLE_SIDE
 
@@ -191,6 +196,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         # sin el salto de línea del final (deja una línea vacía)
         entry.html = re.sub(r'(<br\s*/?>\s*)+(</div>)?\s*$', r'\2',
                             entry.html.strip())
+        if '<tgquote>' in entry.html:
+            entry.html = self._quote_blocks(entry.html)
         if entry.kind != 'info':
             entry.ref = getattr(msg, 'ref', None)
             entry.who = msg.display_name or ''
@@ -206,6 +213,33 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._attach_media(entry, msg)
         self._attach_preview(entry, msg)
         return entry
+
+    def _quote_blocks(self, html):
+        '''las citas de un mensaje (<tgquote>, de Telegram) con una raya
+        a la izquierda, como la del mensaje al que se responde'''
+        accent = self.palette().color(QPalette.Highlight).name()
+        html = html.replace(
+            '<tgquote>', '<table cellspacing="0" cellpadding="0" '
+            'style="margin: 3px 0px"><tr><td width="3" bgcolor="%s"></td>'
+            '<td width="6"></td><td>' % accent)
+        return html.replace('</tgquote>', '</td></tr></table>')
+
+    def _spoilers(self, html):
+        '''los spoilers tapados (un bloque gris; al darle clic se ven) o,
+        si ya se destaparon, como texto normal'''
+        if 'tgspoiler:' not in html:
+            return html
+
+        def replace(match):
+            href, inner = match.group(1), match.group(2)
+            if href in self._revealed:
+                return inner
+            # tapado: tampoco se ven sus emojis (son imágenes)
+            inner = re.sub(r'<img\b[^>]*>', '&nbsp;&nbsp;&nbsp;', inner)
+            return '<a href="%s" style="text-decoration: none; color: %s; ' \
+                'background-color: %s">%s</a>' % (href, SPOILER, SPOILER,
+                                                  inner)
+        return SPOILER_RE.sub(replace, html)
 
     def _with_reply_header(self, html, msg):
         '''el mensaje al que responde (o «Reenviado de ...»), dentro de la
@@ -757,7 +791,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             for index, entry in enumerate(self._entries):
                 parts.append(self._bubble_entry(index, entry, dim, group))
         for entry in self._entries if not bubbles else ():
-            html = entry.html
+            html = self._spoilers(entry.html)
             if entry.receipt_key is not None:
                 mark = self._receipt_html(entry)
                 if mark:
@@ -844,6 +878,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             # burbuja oscura: el texto en claro, sin los colores del mensaje
             dim = theme['outgoing_dim']
         source = _recolor(entry.html, theme) if dark_out else entry.html
+        source = self._spoilers(source)
         html = self._bubble_html(entry, source, dim, group)
         content = anchor + html + ''.join(entry.extra) + \
             self._reactions_html(entry)
@@ -1028,6 +1063,11 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             return
         if link.startswith('tgreact:'):
             self._on_reaction_clicked(link)
+            return
+        if link.startswith('tgspoiler:'):
+            # destapar (como en Telegram: un clic y queda visible)
+            self._revealed.add(link)
+            self._schedule_render(False)
             return
         if link.startswith(('tgmedia://', 'tgfile://')):
             self._save_protocol_file(link)

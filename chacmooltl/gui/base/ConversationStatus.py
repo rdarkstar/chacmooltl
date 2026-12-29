@@ -63,12 +63,24 @@ class ConversationStatus(object):
             from gui.base import LinkPreview
             msg.link_preview = LinkPreview.find(message.body)
 
-        msg.message = MarkupParser.escape(msg.message)
-        if self.config.b_show_emoticons:
-            msg.message = MarkupParser.replace_emotes( msg.message,
-                                              cedict, cepath, msg.sender)
+        rich = getattr(message, 'html', None)
+        if rich:
+            # el protocolo ya lo mandó en HTML (formatos de Telegram):
+            # emoticonos y enlaces solo en el texto, no dentro de etiquetas
+            msg.message = rich
+            if self.config.b_show_emoticons:
+                msg.message = MarkupParser.outside_tags(
+                    msg.message, lambda text: MarkupParser.replace_emotes(
+                        text, cedict, cepath, msg.sender))
+            msg.message = MarkupParser.outside_tags(msg.message,
+                                                    MarkupParser.urlify)
+        else:
+            msg.message = MarkupParser.escape(msg.message)
+            if self.config.b_show_emoticons:
+                msg.message = MarkupParser.replace_emotes( msg.message,
+                                                  cedict, cepath, msg.sender)
 
-        msg.message = MarkupParser.urlify(msg.message)
+            msg.message = MarkupParser.urlify(msg.message)
 
         b_nick_check = bool(self.last_incoming_nickname != msg.display_name)
         if b_nick_check:

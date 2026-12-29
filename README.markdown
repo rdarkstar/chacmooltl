@@ -36,6 +36,9 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
   enviado y leído.
 * Grupos, supergrupos y canales con su lista de participantes, mensajes
   anteriores y **temas** (los grupos con subtemas).
+* Los mensajes que llegan se ven con su formato: **negrita**, *cursiva*,
+  subrayado, tachado, `monoespaciado`, citas, enlaces con texto y spoilers
+  (tapados hasta darles clic).
 * **Nuevo grupo** (Acciones → Nuevo grupo…): nombre, foto y miembros, como
   en la app de Telegram.
 * Fotos, stickers, GIF animados y archivos: verlos, bajarlos y mandarlos.

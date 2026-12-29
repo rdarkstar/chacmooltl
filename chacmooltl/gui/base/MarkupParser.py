@@ -245,6 +245,14 @@ def replace_search_urls(match):
     hurl = match.group()
     return '<a href="%s">%s</a>' % (hurl, _('view more'))
 
+def outside_tags(html, function):
+    '''aplica function solo al texto de html: no a las etiquetas ni a lo que
+    ya es un enlace (<a>...</a>)'''
+    parts = re.split(r'(<a\b[^>]*>.*?</a>|<[^>]+>)', html, flags=re.S)
+    return ''.join(part if index % 2 else function(part)
+                   for index, part in enumerate(parts))
+
+
 def urlify(strng):
     '''replace urls by an html link'''
     strng = SEARCH_REGEX.sub(replace_search_urls, strng)

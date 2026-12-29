@@ -269,6 +269,20 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     tiene display_account (Telegram); [$LAST_SEEN] viene de
     last_seen_text. Un dato vacío no deja « · » ni un renglón en blanco.
 
+* Formato de los mensajes que llegan (Telegram)
+  - e3/telegram/formatting.py convierte el texto y sus entidades
+    (posiciones en UTF-16) a HTML: <b>, <i>, <u>, <s>, <code>, enlaces con
+    texto; el spoiler como <a href="tgspoiler:chat:id:n"> y la cita entre
+    <tgquote>. Solo si el mensaje trae formato (si no, msgobj.html = None
+    y todo sigue como texto plano). El cuerpo (body) sigue siendo el texto
+    plano: vista previa, notificaciones, historial.
+  - gui/base/ConversationStatus usa message.html en lugar de escapar el
+    cuerpo; emoticonos y enlaces se ponen solo fuera de las etiquetas
+    (MarkupParser.outside_tags).
+  - TextBox: _quote_blocks pone la raya a las citas, _spoilers los tapa
+    (bloque gris, sin sus emojis) y al darles clic los destapa
+    (self._revealed).
+
 * Nuevo grupo (Telegram)
   - Acciones → «Nuevo grupo...» (Ctrl+G) sale si la sesión tiene
     create_group; gui/qt6ui/NewGroupDialog.py pide nombre, foto

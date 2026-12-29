@@ -36,6 +36,7 @@ import e3
 import Info
 
 from . import apikeys
+from . import formatting
 from .Session import normalize_phone, normalize_username
 
 log = logging.getLogger('telegram.Worker')
@@ -1391,6 +1392,7 @@ class Worker(e3.Worker):
                     'nick': self.session.account.account if msg.out
                     else sender_name(msg, title),
                     'body': text,
+                    'html': formatting.message_html(msg, text, room),
                     'stamp': utc_naive(msg.date),
                     'own': bool(msg.out),
                 })
@@ -1801,6 +1803,9 @@ class Worker(e3.Worker):
         '''ref, cita del mensaje al que responde y «Reenviado de ...»'''
         msgobj.ref = 'tg:%s:%d' % (chat, msg.id)
         msgobj.reactions = reactions_of(getattr(msg, 'reactions', None))
+        # negrita, cursiva, spoiler, cita... (si el mensaje los trae)
+        msgobj.html = formatting.message_html(msg, msgobj.body or '', chat) \
+            if msgobj.body else None
         msgobj.quote = None
         msgobj.forwarded = None
         reply = getattr(msg, 'reply_to', None)
