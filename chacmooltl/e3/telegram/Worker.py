@@ -74,6 +74,9 @@ STATUS_POLL = 60
 PROFILE_POLL = 600
 # para una sola persona, no más de una vez en este tiempo
 PROFILE_RETRY = 300
+# cada cuánto se vuelve a pedir el perfil completo de alguien cuya foto no
+# vemos (su foto pública o la que le pusimos nosotros), en segundos
+FULL_PHOTO_RETRY = 24 * 60 * 60
 # GIF de Telegram (MP4) y stickers de video -> GIF animado con ffmpeg
 MAX_ANIMATION_BYTES = 8 * 1024 * 1024
 ANIMATION_ARGS = [
@@ -964,6 +967,12 @@ class Worker(e3.Worker):
             photo_id = getattr(getattr(user, 'photo', None), 'photo_id',
                                None)
             if not photo_id:
+                # su foto solo la ven sus contactos: quizá tiene una foto
+                # pública, o le pusimos una nosotros desde el celular
+                if type(user).__name__ == 'User' and \
+                        user.id != self._me_id and \
+                        await self._load_full_photo(user, saved):
+                    changed = True
                 continue
             if user.id == self._me_id and \
                     type(user).__name__ == 'User':
@@ -985,9 +994,65 @@ class Worker(e3.Worker):
                 self._store_avatar(account, data)
                 saved[account] = photo_id
                 changed = True
+            else:
+                log.info('telegram: the photo of %s came empty', account)
             await asyncio.sleep(PHOTO_PAUSE)
         if changed:
             self._write_json(PHOTOS_FILE, saved)
+
+    async def _load_full_photo(self, user, saved):
+        '''foto de alguien que no nos deja ver la suya: la que le pusimos
+        nosotros o su foto pública, del perfil completo (una vez al día como
+        mucho); True si cambió saved'''
+        from telethon import functions, types
+        account = str(user.id)
+        key = account + '#full'
+        if time.time() - saved.get(key, 0) < FULL_PHOTO_RETRY:
+            return False
+        saved[key] = time.time()
+        try:
+            full = await self.client(
+                functions.users.GetFullUserRequest(id=user))
+        except Exception as ex:
+            log.info('telegram: no full profile for %s: %r', account, ex)
+            return True
+        info = full.full_user
+        photo = None
+        for candidate in (getattr(info, 'personal_photo', None),
+                          getattr(info, 'profile_photo', None),
+                          getattr(info, 'fallback_photo', None)):
+            if isinstance(candidate, types.Photo):
+                photo = candidate
+                break
+        if photo is None:
+            log.info('telegram: %s does not let us see a profile photo',
+                     account)
+            return True
+        avatars = self.session.caches.get_avatar_cache(account)
+        if saved.get(account) == photo.id and 'last' in avatars:
+            return True
+        try:
+            data = await self.client.download_media(
+                photo, file=bytes, thumb=self._small_size(photo))
+        except Exception as ex:
+            log.info('could not get the photo of %s: %r', account, ex)
+            return True
+        if data:
+            self._store_avatar(account, data)
+            saved[account] = photo.id
+        await asyncio.sleep(PHOTO_PAUSE)
+        return True
+
+    @staticmethod
+    def _small_size(photo):
+        '''el tamaño más chico de una foto que todavía sirve de avatar'''
+        sizes = [size for size in getattr(photo, 'sizes', None) or ()
+                 if getattr(size, 'w', 0)]
+        sizes.sort(key=lambda size: size.w)
+        for size in sizes:
+            if size.w >= 150:
+                return size
+        return sizes[-1] if sizes else None
 
     async def _watch_disconnect(self):
         try:
