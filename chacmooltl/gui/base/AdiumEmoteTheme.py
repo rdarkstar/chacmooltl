@@ -193,20 +193,3 @@ class AdiumEmoteTheme(MetaData):
         return len(set(self.emotes.values()))
 
     emotes_count = property(fget=_get_emotes_count, fset=None)
-
-    def split_smilies(self, text):
-        '''split text in smilies, return a list of tuples that contain
-        a boolean as first item indicating if the text is an emote or not
-        and the text as second item.
-        example : [(False, "hi! "), (True, ":)")]
-        '''
-        result = []
-        last = 0
-        for start, end, shortcut in self.find(text):
-            if start > last:
-                result.append((False, text[last:start]))
-            result.append((True, text[start:end]))
-            last = end
-        if last < len(text):
-            result.append((False, text[last:]))
-        return result

@@ -476,9 +476,6 @@ class Conversation(gui.Conversation, QWidget):
 
     # --- métodos que pide gui.Conversation ---
 
-    def check_visible(self):
-        return self.isVisible()
-
     def show(self):
         QWidget.show(self)
 
@@ -522,9 +519,6 @@ class Conversation(gui.Conversation, QWidget):
 
     def set_toolbar_visible(self, is_visible):
         self.toolbar.setVisible(bool(is_visible))
-
-    def show_tab_menu(self):
-        pass
 
     def steal_emoticon(self, uri):
         '''agregar a los propios un emoticono personalizado recibido'''

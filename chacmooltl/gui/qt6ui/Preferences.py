@@ -147,27 +147,6 @@ class Page(QScrollArea):
         combo.currentIndexChanged.connect(on_changed)
         return combo
 
-    def append_entry_default(self, text, property_name, default):
-        '''campo de texto con botones Aplicar y Restablecer'''
-        entry = QLineEdit(self.get_attr(property_name) or '')
-        apply_button = QPushButton(_('Apply'))
-        reset = QPushButton(_('Reset'))
-
-        def apply():
-            self.set_attr(property_name, entry.text())
-        apply_button.clicked.connect(apply)
-        entry.returnPressed.connect(apply)
-        reset.clicked.connect(lambda: (entry.setText(default), apply()))
-        holder = QWidget()
-        row = QHBoxLayout(holder)
-        row.setContentsMargins(0, 0, 0, 0)
-        row.addWidget(QLabel(text))
-        row.addWidget(entry, 1)
-        row.addWidget(apply_button)
-        row.addWidget(reset)
-        self.append_row(holder)
-        return entry
-
     def on_update(self):
         pass
 

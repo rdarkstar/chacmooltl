@@ -620,18 +620,10 @@ class OutputText(gui.base.OutputText, QTextBrowser):
     def mark_boundary(self):
         self._boundary = self._entries[-1].ident if self._entries else None
 
-    def scroll_to_boundary(self):
-        if self._boundary is not None:
-            self.scrollToAnchor('e%d' % self._boundary)
-        return False
-
     def scroll_to_end(self):
         bar = self.verticalScrollBar()
         bar.setValue(bar.maximum())
         return False
-
-    def scroll_to_start(self):
-        self.verticalScrollBar().setValue(0)
 
     def update_p2p(self, account, _type, *what):
         '''llegó un emoticono personalizado: redibujar'''
@@ -1536,9 +1528,6 @@ class InputText(QTextEdit):
         finally:
             self.last_ranges = None
         self.text = ''
-
-    def grab_focus(self):
-        self.setFocus()
 
     def set_sensitive(self, value):
         self.setEnabled(bool(value))

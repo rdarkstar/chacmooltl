@@ -300,12 +300,6 @@ class Session(object):
         name'''
         self.add_action(Action.ACTION_SET_PICTURE, (picture_name,))
 
-    def set_preferences(self, preferences):
-        '''set the preferences of the session to preferences, that is a
-        dict containing key:value pairs where the keys are the preference name
-        and value is the new value of that preference'''
-        self.add_action(Action.ACTION_SET_PREFERENCES, (preferences,))
-
     def send_message(self, cid, text, style=None):
         '''send a common message'''
         raise NotImplementedError('Not implemented')

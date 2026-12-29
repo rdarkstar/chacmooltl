@@ -617,19 +617,6 @@ class ContactList(object):
         '''update the format of group name'''
         raise NotImplementedError()
 
-    def set_group_state(self, group, state):
-        '''expand group id state is True, collapse it if False'''
-        raise NotImplementedError()
-
-    def on_group_collapsed(self, group):
-        '''called when a group is collapsed, update the status of the
-        groups'''
-        if self.is_searching or len(group.contacts) == 0:
-            return
-
-        self.group_state[group.name] = False
-        self.session.config.d_group_state[group.name] = "0"
-
     def on_group_expanded(self, group):
         '''called when a group is expanded, update the status of the
         groups'''

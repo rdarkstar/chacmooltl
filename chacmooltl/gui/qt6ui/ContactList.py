@@ -548,10 +548,6 @@ class ContactList(gui.ContactList, QTreeView):
     def update_format_group(self):
         self.schedule_rebuild()
 
-    def set_group_state(self, group, state):
-        self.group_state[group.name] = bool(state)
-        self.schedule_rebuild()
-
     def set_avatar_size(self, size):
         self.avatar_size = size
         if hasattr(self, 'delegate'):
@@ -578,9 +574,3 @@ class ContactList(gui.ContactList, QTreeView):
 
     def remove_subscriptions(self):
         gui.ContactList.remove_subscriptions(self)
-
-    def _set_accels(self, *args):
-        pass
-
-    def grab_focus(self):
-        self.setFocus()

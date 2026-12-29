@@ -207,17 +207,6 @@ class Dialog(object):
                             title or _('Error!'))
 
     @classmethod
-    def exc_error(cls, message, response_cb=None, title=None):
-        import traceback
-        details = traceback.format_exc()
-        window = cls.error(message, response_cb, title)
-        if details and details.strip() != 'NoneType: None':
-            text = QPlainTextEdit(details)
-            text.setReadOnly(True)
-            window.layout().insertWidget(1, text)
-        return window
-
-    @classmethod
     def warning(cls, message, response_cb=None, title=None):
         return cls._message('warning', message, response_cb,
                             title or _('Warning'))
@@ -253,12 +242,6 @@ class Dialog(object):
                              args, stock.YES)
 
     @classmethod
-    def yes_no_cancel(cls, message, response_cb, *args):
-        return cls._question(message, response_cb,
-                             (stock.CANCEL, stock.NO, stock.YES), args,
-                             stock.YES)
-
-    @classmethod
     def choice(cls, message, options, response_cb, title=None):
         '''pregunta con un botón por opción ([(clave, texto)]) y Cancelar;
         response_cb(clave), o response_cb(stock.CANCEL/stock.CLOSE)'''
@@ -272,11 +255,6 @@ class Dialog(object):
         window.setModal(True)
         window.show()
         return window
-
-    @classmethod
-    def accept_cancel(cls, message, response_cb, *args):
-        return cls._question(message, response_cb,
-                             (stock.CANCEL, stock.ACCEPT), args, stock.ACCEPT)
 
     # --- campos de texto ---
 
@@ -615,16 +593,6 @@ class Dialog(object):
         from .ContactInformation import ContactInformation
         ContactInformation(session, account).show()
 
-    @classmethod
-    def select_image(cls, path, response_cb):
-        image, _filter = QFileDialog.getOpenFileName(
-            None, _('Choose file'), path or '',
-            'Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)')
-        if image:
-            response_cb(stock.ACCEPT, image)
-        else:
-            response_cb(stock.CANCEL, None)
-
     # --- archivos ---
 
     @classmethod
@@ -633,15 +601,6 @@ class Dialog(object):
             None, title or _('Choose file'), current_path or '')
         if path:
             response_cb(stock.OPEN, path)
-        else:
-            response_cb(stock.CANCEL, None)
-
-    @classmethod
-    def save_as(cls, current_path, response_cb, title=None):
-        path, _filter = QFileDialog.getSaveFileName(
-            None, title or _('Save as'), current_path or '')
-        if path:
-            response_cb(stock.SAVE, path)
         else:
             response_cb(stock.CANCEL, None)
 

@@ -171,6 +171,3 @@ class ImageTheme(MetaData):
             return full_path
         else:
             return os.path.join(self.default_path, *paths)
-
-    def has_custom_toolbar_icons(self):
-        return self.toolbar_path is not None

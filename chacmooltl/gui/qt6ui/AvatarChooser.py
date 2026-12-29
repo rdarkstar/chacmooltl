@@ -30,15 +30,6 @@ IMAGE_FILTER = 'Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)'
 _open = set()
 
 
-def _same_file(path1, path2):
-    path1 = os.path.abspath(os.path.normpath(path1))
-    path2 = os.path.abspath(os.path.normpath(path2))
-    try:
-        return os.path.samefile(path1, path2)
-    except OSError:
-        return path1.lower() == path2.lower()
-
-
 class PictureList(QListWidget):
     '''fotos de una o varias carpetas, en cuadrícula'''
 
@@ -268,9 +259,6 @@ class AvatarChooser(QWidget):
         delete.activated.connect(self.remove_selected)
         escape = QShortcut(QKeySequence(Qt.Key_Escape), self)
         escape.activated.connect(self.close)
-
-    def set_modal(self, value):
-        pass
 
     def show(self):
         _open.add(self)

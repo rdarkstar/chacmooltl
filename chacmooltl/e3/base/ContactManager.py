@@ -78,41 +78,6 @@ class ContactManager(object):
 
         return sorted_dict
 
-    def get_sorted_list_by_group(self, groups, sort_by_status=False):
-        '''return a dict with group names as keys and a list of sorted
-        contacts as value, sort them according to display_name if
-        sort_by_status is False, and by status and display_name if
-        it's True'''
-        groups.sort()
-        sorted_dict = {}
-
-        for group in groups:
-            contacts = [contact for contact in list(self.contacts.values()) \
-                if group in contact.groups]
-
-            if sort_by_status:
-                sorted_dict[group] = self.get_sorted_list_by_status(contacts)
-            else:
-                contacts.sort(key=cmp_to_key(lambda x, y: cmp(x.display_name,
-                    y.display_name)))
-                sorted_dict[group] = contacts
-
-        return sorted_dict
-
-    def get_by_domain(self):
-        '''return a dict with list of accounts as values and domain
-        as key'''
-        domains = {}
-
-        for contact in self.contacts:
-            (user, domain) = contact.split('@')
-            if domain in domains:
-                domains[domain].append(user)
-            else:
-                domains[domain] = [user]
-
-        return domains
-
     def get_online_list(self, contacts=None):
         '''return a list of non offline contacts'''
         contacts = contacts or list(self.contacts.values())

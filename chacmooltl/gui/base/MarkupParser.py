@@ -126,15 +126,6 @@ def unescape(string_):
     '''replace the values on dic_inv keys with the values'''
     return xml.sax.saxutils.unescape(string_, dic_inv)
 
-def get_full_shortcuts_list(cedict):
-    '''return a list of shortcuts from current emoticon theme
-    and ce shortcuts'''
-    celist = None
-    if cedict is not None:
-        celist = list(cedict.items())
-    shortcuts = gui.theme.emote_theme.shortcuts_by_length(celist)
-    return [x[0] for x in shortcuts]
-
 def replace_shortcut_with_tag(string, short, tag):
     token = '#IRREPLACEABLE#'
     def extract(m):

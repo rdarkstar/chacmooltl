@@ -52,12 +52,6 @@ class ContactInformation(object):
         self.session.logger.get_status(self.account, 1000,
             mainloop.hold(self.on_status_ready))
 
-    def fill_chats(self):
-        '''fill the chats history (clear and refill if called another time)'''
-        self.session.logger.get_chats(self.account,
-            self.session.account.account, 1000,
-            mainloop.hold(self.chats._on_chats_ready))
-
     def add_nick(self, stat, timestamp, nick):
         '''add a nick to the list of nicks'''
         raise NotImplementedError()

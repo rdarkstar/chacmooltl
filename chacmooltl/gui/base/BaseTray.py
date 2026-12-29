@@ -10,12 +10,6 @@ class BaseTray(object):
         self.signals_have_been_connected = False
         self.handler = handler
 
-    def set_contacts(self, contacts):
-        """
-        sets the contacts
-        """
-        pass
-
     def set_login(self):
         """
         dummy,messaging menu doesn't have a login state

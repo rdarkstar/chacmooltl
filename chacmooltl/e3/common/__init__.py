@@ -24,7 +24,6 @@ from . import notification
 from . import networkmanager
 from . import externalapi
 
-from . import XmlParser
 
 from .utils import *
 from .Config import Config

@@ -63,33 +63,6 @@ class Style(object):
             % (self.font, str(self.color), self.bold, self.italic,
                 self.underline, self.strike)
 
-    def to_css(self):
-        '''return a string representing the current style as CSS rules'''
-        style = ''
-
-        if self.font is not None:
-            style += 'font-family: %s; ' % self.font
-
-        if self.size is not None:
-            style += 'font-size: %spt; ' % str(self.size)
-
-        if self.color is not None:
-            style += 'color: #%s; ' % self.color.to_hex()
-
-        if self.bold:
-            style += 'font-weight: bold; '
-
-        if self.italic:
-            style += 'font-style: italic; '
-
-        if self.underline:
-            style += 'text-decoration: underline; '
-
-        if self.strike:
-            style += 'text-decoration: line-through;'
-
-        return style
-
 class Color(object):
     '''a class representing a RGBA color'''
 

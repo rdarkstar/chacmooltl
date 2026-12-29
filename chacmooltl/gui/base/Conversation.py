@@ -486,11 +486,6 @@ class Conversation(object):
         self.session.filetransfer_invite(self.cid, self.members[0],
                 filename, completepath, self.get_preview(completepath))
 
-    def check_visible(self):
-        ''' called by conversation manager to prevent hidden conversations
-            from receiving messages '''
-        raise NotImplementedError
-
     def on_toggle_avatar(self):
         '''hide or show the avatar bar'''
         # widget visibility is handled in _on_show_info_changed

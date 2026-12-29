@@ -598,11 +598,6 @@ class MyAccountHandler(object):
         self.session.set_nick(nick)
         self.session.set_message(pm)
 
-    def on_set_picture_selected(self, widget, data=None):
-        '''called when set picture is selected'''
-        _av_chooser = extension.get_and_instantiate('avatar chooser', self.session)
-        _av_chooser.show()
-
 class ConversationToolbarHandler(object):
     '''this handler contains all the methods to handle a conversation toolbar
     '''
@@ -707,13 +702,6 @@ class TrayIconHandler(FileHandler):
         FileHandler.__init__(self, session, on_quit)
         self.theme = theme
 
-    def on_hide_show_mainwindow(self, main_window=None):
-        if main_window is not None:
-            if main_window.get_visible():
-                main_window.hide()
-            else:
-                main_window.present()
-
     def on_preferences_selected(self):
         '''called when the preference button is selected'''
         prefs = extension.get_and_instantiate('preferences', self.session)
@@ -757,32 +745,3 @@ class FileTransferHandler(object):
         ''' cancels a file transfer '''
         self.transfer.state = e3.base.FileTransfer.FAILED
         self.session.cancel_filetransfer(self.transfer)
-
-class CallHandler(object):
-    ''' this handler handles a file transfer object '''
-    def __init__(self, session, call):
-        ''' session - e3.session implementation
-            transfer - e3.call
-        '''
-        self.session = session
-        self.call = call
-
-    def accept(self):
-        ''' accepts a call '''
-        if self.call.state != e3.base.Call.ESTABLISHED:
-            self.call.state = e3.base.Call.ESTABLISHED
-            self.session.accept_call(self.call)
-
-    def accepted(self):
-        ''' when a call is accepted by the other party'''
-        self.call.state = e3.base.Call.ESTABLISHED
-
-    def reject(self):
-        ''' rejects a call '''
-        self.call.state = e3.base.Call.FAILED
-        self.session.reject_call(self.call)
-
-    def cancel(self):
-        ''' cancels a call '''
-        self.call.state = e3.base.Call.FAILED
-        self.session.cancel_call(self.call)

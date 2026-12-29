@@ -80,18 +80,6 @@ class Theme(object):
 
     sound_theme = property(fget=_get_sound_theme, fset=_set_sound_theme)
 
-    def get_image_themes(self):
-        '''return a list of names for the image themes'''
-        return self.image_themes.get_name_list()
-
-    def get_emote_themes(self):
-        '''return a list of names for the emote themes'''
-        return self.emote_themes.get_name_list()
-
-    def get_sound_themes(self):
-        '''return a list of names for the sound themes'''
-        return self.sound_themes.get_name_list()
-
 def ensure_dir_path(dir_path):
     ''' check for a dir in .config and
     creates it if doesn't exist

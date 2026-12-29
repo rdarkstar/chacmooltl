@@ -194,25 +194,6 @@ class Language(object):
         self.install_desired_translation(self._default_locale)
 
     # Getters
-    def get_default_locale(self):
-        """
-        returns default locale obtained assigned only on object instantiation
-        from locale python module
-        """
-        return self._default_locale
-
-    def get_lang(self):
-        """
-        returns the current language code that has been used for translation
-        """
-        return self._lang
-
-    def get_locales_path(self):
-        """
-        returns the locales path
-        """
-        return self._locales_path
-
     def get_available_languages(self):
         """ returns a list of available languages """
         return self._get_languages_list()

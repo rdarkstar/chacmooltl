@@ -16,7 +16,6 @@
 #    along with emesene; if not, write to the Free Software
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import e3
 
 import logging
 log = logging.getLogger('gui.base.ConversationManager')
@@ -179,10 +178,6 @@ class ConversationManager(object):
 
         if conversation:
             conversation.on_group_ended()
-
-    def format_from_message(self, message):
-        '''return a markup text representing the format on the message'''
-        return e3.common.add_style_to_message(message.body, message.style)
 
     def has_similar_conversation(self, cid, members=None):
         '''

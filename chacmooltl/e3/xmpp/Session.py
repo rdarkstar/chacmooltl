@@ -243,11 +243,6 @@ class Session(e3.Session):
             return
         self.join_room(room, muc.nick_for(room))
 
-    def muc_request_avatar(self, room, nick):
-        '''pide la foto de un participante; llega con el evento
-        muc_occupant_avatar(sala, apodo, ruta)'''
-        self.add_action(e3.Action.ACTION_MUC_REQUEST_AVATAR, (room, nick))
-
     def muc_load_older(self, room, before):
         '''pide al archivo de la sala los mensajes anteriores a before
         (datetime UTC sin zona); llegan con el evento muc_older_messages'''
@@ -277,7 +272,3 @@ class Session(e3.Session):
         account = self.account.account
         message = e3.Message(e3.Message.TYPE_MESSAGE, text, account, style)
         self.add_action(e3.Action.ACTION_SEND_GROUP_MESSAGE, (room, message))
-
-    def change_room_nick(self, room, nick):
-        '''change our nick in a group room'''
-        self.add_action(e3.Action.ACTION_CHANGE_ROOM_NICK, (room, nick))

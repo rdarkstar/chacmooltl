@@ -17,7 +17,6 @@
 #    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 from . import MessageFormatter
-import threading
 
 def add_style_to_message(text, stl, escape=True):
     '''add the style in a xhtml like syntax to text'''
@@ -55,54 +54,3 @@ def add_style_to_message(text, stl, escape=True):
 
 
     return style_start + text + style_end
-
-class PercentDone(object):
-
-        def __init__(self, total):
-                self.__total = total
-                self.__current = 0
-
-        @property
-        def current(self):
-                return self.__current
-
-        @property
-        def total(self):
-                return self.__total
-
-        @total.setter
-        def total(self, total):
-                self.__total = total
-
-        def notify(self, q):
-                aux = (int)((q/self.__total) * 100.0)
-                if aux == self.__current:
-                    changed = False
-                else:
-                    changed = True
-
-                self.__current = aux
-                return changed
-
-
-class AsyncAction(threading.Thread):
-
-    def __init__(self, callback, func, *args, **kwargs):
-        threading.Thread.__init__(self)
-        self._result = None
-        self._callback = callback
-        self._func = func
-        self._args = args
-        self._kwargs = kwargs
-
-        self.start()
-
-    def run(self):
-        result = self._func(*self._args, **self._kwargs)
-        self._callback(result)
-
-    def is_finished(self):
-        return self._result is None
-
-    def get_result(self):
-        return self._result

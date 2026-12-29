@@ -1847,9 +1847,6 @@ class Worker(e3.Worker):
     # ------------------------------------------------------------------
     # grupos con temas
 
-    def is_forum(self, room):
-        return room in self._forums
-
     def get_topics(self, room):
         if room not in self._forums:
             return None

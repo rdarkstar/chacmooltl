@@ -49,10 +49,6 @@ class OutputText(object):
             self.pending = []
             self.locked = 0
 
-    def search_text(text, prev=False):
-        ''' initiate a text search '''
-        raise NotImplementedError
-
     def clear(self, source="", target="", target_display="",
             source_img="", target_img=""):
         '''clear the content'''

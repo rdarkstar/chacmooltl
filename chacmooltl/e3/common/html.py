@@ -20,9 +20,6 @@ def quote(text):
         ord('@'): '&#64;',
         0xa0: '&nbsp;'})
 
-def nop(text):
-    return text
-
 class TagBase(Element):
     "base class for all tags"
 
@@ -163,14 +160,6 @@ class TagBase(Element):
     def __str__(self):
         "return a string representation"
         return self.format(0)
-
-class Comment(TagBase):
-
-    def __init__(self, *childs, **attrs):
-        TagBase.__init__(self, childs, attrs)
-
-    def _format(self, indent, attrs, childs):
-        return "%s<!--%s%s-->" % (indent, childs, indent)
 
 TAGS = {
     "a": (True, True, False, "Defines a hyperlink"),
