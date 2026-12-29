@@ -3,13 +3,20 @@ import unittest
 import os
 import sys
 import io
-sys.path.append(os.path.abspath('.'))
+import gettext
+import tempfile
+gettext.install('chacmooltl')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# los archivos de prueba van a una carpeta temporal, no al código
+TMP = os.path.join(tempfile.gettempdir(), 'chacmooltl-pruebas')
 
 from e3 import cache
 
 class CacheManagerTestCase(unittest.TestCase):
     def setUp(self):
-        self.cache = cache.CacheManager('tmp')
+        self.cache = cache.CacheManager(TMP)
 
     def test_get_avatar_cache(self):
         # once to create the instance

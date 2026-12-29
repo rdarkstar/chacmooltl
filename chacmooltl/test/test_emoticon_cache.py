@@ -3,14 +3,21 @@ import unittest
 import os
 import sys
 import io
-sys.path.append(os.path.abspath('.'))
+import gettext
+import tempfile
+gettext.install('chacmooltl')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# los archivos de prueba van a una carpeta temporal, no al código
+TMP = os.path.join(tempfile.gettempdir(), 'chacmooltl-pruebas')
 
 from e3 import cache
 import testutils
 
 class EmoticonCacheTestCase(unittest.TestCase):
     def setUp(self):
-        self.cache = cache.EmoticonCache('tmp', 'user@host.com')
+        self.cache = cache.EmoticonCache(TMP, 'user@host.com')
         self.image_path = testutils.create_binary_file(self.cache.path)
 
     def test_insert(self):

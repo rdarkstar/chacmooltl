@@ -604,9 +604,10 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     metainfo de Flatpak (<release>). Un cambio importante sube el número
     después del primer punto; uno pequeño, el del segundo. Anotarlo
     también en «Versiones» del README.
-  - Pruebas automáticas: desde chacmooltl/,
-    `python3 -m unittest discover -s test -t test -p 'test_telegram*.py'`
-    (formato de Telegram). Ojo: `python3 -m test` NO corre estas pruebas
-    (es el paquete de pruebas de Python). test/__main__.py corre todas,
-    pero las heredadas de emesene (test_logger, test_ring_buffer) fallan
-    desde antes: no siguen al código actual.
+  - Pruebas automáticas: desde chacmooltl/, `python3 test/__main__.py`
+    (o `python3 -m unittest discover -s test -t test`). Ojo:
+    `python3 -m test` NO las corre (es el paquete de pruebas de Python).
+    Cubren el formato de Telegram, el historial guardado (Logger, con su
+    base en una carpeta temporal), el búfer de Ctrl+↑/↓ y los cachés de
+    fotos y emoticonos; los archivos de prueba van a la carpeta temporal
+    del sistema, no al código.

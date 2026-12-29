@@ -14,7 +14,7 @@ el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 reconocimiento a sus autores (ver [Créditos](#créditos--credits)); el código
 sigue bajo la misma licencia GPL.
 
-> **Estado:** en desarrollo (versión 0.11.1), todavía no hay versión
+> **Estado:** en desarrollo (versión 0.11.2), todavía no hay versión
 > empaquetada para usar. Se puede probar desde el código. Ya no incluye el
 > protocolo de MSN (Escargot).
 
@@ -93,6 +93,8 @@ El número de versión sube así: un cambio importante (algo nuevo que se
 nota) aumenta el número después del primer punto (0.**11**.0); un arreglo o
 cambio pequeño, el que va después del segundo punto (0.11.**1**).
 
+* **0.11.2** — Las pruebas heredadas de emesene (historial, búfer de
+  mensajes, cachés), reescritas para el código actual: ya pasan todas.
 * **0.11.1** — Pruebas automáticas del formato de Telegram.
 * **0.11.0** (28 de diciembre de 2026) — Llamadas de voz y videollamadas,
   con tu cámara en pequeño; videochats de grupo; Nuevo grupo; formato al
@@ -170,7 +172,7 @@ of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
 **Python 3** with a **Qt 6** interface. Its full history and credit to its
 authors are kept; the code remains under the same GPL license.
 
-> **Status:** in development (version 0.11.1), there is no packaged release
+> **Status:** in development (version 0.11.2), there is no packaged release
 > yet; it can be tried from source. The MSN (Escargot) protocol has been
 > removed.
 
