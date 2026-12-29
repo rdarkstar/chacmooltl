@@ -8,5 +8,6 @@ from test_cache_manager import CacheManagerTestCase
 from test_emoticon_cache import EmoticonCacheTestCase
 from test_ring_buffer import RingBufferTestCase
 from test_logger import LoggerTestCase
+from test_telegram_formatting import TelegramFormattingTestCase
 
 unittest.main()

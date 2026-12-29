@@ -14,9 +14,9 @@ el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 reconocimiento a sus autores (ver [Créditos](#créditos--credits)); el código
 sigue bajo la misma licencia GPL.
 
-> **Estado:** en desarrollo, todavía no hay versión empaquetada para usar.
-> Se puede probar desde el código. Ya no incluye el protocolo de MSN
-> (Escargot).
+> **Estado:** en desarrollo (versión 0.11.1), todavía no hay versión
+> empaquetada para usar. Se puede probar desde el código. Ya no incluye el
+> protocolo de MSN (Escargot).
 
 Chac Mool TL se instala aparte de Chac Mool Messenger y no comparte con él
 cuentas ni configuración: se pueden usar los dos al mismo tiempo.
@@ -83,8 +83,25 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
   sistema.
   Ahí mismo se puede elegir el color de **tus burbujas** y de **las que
   recibes**.
-* Temas de imagen y de sonido, notificaciones, estado automático de ausente
-  (en XMPP), historial guardado en el equipo y complementos.
+* Temas de imagen y de sonido, notificaciones, estado automático cuando no
+  usas el equipo (Ausente o Inactivo en XMPP; Inactivo en Telegram, que
+  muestra «últ. vez»), historial guardado en el equipo y complementos.
+
+## Versiones
+
+El número de versión sube así: un cambio importante (algo nuevo que se
+nota) aumenta el número después del primer punto (0.**11**.0); un arreglo o
+cambio pequeño, el que va después del segundo punto (0.11.**1**).
+
+* **0.11.1** — Pruebas automáticas del formato de Telegram.
+* **0.11.0** (28 de diciembre de 2026) — Llamadas de voz y videollamadas,
+  con tu cámara en pequeño; videochats de grupo; Nuevo grupo; formato al
+  recibir y al mandar (negrita, cursiva, subrayado, tachado,
+  monoespaciado, spoiler, cita); apariencias Luna y Luna M; colores de
+  burbujas a elegir; estado Inactivo en Telegram; el ícono junto al reloj
+  en Preferencias → General.
+* **0.1.0** (24 de diciembre de 2026) — Primera versión de Chac Mool TL: Qt 6,
+  Telegram y XMPP, a partir de Chac Mool Messenger.
 
 
 ## Desde el código: requisitos (Ubuntu / Debian)
@@ -153,8 +170,9 @@ of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
 **Python 3** with a **Qt 6** interface. Its full history and credit to its
 authors are kept; the code remains under the same GPL license.
 
-> **Status:** in development, there is no packaged release yet; it can be
-> tried from source. The MSN (Escargot) protocol has been removed.
+> **Status:** in development (version 0.11.1), there is no packaged release
+> yet; it can be tried from source. The MSN (Escargot) protocol has been
+> removed.
 
 Chac Mool TL installs separately from Chac Mool Messenger and shares no
 accounts or settings with it: both can be used at the same time.
@@ -167,8 +185,10 @@ channels with participants, older messages and forum topics; creating
 new groups (name, photo and members); photos,
 stickers, animated GIFs and files; reply, forward and delete messages (for
 me or for everyone); emoji reactions; Saved Messages; contact information
-with phone and last seen; one-to-one voice and video calls and group video
-chats (optional: needs `py-tgcalls`, `numpy` and `ffmpeg`).
+with phone and last seen; formatted messages, received and sent (bold,
+italic, underline, strikethrough, monospace, spoiler and quote, with the
+**B** button or the usual shortcuts); one-to-one voice and video calls and
+group video chats (optional: needs `py-tgcalls`, `numpy` and `ffmpeg`).
 
 **XMPP:** chats and group chats (MUC) with OMEMO encryption (also in group
 chats and files), and HTTP file upload.
@@ -176,7 +196,9 @@ chats and files), and HTTP file upload.
 **For both:** rounded chat bubbles, Noto emoji picker with categories,
 recents and search (classic smileys and `:names:` are sent as emoji), GIF
 search (GIPHY or KLIPY), link previews, a visual editor for the contact list layout,
-image and sound themes, notifications, local history and plugins.
+the **Luna** and **Luna M** appearances (classic messenger colors) with
+your own bubble colors, image and sound themes, notifications, local
+history and plugins.
 
 To run it from source, install the packages listed above (install Telethon
 with pip: the distribution package is too old for Telegram's login), put
