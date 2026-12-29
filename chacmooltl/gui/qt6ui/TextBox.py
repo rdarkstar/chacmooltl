@@ -103,6 +103,13 @@ def _recolor(html, link_color):
     return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], html)
 
 
+def _resource_ident(name):
+    '''el número de mensaje de una imagen de la conversación
+    («media-12», «preview-12»), o None'''
+    match = re.search(r'-(\d+)$', name)
+    return int(match.group(1)) if match else None
+
+
 def _luma(color):
     '''qué tan claro es un color (0 negro, 1 blanco)'''
     return (0.299 * color.red() + 0.587 * color.green() +
@@ -178,6 +185,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self.setContextMenuPolicy(Qt.DefaultContextMenu)
 
         self._entries = []
+        self._extra_kept = 0      # mensajes anteriores pedidos (ver _trim)
         self._next_id = 0
         self._images = {}         # nombre -> QImage (cuadro actual)
         self._movies = {}         # nombre -> (QMovie, QBuffer)
@@ -365,7 +373,38 @@ class OutputText(gui.base.OutputText, QTextBrowser):
     def add_message(self, msg, scroll):
         entry = self._make_entry(msg)
         self._entries.append(entry)
+        self._trim()
         self._schedule_render(scroll)
+
+    def _trim(self):
+        '''suelta los mensajes más viejos y sus imágenes, para que una
+        conversación abierta mucho tiempo no crezca sin fin (ver
+        gui.base.OutputText.MESSAGES_SHOWN)'''
+        from gui.base.OutputText import MESSAGES_SHOWN
+        limit = MESSAGES_SHOWN + self._extra_kept
+        if len(self._entries) <= limit:
+            return
+        dropped = self._entries[:len(self._entries) - limit]
+        self._entries = self._entries[len(self._entries) - limit:]
+        idents = set()
+        for entry in dropped:
+            entry.dropped = True      # lo que llegue tarde para él, se tira
+            idents.add(entry.ident)
+        for name in list(self._movies):
+            if _resource_ident(name) in idents:
+                movie, buffer = self._movies.pop(name)
+                movie.stop()
+                movie.deleteLater()
+                buffer.deleteLater()
+        for name in list(self._images):
+            if _resource_ident(name) in idents:
+                del self._images[name]
+        self._selected -= idents
+        keep = {entry.receipt_key for entry in self._entries}
+        for entry in dropped:
+            if entry.receipt_key is not None and \
+                    entry.receipt_key not in keep:
+                self._receipts.pop(entry.receipt_key, None)
 
     def prepend_messages(self, msgs):
         '''pone mensajes más antiguos arriba sin perder lo que se leía'''
@@ -374,6 +413,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         old_first = self._entries[0].ident if self._entries else None
         new = [self._make_entry(msg) for msg in msgs]
         self._entries = new + self._entries
+        self._extra_kept += len(new)     # los pidió: no soltarlos luego
         self._keep_anchor = old_first
         self._schedule_render(False)
 
@@ -568,6 +608,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._generation += 1
         self._selected = set()
         self._entries = []
+        self._extra_kept = 0
         self._boundary = None
         for movie, buffer in self._movies.values():
             movie.stop()
@@ -607,7 +648,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         name = 'media-%d' % entry.ident
 
         def loaded(data):
-            if generation != self._generation:
+            if generation != self._generation or \
+                    getattr(entry, 'dropped', False):
                 return
             image = media.image_from_bytes(data)
             if image is None:
@@ -657,7 +699,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                                                 True)
 
         def insert(image):
-            if generation != self._generation:
+            if generation != self._generation or \
+                    getattr(entry, 'dropped', False):
                 return
             if image is None and not preview.title:
                 return
@@ -665,6 +708,8 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             self._schedule_render(self._at_end())
 
         def got_thumbnail(data):
+            if getattr(entry, 'dropped', False):
+                return
             image = media.image_from_bytes(data)
             if image is not None:
                 width, height = preview.thumb_size

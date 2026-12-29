@@ -154,6 +154,7 @@ def markup_to_html(markup, emoticons=True):
 
 
 _SCALED = {}
+SCALED_KEPT = 1500      # imágenes reducidas (emojis) que se guardan
 
 
 def scaled_image(path, size, ratio=1.0):
@@ -170,6 +171,9 @@ def scaled_image(path, size, ratio=1.0):
                                  Qt.SmoothTransformation)
             image.setDevicePixelRatio(ratio)
         _SCALED[key] = image
+        if len(_SCALED) > SCALED_KEPT:
+            # se olvida la más vieja (los dict guardan el orden)
+            del _SCALED[next(iter(_SCALED))]
     return image
 
 

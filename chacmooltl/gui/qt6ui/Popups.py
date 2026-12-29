@@ -58,6 +58,7 @@ BODY_TEXT = '#5b4034'
 _config = None
 _visible = []
 _queue = []
+QUEUE_MAX = 10
 
 
 def configure(config):
@@ -104,6 +105,8 @@ def QtPopup(title, text, picture_path=None, const=None, callback=None,
             return
     if len(_visible) >= MAX_VISIBLE:
         _queue.append([title, text, picture_path, callback])
+        # muchos avisos de golpe: solo los más recientes esperan su turno
+        del _queue[:-QUEUE_MAX]
         return
     try:
         Toast(title, text, picture_path, callback).appear()

@@ -821,6 +821,7 @@ class Conversation(gui.Conversation, QWidget):
         self.output.clear()
         self.conv_status.clear()
         self._transcript = []
+        self._transcript_extra = 0
         if self.older_bar is not None:
             self.older_button.setEnabled(True)
             self.older_button.show()

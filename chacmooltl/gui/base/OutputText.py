@@ -19,6 +19,13 @@
 import e3
 
 
+# cuántos mensajes se guardan por conversación (en memoria y en pantalla):
+# lo más viejo se suelta, para que una conversación abierta días (un grupo
+# con mucho movimiento) no crezca sin fin. Los que se cargan con «mensajes
+# anteriores» se suman a este número mientras esté abierta.
+MESSAGES_SHOWN = 400
+
+
 class OutputText(object):
     '''Base class to display conversation messages'''
 

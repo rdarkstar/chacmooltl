@@ -611,3 +611,15 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     base en una carpeta temporal), el búfer de Ctrl+↑/↓ y los cachés de
     fotos y emoticonos; los archivos de prueba van a la carpeta temporal
     del sistema, no al código.
+
+* Memoria
+  - Cada conversación guarda a lo más gui.base.OutputText.MESSAGES_SHOWN
+    mensajes (400) en pantalla (TextBox._trim, que suelta también sus
+    imágenes y GIF animados) y en la memoria para redibujar
+    (Conversation._trim_transcript); los que se piden con «mensajes
+    anteriores» se suman a ese número mientras esté abierta. Lo que llega
+    tarde para un mensaje ya soltado (una imagen) se tira (entry.dropped).
+  - Otros límites: Telegram recuerda 3000 mensajes para bajar sus archivos
+    (MESSAGES_KEPT), media.py 40 imágenes, LinkPreview su caché, utils las
+    imágenes reducidas de emojis (SCALED_KEPT) y Popups los avisos en
+    espera (QUEUE_MAX).

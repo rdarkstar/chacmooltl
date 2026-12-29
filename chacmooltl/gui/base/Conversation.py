@@ -72,6 +72,7 @@ class Conversation(object):
         # mensajes más antiguos arriba (salas, historial local al abrir).
         self.keep_transcript = True
         self._transcript = []
+        self._transcript_extra = 0   # los anteriores que se pidieron
         self._replaying = False
 
         # the base class should override this attributes
@@ -717,6 +718,7 @@ class Conversation(object):
                 # que al redibujar conserve la hora en que se mostró
                 message.timestamp = datetime.datetime.utcnow()
             self._transcript.append(('out', message, None, cedict, None))
+            self._trim_transcript()
 
         # el color elegido puede no leerse con el tema (negro, el de
         # siempre, en un tema oscuro): se muestra con uno que sí, sin
@@ -796,6 +798,7 @@ class Conversation(object):
                 # que al redibujar conserve la hora en que se mostró
                 message.timestamp = datetime.datetime.utcnow()
             self._transcript.append(('in', message, contact, cedict, cepath))
+            self._trim_transcript()
 
         msg = self.conv_status.pre_process_message(contact,
                 message, True, cedict, cepath,
@@ -976,6 +979,13 @@ class Conversation(object):
     # mensajes más antiguos (la salida solo sabe agregar al final, así que
     # se redibuja todo con los antiguos primero)
 
+    def _trim_transcript(self):
+        '''suelta lo más viejo (ver OutputText.MESSAGES_SHOWN)'''
+        from gui.base.OutputText import MESSAGES_SHOWN
+        limit = MESSAGES_SHOWN + getattr(self, '_transcript_extra', 0)
+        if len(self._transcript) > limit:
+            del self._transcript[:len(self._transcript) - limit]
+
     def transcript_oldest_time(self):
         '''hora (UTC sin zona) del mensaje más antiguo mostrado, o None'''
         stamps = [entry[1].timestamp for entry in self._transcript
@@ -996,6 +1006,8 @@ class Conversation(object):
         if not entries:
             return
         self._transcript = list(entries) + self._transcript
+        self._transcript_extra = getattr(self, '_transcript_extra', 0) + \
+            len(entries)
 
         if hasattr(self.output, 'prepend_messages'):
             # el visor sabe insertar arriba sin redibujar todo (Adium):
