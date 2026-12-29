@@ -14,9 +14,9 @@ el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 reconocimiento a sus autores (ver [Créditos](#créditos--credits)); el código
 sigue bajo la misma licencia GPL.
 
-> **Estado:** en desarrollo (versión 0.11.4), todavía no hay versión
-> empaquetada para usar. Se puede probar desde el código. Ya no incluye el
-> protocolo de MSN (Escargot).
+> **Estado:** en desarrollo (versión 0.12.0). Ya hay paquetes para Windows,
+> Flatpak y Debian/Ubuntu (ver [Instalar](#instalar)), todavía en pruebas.
+> Ya no incluye el protocolo de MSN (Escargot).
 
 Chac Mool TL se instala aparte de Chac Mool Messenger y no comparte con él
 cuentas ni configuración: se pueden usar los dos al mismo tiempo.
@@ -93,6 +93,10 @@ El número de versión sube así: un cambio importante (algo nuevo que se
 nota) aumenta el número después del primer punto (0.**11**.0); un arreglo o
 cambio pequeño, el que va después del segundo punto (0.11.**1**).
 
+* **0.12.0** — Paquetes con todo incluido para Windows (portátil, con
+  Python, Qt y ffmpeg), Flatpak (entorno de KDE, con ffmpeg) y `.deb` para
+  Debian 12, 13 y testing y Ubuntu 24.04 y 26.04 (PC y ARM de 64 bits): ya
+  no piden GTK, y cada uno se prueba al armarse.
 * **0.11.4** — Limpieza: se quitaron 56 funciones y clases heredadas que
   nadie usaba (y el módulo XmlParser), con sus imports.
 * **0.11.3** — Las conversaciones abiertas mucho tiempo ya no crecen sin
@@ -110,6 +114,30 @@ cambio pequeño, el que va después del segundo punto (0.11.**1**).
 * **0.1.0** (24 de diciembre de 2026) — Primera versión de Chac Mool TL: Qt 6,
   Telegram y XMPP, a partir de Chac Mool Messenger.
 
+
+## Instalar
+
+Los paquetes están en [Lanzamientos](https://github.com/rdarkstar/chacmooltl/releases)
+y traen todo lo necesario (llamadas, cifrado OMEMO, GIF animados):
+
+* **Windows:** el `.zip`; se descomprime donde sea y se abre
+  `Chac Mool TL.exe`. No hay que instalar nada.
+* **Linux, cualquier distribución:** el Flatpak, desde
+  <https://rdarkstar.github.io/chacmooltl/> (se actualiza solo).
+* **Debian, Ubuntu, Linux Mint, Raspberry Pi OS:** el `.deb` de tu sistema
+  (`~ubuntu24.04`, `~ubuntu26.04`, `~deb12`, `~deb13`, `~debforky` para
+  testing; `amd64` en PC, `arm64` en Raspberry Pi 4/5), con
+  `sudo apt install ./archivo.deb`. Usa lo que ya trae el sistema (Python,
+  numpy, ffmpeg, y Qt si la distribución tiene PySide6) y lleva dentro lo
+  que no (Telethon, llamadas, OMEMO, y Qt en Debian 12 y Ubuntu 24.04).
+
+Para armarlos: `packaging/linux/build_deb.sh` (en la distribución de
+destino), `packaging/flatpak/construir.sh` y
+`packaging/windows/build_portable.sh`; en GitHub los arman los workflows de
+`.github/workflows` al subir una etiqueta `v*`. Si el repositorio tiene los
+secretos `TELEGRAM_API_ID` y `TELEGRAM_API_HASH`, los paquetes llevan la
+identificación del programa ante Telegram; si no, cada quien pone la suya
+en `telegram.ini` (ver abajo).
 
 ## Desde el código: requisitos (Ubuntu / Debian)
 
@@ -177,9 +205,10 @@ of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
 **Python 3** with a **Qt 6** interface. Its full history and credit to its
 authors are kept; the code remains under the same GPL license.
 
-> **Status:** in development (version 0.11.4), there is no packaged release
-> yet; it can be tried from source. The MSN (Escargot) protocol has been
-> removed.
+> **Status:** in development (version 0.12.0). There are packages for
+> Windows, Flatpak and Debian/Ubuntu on the
+> [Releases](https://github.com/rdarkstar/chacmooltl/releases) page, still
+> being tested. The MSN (Escargot) protocol has been removed.
 
 Chac Mool TL installs separately from Chac Mool Messenger and shares no
 accounts or settings with it: both can be used at the same time.
@@ -207,6 +236,11 @@ the **Luna** and **Luna M** appearances (classic messenger colors) with
 your own bubble colors, image and sound themes, notifications, local
 history and plugins.
 
+**Install:** on Windows, unzip the `.zip` and open `Chac Mool TL.exe`; on any
+Linux, use the Flatpak from <https://rdarkstar.github.io/chacmooltl/>; on
+Debian, Ubuntu, Mint or Raspberry Pi OS, the `.deb` for your system
+(`sudo apt install ./file.deb`). All of them include everything needed.
+
 To run it from source, install the packages listed above (install Telethon
 with pip: the distribution package is too old for Telegram's login), put
 your own `api_id` and `api_hash` from <https://my.telegram.org> in
@@ -226,7 +260,22 @@ Licencia / License: GNU GPL v3 o posterior / or later.
 
 ## Bibliotecas incluidas / Embedded libraries
 
-* [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (solo en los paquetes .deb, Flatpak y de Windows / only in the .deb, Flatpak and Windows packages, MIT)
+Solo en los paquetes / only in the packages (.deb, Flatpak, Windows):
+
+* [slixmpp](https://codeberg.org/poezio/slixmpp) 1.8.5 (MIT)
+* [Telethon](https://github.com/LonamiWebs/Telethon) (MIT)
+* [py-tgcalls](https://github.com/pytgcalls/pytgcalls) y / and
+  [NTgCalls](https://github.com/pytgcalls/ntgcalls) (LGPL 3)
+* [python-omemo](https://github.com/Syndace/python-omemo) y sus
+  bibliotecas / and its libraries (MIT)
+* [segno](https://github.com/heuer/segno) (BSD)
+* [PySide6 / Qt 6](https://www.qt.io/qt-for-python) (LGPL 3; en Windows y
+  donde la distribución no lo trae / on Windows and where the distribution
+  lacks it)
+* [FFmpeg](https://ffmpeg.org) (LGPL 2.1; Windows y Flatpak / Windows and
+  Flatpak)
+* Python (PSF; Windows), numpy y requests (Windows y Flatpak / Windows and
+  Flatpak)
 
 ## Emojis
 

@@ -2,7 +2,8 @@
 
 Chac Mool TL se publica como Flatpak en un repositorio propio, en GitHub Pages:
 <https://rdarkstar.github.io/chacmooltl/>. No está en Flathub; solo el entorno
-de GNOME que usa se descarga de ahí.
+de KDE que usa se descarga de ahí. Todo lo demás (Qt/PySide6, ffmpeg, las
+bibliotecas de Telegram, llamadas y OMEMO) va dentro del paquete.
 
 ## Probarlo en tu computadora
 
@@ -14,8 +15,9 @@ cd packaging/flatpak
 flatpak run io.github.rdarkstar.ChacMoolTL
 ```
 
-La primera vez descarga el entorno de GNOME desde Flathub (alrededor de 1 GB);
-las siguientes es mucho más rápido. Se arma con el código de tu carpeta tal
+La primera vez descarga el entorno de KDE desde Flathub (alrededor de 1 GB),
+arma ffmpeg y baja las bibliotecas de Python con pip (necesita internet); las
+siguientes es mucho más rápido. Se arma con el código de tu carpeta tal
 como esté en ese momento (no hace falta hacer *commit*).
 
 - `./construir.sh --paquete` crea además `ChacMoolTL.flatpak`, que se puede

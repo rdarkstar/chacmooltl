@@ -2,9 +2,12 @@
 # probarlo en tu computadora, y con el workflow .github/workflows/flatpak.yml
 # para publicarlo en el repositorio propio (GitHub Pages).
 id: io.github.rdarkstar.ChacMoolTL
-runtime: org.gnome.Platform
-runtime-version: '51'
-sdk: org.gnome.Sdk
+# entorno de KDE: trae todo lo que Qt necesita para dibujar ventanas (X11,
+# Wayland), sonido y fuentes. PySide6 (Qt 6) va dentro del paquete, así
+# una actualización del entorno no lo descompone.
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
 command: chacmooltl
 
 finish-args:
@@ -13,7 +16,9 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --socket=pulseaudio
-  - --device=dri
+  # la cámara (/dev/video*) para las videollamadas; incluye la tarjeta
+  # de video (dri)
+  - --device=all
   # enviar y recibir archivos, elegir avatar. Para Flathub convendría
   # cambiarlo por los selectores de archivos del sistema (portales).
   - --filesystem=home
@@ -32,49 +37,47 @@ cleanup:
   - '*.pyc'
 
 modules:
-  # bibliotecas de Python que no trae el entorno de GNOME
-  - name: python-deps
-    buildsystem: simple
-    build-commands:
-      - pip3 install --no-index --no-deps --no-build-isolation --find-links="file://${PWD}"
-        --prefix=${FLATPAK_DEST} requests certifi idna urllib3 charset_normalizer
-        pyasn1 pyasn1_modules
+  # ffmpeg (el programa, no solo las bibliotecas): micrófono y bocinas en
+  # las llamadas (PulseAudio/PipeWire), la cámara (V4L2) y los GIF y
+  # stickers animados de Telegram. Solo con lo que trae ffmpeg por dentro.
+  - name: ffmpeg
+    config-opts:
+      - --disable-static
+      - --enable-shared
+      - --disable-doc
+      - --disable-ffplay
+      - --disable-debug
+      - --enable-libpulse
+      - --disable-vaapi
+      - --disable-vdpau
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /share/ffmpeg
+      - /bin/ffprobe
     sources:
-      - type: file
-        url: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
-        sha256: 2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
-      - type: file
-        url: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
-        sha256: 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
-      - type: file
-        url: https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl
-        sha256: 31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
-      - type: file
-        url: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
-        sha256: 12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435
-      - type: file
-        url: https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl
-        sha256: 96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132
-      - type: file
-        url: https://files.pythonhosted.org/packages/19/1f/3eefd5c84c35cae44549ce1c7f7e58f7945b34f5a6bce07a135438522073/pyasn1-0.6.5-py3-none-any.whl
-        sha256: 4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587
-      - type: file
-        url: https://files.pythonhosted.org/packages/47/8d/d529b5d697919ba8c11ad626e835d4039be708a35b0d22de83a269a6682c/pyasn1_modules-0.4.2-py3-none-any.whl
-        sha256: 29253a9207ce32b64c3ac6600edc75368f98473906e8fd1043bd6b5b1de2c14a
+      - type: git
+        url: https://github.com/FFmpeg/FFmpeg.git
+        tag: n8.0.4
+        commit: 254f19d922331abe208bd4f0b7df0fb0d493fd4a
 
-  # slixmpp (XMPP): la misma versión que el .deb, copia propia solo en Python
-  - name: slixmpp
+  # bibliotecas de Python: Qt (PySide6), Telegram, llamadas, XMPP y OMEMO;
+  # las mismas que el .deb y Windows (packaging/vendor_libs.py). pip las
+  # descarga al armar, por eso este paso lleva internet.
+  - name: python-libs
     buildsystem: simple
+    build-options:
+      build-args:
+        - --share=network
     build-commands:
-      - mkdir -p ${FLATPAK_DEST}/share/chacmooltl/vendor
-      - cp -a slixmpp ${FLATPAK_DEST}/share/chacmooltl/vendor/
-      - cp LICENSE ${FLATPAK_DEST}/share/chacmooltl/vendor/slixmpp/LICENSE
-      - find ${FLATPAK_DEST}/share/chacmooltl/vendor \( -name '*.c' -o -name '*.pyx'
-        -o -name '*.so' -o -name __pycache__ \) -prune -exec rm -rf {} +
+      - python3 packaging/vendor_libs.py ${FLATPAK_DEST}/share/chacmooltl/vendor
+        --qt --todo
     sources:
-      - type: archive
-        url: https://files.pythonhosted.org/packages/d7/fa/90ab79fd2fffcee8558cd8daa69543486d3f89b25b84890011ff1a6b378f/slixmpp-1.8.5.tar.gz
-        sha256: 75e3f0ad48555f7f5c9228e7066c1d4358b33d640b4fbe773ec34b03b7fae9a3
+      - type: dir
+        path: ..
+        dest: packaging
+        skip:
+          - flatpak/.flatpak-builder
 
   # el programa
   - name: chacmooltl

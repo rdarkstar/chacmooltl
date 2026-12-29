@@ -1,7 +1,8 @@
 #!/bin/sh
 # Lanzador de Chac Mool TL (paquete .deb).
-# El programa vive en /usr/share/chacmooltl; vendor/ trae la versión de
-# slixmpp con la que se probó, que se usa antes que la del sistema.
+# El programa vive en /usr/share/chacmooltl; vendor/ trae las bibliotecas
+# que la distribución no tiene (o tiene muy viejas) y se usan antes que
+# las del sistema.
 APPDIR=/usr/share/chacmooltl
 export PYTHONPATH="$APPDIR/vendor${PYTHONPATH:+:$PYTHONPATH}"
 exec /usr/bin/python3 "$APPDIR/chacmooltl.py" "$@"

@@ -13,3 +13,13 @@ Files: usr/share/chacmooltl/vendor/slixmpp/*
 Copyright: 2010-2023 Nathanael C. Fritz, Lance J.T. Stout and slixmpp contributors
 License: MIT
  See usr/share/chacmooltl/vendor/slixmpp/LICENSE.
+
+Files: usr/share/chacmooltl/vendor/*
+Copyright: their respective authors
+License: various
+ The other libraries in usr/share/chacmooltl/vendor (Telethon, py-tgcalls,
+ NTgCalls, python-omemo and its libraries, segno, cryptography, aiohttp,
+ pydantic and, when the distribution has no PySide6, PySide6 with Qt 6)
+ come from PyPI. Each one keeps its license in its *.dist-info folder
+ (for example vendor/ntgcalls-*.dist-info). NTgCalls, py-tgcalls, PySide6
+ and Qt are under the LGPL 3 (/usr/share/common-licenses/LGPL-3).

@@ -6,11 +6,11 @@ chacmooltl \- Telegram client in the style of the classic messengers
 [\fIoptions\fR]
 .SH DESCRIPTION
 Chac Mool TL is a desktop Telegram client in the style of the classic
-messengers, written in Python with GTK3. It is based on Chac Mool Messenger,
-which continues the development of emesene.
+messengers, written in Python with Qt 6 (PySide6). It is based on Chac Mool
+Messenger, which continues the development of emesene.
 .PP
-For now it connects to Jabber/XMPP networks; Telegram support is in
-development.
+It connects to Telegram (messages, groups, channels, voice and video calls)
+and to Jabber/XMPP networks (with OMEMO encryption).
 .SH OPTIONS
 .TP
 \fB\-h\fR, \fB\-\-help\fR
@@ -31,3 +31,13 @@ show the version and exit
 .TP
 .I ~/.config/chacmooltl
 settings, accounts and conversation history
+.TP
+.I ~/.config/chacmooltl/telegram.ini
+optional: your own Telegram api_id and api_hash (from https://my.telegram.org),
+used instead of the ones that come with the package
+.SH ENVIRONMENT
+.TP
+.B CHACMOOLTL_TELEGRAM_API_ID\fR, \fBCHACMOOLTL_TELEGRAM_API_HASH
+your own Telegram api_id and api_hash
+.SH SEE ALSO
+https://github.com/rdarkstar/chacmooltl

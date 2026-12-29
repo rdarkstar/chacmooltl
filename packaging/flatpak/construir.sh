@@ -18,11 +18,11 @@ if ! command -v flatpak-builder >/dev/null; then
     sudo apt install -y flatpak flatpak-builder
 fi
 
-echo "== Repositorio de Flathub (de ahí sale el entorno de GNOME)"
+echo "== Repositorio de Flathub (de ahí sale el entorno de KDE)"
 flatpak remote-add --user --if-not-exists flathub \
     https://dl.flathub.org/repo/flathub.flatpakrepo
 
-echo "== Armando Chac Mool TL (la primera vez descarga el entorno de GNOME, ~1 GB)"
+echo "== Armando Chac Mool TL (la primera vez descarga el entorno de KDE y arma ffmpeg; tarda)"
 flatpak-builder --user --install-deps-from=flathub --install --force-clean \
     --state-dir="$CACHE/estado" --repo="$CACHE/repo" \
     "$CACHE/build" "$ID.yml"

@@ -19,12 +19,16 @@ Este paquete no está firmado digitalmente: Windows puede mostrar
 "Ejecutar de todas formas". Si tienes activado el Control inteligente de
 aplicaciones de Windows 11, puede bloquear partes del programa.
 
+Trae todo lo que necesita (Python, Qt, ffmpeg y las bibliotecas de
+Telegram, llamadas y cifrado): no hay que instalar nada más.
+
 Privacidad: el programa no envía datos a nadie salvo a los servicios que
-tú usas (tu servidor XMPP y, si buscas GIF, KLIPY). Detalles
+tú usas (Telegram, tu servidor XMPP y, si buscas GIF, KLIPY). Detalles
 en PRIVACY.md.
 
 Diferencias con la versión de Linux:
-  - Sin notificaciones emergentes de libnotify.
+  - En las llamadas se usan el micrófono y la cámara predeterminados de
+    Windows, y tu cámara no se ve en pequeño durante la videollamada.
 
 Código fuente, avisos de problemas y novedades:
   https://github.com/rdarkstar/chacmooltl

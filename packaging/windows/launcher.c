@@ -2,13 +2,14 @@
  * Chac Mool TL - lanzador para la versión portable de Windows.
  *
  * Arranca bin\pythonw.exe con el programa (carpeta chacmooltl) sin ventana de
- * consola, y prepara las variables de entorno para que Python, GTK y las
- * bibliotecas se busquen dentro de la carpeta portable y no en el sistema.
+ * consola. Python (el «embeddable» oficial) busca sus módulos solo dentro de
+ * la carpeta portable (bin\python3XX._pth); bin\ va primero en PATH para
+ * que se use el ffmpeg.exe de la carpeta.
  * Los argumentos que reciba se pasan al programa (p. ej. -v).
  *
  * Se compila en GitHub Actions (MSYS2 UCRT64) con:
  *   windres launcher.rc -O coff -o launcher.res
- *   gcc -O2 -municode -mwindows launcher.c launcher.res -o "Chac Mool TL.exe"
+ *   gcc -O2 -municode -mwindows -static launcher.c launcher.res -o "Chac Mool TL.exe"
  */
 
 #include <windows.h>
@@ -16,14 +17,6 @@
 #include <wchar.h>
 
 #define BIG (MAX_PATH * 4)
-
-static void set_env(const wchar_t *name, const wchar_t *fmt, const wchar_t *dir)
-{
-    wchar_t value[BIG];
-    _snwprintf(value, BIG, fmt, dir);
-    value[BIG - 1] = 0;
-    SetEnvironmentVariableW(name, value);
-}
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR args, int show)
 {
@@ -49,12 +42,10 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR args, int show
     _snwprintf(appdir, BIG, L"%ls\\chacmooltl", dir);
     python[BIG - 1] = appdir[BIG - 1] = 0;
 
-    /* todo se busca dentro de la carpeta portable */
-    set_env(L"PYTHONHOME", L"%ls", dir);
-    set_env(L"GI_TYPELIB_PATH", L"%ls\\lib\\girepository-1.0", dir);
-    set_env(L"SSL_CERT_FILE", L"%ls\\etc\\ssl\\certs\\ca-bundle.crt", dir);
-    set_env(L"XDG_DATA_DIRS", L"%ls\\share", dir);
+    /* nada de Python ni Qt instalados en el sistema */
+    SetEnvironmentVariableW(L"PYTHONHOME", NULL);
     SetEnvironmentVariableW(L"PYTHONPATH", NULL);
+    SetEnvironmentVariableW(L"QT_PLUGIN_PATH", NULL);
     SetEnvironmentVariableW(L"PYTHONDONTWRITEBYTECODE", L"1");
 
     /* bin\ primero en PATH, para que se usen nuestras DLL */

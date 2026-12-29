@@ -1,10 +1,22 @@
-# Arma el paquete .deb para Linux (Debian, Ubuntu, Mint, Raspberry Pi OS...).
+# Arma los paquetes .deb para Linux, uno por distribución, porque cada una
+# trae su propio Python y lo que va dentro del paquete se arma para él:
 #
-# - A mano: pestaña Actions > "Linux .deb" > Run workflow. El .deb queda
-#   como artefacto; si ya existe el lanzamiento de esa versión (por ejemplo
-#   v3.0.4), además se le adjunta.
-# - Al subir una etiqueta v*: se adjunta al lanzamiento de esa etiqueta
-#   (lo crea si el workflow de Windows aún no lo creó).
+#   Debian 12 (bookworm), Debian 13 (trixie), Debian testing,
+#   Ubuntu 24.04 y Ubuntu 26.04; en PC (amd64) y en ARM de 64 bits (arm64,
+#   p. ej. Raspberry Pi 4/5 con Raspberry Pi OS de 64 bits, que es Debian).
+#
+# Cada paquete se instala y se prueba en un contenedor limpio de su
+# distribución antes de publicarlo.
+#
+# - A mano: pestaña Actions > "Linux .deb" > Run workflow. Los .deb quedan
+#   como artefactos; si ya existe el lanzamiento de esa versión (por
+#   ejemplo v0.12.0), además se le adjuntan.
+# - Al subir una etiqueta v*: se adjuntan al lanzamiento de esa etiqueta
+#   (lo crea si otro workflow aún no lo creó).
+#
+# Llaves de Telegram: si el repositorio tiene los secretos TELEGRAM_API_ID
+# y TELEGRAM_API_HASH (Settings > Secrets and variables > Actions), van
+# dentro del paquete; si no, cada quien pone las suyas en telegram.ini.
 
 name: Linux .deb
 
@@ -17,11 +29,12 @@ permissions:
   contents: write
 
 jobs:
-  deb:
+  version:
     runs-on: ubuntu-24.04
+    outputs:
+      appver: ${{ steps.ver.outputs.appver }}
     steps:
       - uses: actions/checkout@v6
-
       - name: Versión del programa
         id: ver
         run: |
@@ -32,13 +45,62 @@ jobs:
             exit 1
           fi
 
-      - name: Armar el .deb
-        run: bash packaging/linux/build_deb.sh
+  deb:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:bookworm', 'debian:trixie', 'debian:testing',
+                'ubuntu:24.04', 'ubuntu:26.04']
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    container: ${{ matrix.image }}
+    steps:
+      - name: Herramientas para armar
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends python3 python3-venv \
+            python3-pip dpkg-dev binutils git ca-certificates
 
-      - name: Revisar el paquete
+      - uses: actions/checkout@v6
+
+      - name: Armar el .deb
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash packaging/linux/build_deb.sh
+
+      - name: Instalar y probar en un sistema limpio
+        env:
+          DEBIAN_FRONTEND: noninteractive
+          QT_QPA_PLATFORM: offscreen
         run: |
           dpkg-deb --info dist/*.deb
-          dpkg-deb --contents dist/*.deb | grep -E 'usr/bin/chacmooltl|chacmooltl.desktop|vendor/slixmpp/__init__.py'
+          apt-get install -y -q ./dist/*.deb
+          cd /tmp
+          PYTHONPATH=/usr/share/chacmooltl/vendor python3 -c "
+          import PySide6.QtWidgets, PySide6.QtNetwork, telethon, pytgcalls, ntgcalls
+          import slixmpp, slixmpp_omemo, segno, numpy, requests
+          from PySide6.QtWidgets import QApplication, QLabel
+          app = QApplication([])
+          QLabel('Chac Mool TL').show()
+          print('bibliotecas y Qt: bien', PySide6.__version__, slixmpp.__version__)
+          "
+          # el programa arranca y sigue vivo a los 15 segundos
+          export HOME=/tmp/prueba && mkdir -p "$HOME"
+          set +e
+          timeout -s INT 15 chacmooltl -v > arranque.log 2>&1
+          code=$?
+          set -e
+          cat arranque.log
+          if [ $code -ne 124 ] || grep -q Traceback arranque.log; then
+            echo "::error::Chac Mool TL no arrancó bien en ${{ matrix.image }}"
+            exit 1
+          fi
 
       - name: Nombre del paquete
         id: name
@@ -49,19 +111,32 @@ jobs:
           name: ${{ steps.name.outputs.name }}
           path: dist/*.deb
 
+  release:
+    needs: [version, deb]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          pattern: chacmooltl_*
+          merge-multiple: true
+
       - name: Adjuntar al lanzamiento
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v${{ steps.ver.outputs.appver }}"
+          ls -l dist
+          tag="v${{ needs.version.outputs.appver }}"
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
-            # el de Windows puede estar creándolo al mismo tiempo
+            # otro workflow puede estar creándolo al mismo tiempo
             gh release view "$tag" >/dev/null 2>&1 || \
               gh release create "$tag" --title "Chac Mool TL ${tag#v}" \
-                --notes-file packaging/windows/release-notes.md --generate-notes || true
+                --notes-file packaging/release-notes.md --generate-notes || true
             gh release view "$tag" >/dev/null
           elif ! gh release view "$tag" >/dev/null 2>&1; then
-            echo "No hay lanzamiento $tag: el .deb queda solo como artefacto."
+            echo "No hay lanzamiento $tag: los .deb quedan solo como artefactos."
             exit 0
           fi
           gh release upload "$tag" dist/*.deb --clobber

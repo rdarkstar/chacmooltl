@@ -1,5 +1,10 @@
 # Arma la versión portable de Windows (.zip) en los servidores de GitHub.
 #
+# Todo incluido: Python (el «embeddable» oficial), Qt/PySide6, ffmpeg y las
+# bibliotecas de Telegram, llamadas y OMEMO. Si el repositorio tiene los
+# secretos TELEGRAM_API_ID y TELEGRAM_API_HASH, también las llaves de
+# Telegram.
+#
 # - A mano: pestaña Actions > "Windows portable" > Run workflow. El .zip
 #   queda como artefacto de esa ejecución (se descarga desde su página).
 # - Al subir una etiqueta v* (git tag -a v3.0.2 ... && git push --tags):
@@ -21,43 +26,75 @@ jobs:
     defaults:
       run:
         shell: msys2 {0}
+    env:
+      # Python oficial; el «embeddable» de la misma versión va dentro del
+      # paquete (python.org publica los dos para las versiones con arreglos)
+      PY_VERSION: '3.14'
     steps:
       - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        id: python
+        with:
+          python-version: ${{ env.PY_VERSION }}
+          architecture: x64
 
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
           update: true
+          # el Python de arriba se ve desde MSYS2; de MSYS2 solo gcc y zip
+          path-type: inherit
           install: >-
             zip
-            mingw-w64-ucrt-x86_64-gtk3
-            mingw-w64-ucrt-x86_64-python
-            mingw-w64-ucrt-x86_64-python-gobject
-            mingw-w64-ucrt-x86_64-python-cairo
-            mingw-w64-ucrt-x86_64-python-requests
-            mingw-w64-ucrt-x86_64-ca-certificates
-            mingw-w64-ucrt-x86_64-python-pyasn1
-            mingw-w64-ucrt-x86_64-python-pyasn1-modules
-            mingw-w64-ucrt-x86_64-python-pip
-            mingw-w64-ucrt-x86_64-librsvg
-            mingw-w64-ucrt-x86_64-ntldd
+            unzip
             mingw-w64-ucrt-x86_64-gcc
 
       - name: La etiqueta coincide con la versión del programa
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
-          appver=$(python3 -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("chacmooltl/Info.py").read()).group(1))')
+          appver=$(python -c 'import re; print(re.search(r"EMESENE_VERSION\s*=\s*\"([^\"]+)\"", open("chacmooltl/Info.py").read()).group(1))')
           if [ "v$appver" != "$GITHUB_REF_NAME" ]; then
             echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con EMESENE_VERSION=$appver en chacmooltl/Info.py"
             exit 1
           fi
 
-      - name: slixmpp (sin aiodns, que habría que compilar)
-        run: python -m pip install --break-system-packages --no-deps slixmpp==1.8.5
+      - name: Descargar Python embeddable y ffmpeg
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p descargas
+          # la versión exacta del Python instalado; si python.org no tiene
+          # su «embeddable» (versiones solo de seguridad), la más nueva de la
+          # misma serie que sí lo tenga
+          full="${{ steps.python.outputs.python-version }}"
+          series="${full%.*}"
+          patch="${full##*.}"
+          for p in $(seq "$patch" -1 0); do
+            url="https://www.python.org/ftp/python/$series.$p/python-$series.$p-embed-amd64.zip"
+            if curl -fsSL -o descargas/python-embed.zip "$url"; then
+              echo "Python embeddable: $series.$p"
+              break
+            fi
+          done
+          [ -s descargas/python-embed.zip ] || { echo "::error::no se encontró el Python embeddable $series"; exit 1; }
+          # ffmpeg para Windows (compilación LGPL de BtbN, la versión estable
+          # más nueva)
+          gh release download latest -R BtbN/FFmpeg-Builds -D descargas \
+            -p 'ffmpeg-n*-latest-win64-lgpl-[0-9]*.[0-9]*.zip'
+          ls -l descargas
+          echo "FFMPEG_ZIP=$(ls descargas/ffmpeg-n*.zip | sort -V | tail -n1)" >> "$GITHUB_ENV"
 
       - name: Armar la carpeta portable
-        run: bash packaging/windows/build_portable.sh
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          export PYTHON="$(cygpath -u '${{ steps.python.outputs.python-path }}')"
+          export PY_EMBED=descargas/python-embed.zip
+          bash packaging/windows/build_portable.sh
 
       - name: Nombre del paquete
         id: name
@@ -94,6 +131,6 @@ jobs:
           # el de Linux (.deb) puede haberlo creado ya, o estar creándolo
           gh release view "$tag" >/dev/null 2>&1 || \
             gh release create "$tag" --title "Chac Mool TL ${tag#v}" \
-              --notes-file packaging/windows/release-notes.md --generate-notes || true
+              --notes-file packaging/release-notes.md --generate-notes || true
           gh release view "$tag" >/dev/null
           gh release upload "$tag" dist/*.zip --clobber
