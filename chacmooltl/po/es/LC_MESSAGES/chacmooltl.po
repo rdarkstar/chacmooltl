@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 18:58-0600\n"
+"POT-Creation-Date: 2026-12-28 19:13-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -1875,13 +1875,13 @@ msgstr "Recurso"
 msgid "Role"
 msgstr "Rol"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-msgid "Select font"
-msgstr "Seleccionar tipografía"
+#: gui/qt6ui/ConversationParts.py
+msgid "Select font (only for me)"
+msgstr "Elegir letra (solo para mí)"
 
 #: gui/qt6ui/ConversationParts.py
-msgid "Select font color"
-msgstr "Seleccionar color de la tipografía"
+msgid "Select font color (only for me)"
+msgstr "Elegir color de letra (solo para mí)"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
@@ -2122,6 +2122,10 @@ msgstr "Buscar (Ctrl+F)"
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
 msgstr "Seleccionar color"
+
+#: gui/qt6ui/Dialog.py
+msgid "Select font"
+msgstr "Seleccionar tipografía"
 
 #: gui/qt6ui/Dialog.py
 msgid "Server"
@@ -2753,6 +2757,10 @@ msgid "Bottom right"
 msgstr "Abajo a la derecha"
 
 #: gui/qt6ui/Preferences.py
+msgid "Bubbles you receive:"
+msgstr "Burbujas que recibes:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Categories"
 msgstr "Categorías"
 
@@ -2791,6 +2799,10 @@ msgstr "Ventana de conversación: debajo de los mensajes"
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
 msgstr "Ventana de conversación: imágenes"
+
+#: gui/qt6ui/Preferences.py
+msgid "Default"
+msgstr "Predeterminado"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
@@ -2844,6 +2856,14 @@ msgstr "General:"
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
 msgstr "Ícono junto al reloj"
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"If the text would be hard to read on the color you choose, it is shown in "
+"white or black."
+msgstr ""
+"Si el texto casi no se leería sobre el color que elijas, se muestra en "
+"blanco o en negro."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
@@ -2996,6 +3016,10 @@ msgstr "Posición:"
 #: gui/qt6ui/Preferences.py
 msgid "Right"
 msgstr "Derecha"
+
+#: gui/qt6ui/Preferences.py
+msgid "Same as the appearance"
+msgstr "Las de la apariencia"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
@@ -3178,6 +3202,10 @@ msgstr "Colores y estilo de las ventanas:"
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
 msgstr "Tu clave"
+
+#: gui/qt6ui/Preferences.py
+msgid "Your bubbles:"
+msgstr "Tus burbujas:"
 
 #: gui/qt6ui/Preferences.py
 msgid "after"

@@ -80,7 +80,7 @@ def _unstyle(html):
         html[match.end():end + 7] + html[end + 7 + len(closers):]
 
 
-def _recolor(html, theme):
+def _recolor(html, link_color):
     '''quita los colores del texto de un mensaje (para la burbuja oscura)
     y pone los enlaces en azul claro; las reacciones conservan el suyo'''
     keep = []
@@ -95,12 +95,18 @@ def _recolor(html, theme):
     html = _FONT_COLOR_RE.sub(r'\1', html)
     def link(match):
         attrs = match.group(1)
-        color = 'color: %s; ' % theme['outgoing_link']
+        color = 'color: %s; ' % link_color
         if 'style="' in attrs:
             return '<a %s>' % attrs.replace('style="', 'style="' + color, 1)
         return '<a %s style="%s">' % (attrs, color)
     html = _HREF_RE.sub(link, html)
     return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], html)
+
+
+def _luma(color):
+    '''qué tan claro es un color (0 negro, 1 blanco)'''
+    return (0.299 * color.red() + 0.587 * color.green() +
+            0.114 * color.blue()) / 255.0
 
 
 def _mix(color_a, color_b, amount):
@@ -340,9 +346,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             return ''
         dim = self._colors()[2]
         accent = self.palette().color(QPalette.Highlight).name()
-        theme = _bubble_theme()
-        if theme and self._bubbles_on():
-            dim, accent = theme['outgoing_dim'], theme['outgoing_read']
+        forced = self._forced_text('out')
+        if forced:
+            dim, accent = forced['dim'], forced['read']
         # reloj: saliendo; una palomita: llegó a Telegram; dos: leído
         marks = {
             'pending': (u'\u25f7', dim),
@@ -408,9 +414,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             # el fondo redondeado lo pinta _paint_pills
             color = palette.color(QPalette.HighlightedText).name() if mine \
                 else palette.color(QPalette.Text).name()
-            theme = _bubble_theme()
-            if theme and entry.kind == 'out':
-                color = theme['outgoing_text']
+            forced = self._forced_text(entry.kind)
+            if forced and not mine:
+                color = forced['text']
             pills.append(
                 '<a href="tgreact:%d:%d" style="text-decoration: none; '
                 'color: %s">&nbsp;%s&nbsp;%d&nbsp;</a>' % (
@@ -756,9 +762,38 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             background = QColor(theme.get('background', background.name()))
             incoming = QColor(theme['incoming'])
             outgoing = QColor(theme['outgoing'])
+        # los colores que se eligieron en Preferencias → Tema y apariencia
+        for key, side in (('bubble_in_color', 'in'),
+                          ('bubble_out_color', 'out')):
+            value = self.config.get_or_set(key, '')
+            if value and QColor(value).isValid():
+                if side == 'in':
+                    incoming = QColor(value)
+                else:
+                    outgoing = QColor(value)
         chosen = _mix(base, accent, 0.55)
         shadow = QColor(0, 0, 0, 40 if not dark else 90)
         return background, incoming, outgoing, chosen, shadow
+
+    def _forced_text(self, kind):
+        '''si el texto normal casi no se leería sobre la burbuja (p. ej.
+        negro sobre azul marino), los colores con que sí: {text, dim, link,
+        read}; si se lee bien, None'''
+        if kind not in ('in', 'out') or not self._bubbles_on():
+            return None
+        _background, incoming, outgoing, _chosen, _shadow = \
+            self._bubble_colors()
+        bubble = outgoing if kind == 'out' else incoming
+        text = self.palette().color(QPalette.Text)
+        if abs(_luma(bubble) - _luma(text)) >= 0.45:
+            return None
+        if _luma(bubble) < 0.5:
+            white = QColor('#ffffff')
+            return {'text': '#ffffff', 'dim': _mix(bubble, white, 0.62).name(),
+                    'link': '#a9cbff', 'read': '#7fd0ff'}
+        black = QColor('#1a1a1a')
+        return {'text': '#1a1a1a', 'dim': _mix(bubble, black, 0.55).name(),
+                'link': '#0645ad', 'read': '#1565c0'}
 
     def _is_group(self):
         conversation = getattr(self.handler, 'conversation', None)
@@ -895,20 +930,25 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             previous.kind != entry.kind
         ends = following is None or following.kind != entry.kind or \
             following.first
-        theme = _bubble_theme()
-        dark_out = bool(theme) and entry.kind == 'out'
-        if dark_out:
-            # burbuja oscura: el texto en claro, sin los colores del mensaje
-            dim = theme['outgoing_dim']
-        source = _recolor(_unstyle(entry.html), theme) if dark_out \
-            else entry.html
+        forced = self._forced_text(entry.kind)
+        if forced:
+            # burbuja donde el texto normal no se leería (p. ej. oscura): el
+            # texto en un color que sí, sin los colores del mensaje (ni la
+            # negrita de la letra elegida, en las tuyas)
+            dim = forced['dim']
+            source = entry.html
+            if entry.kind == 'out':
+                source = _unstyle(source)
+            source = _recolor(source, forced['link'])
+        else:
+            source = entry.html
         source = self._spoilers(source)
         html = self._bubble_html(entry, source, dim, group)
         content = anchor + html + ''.join(entry.extra) + \
             self._reactions_html(entry)
-        if dark_out:
-            content = '<div style="color: %s">%s</div>' % (
-                theme['outgoing_text'], content)
+        if forced:
+            content = '<div style="color: %s">%s</div>' % (forced['text'],
+                                                           content)
         cell = '<td>%s</td>' % content
         spacer = '<td width="%d"></td>' % self._side
         out = entry.kind == 'out'

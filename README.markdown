@@ -81,6 +81,8 @@ cuentas ni configuración: se pueden usar los dos al mismo tiempo.
   foto y nombre y en la ventana de conversación, mensajes sobre blanco y
   burbujas azul marino (las tuyas) y beige (las del otro); o la del
   sistema.
+  Ahí mismo se puede elegir el color de **tus burbujas** y de **las que
+  recibes**.
 * Temas de imagen y de sonido, notificaciones, estado automático de ausente
   (en XMPP), historial guardado en el equipo y complementos.
 

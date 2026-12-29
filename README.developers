@@ -292,6 +292,13 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     emoji por pedazos, convert_keeping_ranges) y muestra lo propio con
     session.formatted_html; el worker los manda como formatting_entities
     (formatting.telethon_entities, en UTF-16).
+  - Colores de burbujas propios: config bubble_out_color y bubble_in_color
+    (vacío = los de la apariencia), en Preferencias → Tema y apariencia;
+    TextBox._bubble_colors los aplica y _forced_text decide si el texto
+    normal se leería: si no (poco contraste), va en blanco o casi negro,
+    con hora, enlaces y palomitas a juego (así sale también el blanco de
+    Luna M). Appearance.refresh() hace que las conversaciones se vuelvan
+    a armar.
   - Luna M: en la burbuja oscura se quita también la negrita/cursiva/...
     de la letra elegida para todo (TextBox._unstyle), para que se note la
     del formato.

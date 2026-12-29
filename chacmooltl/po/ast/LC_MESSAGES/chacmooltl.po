@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 18:58-0600\n"
+"POT-Creation-Date: 2026-12-28 19:13-0600\n"
 "PO-Revision-Date: 2012-09-03 13:06+0000\n"
 "Last-Translator: Guybrush88 <Unknown>\n"
 "Language-Team: Asturian <ast@li.org>\n"
@@ -1736,12 +1736,12 @@ msgstr ""
 msgid "Role"
 msgstr ""
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-msgid "Select font"
+#: gui/qt6ui/ConversationParts.py
+msgid "Select font (only for me)"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
-msgid "Select font color"
+msgid "Select font color (only for me)"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
@@ -1975,6 +1975,10 @@ msgstr ""
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
 msgstr "Escoyeta del color"
+
+#: gui/qt6ui/Dialog.py
+msgid "Select font"
+msgstr ""
 
 #: gui/qt6ui/Dialog.py
 msgid "Server"
@@ -2588,6 +2592,10 @@ msgid "Bottom right"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
+msgid "Bubbles you receive:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
 msgid "Categories"
 msgstr "Estayes"
 
@@ -2625,6 +2633,10 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Default"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
@@ -2677,6 +2689,12 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"If the text would be hard to read on the color you choose, it is shown in "
+"white or black."
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
@@ -2826,6 +2844,10 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "Right"
 msgstr "Derecha"
+
+#: gui/qt6ui/Preferences.py
+msgid "Same as the appearance"
+msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
@@ -3000,6 +3022,10 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Your bubbles:"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py

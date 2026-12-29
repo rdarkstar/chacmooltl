@@ -235,7 +235,9 @@ class ConversationToolbar(QToolBar):
         has = handler.session_service_supported
         Session = e3.Session
 
-        self.font = self._add(_('Select font'), handler.on_font_selected,
+        # la letra y el color solo se ven aquí: no viajan con el mensaje
+        self.font = self._add(_('Select font (only for me)'),
+                              handler.on_font_selected,
                               self._icon(theme.tool_font,
                                          theme_names=('preferences-desktop-font',),
                                          fallback=self._letter_icon()))
@@ -244,7 +246,7 @@ class ConversationToolbar(QToolBar):
             color = self.session.config.get_or_set('font_color', '#000000')
         except Exception:
             pass
-        self.color = self._add(_('Select font color'),
+        self.color = self._add(_('Select font color (only for me)'),
                                handler.on_color_selected,
                                self._icon(theme.tool_font_color,
                                           fallback=self._letter_icon(color)))

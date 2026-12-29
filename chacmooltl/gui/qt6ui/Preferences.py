@@ -771,6 +771,53 @@ class ThemeList(QTabWidget):
 
 
 class ThemePage(Page):
+    def _bubble_color_row(self, label, key):
+        from PySide6.QtGui import QColor, QPixmap, QIcon
+        from PySide6.QtWidgets import QColorDialog
+        from . import Appearance
+        config = self.session.config
+        button = QPushButton()
+        reset = QPushButton(_('Default'))
+
+        def show():
+            value = config.get_or_set(key, '')
+            if value and QColor(value).isValid():
+                pixmap = QPixmap(28, 14)
+                pixmap.fill(QColor(value))
+                button.setIcon(QIcon(pixmap))
+                button.setText(value)
+                reset.setEnabled(True)
+            else:
+                button.setIcon(QIcon())
+                button.setText(_('Same as the appearance'))
+                reset.setEnabled(False)
+
+        def choose():
+            current = config.get_or_set(key, '')
+            chosen = QColorDialog.getColor(
+                QColor(current) if current else QColor('#ffffff'), self,
+                label.rstrip(':'))
+            if chosen.isValid():
+                setattr(config, key, chosen.name())
+                show()
+                Appearance.refresh()
+
+        def clear():
+            setattr(config, key, '')
+            show()
+            Appearance.refresh()
+        button.clicked.connect(choose)
+        reset.clicked.connect(clear)
+        show()
+        row = QWidget()
+        layout = QHBoxLayout(row)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(QLabel(label))
+        layout.addStretch(1)
+        layout.addWidget(button)
+        layout.addWidget(reset)
+        return row
+
     def __init__(self, session):
         Page.__init__(self, session)
         # apariencia de las ventanas: la del sistema o Luna
@@ -789,6 +836,13 @@ class ThemePage(Page):
         self.append_note(_('Luna gives the windows the colors of the classic '
                            'messengers: beige windows, blue selection and '
                            'rounded buttons.'))
+        # colores de las burbujas (vacío: los de la apariencia)
+        self.append_row(self._bubble_color_row(_('Your bubbles:'),
+                                               'bubble_out_color'))
+        self.append_row(self._bubble_color_row(_('Bubbles you receive:'),
+                                               'bubble_in_color'))
+        self.append_note(_('If the text would be hard to read on the color '
+                           'you choose, it is shown in white or black.'))
         self.tabs = ThemeList(self)
         self.tabs.append_theme_tab(_('Image theme'), gui.theme.image_themes,
                                    'session.config.image_theme')

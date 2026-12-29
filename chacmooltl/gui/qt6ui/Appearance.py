@@ -73,7 +73,16 @@ def apply(name):
         log.exception('could not apply the appearance %s', name)
         return
     _current[0] = name
-    # lo que arma colores por su cuenta (las burbujas) se vuelve a hacer
+    refresh()
+
+
+def refresh():
+    '''que lo que arma colores por su cuenta (las burbujas) los vuelva a
+    hacer (cambió la apariencia o el color de las burbujas)'''
+    from PySide6.QtWidgets import QApplication
+    app = QApplication.instance()
+    if app is None:
+        return
     for widget in app.allWidgets():
         method = getattr(widget, 'appearance_changed', None)
         if method is not None:
@@ -99,12 +108,8 @@ LUNA_M_BLUE = '#eef4ff'
 
 LUNA_M_BUBBLES = {
     'background': '#ffffff',        # el fondo de los mensajes
-    'outgoing': '#213c68',
-    'outgoing_text': '#ffffff',
-    'outgoing_dim': '#aebfdc',      # hora
-    'outgoing_link': '#a9cbff',
-    'outgoing_read': '#7fd0ff',     # las dos palomitas de leído
-    'incoming': '#ece9d8',
+    'outgoing': '#213c68',          # (el texto va en blanco: TextBox ve
+    'incoming': '#ece9d8',          # que el negro no se leería)
 }
 
 LUNA_M_SHEET = '''

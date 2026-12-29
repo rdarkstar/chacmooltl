@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 18:58-0600\n"
+"POT-Creation-Date: 2026-12-28 19:13-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1509,12 +1509,12 @@ msgstr ""
 msgid "Format the selected text (bold, italic, spoiler...)"
 msgstr ""
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py
-msgid "Select font"
+#: gui/qt6ui/ConversationParts.py
+msgid "Select font (only for me)"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
-msgid "Select font color"
+msgid "Select font color (only for me)"
 msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
@@ -2019,6 +2019,10 @@ msgstr ""
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
+msgstr ""
+
+#: gui/qt6ui/Dialog.py
+msgid "Select font"
 msgstr ""
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
@@ -2924,6 +2928,14 @@ msgid "Seconds:"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
+msgid "Default"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Same as the appearance"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
 msgstr ""
 
@@ -2931,6 +2943,20 @@ msgstr ""
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Your bubbles:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid "Bubbles you receive:"
+msgstr ""
+
+#: gui/qt6ui/Preferences.py
+msgid ""
+"If the text would be hard to read on the color you choose, it is shown in "
+"white or black."
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
