@@ -513,7 +513,15 @@ class Worker(e3.Worker):
             result = avatars.insert_raw(io.BytesIO(data))
             if result:
                 photo_hash = result[1]
+        else:
+            # una foto que ya tuvo antes: que vuelva a ser la actual
+            try:
+                shutil.copy2(os.path.join(avatars.path, photo_hash),
+                             os.path.join(avatars.path, 'last'))
+            except OSError as ex:
+                log.debug('could not reuse the photo of %s: %r', account, ex)
         avatar_path = os.path.join(avatars.path, photo_hash)
+        log.debug('telegram: new photo for %s', account)
         if account == self.session.account.account:
             self.session.contacts.me.picture = avatar_path
         else:
@@ -966,6 +974,8 @@ class Worker(e3.Worker):
                 break
             photo_id = getattr(getattr(user, 'photo', None), 'photo_id',
                                None)
+            log.debug('telegram: photo of %s (%s): %s', user.id,
+                      type(user).__name__, photo_id or 'none visible')
             if not photo_id:
                 # su foto solo la ven sus contactos: quizá tiene una foto
                 # pública, o le pusimos una nosotros desde el celular
@@ -983,7 +993,9 @@ class Worker(e3.Worker):
                 account = str(user.id)
             avatars = self.session.caches.get_avatar_cache(account)
             if saved.get(account) == photo_id and 'last' in avatars:
+                log.debug('telegram: photo of %s already saved', account)
                 continue
+            log.debug('telegram: downloading the photo of %s', account)
             try:
                 data = await self.client.download_profile_photo(
                     user, file=bytes, download_big=False)
