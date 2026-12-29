@@ -349,6 +349,10 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     Sin ffmpeg o sin /dev/video*, la lee NTgCalls y no hay vista propia.
   - NTgCalls trae su propia GLib: chacmooltl.py lo importa antes que
     GStreamer (gi), si no el programa se cae al cargarlo.
+    Por lo mismo, con NTgCalls cargado gui/qt6ui/__init__.py pone
+    Qt.AA_DontUseNativeDialogs: los cuadros nativos (letra, color,
+    archivos) los hace GTK con la GLib del sistema y el programa se
+    trababa al abrirlos.
   - gui/qt6ui/CallWindow.py: CallManager (lo crea chacmooltl.py en
     on_contact_list_ready) abre una CallWindow por llamada. Timbres en
     data/sounds (herramientas/sonidos_llamada.py los genera).

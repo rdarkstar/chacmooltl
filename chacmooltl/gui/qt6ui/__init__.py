@@ -42,6 +42,13 @@ def application():
     if _app is None:
         from PySide6.QtWidgets import QApplication
         import Info
+        if sys.platform.startswith('linux') and 'ntgcalls' in sys.modules:
+            # NTgCalls (llamadas) trae su propia GLib; los cuadros «nativos»
+            # (elegir letra, color, archivo) los dibuja GTK con la GLib del
+            # sistema, y con las dos cargadas el programa se podía trabar
+            # al abrirlos. Los de Qt no usan GLib.
+            from PySide6.QtCore import QCoreApplication, Qt
+            QCoreApplication.setAttribute(Qt.AA_DontUseNativeDialogs, True)
         _app = QApplication.instance() or QApplication(sys.argv)
         _app.setApplicationName('chacmooltl')
         _app.setApplicationDisplayName(Info.EMESENE_NAME)
