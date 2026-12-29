@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 19:13-0600\n"
+"POT-Creation-Date: 2026-12-29 17:51-0600\n"
 "PO-Revision-Date: 2012-03-15 21:47+0000\n"
 "Last-Translator: Omar Al bader <oaalbader@gmail.com>\n"
 "Language-Team: Arabic\n"
@@ -1270,7 +1270,7 @@ msgstr ""
 msgid "Advanced: edit the format by hand"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
 msgstr ""
 
@@ -1380,7 +1380,7 @@ msgstr ""
 msgid "Quick style:"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
 msgstr "أعد الضبط"
 
@@ -1989,10 +1989,6 @@ msgstr ""
 msgid "Room"
 msgstr ""
 
-#: gui/qt6ui/Dialog.py
-msgid "Save as"
-msgstr "حفظ باسم"
-
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
 msgstr "بحث (Ctrl+F)"
@@ -2267,6 +2263,10 @@ msgstr ""
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
 msgstr "م_جموعة المتصلين الغير موجودين"
+
+#: gui/qt6ui/Menus.py
+msgid "ID"
+msgstr ""
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."

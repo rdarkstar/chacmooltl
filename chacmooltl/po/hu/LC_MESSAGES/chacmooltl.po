@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 19:13-0600\n"
+"POT-Creation-Date: 2026-12-29 17:51-0600\n"
 "PO-Revision-Date: 2012-08-23 13:59+0000\n"
 "Last-Translator: Richard Somlói <ricsipontaz@gmail.com>\n"
 "Language-Team: Kárász András <karaszandris@egon.hu>\n"
@@ -1259,7 +1259,7 @@ msgstr ""
 msgid "Advanced: edit the format by hand"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
 msgstr "Alkalmaz"
 
@@ -1369,7 +1369,7 @@ msgstr ""
 msgid "Quick style:"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
 msgstr "Formázás visszaállítása"
 
@@ -1978,10 +1978,6 @@ msgstr ""
 msgid "Room"
 msgstr ""
 
-#: gui/qt6ui/Dialog.py
-msgid "Save as"
-msgstr "Mentés másként"
-
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
 msgstr "Keresés (Ctrl+F)"
@@ -2256,6 +2252,10 @@ msgstr "E-mail cím"
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
 msgstr "_Nem elérhető partnerek csoportosítása"
+
+#: gui/qt6ui/Menus.py
+msgid "ID"
+msgstr ""
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."

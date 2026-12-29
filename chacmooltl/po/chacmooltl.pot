@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 19:13-0600\n"
+"POT-Creation-Date: 2026-12-29 17:51-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1364,11 +1364,11 @@ msgstr ""
 msgid "Group format"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
 msgstr ""
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
 msgstr ""
 
@@ -1947,10 +1947,6 @@ msgstr ""
 msgid "Room"
 msgstr ""
 
-#: gui/qt6ui/Dialog.py
-msgid "Save as"
-msgstr ""
-
 #: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Change profile"
 msgstr ""
@@ -2317,6 +2313,10 @@ msgstr ""
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
+msgstr ""
+
+#: gui/qt6ui/Menus.py
+msgid "ID"
 msgstr ""
 
 #: gui/qt6ui/Menus.py

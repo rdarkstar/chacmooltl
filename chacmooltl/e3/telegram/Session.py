@@ -128,6 +128,10 @@ class Session(e3.Session):
     # negrita, cursiva, subrayado, tachado, monoespaciado, spoiler y cita
     supports_formatting = True
 
+    # la cuenta de un contacto es su ID de Telegram (no un correo), y no
+    # hay mensaje personal que copiar
+    account_is_id = True
+
     def formatted_html(self, text, ranges):
         '''el HTML de un mensaje con formatos [(formato, inicio, fin)]'''
         from e3.telegram import formatting

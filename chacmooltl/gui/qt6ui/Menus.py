@@ -258,9 +258,13 @@ class ContactMenu(QMenu):
         copy = QMenu(_('Copy contact information'), self)
         _action(copy, _('Nickname'), self.on_copy_nick_to_clipboard,
                 utils.icon(gui.theme.image_theme.user))
-        _action(copy, _('Personal message'),
-                self.on_copy_message_to_clipboard)
-        _action(copy, _('Email address'), self.on_copy_account_to_clipboard,
+        # en Telegram la cuenta es el ID y no hay mensaje personal
+        account_is_id = getattr(session, 'account_is_id', False)
+        if not account_is_id:
+            _action(copy, _('Personal message'),
+                    self.on_copy_message_to_clipboard)
+        _action(copy, _('ID') if account_is_id else _('Email address'),
+                self.on_copy_account_to_clipboard,
                 utils.icon(gui.theme.image_theme.email))
         self._contact_actions.append(self.addMenu(copy))
 

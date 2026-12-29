@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 19:13-0600\n"
+"POT-Creation-Date: 2026-12-29 17:51-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -1367,7 +1367,7 @@ msgstr "Agregar renglón"
 msgid "Advanced: edit the format by hand"
 msgstr "Avanzado: editar el formato a mano"
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -1481,7 +1481,7 @@ msgstr "Vista previa"
 msgid "Quick style:"
 msgstr "Estilo rápido:"
 
-#: gui/qt6ui/ContactListEditor.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
 msgstr "Restablecer"
 
@@ -2111,10 +2111,6 @@ msgstr "Obligatorio"
 msgid "Room"
 msgstr "Sala"
 
-#: gui/qt6ui/Dialog.py
-msgid "Save as"
-msgstr "Guardar como"
-
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
 msgstr "Buscar (Ctrl+F)"
@@ -2393,6 +2389,10 @@ msgstr "Dirección de correo"
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
 msgstr "Ag_rupar contactos desconectados"
+
+#: gui/qt6ui/Menus.py
+msgid "ID"
+msgstr "ID"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
