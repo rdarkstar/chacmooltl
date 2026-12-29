@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-28 15:26-0600\n"
+"POT-Creation-Date: 2026-12-28 18:29-0600\n"
 "PO-Revision-Date: 2012-10-27 13:24+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitoschido@gmail.com>\n"
 "Language-Team: spanish <LL@li.org>\n"
@@ -1018,6 +1018,10 @@ msgstr "Sin ícono"
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
 msgstr "Luna (clásico)"
+
+#: gui/qt6ui/Appearance.py
+msgid "Luna M"
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"

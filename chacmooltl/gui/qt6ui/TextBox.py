@@ -38,6 +38,44 @@ MEDIA_MAX = 300     # tamaño máximo de GIF e imágenes en la conversación
 PREVIEW_TEXT_W = 240
 
 
+def _bubble_theme():
+    '''colores de burbujas de la apariencia (Luna M), o None'''
+    try:
+        from . import Appearance
+        return Appearance.bubble_theme()
+    except Exception:
+        return None
+
+
+_COLOR_RE = re.compile(r'(?<![-\w])color\s*:\s*[^;"\']+;?', re.I)
+_FONT_COLOR_RE = re.compile(r'(<font\b[^>]*?)\scolor\s*=\s*("[^"]*"|\'[^\']*\'|'
+                            r'[^\s>]+)', re.I)
+_HREF_RE = re.compile(r'<a\s+(?![^>]*tgreact:)([^>]*href=[^>]*)>', re.I)
+
+
+def _recolor(html, theme):
+    '''quita los colores del texto de un mensaje (para la burbuja oscura)
+    y pone los enlaces en azul claro; las reacciones conservan el suyo'''
+    keep = []
+
+    def hold(match):
+        keep.append(match.group(0))
+        return '\x00%d\x00' % (len(keep) - 1)
+    html = re.sub(r'<a\s[^>]*tgreact:[^>]*>', hold, html)
+    html = re.sub(r'style="([^"]*)"',
+                  lambda m: 'style="%s"' % _COLOR_RE.sub('', m.group(1)),
+                  html)
+    html = _FONT_COLOR_RE.sub(r'\1', html)
+    def link(match):
+        attrs = match.group(1)
+        color = 'color: %s; ' % theme['outgoing_link']
+        if 'style="' in attrs:
+            return '<a %s>' % attrs.replace('style="', 'style="' + color, 1)
+        return '<a %s style="%s">' % (attrs, color)
+    html = _HREF_RE.sub(link, html)
+    return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], html)
+
+
 def _mix(color_a, color_b, amount):
     '''color entre a y b (amount=0 → a, 1 → b)'''
     return QColor(
@@ -245,6 +283,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             return ''
         dim = self._colors()[2]
         accent = self.palette().color(QPalette.Highlight).name()
+        theme = _bubble_theme()
+        if theme and self._bubbles_on():
+            dim, accent = theme['outgoing_dim'], theme['outgoing_read']
         # reloj: saliendo; una palomita: llegó a Telegram; dos: leído
         marks = {
             'pending': (u'\u25f7', dim),
@@ -310,6 +351,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             # el fondo redondeado lo pinta _paint_pills
             color = palette.color(QPalette.HighlightedText).name() if mine \
                 else palette.color(QPalette.Text).name()
+            theme = _bubble_theme()
+            if theme and entry.kind == 'out':
+                color = theme['outgoing_text']
             pills.append(
                 '<a href="tgreact:%d:%d" style="text-decoration: none; '
                 'color: %s">&nbsp;%s&nbsp;%d&nbsp;</a>' % (
@@ -626,6 +670,12 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         bar = self.verticalScrollBar()
         return bar.value() >= bar.maximum() - 40
 
+    def appearance_changed(self):
+        '''cambió la apariencia (p. ej. a Luna M): los colores de las
+        burbujas van en el HTML, hay que volver a armarlo'''
+        self._schedule_render(False)
+        self.viewport().update()
+
     def _schedule_render(self, scroll):
         if scroll:
             self._scroll_end = True
@@ -644,6 +694,11 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         background = _mix(base, accent, 0.10 if not dark else 0.06)
         incoming = base if not dark else _mix(base, text, 0.08)
         outgoing = _mix(base, accent, 0.22 if not dark else 0.30)
+        theme = _bubble_theme()
+        if theme:
+            background = QColor(theme.get('background', background.name()))
+            incoming = QColor(theme['incoming'])
+            outgoing = QColor(theme['outgoing'])
         chosen = _mix(base, accent, 0.55)
         shadow = QColor(0, 0, 0, 40 if not dark else 90)
         return background, incoming, outgoing, chosen, shadow
@@ -783,9 +838,18 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             previous.kind != entry.kind
         ends = following is None or following.kind != entry.kind or \
             following.first
-        html = self._bubble_html(entry, entry.html, dim, group)
+        theme = _bubble_theme()
+        dark_out = bool(theme) and entry.kind == 'out'
+        if dark_out:
+            # burbuja oscura: el texto en claro, sin los colores del mensaje
+            dim = theme['outgoing_dim']
+        source = _recolor(entry.html, theme) if dark_out else entry.html
+        html = self._bubble_html(entry, source, dim, group)
         content = anchor + html + ''.join(entry.extra) + \
             self._reactions_html(entry)
+        if dark_out:
+            content = '<div style="color: %s">%s</div>' % (
+                theme['outgoing_text'], content)
         cell = '<td>%s</td>' % content
         spacer = '<td width="%d"></td>' % self._side
         out = entry.kind == 'out'

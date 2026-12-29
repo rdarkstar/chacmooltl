@@ -36,6 +36,8 @@ class Conversation(gui.Conversation, QWidget):
 
     def __init__(self, session, cid, update_win, tab_label, members=None):
         QWidget.__init__(self)
+        # su fondo lo puede poner la apariencia (Luna M)
+        self.setAttribute(Qt.WA_StyledBackground, True)
         gui.Conversation.__init__(self, session, cid, update_win, members)
         self.tab_label = tab_label
         self.tab_index = -1

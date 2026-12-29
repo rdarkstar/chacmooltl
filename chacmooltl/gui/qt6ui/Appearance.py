@@ -27,14 +27,16 @@ log = logging.getLogger('qt6ui.Appearance')
 
 SYSTEM = 'system'
 LUNA = 'luna'
-NAMES = (SYSTEM, LUNA)
+LUNA_M = 'luna_m'      # Luna con partes del azul del Messenger original
+NAMES = (SYSTEM, LUNA, LUNA_M)
 
 _original = {}     # estilo y paleta del sistema, para volver a ellos
 _current = [SYSTEM]
 
 
 def labels():
-    return [(SYSTEM, _('System')), (LUNA, _('Luna (classic)'))]
+    return [(SYSTEM, _('System')), (LUNA, _('Luna (classic)')),
+            (LUNA_M, _('Luna M'))]
 
 
 def current():
@@ -56,10 +58,13 @@ def apply(name):
     if name == _current[0] and name == SYSTEM:
         return
     try:
-        if name == LUNA:
+        if name in (LUNA, LUNA_M):
             app.setStyle('Fusion')
             app.setPalette(luna_palette())
-            app.setStyleSheet(luna_sheet(_assets()))
+            sheet = luna_sheet(_assets())
+            if name == LUNA_M:
+                sheet += LUNA_M_SHEET
+            app.setStyleSheet(sheet)
         else:
             app.setStyleSheet(_original['sheet'])
             app.setStyle(_original['style'])
@@ -68,6 +73,47 @@ def apply(name):
         log.exception('could not apply the appearance %s', name)
         return
     _current[0] = name
+    # lo que arma colores por su cuenta (las burbujas) se vuelve a hacer
+    for widget in app.allWidgets():
+        method = getattr(widget, 'appearance_changed', None)
+        if method is not None:
+            try:
+                method()
+            except Exception:
+                pass
+
+
+def bubble_theme():
+    '''colores propios de las burbujas de la conversación, o None si se
+    sacan de la paleta (del sistema, Luna)'''
+    if _current[0] != LUNA_M:
+        return None
+    return dict(LUNA_M_BUBBLES)
+
+
+# --- Luna M: lo de Luna, con el azul claro del Messenger original en la
+# parte de tu foto y nombre (ventana principal) y en la ventana de la
+# conversación; burbujas azul marino (las tuyas) y beige (las del otro)
+
+LUNA_M_BLUE = '#eef4ff'
+
+LUNA_M_BUBBLES = {
+    'background': '#ffffff',        # el fondo de los mensajes
+    'outgoing': '#213c68',
+    'outgoing_text': '#ffffff',
+    'outgoing_dim': '#aebfdc',      # hora
+    'outgoing_link': '#a9cbff',
+    'outgoing_read': '#7fd0ff',     # las dos palomitas de leído
+    'incoming': '#ece9d8',
+}
+
+LUNA_M_SHEET = '''
+UserPanel { background: %(blue)s; }
+Conversation, ConversationManager { background: %(blue)s; }
+ConversationManager::pane { background: %(blue)s; border: none; }
+ConversationToolbar { background: %(blue)s; border: none; }
+Conversation QSplitter::handle { background: %(blue)s; }
+''' % {'blue': LUNA_M_BLUE}
 
 
 # --- Luna ---

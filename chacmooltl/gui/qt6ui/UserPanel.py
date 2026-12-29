@@ -122,6 +122,8 @@ class UserPanel(QWidget):
 
     def __init__(self, session, main_window):
         QWidget.__init__(self)
+        # su fondo lo puede poner la apariencia (Luna M)
+        self.setAttribute(Qt.WA_StyledBackground, True)
         self.session = session
         self.main_window = main_window
         self._enabled = True

@@ -351,6 +351,15 @@ README.markdown; aquí va lo necesario para trabajar en el código.
     «appearance» del programa (para la ventana de entrar) y de la cuenta
     (la que cambia Preferencias → Tema y apariencia; chacmooltl.py la
     copia al programa y la aplica al momento).
+  - «luna_m»: Luna + LUNA_M_SHEET (fondo #eef4ff en UserPanel y en la
+    ventana de conversación, por nombre de clase; esos QWidget tienen
+    WA_StyledBackground) y Appearance.bubble_theme() con los colores de
+    los mensajes: fondo blanco, burbujas enviadas #213c68 con texto
+    blanco y recibidas #ece9d8.
+    En la burbuja oscura TextBox._recolor quita los colores del texto del
+    mensaje y aclara los enlaces. Al cambiar de apariencia se llama
+    appearance_changed() de los widgets que lo tengan (OutputText vuelve a
+    armar el HTML).
 
 * Emojis
   - El tema de emoticonos (el único; ya no se elige en Preferencias) (themes/emotes/
