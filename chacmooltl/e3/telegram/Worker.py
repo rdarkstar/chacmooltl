@@ -340,6 +340,12 @@ def describe(msg, chat):
     text = message_text(msg)
     if text is None or getattr(msg, 'action', None) is not None:
         return text, None
+    if getattr(msg, 'web_preview', None) is not None:
+        # la vista previa de un enlace (p. ej. un GIF de KLIPY: Telegram le
+        # pone el video como vista previa). Telethon la cuenta como foto o
+        # GIF del mensaje, pero es solo texto: el enlace se muestra igual
+        # que al mandarlo.
+        return text, None
     info = getattr(msg, 'file', None)
     # el primer tramo es fijo: Qt convertiría un host numérico en una IP
     base = 'telegram/%s/%s' % (chat, msg.id)
@@ -2121,9 +2127,21 @@ class Worker(e3.Worker):
                 self.session.conv_message(cid, account, e3.Message(
                     e3.Message.TYPE_INFO, text, account))
             return
+        # la respuesta trae el mensaje con sus reacciones: en grupos como
+        # UpdateMessageReactions; en los chats con una persona, como el
+        # mensaje editado. Si no viene, se vuelve a pedir el mensaje.
         for update in getattr(result, 'updates', None) or ():
-            if isinstance(update, types.UpdateMessageReactions):
+            if isinstance(update, types.UpdateMessageReactions) and \
+                    update.msg_id == msg_id:
                 self._emit_reactions(account, msg_id, update.reactions)
+                return
+            if isinstance(update, (types.UpdateEditMessage,
+                                   types.UpdateEditChannelMessage)) and \
+                    getattr(update.message, 'id', None) == msg_id:
+                self._emit_reactions(account, msg_id, getattr(
+                    update.message, 'reactions', None))
+                return
+        await self._refresh_reactions(account, msg_id)
 
     async def _refresh_reactions(self, account, msg_id):
         '''vuelve a pedir un mensaje para mostrar sus reacciones'''
