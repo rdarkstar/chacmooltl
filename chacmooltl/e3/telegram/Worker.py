@@ -2104,6 +2104,14 @@ class Worker(e3.Worker):
                 reaction=[types.ReactionEmoji(emoticon=emoji)] if emoji
                 else []))
         except Exception as ex:
+            if type(ex).__name__ == 'MessageNotModifiedError':
+                # la reacción ya estaba puesta: pasa cuando se corta la
+                # conexión justo después de mandarla y Telethon la reenvía
+                # al reconectar. No es un error: se muestran las reacciones
+                # que tiene el mensaje ahora.
+                log.debug('reaction in %s was already there', account)
+                await self._refresh_reactions(account, msg_id)
+                return
             reason = re.sub(r'\s*\(caused by [^)]*\)\s*$', '', str(ex))
             log.info('could not react in %s: %r', account, ex)
             cid = self.conversations.get(account)
@@ -2116,6 +2124,17 @@ class Worker(e3.Worker):
         for update in getattr(result, 'updates', None) or ():
             if isinstance(update, types.UpdateMessageReactions):
                 self._emit_reactions(account, msg_id, update.reactions)
+
+    async def _refresh_reactions(self, account, msg_id):
+        '''vuelve a pedir un mensaje para mostrar sus reacciones'''
+        try:
+            msg = await self.client.get_messages(int(account), ids=msg_id)
+        except Exception as ex:
+            log.debug('no reactions for %s/%s: %r', account, msg_id, ex)
+            return
+        if msg is not None:
+            self._emit_reactions(account, msg_id,
+                                 getattr(msg, 'reactions', None))
 
     def delete_options(self, account, all_own):
         from telethon.tl import types
