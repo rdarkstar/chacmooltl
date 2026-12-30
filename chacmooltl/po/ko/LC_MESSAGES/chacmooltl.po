@@ -2,9 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:08-0600\n"
+"POT-Creation-Date: 2026-12-29 20:15-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
-"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
+"translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Korean <ko@li.org>\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
@@ -40,8 +41,8 @@ msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
-"Telegram은 이 프로그램으로 로그인 코드를 보내지 않습니다. 휴대폰에서 Telegram을 열고 설정 > 기기 > 데스크톱 기기 "
-"연결로 이동해 이 코드를 스캔하세요."
+"Telegram은 이 프로그램으로 로그인 코드를 보내지 않습니다. 휴대폰에서 Telegram"
+"을 열고 설정 > 기기 > 데스크톱 기기 연결로 이동해 이 코드를 스캔하세요."
 
 #: chacmooltl.py
 msgid "Two-step verification"
@@ -126,7 +127,9 @@ msgstr "첫 글자 대문자"
 msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
-msgstr "보내는 메시지의 첫 글자를 대문자로 바꿉니다(¿ 또는 ¡ 뒤에서도). 링크, GIF, 명령은 건드리지 않습니다."
+msgstr ""
+"보내는 메시지의 첫 글자를 대문자로 바꿉니다(¿ 또는 ¡ 뒤에서도). 링크, GIF, 명"
+"령은 건드리지 않습니다."
 
 #: e3/common/plugin_meta_strings.py
 msgid "Contact status history"
@@ -136,34 +139,41 @@ msgstr "연락처 상태 기록"
 msgid ""
 "Shows the name, picture and text of public t.me links (channels, groups, "
 "users and posts); clicking opens it in the browser."
-msgstr "공개 t.me 링크(채널, 그룹, 사용자, 게시물)의 이름, 사진, 텍스트를 표시합니다. 클릭하면 브라우저에서 열립니다."
+msgstr ""
+"공개 t.me 링크(채널, 그룹, 사용자, 게시물)의 이름, 사진, 텍스트를 표시합니"
+"다. 클릭하면 브라우저에서 열립니다."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the text and author of X (formerly Twitter) posts below their links; "
 "clicking opens it in the browser."
-msgstr "X(구 Twitter) 게시물의 텍스트와 작성자를 링크 아래에 표시합니다. 클릭하면 브라우저에서 열립니다."
+msgstr ""
+"X(구 Twitter) 게시물의 텍스트와 작성자를 링크 아래에 표시합니다. 클릭하면 브"
+"라우저에서 열립니다."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the thumbnail, description and author below TikTok links; clicking "
 "opens it in the browser."
-msgstr "TikTok 링크 아래에 미리보기 이미지, 설명, 작성자를 표시합니다. 클릭하면 브라우저에서 열립니다."
+msgstr ""
+"TikTok 링크 아래에 미리보기 이미지, 설명, 작성자를 표시합니다. 클릭하면 브라"
+"우저에서 열립니다."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the thumbnail, title and channel below YouTube links; clicking opens "
 "it in the browser. Linux and Windows."
 msgstr ""
-"YouTube 링크 아래에 미리보기 이미지, 제목, 채널을 표시합니다. 클릭하면 브라우저에서 열립니다. Linux 및 Windows."
+"YouTube 링크 아래에 미리보기 이미지, 제목, 채널을 표시합니다. 클릭하면 브라우"
+"저에서 열립니다. Linux 및 Windows."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
 "VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 msgstr ""
-"음악이 재생되는 동안 연락처에 ♫ 아티스트 - 노래를 표시합니다(Spotify, 브라우저, VLC, Audacious, "
-"Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+"음악이 재생되는 동안 연락처에 ♫ 아티스트 - 노래를 표시합니다(Spotify, 브라우"
+"저, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 
 #: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
@@ -210,7 +220,8 @@ msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
-"Telegram은 초대를 보내지 않습니다. 연락처가 주소록에 저장되고 이 메시지를 받으므로, 상대방도 당신을 추가할 수 있습니다."
+"Telegram은 초대를 보내지 않습니다. 연락처가 주소록에 저장되고 이 메시지를 받"
+"으므로, 상대방도 당신을 추가할 수 있습니다."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
@@ -220,7 +231,9 @@ msgstr "2단계 인증 비밀번호 (있는 경우)"
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
-msgstr "국가 번호를 포함한 전화번호(+821012345678) 또는 Telegram @사용자이름을 입력하세요"
+msgstr ""
+"국가 번호를 포함한 전화번호(+821012345678) 또는 Telegram @사용자이름을 입력하"
+"세요"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
@@ -362,10 +375,11 @@ msgstr "Telegram에서 파일을 보내지 않았습니다"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at "
-"my.telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at my."
+"telegram.org and save them in %s"
 msgstr ""
-"Telegram에는 프로그램 키(api_id 및 api_hash)가 필요합니다. my.telegram.org에서 받아 %s에 저장하세요"
+"Telegram에는 프로그램 키(api_id 및 api_hash)가 필요합니다. my.telegram.org에"
+"서 받아 %s에 저장하세요"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -375,7 +389,9 @@ msgstr "Telegram에서 SMS로 코드를 보냈습니다. 여기에 입력하세�
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
-msgstr "Telegram 앱으로 코드를 보냈습니다(휴대폰이나 다른 기기를 확인하세요). 여기에 입력하세요:"
+msgstr ""
+"Telegram 앱으로 코드를 보냈습니다(휴대폰이나 다른 기기를 확인하세요). 여기에 "
+"입력하세요:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
@@ -418,8 +434,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"Telegram을 사용하려면 Telethon 라이브러리를 설치하세요(패키지 python3-telethon 또는: pip install "
-"telethon)."
+"Telegram을 사용하려면 Telethon 라이브러리를 설치하세요(패키지 python3-"
+"telethon 또는: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -541,7 +557,9 @@ msgstr "그 이름은 사람이 아니라 그룹이나 채널입니다"
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
-msgstr "해당 번호는 Telegram을 사용하지 않습니다(또는 번호로 찾지 못하게 설정했습니다)"
+msgstr ""
+"해당 번호는 Telegram을 사용하지 않습니다(또는 번호로 찾지 못하게 설정했습니"
+"다)"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -595,19 +613,25 @@ msgstr "이 그룹에는 영상 채팅이 없습니다. 관리자만 시작할 �
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
-msgstr "신뢰하지 않는 기기에서 메시지가 도착했습니다. 표시되지 않습니다. 기기 지문 창에서 바꿀 수 있습니다."
+msgstr ""
+"신뢰하지 않는 기기에서 메시지가 도착했습니다. 표시되지 않습니다. 기기 지문 창"
+"에서 바꿀 수 있습니다."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
-msgstr "OMEMO로 암호화된 메시지가 도착했습니다. 암호화된 메시지를 읽으려면 slixmpp-omemo를 설치하세요."
+msgstr ""
+"OMEMO로 암호화된 메시지가 도착했습니다. 암호화된 메시지를 읽으려면 slixmpp-"
+"omemo를 설치하세요."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
-msgstr "이 기기에서 읽을 수 없는 암호화된 메시지가 도착했습니다(이 기기용으로 암호화되지 않았습니다)."
+msgstr ""
+"이 기기에서 읽을 수 없는 암호화된 메시지가 도착했습니다(이 기기용으로 암호화"
+"되지 않았습니다)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -655,7 +679,8 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
-"메시지를 보내지 못했습니다: %s에게 OMEMO 암호화를 지원하는 기기가 없습니다. 암호화 없이 보내려면 이 연락처의 암호화를 끄세요."
+"메시지를 보내지 못했습니다: %s에게 OMEMO 암호화를 지원하는 기기가 없습니다. "
+"암호화 없이 보내려면 이 연락처의 암호화를 끄세요."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -663,23 +688,24 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"메시지를 보내지 못했습니다: %s에게 OMEMO 암호화를 지원하는 기기가 없습니다. 암호화 없이 보내려면 이 대화방의 암호화를 끄세요."
+"메시지를 보내지 못했습니다: %s에게 OMEMO 암호화를 지원하는 기기가 없습니다. "
+"암호화 없이 보내려면 이 대화방의 암호화를 끄세요."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not"
-" available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
-"메시지를 보내지 못했습니다: 이 연락처는 암호화가 켜져 있지만 OMEMO를 사용할 수 없습니다(slixmpp-omemo를 설치하거나 이 "
-"연락처의 암호화를 끄세요)."
+"메시지를 보내지 못했습니다: 이 연락처는 암호화가 켜져 있지만 OMEMO를 사용할 "
+"수 없습니다(slixmpp-omemo를 설치하거나 이 연락처의 암호화를 끄세요)."
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
-"메시지를 보내지 못했습니다: 이 대화방은 암호화가 켜져 있지만 OMEMO를 사용할 수 없습니다(slixmpp-omemo를 설치하거나 이 "
-"대화방의 암호화를 끄세요)."
+"메시지를 보내지 못했습니다: 이 대화방은 암호화가 켜져 있지만 OMEMO를 사용할 "
+"수 없습니다(slixmpp-omemo를 설치하거나 이 대화방의 암호화를 끄세요)."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -688,24 +714,26 @@ msgstr "메시지를 보내지 못했습니다: 암호화할 수 없었습니다
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on"
-" yet (see the device fingerprints, in the menu of the lock)."
-msgstr "메시지를 보내지 못했습니다: 아직 결정하지 않은 새 기기가 있습니다(자물쇠 메뉴의 기기 지문을 확인하세요)."
+"The message was not sent: there is a new device that you have not decided on "
+"yet (see the device fingerprints, in the menu of the lock)."
+msgstr ""
+"메시지를 보내지 못했습니다: 아직 결정하지 않은 새 기기가 있습니다(자물쇠 메뉴"
+"의 기기 지문을 확인하세요)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it "
-"for."
+"The message was not sent: there is nobody else in the room to encrypt it for."
 msgstr "메시지를 보내지 못했습니다: 대화방에 암호화할 대상이 없습니다."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must"
-" be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"메시지를 보내지 못했습니다: 이 대화방은 OMEMO 암호화를 허용하지 않습니다(멤버 전용이어야 하며 참가자의 실제 주소를 표시해야 "
-"합니다). 암호화 없이 보내려면 이 대화방의 암호화를 끄세요."
+"메시지를 보내지 못했습니다: 이 대화방은 OMEMO 암호화를 허용하지 않습니다(멤"
+"버 전용이어야 하며 참가자의 실제 주소를 표시해야 합니다). 암호화 없이 보내려"
+"면 이 대화방의 암호화를 끄세요."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
@@ -839,20 +867,23 @@ msgstr "그룹의 모든 사람에게서 삭제됩니다."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of"
-" its participants (non-anonymous). The room owner can change that in the "
-"room settings."
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
 msgstr ""
-"이 대화방은 OMEMO로 암호화할 수 없습니다. OMEMO는 각 사람의 기기별로 암호화하므로 대화방은 멤버 전용이어야 하며 참가자의 실제"
-" 주소를 표시해야 합니다(비익명). 대화방 소유자가 대화방 설정에서 바꿀 수 있습니다."
+"이 대화방은 OMEMO로 암호화할 수 없습니다. OMEMO는 각 사람의 기기별로 암호화하"
+"므로 대화방은 멤버 전용이어야 하며 참가자의 실제 주소를 표시해야 합니다(비익"
+"명). 대화방 소유자가 대화방 설정에서 바꿀 수 있습니다."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
+"Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"대화를 OMEMO로 암호화하려면 slixmpp-omemo를 설치하고 Chac Mool TL을 다시 시작하세요:\n"
+"대화를 OMEMO로 암호화하려면 slixmpp-omemo를 설치하고 Chac Mool TL을 다시 시작"
+"하세요:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -957,8 +988,8 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
-"모든 링크 미리보기(YouTube, TikTok, X, Telegram)에 적용됩니다. 미리보기 이미지가 없으면 제목과 작성자만 "
-"표시됩니다. 새 메시지에 적용됩니다."
+"모든 링크 미리보기(YouTube, TikTok, X, Telegram)에 적용됩니다. 미리보기 이미"
+"지가 없으면 제목과 작성자만 표시됩니다. 새 메시지에 적용됩니다."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
@@ -1047,8 +1078,8 @@ msgstr "선택된 이미지가 없습니다."
 msgid "OK"
 msgstr "확인"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
-#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "제거"
 
@@ -1361,9 +1392,10 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
-"사용 가능한 필드: 이름에는 [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
-"[$LAST_SEEN] [$BLOCKED] [$NL], 그룹에는 [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT]; "
-"[$b] [$i] [$small] [$COLOR=#rrggbb] 및 닫는 태그([$/b]...)로 서식을 지정합니다."
+"사용 가능한 필드: 이름에는 [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] "
+"[$STATUS] [$LAST_SEEN] [$BLOCKED] [$NL], 그룹에는 [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT]; [$b] [$i] [$small] [$COLOR=#rrggbb] 및 닫는 태그([$/b]...)로 "
+"서식을 지정합니다."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
@@ -1533,7 +1565,9 @@ msgstr "%s님이 파일 전송을 거절했습니다"
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
-msgstr "GIF 검색이 꺼져 있거나 API 키가 없습니다. 환경설정 > 일반에서 설정할 수 있습니다."
+msgstr ""
+"GIF 검색이 꺼져 있거나 API 키가 없습니다. 환경설정 > 일반에서 설정할 수 있습"
+"니다."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
@@ -1699,24 +1733,24 @@ msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
-"이 대화방은 암호화가 켜져 있지만 대화방이 더 이상 허용하지 않습니다. 메시지가 전송되지 않습니다. 클릭하면 이 대화방의 암호화를 "
-"끕니다."
+"이 대화방은 암호화가 켜져 있지만 대화방이 더 이상 허용하지 않습니다. 메시지"
+"가 전송되지 않습니다. 클릭하면 이 대화방의 암호화를 끕니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
-"암호화가 필요하지만 이 연락처는 OMEMO 암호화를 지원하지 않습니다. 메시지가 전송되지 않습니다. 클릭하면 이 연락처의 암호화를 "
-"끕니다."
+"암호화가 필요하지만 이 연락처는 OMEMO 암호화를 지원하지 않습니다. 메시지가 전"
+"송되지 않습니다. 클릭하면 이 연락처의 암호화를 끕니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages"
-" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages "
+"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
-"이 연락처는 암호화가 필요하지만 OMEMO를 사용할 수 없습니다. 메시지가 전송되지 않습니다. slixmpp-omemo를 설치하거나 "
-"클릭해 암호화를 끄세요."
+"이 연락처는 암호화가 필요하지만 OMEMO를 사용할 수 없습니다. 메시지가 전송되"
+"지 않습니다. slixmpp-omemo를 설치하거나 클릭해 암호화를 끄세요."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
@@ -1764,7 +1798,9 @@ msgstr "메시지가 암호화 없이 전송됩니다. 클릭하면 OMEMO 암호
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
-msgstr "이 대화방으로 보내는 메시지는 암호화되지 않습니다. 클릭하면 OMEMO 암호화를 켭니다."
+msgstr ""
+"이 대화방으로 보내는 메시지는 암호화되지 않습니다. 클릭하면 OMEMO 암호화를 켭"
+"니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
@@ -1872,9 +1908,11 @@ msgstr "아바타 표시"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations"
-" it shows the list of participants with their status."
-msgstr "연락처와 내 사진이 표시되는 사이드 패널. 그룹 대화에서는 참가자 목록과 상태를 보여 줍니다."
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
+msgstr ""
+"연락처와 내 사진이 표시되는 사이드 패널. 그룹 대화에서는 참가자 목록과 상태"
+"를 보여 줍니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1882,18 +1920,19 @@ msgstr "상태:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to"
-" require encryption anyway."
-msgstr "이 연락처는 OMEMO 암호화를 지원하지 않아 메시지가 암호화 없이 전송됩니다. 그래도 암호화를 요구하려면 클릭하세요."
+"This contact has no OMEMO encryption: messages are sent without it. Click to "
+"require encryption anyway."
+msgstr ""
+"이 연락처는 OMEMO 암호화를 지원하지 않아 메시지가 암호화 없이 전송됩니다. 그"
+"래도 암호화를 요구하려면 클릭하세요."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without "
-"encryption."
+"the real addresses of its participants. Messages are sent without encryption."
 msgstr ""
-"이 대화방은 OMEMO 암호화를 허용하지 않습니다. 멤버 전용이어야 하며 참가자의 실제 주소를 표시해야 합니다. 메시지가 암호화 없이 "
-"전송됩니다."
+"이 대화방은 OMEMO 암호화를 허용하지 않습니다. 멤버 전용이어야 하며 참가자의 "
+"실제 주소를 표시해야 합니다. 메시지가 암호화 없이 전송됩니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
@@ -1931,7 +1970,7 @@ msgstr "음성 통화"
 msgid "Waiting"
 msgstr "대기 중"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "웹사이트"
 
@@ -2103,9 +2142,11 @@ msgstr "별명 설정하기"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add"
-" to yours:"
-msgstr "이 사람들이 당신을 연락처 목록에 추가했습니다. 내 목록에 추가할 사람을 선택하세요:"
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
+msgstr ""
+"이 사람들이 당신을 연락처 목록에 추가했습니다. 내 목록에 추가할 사람을 선택하"
+"세요:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
@@ -2114,10 +2155,11 @@ msgstr "이 창은 아직 %s의 Qt 버전에서 사용할 수 없습니다."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip"
-" install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip "
+"install qrcode)."
 msgstr ""
-"코드를 표시하려면 qrcode 라이브러리를 설치하세요(패키지 python3-qrcode 또는: pip install qrcode)."
+"코드를 표시하려면 qrcode 라이브러리를 설치하세요(패키지 python3-qrcode 또는: "
+"pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
@@ -2551,7 +2593,8 @@ msgstr "그룹을 만들 수 없습니다: %s"
 msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
-msgstr "그룹은 만들었지만 다음 사람들은 개인정보 설정 때문에 추가할 수 없었습니다: %s"
+msgstr ""
+"그룹은 만들었지만 다음 사람들은 개인정보 설정 때문에 추가할 수 없었습니다: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
@@ -2566,11 +2609,11 @@ msgstr "%s (이 기기)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
-" send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
+"send the message again."
 msgstr ""
-"메시지를 보내지 못했습니다: 아직 결정하지 않은 새 기기가 있습니다. 지문을 확인하고 확인됨(또는 신뢰하지 않음)으로 표시한 다음 다시 "
-"보내세요."
+"메시지를 보내지 못했습니다: 아직 결정하지 않은 새 기기가 있습니다. 지문을 확"
+"인하고 확인됨(또는 신뢰하지 않음)으로 표시한 다음 다시 보내세요."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2580,9 +2623,10 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
-"각 지문을 해당 기기에 표시되는 지문과 비교하세요(Conversations, Gajim, Dino, Monal에서는 연락처 세부 정보나 "
-"OMEMO 설정에 있습니다). 일치하면 확인됨으로 표시하세요. 연락처의 기기를 하나 확인하면 그 연락처의 새 기기는 더 이상 자동으로 "
-"신뢰되지 않으며 먼저 물어봅니다."
+"각 지문을 해당 기기에 표시되는 지문과 비교하세요(Conversations, Gajim, Dino, "
+"Monal에서는 연락처 세부 정보나 OMEMO 설정에 있습니다). 일치하면 확인됨으로 표"
+"시하세요. 연락처의 기기를 하나 확인하면 그 연락처의 새 기기는 더 이상 자동으"
+"로 신뢰되지 않으며 먼저 물어봅니다."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2616,9 +2660,11 @@ msgstr "확인됨으로 표시"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint"
-" is the same one the device shows."
-msgstr "이 기기를 확인됨으로 표시합니다. 지문이 기기에 표시된 것과 같은지 확인한 후에만 하세요."
+"Mark this device as verified: do it only after checking that the fingerprint "
+"is the same one the device shows."
+msgstr ""
+"이 기기를 확인됨으로 표시합니다. 지문이 기기에 표시된 것과 같은지 확인한 후에"
+"만 하세요."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
@@ -2687,10 +2733,6 @@ msgid "Appearance"
 msgstr "모습"
 
 #: gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "저자"
-
-#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "자동 인식"
 
@@ -2713,10 +2755,6 @@ msgstr "오른쪽 아래"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "받은 말풍선:"
-
-#: gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "분류"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2747,14 +2785,6 @@ msgid "Conversation history"
 msgstr "대화 기록"
 
 #: gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr "대화 창: 메시지 아래"
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr "대화 창: 사진"
-
-#: gui/qt6ui/Preferences.py
 msgid "Default"
 msgstr "기본값"
 
@@ -2771,20 +2801,12 @@ msgid "Deleting..."
 msgstr "삭제 중..."
 
 #: gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "설명"
-
-#: gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr "사용 안 함"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
 msgstr "Esc 키로 탭 닫기"
-
-#: gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "확장 기능"
 
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
@@ -2820,7 +2842,9 @@ msgstr "선택한 색에서 글자가 잘 보이지 않으면 흰색이나 검�
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
-msgstr "선택하지 않으면 Enter는 줄을 바꾸고, 메시지는 보내기 버튼이나 Ctrl+Enter로 보냅니다"
+msgstr ""
+"선택하지 않으면 Enter는 줄을 바꾸고, 메시지는 보내기 버튼이나 Ctrl+Enter로 보"
+"냅니다"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
@@ -2850,23 +2874,13 @@ msgstr "왼쪽"
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
-msgstr "Luna는 창에 클래식 메신저의 색을 입힙니다: 베이지색 창, 파란색 선택, 둥근 버튼."
+msgstr ""
+"Luna는 창에 클래식 메신저의 색을 입힙니다: 베이지색 창, 파란색 선택, 둥근 버"
+"튼."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "메인 창"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr "기본 창: 연락처 목록 아래"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr "기본 창: 메뉴 아래"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr "기본 창: 내 사진과 이름 아래"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -2993,10 +3007,6 @@ msgid "Select language:"
 msgstr "언어 선택:"
 
 #: gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "선택됨"
-
-#: gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr "메시지 보내기"
 
@@ -3055,13 +3065,6 @@ msgstr "단일 창"
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "작은 대화 도구 모음"
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-"Chac Mool의 일부 기능에는 여러 버전이 있으며 여기서 사용할 버전을 고릅니다. 플러그인이 선택지를 더 추가할 수 있습니다."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
@@ -3281,7 +3284,9 @@ msgstr "자동 (재생 중인 것)"
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
-msgstr "지금은 플레이어를 찾을 수 없습니다. 플레이어를 열고 무언가를 재생하거나 이름을 입력하세요."
+msgstr ""
+"지금은 플레이어를 찾을 수 없습니다. 플레이어를 열고 무언가를 재생하거나 이름"
+"을 입력하세요."
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"

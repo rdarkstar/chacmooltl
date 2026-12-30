@@ -2,9 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:08-0600\n"
+"POT-Creation-Date: 2026-12-29 20:15-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
-"Last-Translator: George Stefanakis <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: George Stefanakis <Unknown>; Claude (Anthropic) - machine "
+"translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Greek <jonian_guveli@hotmail.com>\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
@@ -226,8 +227,8 @@ msgid ""
 "book and gets this message, so they can add you to theirs."
 msgstr ""
 "Το Telegram δεν στέλνει προσκλήσεις: η επαφή αποθηκεύεται στο βιβλίο "
-"διευθύνσεών σας και λαμβάνει αυτό το μήνυμα, ώστε να μπορεί να σας προσθέσει"
-" στο δικό της."
+"διευθύνσεών σας και λαμβάνει αυτό το μήνυμα, ώστε να μπορεί να σας προσθέσει "
+"στο δικό της."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
@@ -381,8 +382,8 @@ msgstr "Το Telegram δεν έστειλε το αρχείο"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at "
-"my.telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at my."
+"telegram.org and save them in %s"
 msgstr ""
 "Το Telegram χρειάζεται τα κλειδιά του προγράμματος (api_id και api_hash). "
 "Αποκτήστε τα στο my.telegram.org και αποθηκεύστε τα στο %s"
@@ -627,8 +628,8 @@ msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
 msgstr ""
-"Έφτασε μήνυμα από συσκευή που δεν εμπιστεύεστε· δεν εμφανίζεται. Μπορείτε να"
-" το αλλάξετε στο παράθυρο αποτυπωμάτων συσκευών."
+"Έφτασε μήνυμα από συσκευή που δεν εμπιστεύεστε· δεν εμφανίζεται. Μπορείτε να "
+"το αλλάξετε στο παράθυρο αποτυπωμάτων συσκευών."
 
 #: e3/xmpp/Worker.py
 msgid ""
@@ -643,8 +644,8 @@ msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
-"Έφτασε κρυπτογραφημένο μήνυμα που αυτή η συσκευή δεν μπορεί να διαβάσει (δεν"
-" κρυπτογραφήθηκε για αυτήν)."
+"Έφτασε κρυπτογραφημένο μήνυμα που αυτή η συσκευή δεν μπορεί να διαβάσει (δεν "
+"κρυπτογραφήθηκε για αυτήν)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -708,8 +709,8 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not"
-" available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "Το μήνυμα δεν στάλθηκε: η κρυπτογράφηση είναι ενεργή για αυτή την επαφή, "
 "αλλά το OMEMO δεν είναι διαθέσιμο (εγκαταστήστε το slixmpp-omemo ή "
@@ -731,24 +732,23 @@ msgstr "Το μήνυμα δεν στάλθηκε: δεν ήταν δυνατή 
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on"
-" yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on "
+"yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
 "Το μήνυμα δεν στάλθηκε: υπάρχει νέα συσκευή για την οποία δεν έχετε "
 "αποφασίσει ακόμη (δείτε τα αποτυπώματα συσκευών, στο μενού της κλειδαριάς)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it "
-"for."
+"The message was not sent: there is nobody else in the room to encrypt it for."
 msgstr ""
 "Το μήνυμα δεν στάλθηκε: δεν υπάρχει κανείς άλλος στο δωμάτιο για να "
 "κρυπτογραφηθεί."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must"
-" be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
 "Το μήνυμα δεν στάλθηκε: αυτό το δωμάτιο δεν επιτρέπει κρυπτογράφηση OMEMO "
@@ -892,23 +892,24 @@ msgstr "Θα διαγραφούν για όλους στην ομάδα."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of"
-" its participants (non-anonymous). The room owner can change that in the "
-"room settings."
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
 msgstr ""
-"Αυτό το δωμάτιο δεν μπορεί να κρυπτογραφηθεί με OMEMO. Το OMEMO κρυπτογραφεί"
-" για τις συσκευές κάθε ατόμου, οπότε το δωμάτιο πρέπει να είναι μόνο για "
-"μέλη και να δείχνει τις πραγματικές διευθύνσεις των συμμετεχόντων (μη "
-"ανώνυμο). Ο ιδιοκτήτης του δωματίου μπορεί να το αλλάξει στις ρυθμίσεις του "
-"δωματίου."
+"Αυτό το δωμάτιο δεν μπορεί να κρυπτογραφηθεί με OMEMO. Το OMEMO κρυπτογραφεί "
+"για τις συσκευές κάθε ατόμου, οπότε το δωμάτιο πρέπει να είναι μόνο για μέλη "
+"και να δείχνει τις πραγματικές διευθύνσεις των συμμετεχόντων (μη ανώνυμο). Ο "
+"ιδιοκτήτης του δωματίου μπορεί να το αλλάξει στις ρυθμίσεις του δωματίου."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
+"Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"Για να κρυπτογραφείτε τις συνομιλίες με OMEMO, εγκαταστήστε το slixmpp-omemo και επανεκκινήστε το Chac Mool TL:\n"
+"Για να κρυπτογραφείτε τις συνομιλίες με OMEMO, εγκαταστήστε το slixmpp-omemo "
+"και επανεκκινήστε το Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -997,7 +998,8 @@ msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
 "  Alepou https://launchpad.net/~alepoy-l\n"
-"  Alex-P. Natsios https://launchpad.net/~drakevr-deactivatedaccount-deactivatedaccount\n"
+"  Alex-P. Natsios https://launchpad.net/~drakevr-deactivatedaccount-"
+"deactivatedaccount\n"
 "  AnotherFineMess https://launchpad.net/~nick+k.\n"
 "  Champas Antonis (dexter_ax) https://launchpad.net/~dexter-ax\n"
 "  Chriskin https://launchpad.net/~feral-wolf\n"
@@ -1121,8 +1123,8 @@ msgstr "Δεν επιλέχθηκε εικόνα"
 msgid "OK"
 msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
-#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "Αφαίρεση"
 
@@ -1611,8 +1613,8 @@ msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
-"Η αναζήτηση GIF είναι απενεργοποιημένη ή δεν έχει κλειδί API. Μπορείτε να τη"
-" ρυθμίσετε στις Προτιμήσεις, Γενικά."
+"Η αναζήτηση GIF είναι απενεργοποιημένη ή δεν έχει κλειδί API. Μπορείτε να τη "
+"ρυθμίσετε στις Προτιμήσεις, Γενικά."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
@@ -1793,12 +1795,12 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages"
-" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages "
+"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "Η κρυπτογράφηση απαιτείται για αυτή την επαφή, αλλά το OMEMO δεν είναι "
-"διαθέσιμο: τα μηνύματα ΔΕΝ θα σταλούν. Εγκαταστήστε το slixmpp-omemo ή κάντε"
-" κλικ για να απενεργοποιήσετε την κρυπτογράφηση."
+"διαθέσιμο: τα μηνύματα ΔΕΝ θα σταλούν. Εγκαταστήστε το slixmpp-omemo ή κάντε "
+"κλικ για να απενεργοποιήσετε την κρυπτογράφηση."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
@@ -1841,8 +1843,8 @@ msgstr "Μέλος"
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
 msgstr ""
-"Τα μηνύματα στέλνονται χωρίς κρυπτογράφηση. Κάντε κλικ για να ενεργοποιήσετε"
-" την κρυπτογράφηση OMEMO."
+"Τα μηνύματα στέλνονται χωρίς κρυπτογράφηση. Κάντε κλικ για να ενεργοποιήσετε "
+"την κρυπτογράφηση OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
@@ -1963,8 +1965,8 @@ msgstr "Εμφάνιση εικόνας προφίλ"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations"
-" it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
 msgstr ""
 "Πλευρικό πλαίσιο με την εικόνα της επαφής και τη δική σας. Στις ομαδικές "
 "συνομιλίες δείχνει τη λίστα συμμετεχόντων με την κατάστασή τους."
@@ -1975,8 +1977,8 @@ msgstr "Κατάσταση:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to"
-" require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to "
+"require encryption anyway."
 msgstr ""
 "Αυτή η επαφή δεν έχει κρυπτογράφηση OMEMO: τα μηνύματα στέλνονται χωρίς "
 "αυτήν. Κάντε κλικ για να απαιτήσετε κρυπτογράφηση ούτως ή άλλως."
@@ -1984,8 +1986,7 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without "
-"encryption."
+"the real addresses of its participants. Messages are sent without encryption."
 msgstr ""
 "Αυτό το δωμάτιο δεν επιτρέπει κρυπτογράφηση OMEMO: πρέπει να είναι μόνο για "
 "μέλη και να δείχνει τις πραγματικές διευθύνσεις των συμμετεχόντων. Τα "
@@ -2027,7 +2028,7 @@ msgstr "Φωνητική κλήση"
 msgid "Waiting"
 msgstr "Σε αναμονή"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "Ιστότοπος"
 
@@ -2199,8 +2200,8 @@ msgstr "Ορισμός αναγνωριστικού"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add"
-" to yours:"
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
 msgstr ""
 "Αυτά τα άτομα σας πρόσθεσαν στη λίστα επαφών τους. Επιλέξτε όσα θέλετε να "
 "προσθέσετε στη δική σας:"
@@ -2212,8 +2213,8 @@ msgstr "Αυτό το παράθυρο δεν είναι ακόμη διαθέσ
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip"
-" install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip "
+"install qrcode)."
 msgstr ""
 "Για να εμφανιστεί ο κωδικός, εγκαταστήστε τη βιβλιοθήκη qrcode (πακέτο "
 "python3-qrcode ή: pip install qrcode)."
@@ -2654,8 +2655,8 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
-"Η ομάδα δημιουργήθηκε, αλλά αυτά τα άτομα δεν ήταν δυνατό να προστεθούν λόγω"
-" των ρυθμίσεων απορρήτου τους: %s"
+"Η ομάδα δημιουργήθηκε, αλλά αυτά τα άτομα δεν ήταν δυνατό να προστεθούν λόγω "
+"των ρυθμίσεων απορρήτου τους: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
@@ -2670,12 +2671,12 @@ msgstr "%s (αυτή η συσκευή)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
-" send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
+"send the message again."
 msgstr ""
 "Ένα μήνυμα δεν στάλθηκε: υπάρχει νέα συσκευή για την οποία δεν έχετε "
-"αποφασίσει ακόμη. Ελέγξτε το αποτύπωμά της και σημειώστε την ως επαληθευμένη"
-" (ή ως μη αξιόπιστη) και μετά στείλτε ξανά το μήνυμα."
+"αποφασίσει ακόμη. Ελέγξτε το αποτύπωμά της και σημειώστε την ως επαληθευμένη "
+"(ή ως μη αξιόπιστη) και μετά στείλτε ξανά το μήνυμα."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2686,8 +2687,8 @@ msgid ""
 "you will be asked first."
 msgstr ""
 "Συγκρίνετε κάθε αποτύπωμα με αυτό που δείχνει η ίδια η συσκευή (στα "
-"Conversations, Gajim, Dino ή Monal: στα στοιχεία της επαφής ή στις ρυθμίσεις"
-" OMEMO). Αν ταιριάζουν, σημειώστε τη ως επαληθευμένη. Αφού επαληθεύσετε μια "
+"Conversations, Gajim, Dino ή Monal: στα στοιχεία της επαφής ή στις ρυθμίσεις "
+"OMEMO). Αν ταιριάζουν, σημειώστε τη ως επαληθευμένη. Αφού επαληθεύσετε μια "
 "συσκευή μιας επαφής, οι νέες συσκευές αυτής της επαφής δεν θεωρούνται πλέον "
 "αυτόματα αξιόπιστες: θα ερωτηθείτε πρώτα."
 
@@ -2725,8 +2726,8 @@ msgstr "Σήμανση ως επαληθευμένης"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint"
-" is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint "
+"is the same one the device shows."
 msgstr ""
 "Σημειώστε αυτή τη συσκευή ως επαληθευμένη: κάντε το μόνο αφού ελέγξετε ότι "
 "το αποτύπωμα είναι ίδιο με αυτό που δείχνει η συσκευή."
@@ -2799,10 +2800,6 @@ msgid "Appearance"
 msgstr "Εμφάνιση"
 
 #: gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "Δημιουργός"
-
-#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Αυτόματη ανίχνευση"
 
@@ -2825,10 +2822,6 @@ msgstr "Κάτω δεξιά"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Φούσκες που λαμβάνετε:"
-
-#: gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "Κατηγορίες"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2859,14 +2852,6 @@ msgid "Conversation history"
 msgstr "Ιστορικό συνομιλιών"
 
 #: gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr "Παράθυρο συνομιλίας: κάτω από τα μηνύματα"
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr "Παράθυρο συνομιλίας: εικόνες"
-
-#: gui/qt6ui/Preferences.py
 msgid "Default"
 msgstr "Προεπιλογή"
 
@@ -2885,10 +2870,6 @@ msgid "Deleting..."
 msgstr "Διαγραφή..."
 
 #: gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "Περιγραφή"
-
-#: gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
@@ -2897,18 +2878,14 @@ msgid "Enable escape hotkey to close tabs"
 msgstr "Κλείσιμο καρτελών με το πλήκτρο Esc"
 
 #: gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "Επεκτάσεις"
-
-#: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Μεταφορές αρχείων"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
 msgstr ""
-"Από το εικονίδιο μπορείτε να ανοίξετε το παράθυρο, να αλλάξετε την κατάστασή"
-" σας ή να βγείτε."
+"Από το εικονίδιο μπορείτε να ανοίξετε το παράθυρο, να αλλάξετε την κατάστασή "
+"σας ή να βγείτε."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
@@ -2971,24 +2948,12 @@ msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
 msgstr ""
-"Το Luna δίνει στα παράθυρα τα χρώματα των κλασικών messenger: μπεζ παράθυρα,"
-" μπλε επιλογή και στρογγυλεμένα κουμπιά."
+"Το Luna δίνει στα παράθυρα τα χρώματα των κλασικών messenger: μπεζ παράθυρα, "
+"μπλε επιλογή και στρογγυλεμένα κουμπιά."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "Κύριο παράθυρο"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr "Κύριο παράθυρο: κάτω από τη λίστα επαφών"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr "Κύριο παράθυρο: κάτω από το μενού"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr "Κύριο παράθυρο: κάτω από την εικόνα και το όνομά σας"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -3115,10 +3080,6 @@ msgid "Select language:"
 msgstr "Επιλογή γλώσσας:"
 
 #: gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "Επιλεγμένο"
-
-#: gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr "Αποστολή μηνυμάτων"
 
@@ -3179,15 +3140,6 @@ msgstr "Ένα παράθυρο"
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "Μικρή γραμμή εργαλείων συνομιλίας"
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-"Ορισμένα μέρη του Chac Mool έχουν περισσότερες από μία εκδόσεις· εδώ "
-"επιλέγετε ποια θα χρησιμοποιείται. Τα πρόσθετα μπορούν να προσθέσουν "
-"περισσότερες επιλογές."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"

@@ -2,9 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:08-0600\n"
+"POT-Creation-Date: 2026-12-29 20:15-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
-"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
+"translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Ukrainian <uk@li.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -40,9 +41,9 @@ msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
-"Telegram не надсилає код входу цій програмі. На телефоні відкрийте Telegram,"
-" перейдіть у Налаштування > Пристрої > Під'єднати пристрій і відскануйте цей"
-" код."
+"Telegram не надсилає код входу цій програмі. На телефоні відкрийте Telegram, "
+"перейдіть у Налаштування > Пристрої > Під'єднати пристрій і відскануйте цей "
+"код."
 
 #: chacmooltl.py
 msgid "Two-step verification"
@@ -129,8 +130,8 @@ msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
 msgstr ""
-"Робить великою першу літеру повідомлень, які ви надсилаєте (також після ¿ "
-"або ¡). Не чіпає посилань, GIF і команд."
+"Робить великою першу літеру повідомлень, які ви надсилаєте (також після "
+"¿ або ¡). Не чіпає посилань, GIF і команд."
 
 #: e3/common/plugin_meta_strings.py
 msgid "Contact status history"
@@ -165,8 +166,8 @@ msgid ""
 "Shows the thumbnail, title and channel below YouTube links; clicking opens "
 "it in the browser. Linux and Windows."
 msgstr ""
-"Показує мініатюру, назву й канал під посиланнями YouTube; клацання відкриває"
-" в браузері. Linux і Windows."
+"Показує мініатюру, назву й канал під посиланнями YouTube; клацання відкриває "
+"в браузері. Linux і Windows."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
@@ -376,11 +377,11 @@ msgstr "Telegram не надіслав файл"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at "
-"my.telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at my."
+"telegram.org and save them in %s"
 msgstr ""
-"Telegram потрібні ключі програми (api_id та api_hash). Отримайте їх на "
-"my.telegram.org і збережіть у %s"
+"Telegram потрібні ключі програми (api_id та api_hash). Отримайте їх на my."
+"telegram.org і збережіть у %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -437,8 +438,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"Щоб користуватися Telegram, встановіть бібліотеку Telethon (пакет "
-"python3-telethon або: pip install telethon)."
+"Щоб користуватися Telegram, встановіть бібліотеку Telethon (пакет python3-"
+"telethon або: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -682,8 +683,8 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
-"Повідомлення не надіслано: у %s немає пристрою з шифруванням OMEMO. Вимкніть"
-" шифрування для цього контакту, щоб надіслати без шифрування."
+"Повідомлення не надіслано: у %s немає пристрою з шифруванням OMEMO. Вимкніть "
+"шифрування для цього контакту, щоб надіслати без шифрування."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -691,17 +692,17 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"Повідомлення не надіслано: у %s немає пристрою з шифруванням OMEMO. Вимкніть"
-" шифрування для цієї кімнати, щоб надіслати без шифрування."
+"Повідомлення не надіслано: у %s немає пристрою з шифруванням OMEMO. Вимкніть "
+"шифрування для цієї кімнати, щоб надіслати без шифрування."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not"
-" available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "Повідомлення не надіслано: для цього контакту ввімкнено шифрування, але "
-"OMEMO недоступне (встановіть slixmpp-omemo або вимкніть шифрування для цього"
-" контакту)."
+"OMEMO недоступне (встановіть slixmpp-omemo або вимкніть шифрування для цього "
+"контакту)."
 
 #: e3/xmpp/omemo.py
 msgid ""
@@ -719,28 +720,27 @@ msgstr "Повідомлення не надіслано: його не вдал
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on"
-" yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on "
+"yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
 "Повідомлення не надіслано: є новий пристрій, щодо якого ви ще не ухвалили "
 "рішення (див. відбитки пристроїв у меню замка)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it "
-"for."
+"The message was not sent: there is nobody else in the room to encrypt it for."
 msgstr ""
 "Повідомлення не надіслано: у кімнаті немає нікого, для кого його можна "
 "зашифрувати."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must"
-" be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"Повідомлення не надіслано: ця кімната не дозволяє шифрування OMEMO (вона має"
-" бути лише для учасників і показувати справжні адреси учасників). Вимкніть "
+"Повідомлення не надіслано: ця кімната не дозволяє шифрування OMEMO (вона має "
+"бути лише для учасників і показувати справжні адреси учасників). Вимкніть "
 "шифрування для цієї кімнати, щоб надіслати без шифрування."
 
 #: e3/xmpp/upload.py
@@ -856,8 +856,8 @@ msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
 msgstr ""
-"Шифрування OMEMO для цієї кімнати вимкнено: повідомлення надсилатимуться без"
-" шифрування."
+"Шифрування OMEMO для цієї кімнати вимкнено: повідомлення надсилатимуться без "
+"шифрування."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
@@ -879,9 +879,9 @@ msgstr "Їх буде видалено в усіх у групі."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of"
-" its participants (non-anonymous). The room owner can change that in the "
-"room settings."
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
 msgstr ""
 "Цю кімнату неможливо зашифрувати за допомогою OMEMO. OMEMO шифрує для "
 "пристроїв кожної людини, тому кімната має бути лише для учасників і "
@@ -890,11 +890,13 @@ msgstr ""
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
+"Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"Щоб шифрувати розмови за допомогою OMEMO, встановіть slixmpp-omemo і перезапустіть Chac Mool TL:\n"
+"Щоб шифрувати розмови за допомогою OMEMO, встановіть slixmpp-omemo і "
+"перезапустіть Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -1086,8 +1088,8 @@ msgstr "Не вибрано зображення"
 msgid "OK"
 msgstr "Гаразд"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
-#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "Вилучити"
 
@@ -1526,8 +1528,7 @@ msgstr "той самий рядок"
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
-"Завантажено старих повідомлень: %d; прокрутіть угору, щоб прочитати їх"
+msgstr "Завантажено старих повідомлень: %d; прокрутіть угору, щоб прочитати їх"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
@@ -1743,8 +1744,8 @@ msgid ""
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
 "Для цієї кімнати ввімкнено шифрування, але кімната більше його не дозволяє: "
-"повідомлення НЕ надсилатимуться. Натисніть, щоб вимкнути шифрування для цієї"
-" кімнати."
+"повідомлення НЕ надсилатимуться. Натисніть, щоб вимкнути шифрування для цієї "
+"кімнати."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
@@ -1757,8 +1758,8 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages"
-" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages "
+"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "Для цього контакту потрібне шифрування, але OMEMO недоступне: повідомлення "
 "НЕ надсилатимуться. Встановіть slixmpp-omemo або натисніть, щоб вимкнути "
@@ -1923,8 +1924,8 @@ msgstr "Показати аватар"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations"
-" it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
 msgstr ""
 "Бічна панель із зображенням контакту та вашим. У групових розмовах показує "
 "список учасників з їхнім статусом."
@@ -1935,8 +1936,8 @@ msgstr "Статус:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to"
-" require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to "
+"require encryption anyway."
 msgstr ""
 "У цього контакту немає шифрування OMEMO: повідомлення надсилаються без "
 "нього. Натисніть, щоб усе одно вимагати шифрування."
@@ -1944,8 +1945,7 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without "
-"encryption."
+"the real addresses of its participants. Messages are sent without encryption."
 msgstr ""
 "Ця кімната не дозволяє шифрування OMEMO: вона має бути лише для учасників і "
 "показувати справжні адреси учасників. Повідомлення надсилаються без "
@@ -1987,7 +1987,7 @@ msgstr "Голосовий дзвінок"
 msgid "Waiting"
 msgstr "Очікування"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "Сайт"
 
@@ -2159,8 +2159,8 @@ msgstr "Установити псевдонім"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add"
-" to yours:"
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
 msgstr ""
 "Ці люди додали вас до свого списку контактів. Позначте тих, кого хочете "
 "додати до свого:"
@@ -2172,8 +2172,8 @@ msgstr "Це вікно поки недоступне в Qt-версії %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip"
-" install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip "
+"install qrcode)."
 msgstr ""
 "Щоб показати код, встановіть бібліотеку qrcode (пакет python3-qrcode або: "
 "pip install qrcode)."
@@ -2627,8 +2627,8 @@ msgstr "%s (цей пристрій)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
-" send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
+"send the message again."
 msgstr ""
 "Повідомлення не надіслано: є новий пристрій, щодо якого ви ще не ухвалили "
 "рішення. Перевірте його відбиток і позначте його як перевірений (або як "
@@ -2680,8 +2680,8 @@ msgstr "Позначити як перевірений"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint"
-" is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint "
+"is the same one the device shows."
 msgstr ""
 "Позначити цей пристрій як перевірений: робіть це лише переконавшись, що "
 "відбиток збігається з тим, що показує пристрій."
@@ -2754,10 +2754,6 @@ msgid "Appearance"
 msgstr "Оформлення"
 
 #: gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "Автор"
-
-#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Автоматичне визначення"
 
@@ -2780,10 +2776,6 @@ msgstr "Унизу праворуч"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Отримані бульбашки:"
-
-#: gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "Категорії"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2814,14 +2806,6 @@ msgid "Conversation history"
 msgstr "Історія розмов"
 
 #: gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr "Вікно розмови: під повідомленнями"
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr "Вікно розмови: зображення"
-
-#: gui/qt6ui/Preferences.py
 msgid "Default"
 msgstr "Типово"
 
@@ -2839,20 +2823,12 @@ msgid "Deleting..."
 msgstr "Видалення..."
 
 #: gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "Опис"
-
-#: gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr "Вимкнено"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
 msgstr "Закривати вкладки клавішею Escape"
-
-#: gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "Додатки"
 
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
@@ -2883,8 +2859,8 @@ msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
 msgstr ""
-"Якщо текст буде важко читати на вибраному кольорі, він показується білим або"
-" чорним."
+"Якщо текст буде важко читати на вибраному кольорі, він показується білим або "
+"чорним."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
@@ -2929,18 +2905,6 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "Головне вікно"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr "Головне вікно: під списком контактів"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr "Головне вікно: під меню"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr "Головне вікно: під вашим зображенням та ім'ям"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -3067,10 +3031,6 @@ msgid "Select language:"
 msgstr "Виберіть мову:"
 
 #: gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "Вибраний"
-
-#: gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr "Надсилання повідомлень"
 
@@ -3129,14 +3089,6 @@ msgstr "Одне вікно"
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "Мала панель інструментів розмови"
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-"Деякі частини Chac Mool мають кілька варіантів; тут ви вибираєте, який "
-"використовувати. Модулі можуть додавати інші варіанти."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"

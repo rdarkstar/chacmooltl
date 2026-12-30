@@ -839,119 +839,6 @@ class ThemePage(Page):
 
 
 # categorías que se eligen en otra parte (o que no tiene caso elegir)
-HIDDEN_CATEGORIES = ('conversation output', 'history exporter',
-                     'nick renderer', 'notificationGUI', 'notificationImage',
-                     'nice bar', 'smiley label',
-                     # el ícono junto al reloj se elige en General
-                     'tray icon')
-
-
-def category_label(category):
-    labels = {
-        'below menu': _('Main window: below the menu'),
-        'below panel': _('Main window: below your picture and name'),
-        'below userlist': _('Main window: below the contact list'),
-        'below conversation': _('Conversation window: below the messages'),
-        'conversation info': _('Conversation window: pictures'),
-        'tray icon': _('Icon next to the clock'),
-    }
-    return labels.get(category, category)
-
-
-def extension_categories():
-    '''las partes que se pueden elegir en Extensiones'''
-    return sorted([category for category in
-                   extension.get_multiextension_categories()
-                   if category not in HIDDEN_CATEGORIES], key=category_label)
-
-
-class ExtensionPage(Page):
-    '''elegir cuál versión de cada parte usar'''
-
-    def __init__(self, session):
-        Page.__init__(self, session)
-        self.categories = QComboBox()
-        self.extensions = QComboBox()
-        self.name_info = QLabel()
-        self.description_info = QLabel()
-        self.description_info.setWordWrap(True)
-        self.author_info = QLabel()
-        self.website_info = QLabel()
-        self.website_info.setOpenExternalLinks(True)
-        self.category_ids = []
-        self.extension_list = []
-        from PySide6.QtWidgets import QFormLayout
-        form = QFormLayout()
-        form.addRow(_('Categories'), self.categories)
-        form.addRow(_('Selected'), self.extensions)
-        form.addRow(_('Name'), self.name_info)
-        form.addRow(_('Description'), self.description_info)
-        form.addRow(_('Author'), self.author_info)
-        form.addRow(_('Website'), self.website_info)
-        self.box.addLayout(form)
-        self.append_note(_('Some parts of Chac Mool have more than one '
-                           'version; here you choose which one to use. '
-                           'Plugins can add more options.'))
-        self.categories.currentIndexChanged.connect(self._on_category_changed)
-        self.extensions.currentIndexChanged.connect(
-            self._on_extension_changed)
-        self.finish()
-        self.on_update()
-
-    def on_update(self):
-        self.categories.blockSignals(True)
-        self.categories.clear()
-        self.category_ids = extension_categories()
-        for category in self.category_ids:
-            self.categories.addItem(category_label(category))
-        self.categories.blockSignals(False)
-        self.categories.setCurrentIndex(0)
-        self._on_category_changed(0)
-
-    def _current_category(self):
-        index = self.categories.currentIndex()
-        if 0 <= index < len(self.category_ids):
-            return self.category_ids[index]
-        return None
-
-    def _on_category_changed(self, index):
-        self.extensions.blockSignals(True)
-        self.extensions.clear()
-        self.extension_list = []
-        category = self._current_category()
-        if category is None:
-            self.extensions.blockSignals(False)
-            return
-        default = extension.get_default(category)
-        selected = 0
-        for count, (identifier, ext) in enumerate(
-                extension.get_extensions(category).items()):
-            if ext is default:
-                selected = count
-            self.extensions.addItem(getattr(ext, 'NAME', ext.__name__))
-            self.extension_list.append((ext, identifier))
-        self.extensions.setCurrentIndex(selected)
-        self.extensions.blockSignals(False)
-        self._on_extension_changed(selected)
-
-    def _on_extension_changed(self, index):
-        category = self._current_category()
-        if category is None or not (0 <= index < len(self.extension_list)):
-            return
-        ext, identifier = self.extension_list[index]
-        if extension.set_default_by_id(category, identifier):
-            if self.session.config.d_extensions is None:
-                self.session.config.d_extensions = {}
-            self.session.config.d_extensions[category] = identifier
-        ext = extension.get_default(category)
-        from gui.base import MarkupParser
-        self.name_info.setText(str(getattr(ext, 'NAME', '?')))
-        self.description_info.setText(str(getattr(ext, 'DESCRIPTION', '?')))
-        self.author_info.setText(str(getattr(ext, 'AUTHOR', '?')))
-        self.website_info.setText(MarkupParser.urlify(
-            str(getattr(ext, 'WEBSITE', '?'))))
-
-
 class PluginPage(Page):
     '''activar, configurar y quitar complementos'''
 
@@ -1086,13 +973,10 @@ class Preferences(QWidget):
             (QStyle.SP_MessageBoxInformation, _('Notifications'),
              NotificationPage),
             (QStyle.SP_DirIcon, _('Theme and appearance'), ThemePage),
-            (QStyle.SP_ComputerIcon, _('Extensions'), ExtensionPage),
             (QStyle.SP_DriveNetIcon, _('Plugins'), PluginPage),
         ]
-        # Extensiones solo si queda algo que elegir (los complementos
-        # pueden agregar versiones de alguna parte)
-        if not extension_categories():
-            pages = [page for page in pages if page[2] is not ExtensionPage]
+        # sin «Extensiones»: lo único que se podía elegir ahí lo agregan los
+        # complementos, y se activa o desactiva desde «Complementos»
         self.list = QListWidget()
         self.list.setIconSize(QSize(22, 22))
         self.list.setMaximumWidth(190)

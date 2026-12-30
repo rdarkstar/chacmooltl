@@ -2,9 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:08-0600\n"
+"POT-Creation-Date: 2026-12-29 20:15-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
-"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
+"translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Romanian <ro@li.org>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
@@ -130,8 +131,8 @@ msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
 msgstr ""
-"Scrie cu majusculă prima literă a mesajelor pe care le trimiți (și după ¿ "
-"sau ¡). Nu modifică linkurile, GIF-urile sau comenzile."
+"Scrie cu majusculă prima literă a mesajelor pe care le trimiți (și după "
+"¿ sau ¡). Nu modifică linkurile, GIF-urile sau comenzile."
 
 #: e3/common/plugin_meta_strings.py
 msgid "Contact status history"
@@ -150,8 +151,8 @@ msgid ""
 "Shows the text and author of X (formerly Twitter) posts below their links; "
 "clicking opens it in the browser."
 msgstr ""
-"Afișează textul și autorul postărilor de pe X (fostul Twitter) sub linkurile"
-" lor; la clic se deschide în browser."
+"Afișează textul și autorul postărilor de pe X (fostul Twitter) sub linkurile "
+"lor; la clic se deschide în browser."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
@@ -377,11 +378,11 @@ msgstr "Telegram nu a trimis fișierul"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at "
-"my.telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at my."
+"telegram.org and save them in %s"
 msgstr ""
-"Telegram are nevoie de cheile programului (api_id și api_hash). Obține-le de"
-" pe my.telegram.org și salvează-le în %s"
+"Telegram are nevoie de cheile programului (api_id și api_hash). Obține-le de "
+"pe my.telegram.org și salvează-le în %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -437,8 +438,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"Pentru a folosi Telegram, instalează biblioteca Telethon (pachetul "
-"python3-telethon sau: pip install telethon)."
+"Pentru a folosi Telegram, instalează biblioteca Telethon (pachetul python3-"
+"telethon sau: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -698,8 +699,8 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not"
-" available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "Mesajul nu a fost trimis: criptarea este activată pentru acest contact, dar "
 "OMEMO nu este disponibil (instalează slixmpp-omemo sau dezactivează "
@@ -710,8 +711,8 @@ msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
-"Mesajul nu a fost trimis: criptarea este activată pentru această cameră, dar"
-" OMEMO nu este disponibil (instalează slixmpp-omemo sau dezactivează "
+"Mesajul nu a fost trimis: criptarea este activată pentru această cameră, dar "
+"OMEMO nu este disponibil (instalează slixmpp-omemo sau dezactivează "
 "criptarea pentru această cameră)."
 
 #: e3/xmpp/omemo.py
@@ -721,28 +722,27 @@ msgstr "Mesajul nu a fost trimis: nu a putut fi criptat (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on"
-" yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on "
+"yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
 "Mesajul nu a fost trimis: există un dispozitiv nou despre care nu ai decis "
 "încă (vezi amprentele dispozitivelor, în meniul lacătului)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it "
-"for."
+"The message was not sent: there is nobody else in the room to encrypt it for."
 msgstr ""
 "Mesajul nu a fost trimis: nu mai este nimeni în cameră pentru care să fie "
 "criptat."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must"
-" be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"Mesajul nu a fost trimis: această cameră nu permite criptarea OMEMO (trebuie"
-" să fie doar pentru membri și să arate adresele reale ale participanților). "
+"Mesajul nu a fost trimis: această cameră nu permite criptarea OMEMO (trebuie "
+"să fie doar pentru membri și să arate adresele reale ale participanților). "
 "Dezactivează criptarea pentru această cameră ca să-l trimiți necriptat."
 
 #: e3/xmpp/upload.py
@@ -881,9 +881,9 @@ msgstr "Vor fi șterse pentru toți din grup."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of"
-" its participants (non-anonymous). The room owner can change that in the "
-"room settings."
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
 msgstr ""
 "Această cameră nu poate fi criptată cu OMEMO. OMEMO criptează pentru "
 "dispozitivele fiecărei persoane, așa că camera trebuie să fie doar pentru "
@@ -892,11 +892,13 @@ msgstr ""
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
+"Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"Pentru a cripta conversațiile cu OMEMO, instalează slixmpp-omemo și repornește Chac Mool TL:\n"
+"Pentru a cripta conversațiile cu OMEMO, instalează slixmpp-omemo și "
+"repornește Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -1091,8 +1093,8 @@ msgstr "Nu a fost selectată nici o imagine"
 msgid "OK"
 msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
-#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "Elimină"
 
@@ -1405,8 +1407,8 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
-"Câmpuri disponibile: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS]"
-" [$LAST_SEEN] [$BLOCKED] [$NL] pentru nume, [$NAME] [$ONLINE_COUNT] "
+"Câmpuri disponibile: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL] pentru nume, [$NAME] [$ONLINE_COUNT] "
 "[$TOTAL_COUNT] pentru grupuri; formatare cu [$b] [$i] [$small] "
 "[$COLOR=#rrggbb] și etichetele lor de închidere ([$/b]...)."
 
@@ -1761,12 +1763,12 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages"
-" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages "
+"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "Criptarea este obligatorie pentru acest contact, dar OMEMO nu este "
-"disponibil: mesajele NU vor fi trimise. Instalează slixmpp-omemo sau fă clic"
-" pentru a dezactiva criptarea."
+"disponibil: mesajele NU vor fi trimise. Instalează slixmpp-omemo sau fă clic "
+"pentru a dezactiva criptarea."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
@@ -1929,8 +1931,8 @@ msgstr "Arată avatarul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations"
-" it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
 msgstr ""
 "Panou lateral cu imaginea contactului și a ta. În conversațiile de grup "
 "arată lista participanților cu starea lor."
@@ -1941,8 +1943,8 @@ msgstr "Stare:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to"
-" require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to "
+"require encryption anyway."
 msgstr ""
 "Acest contact nu are criptare OMEMO: mesajele sunt trimise fără ea. Fă clic "
 "pentru a cere totuși criptarea."
@@ -1950,11 +1952,10 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without "
-"encryption."
+"the real addresses of its participants. Messages are sent without encryption."
 msgstr ""
-"Această cameră nu permite criptarea OMEMO: trebuie să fie doar pentru membri"
-" și să arate adresele reale ale participanților. Mesajele sunt trimise "
+"Această cameră nu permite criptarea OMEMO: trebuie să fie doar pentru membri "
+"și să arate adresele reale ale participanților. Mesajele sunt trimise "
 "necriptate."
 
 #: gui/qt6ui/ConversationParts.py
@@ -1993,7 +1994,7 @@ msgstr "Apel vocal"
 msgid "Waiting"
 msgstr "În așteptare"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "Situl web"
 
@@ -2165,8 +2166,8 @@ msgstr "Setează alias"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add"
-" to yours:"
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
 msgstr ""
 "Aceste persoane te-au adăugat în lista lor de contacte. Bifează-le pe cele "
 "pe care vrei să le adaugi în lista ta:"
@@ -2178,8 +2179,8 @@ msgstr "Această fereastră nu este încă disponibilă în versiunea Qt a %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip"
-" install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip "
+"install qrcode)."
 msgstr ""
 "Pentru a afișa codul, instalează biblioteca qrcode (pachetul python3-qrcode "
 "sau: pip install qrcode)."
@@ -2633,12 +2634,12 @@ msgstr "%s (acest dispozitiv)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
-" send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
+"send the message again."
 msgstr ""
 "Un mesaj nu a fost trimis: există un dispozitiv nou despre care nu ai decis "
-"încă. Verifică-i amprenta și marchează-l ca verificat (sau ca nesigur), apoi"
-" trimite din nou mesajul."
+"încă. Verifică-i amprenta și marchează-l ca verificat (sau ca nesigur), apoi "
+"trimite din nou mesajul."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2651,8 +2652,8 @@ msgstr ""
 "Compară fiecare amprentă cu cea afișată de dispozitivul respectiv (în "
 "Conversations, Gajim, Dino sau Monal: în detaliile contactului sau în "
 "setările OMEMO). Dacă se potrivesc, marchează-l ca verificat. După ce "
-"verifici un dispozitiv al unui contact, dispozitivele noi ale acelui contact"
-" nu mai sunt considerate de încredere automat: vei fi întrebat mai întâi."
+"verifici un dispozitiv al unui contact, dispozitivele noi ale acelui contact "
+"nu mai sunt considerate de încredere automat: vei fi întrebat mai întâi."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2688,8 +2689,8 @@ msgstr "Marchează ca verificat"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint"
-" is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint "
+"is the same one the device shows."
 msgstr ""
 "Marchează acest dispozitiv ca verificat: fă asta doar după ce ai verificat "
 "că amprenta este aceeași cu cea afișată de dispozitiv."
@@ -2761,10 +2762,6 @@ msgid "Appearance"
 msgstr "Aspect"
 
 #: gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "Autor"
-
-#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Detectare automată"
 
@@ -2787,10 +2784,6 @@ msgstr "Dreapta jos"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Bulele primite:"
-
-#: gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "Categorii"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2821,14 +2814,6 @@ msgid "Conversation history"
 msgstr "Istoricul conversațiilor"
 
 #: gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr "Fereastra de conversație: sub mesaje"
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr "Fereastra de conversație: imagini"
-
-#: gui/qt6ui/Preferences.py
 msgid "Default"
 msgstr "Implicit"
 
@@ -2845,20 +2830,12 @@ msgid "Deleting..."
 msgstr "Se șterge..."
 
 #: gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "Descripţie"
-
-#: gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr "Dezactivat"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
 msgstr "Activează tasta Esc pentru a închide filele"
-
-#: gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "Extensii"
 
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
@@ -2937,18 +2914,6 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "Fereastră principală"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr "Fereastra principală: sub lista de contacte"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr "Fereastra principală: sub meniu"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr "Fereastra principală: sub imaginea și numele tău"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -3075,10 +3040,6 @@ msgid "Select language:"
 msgstr "Alege limba:"
 
 #: gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "Selectat"
-
-#: gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr "Trimiterea mesajelor"
 
@@ -3138,14 +3099,6 @@ msgstr "Fereastră unică"
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "Bară de instrumente mică pentru conversație"
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-"Unele părți din Chac Mool au mai multe versiuni; aici alegi pe care să o "
-"folosești. Pluginurile pot adăuga mai multe opțiuni."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
@@ -3263,8 +3216,7 @@ msgstr "Fișierul criptat nu a putut fi salvat: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
-msgstr ""
-"Fișierul criptat nu a putut fi salvat: lipsește biblioteca de criptare"
+msgstr "Fișierul criptat nu a putut fi salvat: lipsește biblioteca de criptare"
 
 #: gui/qt6ui/TextBox.py
 #, python-format

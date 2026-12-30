@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:08-0600\n"
+"POT-Creation-Date: 2026-12-29 20:15-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1831,7 +1831,7 @@ msgstr ""
 msgid "Birthday"
 msgstr ""
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr ""
 
@@ -3038,48 +3038,6 @@ msgid "Sound theme"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr ""
 
@@ -3097,10 +3055,6 @@ msgstr ""
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
-
-#: gui/qt6ui/Preferences.py
-msgid "Extensions"
 msgstr ""
 
 #: gui/qt6ui/Preferences.py

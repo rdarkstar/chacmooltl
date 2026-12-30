@@ -2,9 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:08-0600\n"
+"POT-Creation-Date: 2026-12-29 20:15-0600\n"
 "PO-Revision-Date: 2026-12-29 19:26-0600\n"
-"Last-Translator: Claude (Anthropic) - machine translation, needs review by a native speaker\n"
+"Last-Translator: Claude (Anthropic) - machine translation, needs review by a "
+"native speaker\n"
 "Language-Team: hebrew <LL@li.org>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
@@ -148,8 +149,8 @@ msgid ""
 "Shows the text and author of X (formerly Twitter) posts below their links; "
 "clicking opens it in the browser."
 msgstr ""
-"מציג את הטקסט והכותב של פוסטים ב-X (לשעבר Twitter) מתחת לקישורים שלהם; לחיצה"
-" פותחת בדפדפן."
+"מציג את הטקסט והכותב של פוסטים ב-X (לשעבר Twitter) מתחת לקישורים שלהם; לחיצה "
+"פותחת בדפדפן."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
@@ -230,8 +231,7 @@ msgstr "סיסמת האימות הדו-שלבי (אם יש)"
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
-msgstr ""
-"כתוב מספר טלפון עם קידומת המדינה (‎+972501234567) או ‎@שם_משתמש בטלגרם"
+msgstr "כתוב מספר טלפון עם קידומת המדינה (‎+972501234567) או ‎@שם_משתמש בטלגרם"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
@@ -373,8 +373,8 @@ msgstr "טלגרם לא שלח את הקובץ"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at "
-"my.telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at my."
+"telegram.org and save them in %s"
 msgstr ""
 "טלגרם צריך את מפתחות התוכנה (api_id ו-api_hash). קבל אותם ב-my.telegram.org "
 "ושמור אותם ב-%s"
@@ -431,8 +431,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"כדי להשתמש בטלגרם התקן את הספרייה Telethon (החבילה python3-telethon, או: pip"
-" install telethon)."
+"כדי להשתמש בטלגרם התקן את הספרייה Telethon (החבילה python3-telethon, או: pip "
+"install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -685,8 +685,8 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not"
-" available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "ההודעה לא נשלחה: ההצפנה מופעלת עבור איש הקשר הזה אבל OMEMO אינו זמין (התקן "
 "את slixmpp-omemo, או כבה את ההצפנה עבור איש הקשר הזה)."
@@ -706,22 +706,21 @@ msgstr "ההודעה לא נשלחה: לא ניתן היה להצפין אותה
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on"
-" yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on "
+"yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
 "ההודעה לא נשלחה: יש מכשיר חדש שעדיין לא החלטת לגביו (ראה את טביעות האצבע של "
 "המכשירים, בתפריט המנעול)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it "
-"for."
+"The message was not sent: there is nobody else in the room to encrypt it for."
 msgstr "ההודעה לא נשלחה: אין אף אחד אחר בחדר שאפשר להצפין עבורו."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must"
-" be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
 "ההודעה לא נשלחה: החדר הזה לא מאפשר הצפנת OMEMO (הוא חייב להיות לחברים בלבד "
@@ -860,9 +859,9 @@ msgstr "הן יימחקו אצל כל חברי הקבוצה."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of"
-" its participants (non-anonymous). The room owner can change that in the "
-"room settings."
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
 msgstr ""
 "אי אפשר להצפין את החדר הזה ב-OMEMO. ‏OMEMO מצפין עבור המכשירים של כל אדם, "
 "ולכן החדר חייב להיות לחברים בלבד ולהציג את הכתובות האמיתיות של המשתתפים (לא "
@@ -870,7 +869,8 @@ msgstr ""
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
+"Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
@@ -986,8 +986,8 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
-"חל על כל תצוגות המקדימות של קישורים (YouTube,‏ TikTok,‏ X, טלגרם). בלי "
-"תמונות ממוזערות מוצגים רק הכותרת והיוצר. חל על הודעות חדשות."
+"חל על כל תצוגות המקדימות של קישורים (YouTube,‏ TikTok,‏ X, טלגרם). בלי תמונות "
+"ממוזערות מוצגים רק הכותרת והיוצר. חל על הודעות חדשות."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
@@ -1076,8 +1076,8 @@ msgstr "לא נבחרה תמונה"
 msgid "OK"
 msgstr "אישור"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
-#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "הסרה"
 
@@ -1392,8 +1392,8 @@ msgid ""
 msgstr ""
 "שדות זמינים: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
 "[$LAST_SEEN] [$BLOCKED] [$NL] לשמות, [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT] "
-"לקבוצות; עיצוב עם [$b] [$i] [$small] [$COLOR=#rrggbb] ותגי הסגירה שלהם "
-"([$/b]...)."
+"לקבוצות; עיצוב עם [$b] [$i] [$small] [$COLOR=#rrggbb] ותגי הסגירה שלהם ([$/"
+"b]...)."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
@@ -1742,8 +1742,8 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages"
-" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages "
+"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "ההצפנה נדרשת עבור איש הקשר הזה אבל OMEMO אינו זמין: ההודעות לא יישלחו. התקן "
 "את slixmpp-omemo או לחץ כדי לכבות את ההצפנה."
@@ -1902,8 +1902,8 @@ msgstr "הצגת תמונת הפרופיל"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations"
-" it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
 msgstr ""
 "חלונית צד עם התמונה של איש הקשר ושלך. בשיחות קבוצתיות היא מציגה את רשימת "
 "המשתתפים עם המצב שלהם."
@@ -1914,8 +1914,8 @@ msgstr "מצב:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to"
-" require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to "
+"require encryption anyway."
 msgstr ""
 "לאיש הקשר הזה אין הצפנת OMEMO: ההודעות נשלחות בלעדיה. לחץ כדי לדרוש הצפנה "
 "בכל זאת."
@@ -1923,8 +1923,7 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without "
-"encryption."
+"the real addresses of its participants. Messages are sent without encryption."
 msgstr ""
 "החדר הזה לא מאפשר הצפנת OMEMO: הוא חייב להיות לחברים בלבד ולהציג את הכתובות "
 "האמיתיות של המשתתפים. ההודעות נשלחות בלי הצפנה."
@@ -1965,7 +1964,7 @@ msgstr "שיחה קולית"
 msgid "Waiting"
 msgstr "ממתין"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "אתר"
 
@@ -2137,8 +2136,8 @@ msgstr "בחירת כינוי אישי"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add"
-" to yours:"
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
 msgstr ""
 "האנשים האלה הוסיפו אותך לרשימת אנשי הקשר שלהם. סמן את אלה שברצונך להוסיף "
 "לרשימה שלך:"
@@ -2150,8 +2149,8 @@ msgstr "החלון הזה עדיין אינו זמין בגרסת ה-Qt של %s.
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip"
-" install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip "
+"install qrcode)."
 msgstr ""
 "כדי להציג את הקוד התקן את הספרייה qrcode (החבילה python3-qrcode, או: pip "
 "install qrcode)."
@@ -2605,8 +2604,8 @@ msgstr "‏%s (המכשיר הזה)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
-" send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
+"send the message again."
 msgstr ""
 "הודעה לא נשלחה: יש מכשיר חדש שעדיין לא החלטת לגביו. בדוק את טביעת האצבע שלו "
 "וסמן אותו כמאומת (או כלא מהימן), ואז שלח את ההודעה שוב."
@@ -2619,8 +2618,8 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
-"השווה כל טביעת אצבע לזו שמציג המכשיר עצמו (ב-Conversations,‏ Gajim,‏ Dino או"
-" Monal: בפרטי איש הקשר או בהגדרות OMEMO). אם הן זהות, סמן אותו כמאומת. אחרי "
+"השווה כל טביעת אצבע לזו שמציג המכשיר עצמו (ב-Conversations,‏ Gajim,‏ Dino או "
+"Monal: בפרטי איש הקשר או בהגדרות OMEMO). אם הן זהות, סמן אותו כמאומת. אחרי "
 "שמאמתים מכשיר של איש קשר, מכשירים חדשים שלו כבר לא מקבלים אמון אוטומטית: "
 "תישאל קודם."
 
@@ -2656,11 +2655,11 @@ msgstr "סימון כמאומת"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint"
-" is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint "
+"is the same one the device shows."
 msgstr ""
-"סמן את המכשיר הזה כמאומת: עשה זאת רק אחרי שבדקת שטביעת האצבע זהה לזו שהמכשיר"
-" מציג."
+"סמן את המכשיר הזה כמאומת: עשה זאת רק אחרי שבדקת שטביעת האצבע זהה לזו שהמכשיר "
+"מציג."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
@@ -2729,10 +2728,6 @@ msgid "Appearance"
 msgstr "מראה"
 
 #: gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "מאת"
-
-#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "זיהוי אוטומטי"
 
@@ -2755,10 +2750,6 @@ msgstr "למטה מימין"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "בועות שמתקבלות:"
-
-#: gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "קטגוריות"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2789,14 +2780,6 @@ msgid "Conversation history"
 msgstr "היסטוריית שיחות"
 
 #: gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr "חלון השיחה: מתחת להודעות"
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr "חלון השיחה: תמונות"
-
-#: gui/qt6ui/Preferences.py
 msgid "Default"
 msgstr "ברירת מחדל"
 
@@ -2813,20 +2796,12 @@ msgid "Deleting..."
 msgstr "מוחק..."
 
 #: gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "תיאור"
-
-#: gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr "מושבת"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
 msgstr "הפעלת מקש Escape לסגירת לשוניות"
-
-#: gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "תוספות"
 
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
@@ -2901,18 +2876,6 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "חלון ראשי"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr "החלון הראשי: מתחת לרשימת אנשי הקשר"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr "החלון הראשי: מתחת לתפריט"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr "החלון הראשי: מתחת לתמונה ולשם שלך"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -3039,10 +3002,6 @@ msgid "Select language:"
 msgstr "בחר שפה:"
 
 #: gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "נבחר"
-
-#: gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr "שליחת הודעות"
 
@@ -3101,14 +3060,6 @@ msgstr "חלון יחיד"
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "סרגל כלים קטן בדיונים"
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-"לחלקים מסוימים של Chac Mool יש יותר מגרסה אחת; כאן בוחרים באיזו להשתמש. "
-"תוספים יכולים להוסיף אפשרויות נוספות."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"

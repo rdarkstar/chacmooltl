@@ -2,9 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:08-0600\n"
+"POT-Creation-Date: 2026-12-29 20:15-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
-"Last-Translator: Omar Al bader <oaalbader@gmail.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Omar Al bader <oaalbader@gmail.com>; Claude (Anthropic) - "
+"machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Arabic\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
@@ -40,8 +41,8 @@ msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
-"لا يرسل Telegram رمز تسجيل الدخول إلى هذا البرنامج. افتح Telegram على هاتفك،"
-" وانتقل إلى الإعدادات > الأجهزة > ربط جهاز سطح المكتب، ثم امسح هذا الرمز."
+"لا يرسل Telegram رمز تسجيل الدخول إلى هذا البرنامج. افتح Telegram على هاتفك، "
+"وانتقل إلى الإعدادات > الأجهزة > ربط جهاز سطح المكتب، ثم امسح هذا الرمز."
 
 #: chacmooltl.py
 msgid "Two-step verification"
@@ -127,8 +128,8 @@ msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
 msgstr ""
-"يجعل الحرف الأول من الرسائل التي ترسلها كبيرًا (وبعد ¿ أو ¡ أيضًا). لا يغيّر"
-" الروابط ولا صور GIF ولا الأوامر."
+"يجعل الحرف الأول من الرسائل التي ترسلها كبيرًا (وبعد ¿ أو ¡ أيضًا). لا يغيّر "
+"الروابط ولا صور GIF ولا الأوامر."
 
 #: e3/common/plugin_meta_strings.py
 msgid "Contact status history"
@@ -163,16 +164,16 @@ msgid ""
 "Shows the thumbnail, title and channel below YouTube links; clicking opens "
 "it in the browser. Linux and Windows."
 msgstr ""
-"يعرض الصورة المصغرة والعنوان والقناة أسفل روابط YouTube؛ وعند النقر تُفتح في"
-" المتصفح. Linux وWindows."
+"يعرض الصورة المصغرة والعنوان والقناة أسفل روابط YouTube؛ وعند النقر تُفتح في "
+"المتصفح. Linux وWindows."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
 "VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 msgstr ""
-"يعرض ♫ الفنان - الأغنية لجهات اتصالك أثناء تشغيل الموسيقى (Spotify، المتصفح،"
-" VLC، Audacious، Rhythmbox، foobar2000، MusicBee، Winamp...). XMPP."
+"يعرض ♫ الفنان - الأغنية لجهات اتصالك أثناء تشغيل الموسيقى (Spotify، المتصفح، "
+"VLC، Audacious، Rhythmbox، foobar2000، MusicBee، Winamp...). XMPP."
 
 #: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
@@ -219,8 +220,8 @@ msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
-"لا يرسل Telegram دعوات: تُحفظ جهة الاتصال في دفتر عناوينك وتتلقى هذه "
-"الرسالة، حتى تتمكن من إضافتك إلى دفترها."
+"لا يرسل Telegram دعوات: تُحفظ جهة الاتصال في دفتر عناوينك وتتلقى هذه الرسالة، "
+"حتى تتمكن من إضافتك إلى دفترها."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
@@ -372,11 +373,11 @@ msgstr "لم يرسل Telegram الملف"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at "
-"my.telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at my."
+"telegram.org and save them in %s"
 msgstr ""
-"يحتاج Telegram إلى مفاتيح البرنامج (api_id وapi_hash). احصل عليها من "
-"my.telegram.org واحفظها في %s"
+"يحتاج Telegram إلى مفاتيح البرنامج (api_id وapi_hash). احصل عليها من my."
+"telegram.org واحفظها في %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -683,8 +684,8 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not"
-" available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not "
+"available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "لم تُرسل الرسالة: التشفير مفعّل لجهة الاتصال هذه لكن OMEMO غير متاح (ثبّت "
 "slixmpp-omemo، أو أوقف التشفير لجهة الاتصال هذه)."
@@ -694,8 +695,8 @@ msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
-"لم تُرسل الرسالة: التشفير مفعّل لهذه الغرفة لكن OMEMO غير متاح (ثبّت "
-"slixmpp-omemo، أو أوقف التشفير لهذه الغرفة)."
+"لم تُرسل الرسالة: التشفير مفعّل لهذه الغرفة لكن OMEMO غير متاح (ثبّت slixmpp-"
+"omemo، أو أوقف التشفير لهذه الغرفة)."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -704,27 +705,26 @@ msgstr "لم تُرسل الرسالة: تعذّر تشفيرها (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on"
-" yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on "
+"yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
-"لم تُرسل الرسالة: يوجد جهاز جديد لم تتخذ قرارًا بشأنه بعد (راجع بصمات "
-"الأجهزة في قائمة القفل)."
+"لم تُرسل الرسالة: يوجد جهاز جديد لم تتخذ قرارًا بشأنه بعد (راجع بصمات الأجهزة "
+"في قائمة القفل)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it "
-"for."
+"The message was not sent: there is nobody else in the room to encrypt it for."
 msgstr "لم تُرسل الرسالة: لا يوجد أحد آخر في الغرفة لتشفيرها له."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must"
-" be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must "
+"be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
 "لم تُرسل الرسالة: لا تسمح هذه الغرفة بتشفير OMEMO (يجب أن تكون للأعضاء فقط "
-"وأن تعرض العناوين الحقيقية للمشاركين). أوقف التشفير لهذه الغرفة لإرسالها دون"
-" تشفير."
+"وأن تعرض العناوين الحقيقية للمشاركين). أوقف التشفير لهذه الغرفة لإرسالها دون "
+"تشفير."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
@@ -858,17 +858,18 @@ msgstr "ستُحذف لدى جميع أعضاء المجموعة."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of"
-" its participants (non-anonymous). The room owner can change that in the "
-"room settings."
+"each person, so the room must be members-only and show the real addresses of "
+"its participants (non-anonymous). The room owner can change that in the room "
+"settings."
 msgstr ""
-"لا يمكن تشفير هذه الغرفة بـ OMEMO. يشفّر OMEMO لأجهزة كل شخص، لذا يجب أن "
-"تكون الغرفة للأعضاء فقط وأن تعرض العناوين الحقيقية للمشاركين (غير مجهولة). "
-"يمكن لمالك الغرفة تغيير ذلك في إعدادات الغرفة."
+"لا يمكن تشفير هذه الغرفة بـ OMEMO. يشفّر OMEMO لأجهزة كل شخص، لذا يجب أن تكون "
+"الغرفة للأعضاء فقط وأن تعرض العناوين الحقيقية للمشاركين (غير مجهولة). يمكن "
+"لمالك الغرفة تغيير ذلك في إعدادات الغرفة."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
+"Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
@@ -1090,8 +1091,8 @@ msgstr "لم يتم اختيار صورة"
 msgid "OK"
 msgstr "موافق"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
-#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
+#: gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "إزالة"
 
@@ -1577,8 +1578,7 @@ msgstr "تم رفض نقل الملف من %s"
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
-msgstr ""
-"البحث عن GIF معطّل أو ليس له مفتاح API. يمكنك إعداده في التفضيلات، عام."
+msgstr "البحث عن GIF معطّل أو ليس له مفتاح API. يمكنك إعداده في التفضيلات، عام."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
@@ -1752,13 +1752,13 @@ msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
-"التشفير مطلوب لكن جهة الاتصال هذه لا تدعم تشفير OMEMO: لن تُرسل الرسائل. "
-"انقر لإيقاف التشفير لجهة الاتصال هذه."
+"التشفير مطلوب لكن جهة الاتصال هذه لا تدعم تشفير OMEMO: لن تُرسل الرسائل. انقر "
+"لإيقاف التشفير لجهة الاتصال هذه."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages"
-" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages "
+"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "التشفير مطلوب لجهة الاتصال هذه لكن OMEMO غير متاح: لن تُرسل الرسائل. ثبّت "
 "slixmpp-omemo أو انقر لإيقاف التشفير."
@@ -1917,8 +1917,8 @@ msgstr "إظهار الصورة الشخصية"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations"
-" it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations "
+"it shows the list of participants with their status."
 msgstr ""
 "لوحة جانبية بصورة جهة الاتصال وصورتك. في المحادثات الجماعية تعرض قائمة "
 "المشاركين مع حالتهم."
@@ -1929,8 +1929,8 @@ msgstr "الحالة:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to"
-" require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to "
+"require encryption anyway."
 msgstr ""
 "لا تدعم جهة الاتصال هذه تشفير OMEMO: تُرسل الرسائل دونه. انقر لطلب التشفير "
 "على أي حال."
@@ -1938,8 +1938,7 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without "
-"encryption."
+"the real addresses of its participants. Messages are sent without encryption."
 msgstr ""
 "لا تسمح هذه الغرفة بتشفير OMEMO: يجب أن تكون للأعضاء فقط وأن تعرض العناوين "
 "الحقيقية للمشاركين. تُرسل الرسائل دون تشفير."
@@ -1980,7 +1979,7 @@ msgstr "مكالمة صوتية"
 msgid "Waiting"
 msgstr "في الانتظار"
 
-#: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
+#: gui/qt6ui/ConversationParts.py
 msgid "Website"
 msgstr "الموقع الإلكتروني"
 
@@ -2152,8 +2151,8 @@ msgstr "تعيين اللقب"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add"
-" to yours:"
+"These people added you to their contact list. Check the ones you want to add "
+"to yours:"
 msgstr ""
 "أضافك هؤلاء الأشخاص إلى قائمة جهات اتصالهم. حدّد من تريد إضافتهم إلى قائمتك:"
 
@@ -2164,11 +2163,10 @@ msgstr "هذه النافذة غير متاحة بعد في إصدار Qt من %
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip"
-" install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip "
+"install qrcode)."
 msgstr ""
-"لعرض الرمز ثبّت مكتبة qrcode (الحزمة python3-qrcode، أو: pip install "
-"qrcode)."
+"لعرض الرمز ثبّت مكتبة qrcode (الحزمة python3-qrcode، أو: pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
@@ -2603,8 +2601,7 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
-"أُنشئت المجموعة، لكن تعذّرت إضافة هؤلاء الأشخاص بسبب إعدادات الخصوصية لديهم:"
-" %s"
+"أُنشئت المجموعة، لكن تعذّرت إضافة هؤلاء الأشخاص بسبب إعدادات الخصوصية لديهم: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
@@ -2619,11 +2616,11 @@ msgstr "‏%s (هذا الجهاز)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
-" send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
+"send the message again."
 msgstr ""
-"لم تُرسل رسالة: يوجد جهاز جديد لم تتخذ قرارًا بشأنه بعد. تحقّق من بصمته "
-"وحدّده كمُتحقَّق منه (أو كغير موثوق)، ثم أرسل الرسالة مرة أخرى."
+"لم تُرسل رسالة: يوجد جهاز جديد لم تتخذ قرارًا بشأنه بعد. تحقّق من بصمته وحدّده "
+"كمُتحقَّق منه (أو كغير موثوق)، ثم أرسل الرسالة مرة أخرى."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2635,8 +2632,8 @@ msgid ""
 msgstr ""
 "قارن كل بصمة بالبصمة التي يعرضها الجهاز نفسه (في Conversations أو Gajim أو "
 "Dino أو Monal: في تفاصيل جهة الاتصال أو إعدادات OMEMO). إذا تطابقتا، فحدّده "
-"كمُتحقَّق منه. بعد التحقق من جهاز لجهة اتصال، لن تُمنح الثقة تلقائيًا "
-"لأجهزتها الجديدة: سيُطلب رأيك أولًا."
+"كمُتحقَّق منه. بعد التحقق من جهاز لجهة اتصال، لن تُمنح الثقة تلقائيًا لأجهزتها "
+"الجديدة: سيُطلب رأيك أولًا."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2670,11 +2667,11 @@ msgstr "تحديد كمُتحقَّق منه"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint"
-" is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint "
+"is the same one the device shows."
 msgstr ""
-"حدّد هذا الجهاز كمُتحقَّق منه: افعل ذلك فقط بعد التأكد من أن البصمة هي نفسها"
-" التي يعرضها الجهاز."
+"حدّد هذا الجهاز كمُتحقَّق منه: افعل ذلك فقط بعد التأكد من أن البصمة هي نفسها "
+"التي يعرضها الجهاز."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
@@ -2743,10 +2740,6 @@ msgid "Appearance"
 msgstr "المظهر"
 
 #: gui/qt6ui/Preferences.py
-msgid "Author"
-msgstr "المؤلف"
-
-#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "اكتشاف تلقائي"
 
@@ -2769,10 +2762,6 @@ msgstr "أسفل اليمين"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "الفقاعات التي تتلقاها:"
-
-#: gui/qt6ui/Preferences.py
-msgid "Categories"
-msgstr "الأقسام"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2803,14 +2792,6 @@ msgid "Conversation history"
 msgstr "سجل المحادثات"
 
 #: gui/qt6ui/Preferences.py
-msgid "Conversation window: below the messages"
-msgstr "نافذة المحادثة: أسفل الرسائل"
-
-#: gui/qt6ui/Preferences.py
-msgid "Conversation window: pictures"
-msgstr "نافذة المحادثة: الصور"
-
-#: gui/qt6ui/Preferences.py
 msgid "Default"
 msgstr "الافتراضي"
 
@@ -2827,20 +2808,12 @@ msgid "Deleting..."
 msgstr "جارٍ الحذف..."
 
 #: gui/qt6ui/Preferences.py
-msgid "Description"
-msgstr "الوصف"
-
-#: gui/qt6ui/Preferences.py
 msgid "Disabled"
 msgstr "معطّل"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
 msgstr "تمكين زر الهروب لإغلاق الألسنة"
-
-#: gui/qt6ui/Preferences.py
-msgid "Extensions"
-msgstr "الإضافات"
 
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
@@ -2878,8 +2851,7 @@ msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
-"إذا لم يُحدَّد، يضيف Enter سطرًا جديدًا وتُرسل الرسائل بزر الإرسال أو بـ "
-"Ctrl+Enter"
+"إذا لم يُحدَّد، يضيف Enter سطرًا جديدًا وتُرسل الرسائل بزر الإرسال أو بـ Ctrl+Enter"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
@@ -2916,18 +2888,6 @@ msgstr ""
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
 msgstr "النافذة الرئيسية"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the contact list"
-msgstr "النافذة الرئيسية: أسفل قائمة جهات الاتصال"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below the menu"
-msgstr "النافذة الرئيسية: أسفل القائمة"
-
-#: gui/qt6ui/Preferences.py
-msgid "Main window: below your picture and name"
-msgstr "النافذة الرئيسية: أسفل صورتك واسمك"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -3054,10 +3014,6 @@ msgid "Select language:"
 msgstr "اختر اللغة:"
 
 #: gui/qt6ui/Preferences.py
-msgid "Selected"
-msgstr "محدد"
-
-#: gui/qt6ui/Preferences.py
 msgid "Sending messages"
 msgstr "إرسال الرسائل"
 
@@ -3116,14 +3072,6 @@ msgstr "نافذة واحدة"
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
 msgstr "شريط ادوات صغير للمحادثة"
-
-#: gui/qt6ui/Preferences.py
-msgid ""
-"Some parts of Chac Mool have more than one version; here you choose which "
-"one to use. Plugins can add more options."
-msgstr ""
-"لبعض أجزاء Chac Mool أكثر من إصدار؛ هنا تختار أيها تستخدم. يمكن للإضافات "
-"إضافة خيارات أخرى."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
