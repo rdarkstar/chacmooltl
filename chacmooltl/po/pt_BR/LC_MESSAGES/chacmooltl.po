@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: Helder <heldercro@gmail.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: \n"
@@ -2798,6 +2798,14 @@ msgid "Appearance"
 msgstr "Aparência"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"Aplicado na próxima chamada.\n"
+"Se um dispositivo escolhido for desconectado, o primeiro disponível será usado."
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Detecção automática"
 
@@ -2820,6 +2828,10 @@ msgstr "Inferior direito"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Balões que você recebe:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "Câmera:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2876,6 +2888,10 @@ msgstr "Permitir atalho de fuga para fechar abas"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Transferência de Arquivos"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "Primeiro disponível"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2952,6 +2968,10 @@ msgstr "Janela principal"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "Eventos de mensagem"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "Microfone:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3146,6 +3166,10 @@ msgid "Sounds"
 msgstr "Sons"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "Alto-falantes:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "Iniciar minimizado/iconizado"
 
@@ -3210,6 +3234,10 @@ msgstr "Painel do usuário:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Eventos de usuário"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "Chamadas de voz e vídeo"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

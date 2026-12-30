@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Romanian <ro@li.org>\n"
@@ -2749,6 +2749,14 @@ msgid "Appearance"
 msgstr "Aspect"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"Se aplică la următorul apel.\n"
+"Dacă un dispozitiv ales este deconectat, se folosește primul disponibil."
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Detectare automată"
 
@@ -2771,6 +2779,10 @@ msgstr "Dreapta jos"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Bulele primite:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "Cameră:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2827,6 +2839,10 @@ msgstr "Activează tasta Esc pentru a închide filele"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Transferuri de fișiere"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "Primul disponibil"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2905,6 +2921,10 @@ msgstr "Fereastră principală"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "Evenimente ale mesajelor:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "Microfon:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3100,6 +3120,10 @@ msgid "Sounds"
 msgstr "Sunete"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "Difuzoare:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "Pornește minimizat"
 
@@ -3163,6 +3187,10 @@ msgstr "Panoul utilizatorului:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Evenimente ale utilizatorilor:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "Apeluri vocale și video"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

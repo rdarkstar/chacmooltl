@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Ukrainian <uk@li.org>\n"
@@ -2743,6 +2743,14 @@ msgid "Appearance"
 msgstr "Оформлення"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"Застосовується з наступного дзвінка.\n"
+"Якщо вибраний пристрій від’єднано, використовується перший доступний."
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Автоматичне визначення"
 
@@ -2765,6 +2773,10 @@ msgstr "Унизу праворуч"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Отримані бульбашки:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "Камера:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2822,6 +2834,10 @@ msgstr "Закривати вкладки клавішею Escape"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Перенесення файлів"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "Перший доступний"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2898,6 +2914,10 @@ msgstr "Головне вікно"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "Події повідомлень:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "Мікрофон:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3092,6 +3112,10 @@ msgid "Sounds"
 msgstr "Звуки"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "Динаміки:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "Запускати згорнутим"
 
@@ -3154,6 +3178,10 @@ msgstr "Панель користувача:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Події користувачів:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "Голосові та відеодзвінки"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

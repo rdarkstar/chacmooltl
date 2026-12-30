@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 19:26-0600\n"
 "Last-Translator: Claude (Anthropic) - machine translation, needs review by a native speaker\n"
 "Language-Team: Persian\n"
@@ -2729,6 +2729,14 @@ msgid "Appearance"
 msgstr "ظاهر"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"در تماس بعدی اعمال می‌شود.\n"
+"اگر دستگاه انتخاب‌شده جدا شود، نخستین دستگاه موجود به کار می‌رود."
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "تشخیص خودکار"
 
@@ -2751,6 +2759,10 @@ msgstr "پایین راست"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "حباب‌هایی که دریافت می‌کنید:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "دوربین:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2807,6 +2819,10 @@ msgstr "فعال کردن کلید Escape برای بستن زبانه‌ها"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "انتقال فایل‌ها"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "نخستین مورد موجود"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2885,6 +2901,10 @@ msgstr "پنجره اصلی"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "رویدادهای پیام‌ها:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "میکروفون:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3079,6 +3099,10 @@ msgid "Sounds"
 msgstr "صداها"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "بلندگوها:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "شروع به‌صورت کوچک‌شده"
 
@@ -3139,6 +3163,10 @@ msgstr "پنل کاربر:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "رویدادهای کاربران:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "تماس صوتی و تصویری"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

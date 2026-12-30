@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Hiunn-hué <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
@@ -2677,6 +2677,14 @@ msgid "Appearance"
 msgstr "外觀"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"將在下次通話時套用。\n"
+"如果所選裝置被拔除，將改用第一個可用裝置。"
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "自動偵測"
 
@@ -2699,6 +2707,10 @@ msgstr "右下"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "收到的泡泡："
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "攝影機："
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2755,6 +2767,10 @@ msgstr "使用 esc 鍵來關閉分頁"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "檔案傳送"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "第一個可用裝置"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2825,6 +2841,10 @@ msgstr "主視窗"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "訊息事件："
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "麥克風："
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3019,6 +3039,10 @@ msgid "Sounds"
 msgstr "音效"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "喇叭："
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "啟動時最小化或圖示化"
 
@@ -3078,6 +3102,10 @@ msgstr "使用者面板："
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "使用者事件："
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "語音和視訊通話"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: George Stefanakis <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Greek <jonian_guveli@hotmail.com>\n"
@@ -2788,6 +2788,14 @@ msgid "Appearance"
 msgstr "Εμφάνιση"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"Εφαρμόζεται στην επόμενη κλήση.\n"
+"Αν μια επιλεγμένη συσκευή αποσυνδεθεί, χρησιμοποιείται η πρώτη διαθέσιμη."
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Αυτόματη ανίχνευση"
 
@@ -2810,6 +2818,10 @@ msgstr "Κάτω δεξιά"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Φούσκες που λαμβάνετε:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "Κάμερα:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2868,6 +2880,10 @@ msgstr "Κλείσιμο καρτελών με το πλήκτρο Esc"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Μεταφορές αρχείων"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "Πρώτη διαθέσιμη"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2946,6 +2962,10 @@ msgstr "Κύριο παράθυρο"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "Συμβάντα μηνυμάτων:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "Μικρόφωνο:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3142,6 +3162,10 @@ msgid "Sounds"
 msgstr "Ήχοι"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "Ηχεία:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "Εκκίνηση ελαχιστοποιημένο"
 
@@ -3207,6 +3231,10 @@ msgstr "Πλαίσιο χρήστη:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Συμβάντα χρηστών:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "Φωνητικές κλήσεις και βιντεοκλήσεις"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

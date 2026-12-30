@@ -124,6 +124,26 @@ class Calls(object):
 
     # --- dispositivos ---
 
+    def _chosen(self, kind):
+        '''el aparato elegido en Preferencias, si está conectado (None: el
+        primero disponible)'''
+        from e3.telegram import devices
+        try:
+            return devices.chosen(self.worker.session.config, kind)
+        except Exception as ex:
+            log.info('could not check the chosen %s: %r', kind, ex)
+            return None
+
+    @staticmethod
+    def _pick(items, wanted):
+        '''de la lista de NTgCalls, el elegido (por su metadata) o el
+        primero'''
+        if wanted:
+            for item in items:
+                if getattr(item, 'metadata', None) == wanted:
+                    return item
+        return items[0] if items else None
+
     def _camera_stream(self, preview):
         '''la cámara leída con ffmpeg (Linux), que además deja en preview
         la foto chica para la ventana; None si no se puede (entonces la
@@ -137,7 +157,8 @@ class Calls(object):
         if os.name != 'posix' or not shutil.which('ffmpeg') or \
                 not python or not os.path.exists(relay):
             return None
-        device = camera.find_camera()
+        from e3.telegram import devices
+        device = self._chosen(devices.CAMERA) or camera.find_camera()
         if device is None:
             return None
         command, width, height, fps = camera.command(device, preview)
@@ -170,15 +191,19 @@ class Calls(object):
                 log.info('no cameras: %r', ex)
                 cameras = []
             if cameras:
+                from e3.telegram import devices
+                device = self._pick(cameras, self._chosen(devices.CAMERA))
                 camera_stream = MediaStream(
-                    cameras[0], audio_flags=MediaStream.Flags.IGNORE).camera
+                    device, audio_flags=MediaStream.Flags.IGNORE).camera
+        from e3.telegram import devices
         if os.name == 'posix' and shutil.which('ffmpeg'):
+            source = self._chosen(devices.MICROPHONE) or 'default'
             command = ['ffmpeg', '-hide_banner', '-loglevel', 'error',
                        '-fflags', 'nobuffer', '-probesize', '32',
                        '-analyzeduration', '0', '-f', 'pulse',
                        '-fragment_size',
                        str(SAMPLE_RATE // 50 * 2 * CHANNELS),
-                       '-i', 'default', '-f', 's16le', '-ac', str(CHANNELS),
+                       '-i', source, '-f', 's16le', '-ac', str(CHANNELS),
                        '-ar', str(SAMPLE_RATE), '-flush_packets', '1',
                        'pipe:1']
             # por el puente, que tira lo viejo: mientras la llamada suena
@@ -196,7 +221,9 @@ class Calls(object):
         microphones = list(MediaDevices.microphone_devices())
         if not microphones:
             raise RuntimeError(_('No microphone was found'))
-        stream = MediaStream(microphones[0], audio_parameters=audio,
+        microphone = self._pick(microphones,
+                                self._chosen(devices.MICROPHONE))
+        stream = MediaStream(microphone, audio_parameters=audio,
                              video_flags=MediaStream.Flags.IGNORE)
         return Stream(microphone=stream.microphone, camera=camera_stream)
 
@@ -220,8 +247,10 @@ class Calls(object):
         relay = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              'mic_relay.py')
         python = self._python()
+        from e3.telegram import devices
         if os.name == 'posix' and shutil.which('ffmpeg') and python and \
                 os.path.exists(relay):
+            sink = self._chosen(devices.SPEAKER) or 'default'
             # el sonido que llega lo toca ffmpeg con un búfer chico: con
             # las bocinas de NTgCalls se oía con 3 o 4 segundos de retraso
             from ntgcalls import MediaSource
@@ -235,7 +264,7 @@ class Calls(object):
                        '-ar', str(rate), '-ac', str(channels), '-i', 'pipe:0',
                        '-f', 'pulse', '-buffer_duration', '60',
                        '-name', 'Chac Mool TL', '-stream_name',
-                       'Telegram', 'default']
+                       'Telegram', sink]
             speaker = AudioStream(
                 MediaSource.SHELL,
                 ' '.join(shlex.quote(part) for part in command),
@@ -245,7 +274,8 @@ class Calls(object):
         speakers = list(MediaDevices.speaker_devices())
         if not speakers:
             raise RuntimeError(_('No speakers were found'))
-        return RecordStream(audio=speakers[0],
+        return RecordStream(audio=self._pick(speakers,
+                                             self._chosen(devices.SPEAKER)),
                             audio_parameters=AudioParameters(SAMPLE_RATE, 2),
                             camera=bool(video))
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: İbrahim Çelik <ibrahimcelik89@gmail.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2763,6 +2763,14 @@ msgid "Appearance"
 msgstr "Görünüm"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"Sonraki aramada uygulanır.\n"
+"Seçilen aygıt çıkarılırsa ilk kullanılabilir aygıt kullanılır."
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Otomatik algılama"
 
@@ -2785,6 +2793,10 @@ msgstr "Sağ alt"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Aldığınız balonlar:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "Kamera:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2841,6 +2853,10 @@ msgstr "Esc kısayol tuşuyla sekmeleri kapatmayı etkinleştir"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Dosya aktarımları"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "İlk kullanılabilir"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2917,6 +2933,10 @@ msgstr "Ana Pencere"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "İleti olayları:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "Mikrofon:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3112,6 +3132,10 @@ msgid "Sounds"
 msgstr "Sesler"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "Hoparlörler:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "Küçültmeyi/tepsiye göndermeyi başlat"
 
@@ -3174,6 +3198,10 @@ msgstr "Kullanıcı paneli"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Kullanıcı olayları:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "Sesli ve görüntülü aramalar"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

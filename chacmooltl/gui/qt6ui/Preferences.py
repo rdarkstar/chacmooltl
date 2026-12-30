@@ -20,7 +20,8 @@ from PySide6.QtWidgets import (QWidget, QHBoxLayout, QVBoxLayout, QLabel,
                                QFrame, QTabWidget, QTreeWidget,
                                QTreeWidgetItem, QFileDialog, QStyle,
                                QColorDialog, QApplication,
-                               QAbstractItemView, QStyledItemDelegate)
+                               QAbstractItemView, QStyledItemDelegate,
+                               QGridLayout)
 
 import e3
 import e3.common
@@ -377,6 +378,113 @@ class GeneralPage(Page):
     def remove_subscriptions(self):
         self.session.config.unsubscribe(self._on_language_changed,
                                         'language_config')
+
+
+class CallsPage(Page):
+    '''micrófono, altavoces y cámara para las llamadas: «Primero
+    disponible» o uno de los que haya conectados'''
+
+    def __init__(self, session):
+        Page.__init__(self, session)
+        from e3.telegram import devices
+        self._devices = devices
+        config = session.config
+        self.combos = {}
+        holder = QWidget()
+        grid = QGridLayout(holder)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setColumnStretch(1, 1)
+        labels = ((devices.MICROPHONE, _('Microphone:')),
+                  (devices.SPEAKER, _('Speakers:')),
+                  (devices.CAMERA, _('Camera:')))
+        for row, (kind, text) in enumerate(labels):
+            config.get_or_set(devices.config_key(kind), '')
+            config.get_or_set(devices.label_key(kind), '')
+            combo = QComboBox()
+            combo.setSizeAdjustPolicy(
+                QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            combo.setMinimumContentsLength(20)
+            combo.currentIndexChanged.connect(
+                lambda index, kind=kind: self._on_changed(kind, index))
+            label = QLabel(text)
+            label.setBuddy(combo)
+            grid.addWidget(label, row, 0)
+            grid.addWidget(combo, row, 1)
+            self.combos[kind] = combo
+        self.append_row(holder)
+        self.append_note(_('Applied to the next call.\n'
+                           'If a chosen device is unplugged, the first '
+                           'available one is used instead.'))
+        self.finish()
+        self._filling = False
+        self._fill({kind: [] for kind in self.combos})
+        self._scanning = False
+
+    def showEvent(self, event):
+        Page.showEvent(self, event)
+        self._scan()     # cada vez que se abre: lo que esté conectado ahora
+
+    def _scan(self):
+        '''busca los aparatos en otro hilo (ffmpeg o NTgCalls tardan un
+        poco) y llena las listas al terminar'''
+        if self._scanning:
+            return
+        self._scanning = True
+        import threading
+        import mainloop
+        deliver = mainloop.hold(self._scanned)
+        devices = self._devices
+
+        def work():
+            found = {}
+            for kind in self.combos:
+                try:
+                    found[kind] = devices.list_devices(kind)
+                except Exception as ex:
+                    log.info('could not list %s: %r', kind, ex)
+                    found[kind] = []
+            deliver(found)
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _scanned(self, found):
+        self._scanning = False
+        try:
+            self._fill(found)
+        except RuntimeError:
+            pass     # la ventana ya se cerró
+
+    def _fill(self, found):
+        config = self.session.config
+        devices = self._devices
+        self._filling = True
+        try:
+            for kind, combo in self.combos.items():
+                wanted = getattr(config, devices.config_key(kind), '') or ''
+                combo.clear()
+                combo.addItem(_('First available'), '')
+                present = False
+                for ident, name in found.get(kind, []):
+                    combo.addItem(name, ident)
+                    present = present or ident == wanted
+                if wanted and not present:
+                    # elegido pero desconectado: se muestra igual (en la
+                    # llamada se usa el primero disponible)
+                    combo.addItem(getattr(config, devices.label_key(kind), '')
+                                  or wanted, wanted)
+                combo.setCurrentIndex(max(0, combo.findData(wanted)))
+        finally:
+            self._filling = False
+
+    def _on_changed(self, kind, index):
+        if self._filling or index < 0:
+            return
+        combo = self.combos[kind]
+        ident = combo.itemData(index) or ''
+        config = self.session.config
+        setattr(config, self._devices.config_key(kind), ident)
+        setattr(config, self._devices.label_key(kind),
+                combo.itemText(index) if ident else '')
 
 
 class MainWindowPage(Page):
@@ -965,6 +1073,17 @@ def theme_icon(names, standard):
         icon = QIcon.fromTheme(name)
         if not icon.isNull():
             return icon
+    if isinstance(standard, str):
+        # un emoji del tema de emoticonos (p. ej. el teléfono)
+        try:
+            path = gui.theme.emote_theme.emote_to_path(standard, True)
+        except Exception:
+            path = None
+        if path:
+            icon = utils.icon(path)
+            if not icon.isNull():
+                return icon
+        standard = QStyle.SP_MediaVolume
     return QApplication.style().standardIcon(standard)
 
 
@@ -1052,6 +1171,8 @@ class Preferences(QWidget):
         pages = [
             (('preferences-system', 'preferences-desktop'),
              QStyle.SP_DesktopIcon, _('General'), GeneralPage),
+            (('camera-web', 'audio-input-microphone', 'call-start'),
+             u'\U0001f4de', _('Voice and video calls'), CallsPage),
             (('x-office-address-book', 'system-users', 'user-available'),
              QStyle.SP_FileDialogListView, _('Main Window'), MainWindowPage),
             (('internet-group-chat', 'im-message-new', 'mail-message-new'),

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Italian Translation Team <@emesene forums>\n"
@@ -2793,6 +2793,14 @@ msgid "Appearance"
 msgstr "Aspetto"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"Si applica alla prossima chiamata.\n"
+"Se un dispositivo scelto viene scollegato, si usa il primo disponibile."
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "Riconoscimento automatico"
 
@@ -2815,6 +2823,10 @@ msgstr "In basso a destra"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "Fumetti che ricevi:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "Videocamera:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2873,6 +2885,10 @@ msgstr "Abilita il tasto esc per chiudere la finestra"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "Trasferimento file"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "Primo disponibile"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2949,6 +2965,10 @@ msgstr "Finestra principale"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "Eventi messaggi:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "Microfono:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3144,6 +3164,10 @@ msgid "Sounds"
 msgstr "Suoni"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "Altoparlanti:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "Avvia minimizzato/ridotto ad icona"
 
@@ -3208,6 +3232,10 @@ msgstr "Pannello utente:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "Eventi utente:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "Chiamate vocali e video"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"

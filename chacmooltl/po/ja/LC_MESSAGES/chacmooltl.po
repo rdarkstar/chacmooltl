@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-30 12:37-0600\n"
+"POT-Creation-Date: 2026-12-30 13:29-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: en_US <kde-i18n-doc@kde.org>\n"
@@ -2681,6 +2681,14 @@ msgid "Appearance"
 msgstr "外観"
 
 #: gui/qt6ui/Preferences.py
+msgid ""
+"Applied to the next call.\n"
+"If a chosen device is unplugged, the first available one is used instead."
+msgstr ""
+"次の通話から適用されます。\n"
+"選んだ機器が外されている場合は、最初に使える機器が使われます。"
+
+#: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
 msgstr "自動判別"
 
@@ -2703,6 +2711,10 @@ msgstr "右下"
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
 msgstr "受信した吹き出し:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Camera:"
+msgstr "カメラ:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
@@ -2759,6 +2771,10 @@ msgstr "Esc キーでタブを閉じる"
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
 msgstr "ファイル転送"
+
+#: gui/qt6ui/Preferences.py
+msgid "First available"
+msgstr "最初に使えるもの"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
@@ -2829,6 +2845,10 @@ msgstr "メインウィンドウ"
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
 msgstr "メッセージのイベント:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Microphone:"
+msgstr "マイク:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
@@ -3023,6 +3043,10 @@ msgid "Sounds"
 msgstr "サウンド"
 
 #: gui/qt6ui/Preferences.py
+msgid "Speakers:"
+msgstr "スピーカー:"
+
+#: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
 msgstr "最小化して起動"
 
@@ -3082,6 +3106,10 @@ msgstr "ユーザーパネル:"
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
 msgstr "ユーザーのイベント:"
+
+#: gui/qt6ui/Preferences.py
+msgid "Voice and video calls"
+msgstr "音声通話とビデオ通話"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
