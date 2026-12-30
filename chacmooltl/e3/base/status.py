@@ -21,9 +21,43 @@
 ORDERED = [ONLINE, BUSY, AWAY, IDLE, OFFLINE]
 ALL = ORDERED
 
-STATUS = {}
+class _Names(dict):
+    '''los nombres de los estados, traducidos al pedirlos (y no al cargar
+    el módulo: entonces todavía no está puesto el idioma elegido y salían
+    en el del sistema)'''
+
+    @staticmethod
+    def _translate(text):
+        import builtins
+        translate = getattr(builtins, '_', None)
+        return translate(text) if callable(translate) else text
+
+    def __getitem__(self, key):
+        return self._translate(dict.__getitem__(self, key))
+
+    def get(self, key, default=None):
+        if key in self:
+            return self[key]
+        return default
+
+    def values(self):
+        return [self[key] for key in self]
+
+    def items(self):
+        return [(key, self[key]) for key in self]
+
+
+def _(text):
+    '''solo marca la frase para las traducciones (xgettext); se traduce
+    cada vez que se usa'''
+    return text
+
+
+STATUS = _Names()
 STATUS[ONLINE] = _("Available")
 STATUS[OFFLINE] = _("Offline")
 STATUS[BUSY] = _("Busy")
 STATUS[AWAY] = _("Away")
 STATUS[IDLE] = _("Idle")
+
+del _
