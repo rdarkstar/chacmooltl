@@ -126,6 +126,19 @@ class ConversationToolbar(QToolBar):
             icon = self.style().standardIcon(standard)
         return icon
 
+    def _emoji_first(self, emoji, theme_names, standard=None, path=None):
+        '''el del tema de imágenes (path), si trae; si no, el emoji del
+        tema de emoticonos; si tampoco, el ícono del sistema (por nombre)
+        o uno estándar de Qt'''
+        if path:
+            icon = utils.icon(path)
+            if not icon.isNull():
+                return icon
+        icon = self._emote_icon(emoji)
+        if icon is not None and not icon.isNull():
+            return icon
+        return self._icon(None, standard=standard, theme_names=theme_names)
+
     def _letter_icon(self, color=None):
         '''una "A" (fuente) o una "A" subrayada con el color elegido'''
         from PySide6.QtGui import QIcon, QPixmap, QPainter, QFont, QColor
@@ -277,18 +290,18 @@ class ConversationToolbar(QToolBar):
         # llamadas de Telegram: solo en chats con una persona y si
         # py-tgcalls está instalado (los muestra la conversación)
         self.addSeparator()
+        # primero el emoji (a color, como los demás botones): los íconos
+        # del sistema para esto suelen ser «simbólicos», grises claros, y
+        # parecían botones desactivados
         self.call = self._add(
             _('Voice call'), lambda: self._on_call(False),
-            self._icon(None, theme_names=('call-start', 'phone'),
-                       fallback=self._emote_icon(u'\U0001f4de')))
+            self._emoji_first(u'\U0001f4de', ('call-start', 'phone')))
         self.video_call = self._add(
             _('Video call'), lambda: self._on_call(True),
-            self._icon(None, theme_names=('camera-web', 'camera-video'),
-                       fallback=self._emote_icon(u'\U0001f4f9')))
+            self._emoji_first(u'\U0001f4f9', ('camera-web', 'camera-video')))
         self.group_call = self._add(
             _('Video chat'), self._on_group_call,
-            self._icon(None, theme_names=('call-start', 'phone'),
-                       fallback=self._emote_icon(u'\U0001f4de')))
+            self._emoji_first(u'\U0001f4de', ('call-start', 'phone')))
         self.set_calls_visible(self._calls_visible)
         self.set_group_call_visible(self._group_call_visible)
 
@@ -303,9 +316,9 @@ class ConversationToolbar(QToolBar):
         if has(Session.SERVICE_FILETRANSFER):
             self.invite_file_transfer = self._add(
                 _('Send a file'), handler.on_invite_file_transfer_selected,
-                self._icon(theme.tool_file_transfer,
-                           theme_names=('document-send', 'go-up'),
-                           standard=QStyle.SP_ArrowUp))
+                self._emoji_first(u'\U0001f4ce', ('document-send', 'go-up'),
+                                  QStyle.SP_ArrowUp,
+                                  theme.tool_file_transfer))
         self.addSeparator()
         self.clean = None
         # donde los mensajes se borran de verdad (Telegram) no se ofrece
