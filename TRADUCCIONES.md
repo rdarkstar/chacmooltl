@@ -3,6 +3,26 @@
 Chac Mool está escrito en inglés por dentro y se traduce con *gettext*.
 Si una frase no está traducida a tu idioma, se muestra en inglés.
 
+## Idiomas
+
+Chac Mool TL mantiene estos idiomas (código entre paréntesis):
+
+alemán (`de`), árabe (`ar`), catalán (`ca`), chino simplificado (`zh_CN`),
+chino tradicional (`zh_TW`), coreano (`ko`), español (`es`), francés (`fr`),
+griego (`el`), hebreo (`he`), hindi (`hi`), inglés (el original, sin
+archivo), italiano (`it`), japonés (`ja`), neerlandés (`nl`), persa (`fa`),
+polaco (`pl`), portugués de Brasil (`pt_BR`), rumano (`ro`), ruso (`ru`),
+turco (`tr`) y ucraniano (`uk`).
+
+Las variantes sin archivo propio usan la más cercana: el portugués de
+Portugal usa `pt_BR`; el chino de Hong Kong y Macao, `zh_TW`; el de Singapur,
+`zh_CN` (ver `LANGUAGE_ALIASES` en `chacmooltl/Language.py`). Cualquier otro
+idioma muestra el programa en inglés.
+
+Para agregar un idioma nuevo: crea su carpeta en `chacmooltl/po/` con un
+`chacmooltl.po` hecho a partir de la plantilla, agrégalo a `LANGUAGES_DICT`
+en `chacmooltl/Language.py` (con su nombre en ese idioma) y a esta lista.
+
 ## Archivos
 
 | Archivo | Qué es |
