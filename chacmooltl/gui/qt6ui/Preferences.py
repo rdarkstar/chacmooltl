@@ -12,15 +12,15 @@ import os
 import shutil
 
 from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QKeySequence, QShortcut, QColor
+from PySide6.QtGui import QKeySequence, QShortcut, QColor, QIcon
 from PySide6.QtWidgets import (QWidget, QHBoxLayout, QVBoxLayout, QLabel,
                                QCheckBox, QComboBox, QLineEdit, QPushButton,
                                QSlider, QSpinBox, QListWidget,
                                QListWidgetItem, QStackedWidget, QScrollArea,
                                QFrame, QTabWidget, QTreeWidget,
                                QTreeWidgetItem, QFileDialog, QStyle,
-                               QColorDialog,
-                               QAbstractItemView)
+                               QColorDialog, QApplication,
+                               QAbstractItemView, QStyledItemDelegate)
 
 import e3
 import e3.common
@@ -949,6 +949,92 @@ class PluginPage(Page):
 _open = set()
 
 
+# la columna de la izquierda: ícono grande y su nombre debajo (como en
+# KeePassXC); así un nombre largo de otro idioma baja a dos renglones en
+# lugar de cortarse, y con idiomas de derecha a izquierda solo se pasa la
+# columna al otro lado
+CATEGORY_ICON = 32
+CATEGORY_MIN_WIDTH = 96
+CATEGORY_MAX_WIDTH = 150
+
+
+def theme_icon(names, standard):
+    '''el primer ícono del tema del sistema que exista de names (Linux);
+    si no hay ninguno (Windows, o un tema sin esos íconos), el de Qt'''
+    for name in names:
+        icon = QIcon.fromTheme(name)
+        if not icon.isNull():
+            return icon
+    return QApplication.style().standardIcon(standard)
+
+
+class _CategoryDelegate(QStyledItemDelegate):
+    '''dibuja cada categoría: el ícono arriba, centrado, y el texto debajo
+    en uno o dos renglones; la elegida, resaltada completa'''
+
+    def sizeHint(self, option, index):
+        return self.parent().cell_size
+
+    def paint(self, painter, option, index):
+        from PySide6.QtGui import QPalette
+        painter.save()
+        rect = option.rect.adjusted(2, 1, -2, -1)
+        palette = option.palette
+        selected = bool(option.state & QStyle.State_Selected)
+        if selected or option.state & QStyle.State_MouseOver:
+            painter.setRenderHint(painter.RenderHint.Antialiasing)
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(palette.color(
+                QPalette.Highlight if selected else QPalette.Midlight))
+            painter.drawRoundedRect(rect, 4, 4)
+        icon = index.data(Qt.DecorationRole)
+        top = rect.top() + 6
+        if icon is not None:
+            left = rect.left() + (rect.width() - CATEGORY_ICON) // 2
+            icon.paint(painter, left, top, CATEGORY_ICON, CATEGORY_ICON)
+        painter.setPen(palette.color(
+            QPalette.HighlightedText if selected else QPalette.Text))
+        text_rect = rect.adjusted(4, CATEGORY_ICON + 10, -4, 0)
+        painter.drawText(text_rect, Qt.AlignHCenter | Qt.AlignTop |
+                         Qt.TextWordWrap, index.data(Qt.DisplayRole) or '')
+        painter.restore()
+
+
+def category_list(texts):
+    '''lista de categorías con el ícono arriba y el texto debajo; el ancho
+    alcanza para el nombre más largo en dos renglones'''
+    from PySide6.QtWidgets import QListView
+    view = QListWidget()
+    view.setViewMode(QListView.IconMode)
+    view.setFlow(QListView.TopToBottom)
+    view.setWrapping(False)
+    view.setMovement(QListView.Static)
+    view.setResizeMode(QListView.Adjust)
+    view.setWordWrap(True)
+    view.setTextElideMode(Qt.ElideNone)
+    view.setSpacing(0)
+    view.setIconSize(QSize(CATEGORY_ICON, CATEGORY_ICON))
+    view.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+    metrics = view.fontMetrics()
+    width = CATEGORY_MIN_WIDTH
+    for text in texts:
+        words = text.split() or [text]
+        longest = max(metrics.horizontalAdvance(word) for word in words)
+        # la palabra más larga cabe entera; el texto, en dos renglones
+        half = metrics.horizontalAdvance(text) // 2 + metrics.averageCharWidth() * 2
+        width = max(width, longest + 16, min(half, CATEGORY_MAX_WIDTH))
+    width = min(width, CATEGORY_MAX_WIDTH)
+    height = CATEGORY_ICON + metrics.lineSpacing() * 2 + 18
+    view.setGridSize(QSize(width, height))
+    frame = view.frameWidth() * 2
+    view.setFixedWidth(width + frame + 4)
+    # que quepan todas sin barra de desplazamiento
+    view.setMinimumHeight(height * len(texts) + frame + 4)
+    view.cell_size = QSize(width, height)
+    view.setItemDelegate(_CategoryDelegate(view))
+    return view
+
+
 class Preferences(QWidget):
     '''la ventana: categorías a la izquierda y su página a la derecha'''
     NAME = 'Preferences'
@@ -961,32 +1047,40 @@ class Preferences(QWidget):
         self.session = session
         self.setWindowTitle(_('Preferences'))
         self.setWindowIcon(utils.app_icon())
-        self.resize(720, 520)
+        self.resize(740, 600)
 
-        style = self.style()
         pages = [
-            (QStyle.SP_DesktopIcon, _('General'), GeneralPage),
-            (QStyle.SP_FileDialogListView, _('Main Window'), MainWindowPage),
-            (QStyle.SP_FileDialogDetailedView, _('Conversation Window'),
+            (('preferences-system', 'preferences-desktop'),
+             QStyle.SP_DesktopIcon, _('General'), GeneralPage),
+            (('x-office-address-book', 'system-users', 'user-available'),
+             QStyle.SP_FileDialogListView, _('Main Window'), MainWindowPage),
+            (('internet-group-chat', 'im-message-new', 'mail-message-new'),
+             QStyle.SP_FileDialogDetailedView, _('Conversation Window'),
              ConversationPage),
-            (QStyle.SP_MediaVolume, _('Sounds'), SoundPage),
-            (QStyle.SP_MessageBoxInformation, _('Notifications'),
+            (('preferences-desktop-sound', 'audio-volume-high',
+              'multimedia-volume-control'),
+             QStyle.SP_MediaVolume, _('Sounds'), SoundPage),
+            (('preferences-desktop-notification', 'dialog-information'),
+             QStyle.SP_MessageBoxInformation, _('Notifications'),
              NotificationPage),
-            (QStyle.SP_DirIcon, _('Theme and appearance'), ThemePage),
-            (QStyle.SP_DriveNetIcon, _('Plugins'), PluginPage),
+            (('preferences-desktop-theme', 'preferences-desktop-color',
+              'applications-graphics'),
+             QStyle.SP_DirIcon, _('Theme and appearance'), ThemePage),
+            (('preferences-plugin', 'application-x-addon',
+              'applications-other'),
+             QStyle.SP_DriveNetIcon, _('Plugins'), PluginPage),
         ]
         # sin «Extensiones»: lo único que se podía elegir ahí lo agregan los
         # complementos, y se activa o desactiva desde «Complementos»
-        self.list = QListWidget()
-        self.list.setIconSize(QSize(22, 22))
-        self.list.setMaximumWidth(190)
+        self.list = category_list([text for _names, _std, text, _cls
+                                   in pages])
         self.stack = QStackedWidget()
         self.pages = []
-        for icon, text, cls in pages:
+        for names, standard, text, cls in pages:
             page = cls(session)
             self.pages.append(page)
             self.stack.addWidget(page)
-            QListWidgetItem(style.standardIcon(icon), text, self.list)
+            QListWidgetItem(theme_icon(names, standard), text, self.list)
         self.list.currentRowChanged.connect(self.set_page)
 
         close = QPushButton(_('Close'))
