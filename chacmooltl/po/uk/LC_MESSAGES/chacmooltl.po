@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
 "translation of the new strings, needs review by a native speaker\n"
@@ -115,13 +115,6 @@ msgid "is typing a message"
 msgstr "друкує повідомлення"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr ""
-"Список під'єднань і від'єднань кожного контакту з часом, коли вони відбулися"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "Велика літера"
 
@@ -132,10 +125,6 @@ msgid ""
 msgstr ""
 "Робить великою першу літеру повідомлень, які ви надсилаєте (також після "
 "¿ або ¡). Не чіпає посилань, GIF і команд."
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "Історія статусів"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

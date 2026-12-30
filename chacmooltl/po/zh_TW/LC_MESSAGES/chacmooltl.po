@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Hiunn-hué <Unknown>; Claude (Anthropic) - machine "
 "translation of the new strings, needs review by a native speaker\n"
@@ -118,12 +118,6 @@ msgid "is typing a message"
 msgstr "正在輸入訊息"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr "列出每位聯絡人的上線和離線記錄及其發生時間"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "首字母大寫"
 
@@ -133,10 +127,6 @@ msgid ""
 "It does not touch links, GIFs or commands."
 msgstr ""
 "將你傳送的訊息的首字母改為大寫（¿ 或 ¡ 之後也會）。不會更動連結、GIF 或指令。"
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "聯絡人狀態記錄"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

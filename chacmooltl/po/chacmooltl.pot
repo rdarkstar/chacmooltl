@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -121,16 +121,6 @@ msgstr ""
 msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
-msgstr ""
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr ""
-
-#: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
 msgstr ""
 
 #: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py

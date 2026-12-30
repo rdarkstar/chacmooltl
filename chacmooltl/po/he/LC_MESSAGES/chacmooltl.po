@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 19:26-0600\n"
 "Last-Translator: Claude (Anthropic) - machine translation, needs review by a "
 "native speaker\n"
@@ -115,12 +115,6 @@ msgid "is typing a message"
 msgstr "מקליד הודעה"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr "רשימה של ההתחברויות וההתנתקויות של כל איש קשר והשעה שבה קרו"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "אות רישית"
 
@@ -131,10 +125,6 @@ msgid ""
 msgstr ""
 "הופך לאות רישית את האות הראשונה בהודעות שאתה שולח (גם אחרי ¿ או ¡). לא נוגע "
 "בקישורים, ב-GIF או בפקודות."
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "היסטוריית מצבים"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

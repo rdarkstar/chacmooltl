@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 19:32-0600\n"
 "Last-Translator: Claude (Anthropic) - machine translation, needs review by a "
 "native speaker\n"
@@ -115,12 +115,6 @@ msgid "is typing a message"
 msgstr "संदेश लिख रहा है"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr "हर संपर्क के कनेक्ट और डिस्कनेक्ट होने तथा उनके समय की सूची"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "बड़ा अक्षर"
 
@@ -131,10 +125,6 @@ msgid ""
 msgstr ""
 "आपके भेजे संदेशों का पहला अक्षर बड़ा कर देता है (¿ या ¡ के बाद भी)। लिंक, GIF और कमांड को "
 "नहीं छूता।"
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "संपर्क स्थिति इतिहास"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

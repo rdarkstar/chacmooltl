@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 19:26-0600\n"
 "Last-Translator: Claude (Anthropic) - machine translation, needs review by a "
 "native speaker\n"
@@ -115,12 +115,6 @@ msgid "is typing a message"
 msgstr "در حال نوشتن پیام است"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr "فهرستی از اتصال‌ها و قطع اتصال‌های هر مخاطب و زمان رخ دادن آن‌ها"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "حرف بزرگ"
 
@@ -131,10 +125,6 @@ msgid ""
 msgstr ""
 "حرف اول پیام‌هایی را که می‌فرستید بزرگ می‌کند (بعد از ¿ یا ¡ هم). به پیوندها، "
 "GIFها و فرمان‌ها دست نمی‌زند."
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "تاریخچه وضعیت مخاطبان"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

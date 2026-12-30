@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
 "translation of the new strings, needs review by a native speaker\n"
@@ -115,14 +115,6 @@ msgid "is typing a message"
 msgstr "scrie un mesaj"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr ""
-"O listă cu conectările și deconectările fiecărui contact și ora la care au "
-"avut loc"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "Majusculă inițială"
 
@@ -133,10 +125,6 @@ msgid ""
 msgstr ""
 "Scrie cu majusculă prima literă a mesajelor pe care le trimiți (și după "
 "¿ sau ¡). Nu modifică linkurile, GIF-urile sau comenzile."
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "Istoricul stărilor"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

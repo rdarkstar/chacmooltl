@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
 "translation of the new strings, needs review by a native speaker\n"
@@ -114,12 +114,6 @@ msgid "is typing a message"
 msgstr "메시지 입력 중"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr "각 연락처의 접속 및 접속 해제 기록과 그 시각을 보여 주는 목록"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "첫 글자 대문자"
 
@@ -130,10 +124,6 @@ msgid ""
 msgstr ""
 "보내는 메시지의 첫 글자를 대문자로 바꿉니다(¿ 또는 ¡ 뒤에서도). 링크, GIF, 명"
 "령은 건드리지 않습니다."
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "연락처 상태 기록"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Bas Duineveld <basduineveld@gmail.com>; Claude (Anthropic) "
 "- machine translation of the new strings, needs review by a native speaker\n"
@@ -117,14 +117,6 @@ msgid "is typing a message"
 msgstr "is een bericht aan het typen"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr ""
-"Een lijst met het aan- en afmelden van elk contact en het tijdstip waarop "
-"dat gebeurde"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "Hoofdletter"
 
@@ -135,10 +127,6 @@ msgid ""
 msgstr ""
 "Maakt de eerste letter van je verzonden berichten een hoofdletter (ook na "
 "¿ of ¡). Links, GIF's en opdrachten blijven ongewijzigd."
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "Statusgeschiedenis van contacten"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""

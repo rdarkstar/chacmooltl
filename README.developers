@@ -94,7 +94,7 @@ README.markdown; aquí va lo necesario para trabajar en el código.
 
   Complementos con ventanas propias: usan los diálogos de
   extension.get_default('dialog') (option_check, option_text_choice...)
-  o widgets de Qt (p. ej. contact_status_history_combo).
+  o widgets de Qt (p. ej. los de nowplaying o youtube_preview).
 
   Nota para clases que mezclan una de Qt con una de gui.base: la de
   gui.base va primero (class Login(gui.LoginBase, LoginBaseUI)); si no,

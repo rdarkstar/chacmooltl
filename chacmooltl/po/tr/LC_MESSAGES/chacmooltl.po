@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:15-0600\n"
+"POT-Creation-Date: 2026-12-29 20:20-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: İbrahim Çelik <ibrahimcelik89@gmail.com>; Claude "
 "(Anthropic) - machine translation of the new strings, needs review by a "
@@ -115,14 +115,6 @@ msgid "is typing a message"
 msgstr "bir mesaj yazıyor"
 
 #: e3/common/plugin_meta_strings.py
-msgid ""
-"A list with the connections and disconnections of each contact and the time "
-"they happened"
-msgstr ""
-"Her kişinin bağlanma ve bağlantı kesme kayıtlarını ve saatlerini gösteren "
-"bir liste"
-
-#: e3/common/plugin_meta_strings.py
 msgid "Capitalization"
 msgstr "Büyük harf"
 
@@ -133,10 +125,6 @@ msgid ""
 msgstr ""
 "Gönderdiğiniz mesajların ilk harfini büyük yapar (¿ veya ¡ sonrasında da). "
 "Bağlantılara, GIF'lere ve komutlara dokunmaz."
-
-#: e3/common/plugin_meta_strings.py
-msgid "Contact status history"
-msgstr "Kişi durum geçmişi"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
