@@ -1,11 +1,10 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
 "POT-Creation-Date: 2026-12-29 19:16-0600\n"
-"PO-Revision-Date: 2026-12-29 19:16-0600\n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2026-12-29 19:26-0600\n"
+"Last-Translator: Claude (Anthropic) - machine translation, needs review by a native speaker\n"
 "Language-Team: Persian\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
@@ -20,554 +19,579 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
+"نسخه جدیدی از %(name)s در دسترس است: %(new)s (نسخه شما %(current)s است).\n"
+"\n"
+"صفحه دانلود باز شود؟"
 
 #: chacmooltl.py
 #, python-format
 msgid "Could not add %s: %s"
-msgstr ""
+msgstr "افزودن %s ممکن نشد: %s"
 
 #: chacmooltl.py
 msgid "Log in with a QR code"
-msgstr ""
+msgstr "ورود با کد QR"
 
 #: chacmooltl.py
 msgid "Login code"
-msgstr ""
+msgstr "کد ورود"
 
 #: chacmooltl.py
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
+"تلگرام کد ورود را به این برنامه نمی‌فرستد. در گوشی خود تلگرام را باز کنید، "
+"به تنظیمات > دستگاه‌ها > اتصال دستگاه دسکتاپ بروید و این کد را اسکن کنید."
 
 #: chacmooltl.py
 msgid "Two-step verification"
-msgstr ""
+msgstr "تأیید دومرحله‌ای"
 
 #: chacmooltl.py
 msgid "Use a QR code instead"
-msgstr ""
+msgstr "به جای آن از کد QR استفاده کن"
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
 #, python-format
 msgid "%s just sent you a nudge!"
-msgstr ""
+msgstr "%s همین الان برای شما تلنگر فرستاد!"
 
 #: e3/base/Logger.py gui/base/Conversation.py
 msgid "You just sent a nudge!"
-msgstr ""
+msgstr "همین الان تلنگر فرستادید!"
 
 #: e3/base/status.py
 msgid "Available"
-msgstr ""
+msgstr "در دسترس"
 
 #: e3/base/status.py gui/qt6ui/Preferences.py
 msgid "Away"
-msgstr ""
+msgstr "دور از دستگاه"
 
 #: e3/base/status.py
 msgid "Busy"
-msgstr ""
+msgstr "مشغول"
 
 #: e3/base/status.py gui/qt6ui/Preferences.py
 msgid "Idle"
-msgstr ""
+msgstr "بیکار"
 
 #: e3/base/status.py gui/qt6ui/ContactList.py
 msgid "Offline"
-msgstr ""
+msgstr "آفلاین"
 
 #: e3/common/gifsearch.py
 msgid "The GIF service rejected the API key"
-msgstr ""
+msgstr "سرویس GIF کلید API را رد کرد"
 
 #: e3/common/gifsearch.py
 msgid "Too many searches; try again later"
-msgstr ""
+msgstr "جستجوهای زیادی انجام شده؛ بعداً دوباره امتحان کنید"
 
 #: e3/common/notification.py
 msgid "File transfer canceled"
-msgstr ""
+msgstr "انتقال فایل لغو شد"
 
 #: e3/common/notification.py
 msgid "File transfer invitation"
-msgstr ""
+msgstr "دعوت به انتقال فایل"
 
 #: e3/common/notification.py
 msgid "File transfer successful"
-msgstr ""
+msgstr "انتقال فایل با موفقیت انجام شد"
 
 #: e3/common/notification.py
 msgid "is offline"
-msgstr ""
+msgstr "آفلاین است"
 
 #: e3/common/notification.py
 msgid "is online"
-msgstr ""
+msgstr "آنلاین است"
 
 #: e3/common/notification.py
 msgid "is typing a message"
-msgstr ""
+msgstr "در حال نوشتن پیام است"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
-msgstr ""
+msgstr "سلام! شما را به مخاطبان تلگرامم اضافه کردم."
 
 #: e3/telegram/Session.py
 msgid "Password (optional)"
-msgstr ""
+msgstr "گذرواژه (اختیاری)"
 
 #: e3/telegram/Session.py
 msgid "Phone (+52...) or @username"
-msgstr ""
+msgstr "تلفن (+98...) یا @نام‌کاربری"
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
-msgstr ""
+msgstr "شماره تلفن (+98...)"
 
 #: e3/telegram/Session.py e3/telegram/Worker.py
 msgid "Saved Messages"
-msgstr ""
+msgstr "پیام‌های ذخیره‌شده"
 
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
+"تلگرام دعوت‌نامه نمی‌فرستد: مخاطب در دفترچه تلفن شما ذخیره می‌شود و این پیام"
+" را دریافت می‌کند تا بتواند شما را به دفترچه خودش اضافه کند."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
-msgstr ""
+msgstr "گذرواژه تأیید دومرحله‌ای (در صورت وجود)"
 
 #: e3/telegram/Session.py
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
 msgstr ""
+"یک شماره تلفن همراه با کد کشور (+989121234567) یا یک @نام‌کاربری تلگرام "
+"بنویسید"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
-msgstr ""
+msgstr "(پیام در دسترس نیست)"
 
 #: e3/telegram/Worker.py e3/telegram/calls.py
 msgid "Calls are not available"
-msgstr ""
+msgstr "تماس‌ها در دسترس نیستند"
 
 #: e3/telegram/Worker.py
 msgid "Canceled call"
-msgstr ""
+msgstr "تماس لغوشده"
 
 #: e3/telegram/Worker.py
 msgid "Canceled video call"
-msgstr ""
+msgstr "تماس تصویری لغوشده"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
-msgstr ""
+msgstr "اتصال قطع شد"
 
 #: e3/telegram/Worker.py
 msgid "Could not connect to Telegram"
-msgstr ""
+msgstr "اتصال به تلگرام ممکن نشد"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
-msgstr ""
+msgstr "ورود به تلگرام ممکن نشد: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not react to the message: %s"
-msgstr ""
+msgstr "واکنش به پیام ممکن نشد: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not start Telegram: %s"
-msgstr ""
+msgstr "راه‌اندازی تلگرام ممکن نشد: %s"
 
 #: e3/telegram/Worker.py
 msgid "Declined call"
-msgstr ""
+msgstr "تماس ردشده"
 
 #: e3/telegram/Worker.py
 msgid "Declined video call"
-msgstr ""
+msgstr "تماس تصویری ردشده"
 
 #: e3/telegram/Worker.py
 msgid "Deleted account"
-msgstr ""
+msgstr "حساب حذف‌شده"
 
 #: e3/telegram/Worker.py gui/qt6ui/Preferences.py
 msgid "General"
-msgstr ""
+msgstr "عمومی"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
-msgstr ""
+msgstr "گروه‌ها و کانال‌ها"
 
 #: e3/telegram/Worker.py
 msgid "Incoming call"
-msgstr ""
+msgstr "تماس ورودی"
 
 #: e3/telegram/Worker.py
 msgid "Incoming video call"
-msgstr ""
+msgstr "تماس تصویری ورودی"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
-msgstr ""
+msgstr "آخرین بازدید"
 
 #: e3/telegram/Worker.py
 msgid "Link"
-msgstr ""
+msgstr "پیوند"
 
 #: e3/telegram/Worker.py
 msgid "Login canceled"
-msgstr ""
+msgstr "ورود لغو شد"
 
 #: e3/telegram/Worker.py
 msgid "Members"
-msgstr ""
+msgstr "اعضا"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
-msgstr ""
+msgstr "پیام به %s هدایت شد"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "Missed call"
-msgstr ""
+msgstr "تماس از دست رفته"
 
 #: e3/telegram/Worker.py
 msgid "Missed video call"
-msgstr ""
+msgstr "تماس تصویری از دست رفته"
 
 #: e3/telegram/Worker.py
 msgid "Not visible"
-msgstr ""
+msgstr "قابل مشاهده نیست"
 
 #: e3/telegram/Worker.py
 msgid "Online now"
-msgstr ""
+msgstr "اکنون آنلاین"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing call"
-msgstr ""
+msgstr "تماس خروجی"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing video call"
-msgstr ""
+msgstr "تماس تصویری خروجی"
 
 #: e3/telegram/Worker.py
 msgid "Phone"
-msgstr ""
+msgstr "تلفن"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr ""
+msgstr "تلگرام می‌خواهد %d دقیقه صبر کنید و بعد دوباره امتحان کنید."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
-msgstr ""
+msgstr "تلگرام آن شماره تلفن را نپذیرفت."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
-msgstr ""
+msgstr "تلگرام ورود را نپذیرفت. دوباره امتحان کنید."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not return the new group"
-msgstr ""
+msgstr "تلگرام گروه جدید را برنگرداند"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not send the file"
-msgstr ""
+msgstr "تلگرام فایل را نفرستاد"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
+"تلگرام به کلیدهای برنامه (api_id و api_hash) نیاز دارد. آن‌ها را از "
+"my.telegram.org بگیرید و در %s ذخیره کنید"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
-msgstr ""
+msgstr "تلگرام یک کد با پیامک برایتان فرستاد. آن را اینجا بنویسید:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
 msgstr ""
+"تلگرام یک کد در برنامه خودش برایتان فرستاد (به گوشی یا دستگاه دیگرتان نگاه "
+"کنید). آن را اینجا بنویسید:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
-msgstr ""
+msgstr "تلگرام یک کد ورود برایتان فرستاد. آن را اینجا بنویسید:"
 
 #: e3/telegram/Worker.py
 msgid "That code is not right. Write it again:"
-msgstr ""
+msgstr "آن کد درست نیست. دوباره بنویسید:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
-msgstr ""
+msgstr "آن شماره حساب تلگرام ندارد. ابتدا آن را در برنامه تلگرام بسازید."
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
-msgstr ""
+msgstr "آن گذرواژه درست نیست. دوباره بنویسید:"
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
-msgstr ""
+msgstr "کد منقضی شد. دوباره وارد شوید."
 
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
-msgstr ""
+msgstr "فایل %s فرستاده نشد: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be forwarded to %s: %s"
-msgstr ""
+msgstr "پیام به %s هدایت نشد: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be sent: %s"
-msgstr ""
+msgstr "پیام فرستاده نشد: %s"
 
 #: e3/telegram/Worker.py
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
+"برای استفاده از تلگرام کتابخانه Telethon را نصب کنید (بسته python3-telethon "
+"یا: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
-msgstr ""
+msgstr "موضوع"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
-msgstr ""
+msgstr "ناشناخته"
 
 #: e3/telegram/Worker.py
 msgid "Username"
-msgstr ""
+msgstr "نام کاربری"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
-msgstr ""
+msgstr "شماره تلفن خود را همراه با کد کشور بنویسید، برای مثال +989121234567"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "You"
-msgstr ""
+msgstr "شما"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
-msgstr ""
+msgstr "حساب شما تأیید دومرحله‌ای دارد. گذرواژه آن را بنویسید:"
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
+msgstr "[صوت]"
 
 #: e3/telegram/Worker.py
 msgid "[Contact]"
-msgstr ""
+msgstr "[مخاطب]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[File: %s]"
-msgstr ""
+msgstr "[فایل: %s]"
 
 #: e3/telegram/Worker.py
 msgid "[File]"
-msgstr ""
+msgstr "[فایل]"
 
 #: e3/telegram/Worker.py
 msgid "[GIF]"
-msgstr ""
+msgstr "[GIF]"
 
 #: e3/telegram/Worker.py
 msgid "[Location]"
-msgstr ""
+msgstr "[مکان]"
 
 #: e3/telegram/Worker.py
 msgid "[Photo]"
-msgstr ""
+msgstr "[عکس]"
 
 #: e3/telegram/Worker.py
 msgid "[Poll]"
-msgstr ""
+msgstr "[نظرسنجی]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[Sticker %s]"
-msgstr ""
+msgstr "[استیکر %s]"
 
 #: e3/telegram/Worker.py
 msgid "[Sticker]"
-msgstr ""
+msgstr "[استیکر]"
 
 #: e3/telegram/Worker.py
 msgid "[Video message]"
-msgstr ""
+msgstr "[پیام ویدیویی]"
 
 #: e3/telegram/Worker.py
 msgid "[Video]"
-msgstr ""
+msgstr "[ویدیو]"
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
-msgstr ""
+msgstr "[پیام صوتی]"
 
 #: e3/telegram/Worker.py
 msgid "a long time ago"
-msgstr ""
+msgstr "خیلی وقت پیش"
 
 #: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
-msgstr ""
+msgstr "این شماره تلفن یا @نام‌کاربری نیست"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
-msgstr ""
+msgstr "آخرین بازدید %s"
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
-msgstr ""
+msgstr "به تلگرام متصل نیست"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "on %s at %s"
-msgstr ""
+msgstr "در %s ساعت %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
-msgstr ""
+msgstr "آنلاین"
 
 #: e3/telegram/Worker.py
 msgid "recently"
-msgstr ""
+msgstr "اخیراً"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
+msgstr "کسی"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
-msgstr ""
+msgstr "آن نام یک گروه یا کانال است، نه یک شخص"
 
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
 msgstr ""
+"آن شماره از تلگرام استفاده نمی‌کند (یا اجازه نمی‌دهد دیگران با شماره پیدایش "
+"کنند)"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the contact was saved, but the message was not sent: %s"
-msgstr ""
+msgstr "مخاطب ذخیره شد، اما پیام فرستاده نشد: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the file is too big (%s)"
-msgstr ""
+msgstr "فایل خیلی بزرگ است (%s)"
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
-msgstr ""
+msgstr "پیام دیگر وجود ندارد"
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
-msgstr ""
+msgstr "هیچ کاربر تلگرامی با آن نام وجود ندارد"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "today at %s"
-msgstr ""
+msgstr "امروز ساعت %s"
 
 #: e3/telegram/Worker.py
 msgid "within a month"
-msgstr ""
+msgstr "در یک ماه اخیر"
 
 #: e3/telegram/Worker.py
 msgid "within a week"
-msgstr ""
+msgstr "در یک هفته اخیر"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
-msgstr ""
+msgstr "دیروز ساعت %s"
 
 #: e3/telegram/calls.py
 msgid "No microphone was found"
-msgstr ""
+msgstr "هیچ میکروفونی پیدا نشد"
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
-msgstr ""
+msgstr "هیچ بلندگویی پیدا نشد"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
 msgstr ""
+"در این گروه گفتگوی تصویری وجود ندارد. فقط مدیران آن می‌توانند یکی را شروع "
+"کنند."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
 msgstr ""
+"پیامی از دستگاهی که به آن اعتماد ندارید رسید؛ نمایش داده نمی‌شود. می‌توانید "
+"این را در پنجره اثر انگشت دستگاه‌ها تغییر دهید."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
+"یک پیام رمزگذاری‌شده OMEMO رسید؛ برای خواندن پیام‌های رمزگذاری‌شده slixmpp-"
+"omemo را نصب کنید."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
+"پیام رمزگذاری‌شده‌ای رسید که این دستگاه نمی‌تواند آن را بخواند (برای این "
+"دستگاه رمزگذاری نشده بود)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
+msgstr "احراز هویت ناموفق بود"
 
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
-msgstr ""
+msgstr "اتصال به سرور ممکن نشد"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
-msgstr ""
+msgstr "(پیام رمزگذاری‌شده OMEMO)"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
-msgstr ""
+msgstr "(پیام رمزگذاری‌شده‌ای که این دستگاه نمی‌تواند بخواند)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "%s answered with an error: %s"
-msgstr ""
+msgstr "%s با خطا پاسخ داد: %s"
 
 #: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
-msgstr ""
+msgstr "%s پاسخ نداد"
 
 #: e3/xmpp/muc.py
 msgid "(message from a device you do not trust)"
-msgstr ""
+msgstr "(پیام از دستگاهی که به آن اعتماد ندارید)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "No group chat service found on %s"
-msgstr ""
+msgstr "هیچ سرویس گفتگوی گروهی در %s پیدا نشد"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
-msgstr ""
+msgstr "سرور %s پیدا نشد"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -575,6 +599,8 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
+"پیام فرستاده نشد: %s هیچ دستگاهی با رمزگذاری OMEMO ندارد. برای فرستادن بدون "
+"رمزگذاری، رمزگذاری را برای این مخاطب خاموش کنید."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -582,221 +608,243 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"پیام فرستاده نشد: %s هیچ دستگاهی با رمزگذاری OMEMO ندارد. برای فرستادن بدون "
+"رمزگذاری، رمزگذاری را برای این اتاق خاموش کنید."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
+"پیام فرستاده نشد: رمزگذاری برای این مخاطب روشن است اما OMEMO در دسترس نیست "
+"(slixmpp-omemo را نصب کنید یا رمزگذاری را برای این مخاطب خاموش کنید)."
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
+"پیام فرستاده نشد: رمزگذاری برای این اتاق روشن است اما OMEMO در دسترس نیست "
+"(slixmpp-omemo را نصب کنید یا رمزگذاری را برای این اتاق خاموش کنید)."
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
-msgstr ""
+msgstr "پیام فرستاده نشد: رمزگذاری آن ممکن نشد (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
+"پیام فرستاده نشد: دستگاه جدیدی هست که هنوز درباره‌اش تصمیم نگرفته‌اید (اثر "
+"انگشت دستگاه‌ها را در منوی قفل ببینید)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
-msgstr ""
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
+msgstr "پیام فرستاده نشد: هیچ کس دیگری در اتاق نیست که برایش رمزگذاری شود."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"پیام فرستاده نشد: این اتاق اجازه رمزگذاری OMEMO نمی‌دهد (باید فقط برای اعضا "
+"باشد و نشانی واقعی شرکت‌کنندگان را نشان دهد). برای فرستادن بدون رمزگذاری، "
+"رمزگذاری را برای این اتاق خاموش کنید."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
-msgstr ""
+msgstr "کتابخانه رمزگذاری وجود ندارد"
 
 #: e3/xmpp/upload.py
 #, python-format
 msgid "the file is too big for your server (the limit is %s)"
-msgstr ""
+msgstr "فایل برای سرور شما خیلی بزرگ است (حد مجاز %s است)"
 
 #: e3/xmpp/upload.py
 msgid "the server does not offer https uploads"
-msgstr ""
+msgstr "سرور بارگذاری از طریق https ارائه نمی‌دهد"
 
 #: e3/xmpp/upload.py
 msgid "your server does not offer file uploads"
-msgstr ""
+msgstr "سرور شما بارگذاری فایل ارائه نمی‌دهد"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
 #, python-format
 msgid "%s is not a directory"
-msgstr ""
+msgstr "%s یک پوشه نیست"
 
 #: gui/base/AdiumEmoteThemes.py
 msgid "Emoticons.plist not found"
-msgstr ""
+msgstr "Emoticons.plist پیدا نشد"
 
 #: gui/base/AvatarManager.py
 msgid "could not remove"
-msgstr ""
+msgstr "حذف ممکن نشد"
 
 #: gui/base/ContactList.py gui/qt6ui/ContactInformation.py
 #: gui/qt6ui/ContactList.py
 msgid "Blocked"
-msgstr ""
+msgstr "مسدودشده"
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "%d members"
-msgstr ""
+msgstr "%d عضو"
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "%s has joined the conversation"
-msgstr ""
+msgstr "%s به گفتگو پیوست"
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "%s has left the conversation"
-msgstr ""
+msgstr "%s گفتگو را ترک کرد"
 
 #: gui/base/Conversation.py gui/base/Handler.py
 msgid "Are you sure you want to block this contact?"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید این مخاطب را مسدود کنید؟"
 
 #: gui/base/Conversation.py gui/qt6ui/EmotesWindow.py
 msgid "Delete"
-msgstr ""
+msgstr "حذف"
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "Delete %d messages?"
-msgstr ""
+msgstr "%d پیام حذف شود؟"
 
 #: gui/base/Conversation.py
 msgid "Delete for everyone"
-msgstr ""
+msgstr "حذف برای همه"
 
 #: gui/base/Conversation.py
 msgid "Delete for me"
-msgstr ""
+msgstr "حذف برای من"
 
 #: gui/base/Conversation.py
 msgid "Delete messages"
-msgstr ""
+msgstr "حذف پیام‌ها"
 
 #: gui/base/Conversation.py
 msgid "Delete this message?"
-msgstr ""
+msgstr "این پیام حذف شود؟"
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
-msgstr ""
+msgstr "خطا در تحویل پیام"
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
-msgstr ""
+msgstr "هدایت به..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
-msgstr ""
+msgstr "گفتگوی گروهی"
 
 #: gui/base/Conversation.py
 msgid "In this group you can only delete your own messages."
-msgstr ""
+msgstr "در این گروه فقط می‌توانید پیام‌های خودتان را حذف کنید."
 
 #: gui/base/Conversation.py
 msgid "It will be deleted for everyone in the group."
-msgstr ""
+msgstr "برای همه اعضای گروه حذف خواهد شد."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
 msgstr ""
+"رمزگذاری OMEMO برای این مخاطب خاموش شد: پیام‌ها بدون رمزگذاری فرستاده "
+"می‌شوند."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
 msgstr ""
+"رمزگذاری OMEMO برای این اتاق خاموش شد: پیام‌ها بدون رمزگذاری فرستاده "
+"می‌شوند."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
-msgstr ""
+msgstr "رمزگذاری OMEMO برای این مخاطب روشن شد."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this room."
-msgstr ""
+msgstr "رمزگذاری OMEMO برای این اتاق روشن شد."
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "The messages could not be deleted: %s"
-msgstr ""
+msgstr "حذف پیام‌ها ممکن نشد: %s"
 
 #: gui/base/Conversation.py
 msgid "They will be deleted for everyone in the group."
-msgstr ""
+msgstr "برای همه اعضای گروه حذف خواهند شد."
 
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
+"این اتاق را نمی‌توان با OMEMO رمزگذاری کرد. OMEMO برای دستگاه‌های هر شخص "
+"رمزگذاری می‌کند، پس اتاق باید فقط برای اعضا باشد و نشانی واقعی شرکت‌کنندگان "
+"را نشان دهد (غیرناشناس). مالک اتاق می‌تواند این را در تنظیمات اتاق تغییر "
+"دهد."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
+"برای رمزگذاری گفتگوها با OMEMO، slixmpp-omemo را نصب کنید و Chac Mool TL را دوباره راه‌اندازی کنید:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Conversation.py
 msgid "You can delete it only for you, or for everyone in the chat."
-msgstr ""
+msgstr "می‌توانید آن را فقط برای خودتان یا برای همه افراد گفتگو حذف کنید."
 
 #: gui/base/Conversation.py
 msgid "You can delete them only for you, or for everyone in the chat."
-msgstr ""
+msgstr "می‌توانید آن‌ها را فقط برای خودتان یا برای همه افراد گفتگو حذف کنید."
 
 #: gui/base/Handler.py
 #, python-format
 msgid "\"%s\" is not a valid contact address.\n"
-msgstr ""
+msgstr "«%s» نشانی معتبری برای مخاطب نیست.\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
-msgstr ""
+msgstr "یک برنامه پیام‌رسان فوری ساده و در عین حال قدرتمند"
 
 #: gui/base/Handler.py
 #, python-format
 msgid "Are you sure you want to delete %s?"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید %s را حذف کنید؟"
 
 #: gui/base/Handler.py
 #, python-format
 msgid "Are you sure you want to delete the %s group?"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید گروه %s را حذف کنید؟"
 
 #: gui/base/Handler.py
 msgid "Could not check for updates. Try again later."
-msgstr ""
+msgstr "بررسی به‌روزرسانی‌ها ممکن نشد. بعداً دوباره امتحان کنید."
 
 #: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
-msgstr ""
+msgstr "پیوستن به گفتگوی گروهی"
 
 #: gui/base/Handler.py
 #, python-format
@@ -804,50 +852,52 @@ msgid ""
 "New version available: %(ver)s\n"
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
+"نسخه جدید در دسترس است: %(ver)s\n"
+"آن را از <a href=\"%(web)s\">صفحه انتشارهای Chac Mool</a> دانلود کنید."
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
-msgstr ""
+msgstr "نام مستعار در اتاق"
 
 #: gui/base/Handler.py
 msgid "No contact selected"
-msgstr ""
+msgstr "هیچ مخاطبی انتخاب نشده"
 
 #: gui/base/Handler.py
 msgid "No file selected"
-msgstr ""
+msgstr "هیچ فایلی انتخاب نشده"
 
 #: gui/base/Handler.py
 msgid "No group selected"
-msgstr ""
+msgstr "هیچ گروهی انتخاب نشده"
 
 #: gui/base/Handler.py
 msgid "No update available"
-msgstr ""
+msgstr "به‌روزرسانی‌ای در دسترس نیست"
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
-msgstr ""
+msgstr "نشانی اتاق (مثلاً room@conference.server)"
 
 #: gui/base/Handler.py
 msgid "Write it like user@server.org"
-msgstr ""
+msgstr "آن را به شکل user@server.org بنویسید"
 
 #: gui/base/Handler.py
 msgid "Write the message for the contact."
-msgstr ""
+msgstr "پیام را برای مخاطب بنویسید."
 
 #: gui/base/Handler.py
 msgid "Write the name to save the contact with."
-msgstr ""
+msgstr "نامی را که مخاطب با آن ذخیره شود بنویسید."
 
 #: gui/base/Handler.py
 msgid "translator-credits"
-msgstr ""
+msgstr "Claude (Anthropic)"
 
 #: gui/base/ImagesThemes.py
 msgid "image theme incomplete"
-msgstr ""
+msgstr "پوسته تصاویر ناقص است"
 
 #: gui/base/LinkPreview.py
 msgid ""
@@ -855,400 +905,403 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
+"برای همه پیش‌نمایش‌های پیوند (YouTube، TikTok، X، تلگرام) اعمال می‌شود. بدون"
+" تصویر کوچک فقط عنوان و نویسنده نشان داده می‌شوند. برای پیام‌های جدید اعمال "
+"می‌شود."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
-msgstr ""
+msgstr "نمایش تصویر کوچک در پیش‌نمایش پیوندها"
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
-msgstr ""
+msgstr "خطا هنگام حذف کاربر"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Download %s"
-msgstr ""
+msgstr "دانلود %s"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Encrypted file: %s"
-msgstr ""
+msgstr "فایل رمزگذاری‌شده: %s"
 
 #: gui/base/MarkupParser.py
 msgid "view more"
-msgstr ""
+msgstr "نمایش بیشتر"
 
 #: gui/base/SoundThemes.py
 msgid "Sounds.plist not found"
-msgstr ""
+msgstr "Sounds.plist پیدا نشد"
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
-msgstr ""
+msgstr "هیچ نمادی کنار ساعت نشان نمی‌دهد."
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
-msgstr ""
+msgstr "بدون نماد"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
-msgstr ""
+msgstr "Luna (کلاسیک)"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna M"
-msgstr ""
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"
-msgstr ""
+msgstr "سیستم"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
-msgstr ""
+msgstr "افزودن"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید همه موارد را حذف کنید؟"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Avatar chooser"
-msgstr ""
+msgstr "انتخاب تصویر نمایه"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 #: gui/qt6ui/Login.py gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Cancel"
-msgstr ""
+msgstr "لغو"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "Choose file"
-msgstr ""
+msgstr "انتخاب فایل"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Contact pictures"
-msgstr ""
+msgstr "تصاویر مخاطبان"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Current"
-msgstr ""
+msgstr "فعلی"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "No picture"
-msgstr ""
+msgstr "بدون تصویر"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "No picture selected"
-msgstr ""
+msgstr "هیچ تصویری انتخاب نشده"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
-msgstr ""
+msgstr "تأیید"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
-msgstr ""
+msgstr "حذف"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
-msgstr ""
+msgstr "حذف همه"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
-msgstr ""
+msgstr "ناحیه تصویر را انتخاب کنید"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
-msgstr ""
+msgstr "اندازه"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
-msgstr ""
+msgstr "تصاویر سیستم"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
-msgstr ""
+msgstr "فایل یک تصویر معتبر نیست"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
-msgstr ""
+msgstr "استفاده‌شده"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d participants"
-msgstr ""
+msgstr "%d شرکت‌کننده"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
-msgstr ""
+msgstr "%s تماس را رد کرد"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
-msgstr ""
+msgstr "%s در تماس دیگری مشغول است"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 msgid "1 participant"
-msgstr ""
+msgstr "۱ شرکت‌کننده"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer"
-msgstr ""
+msgstr "پاسخ"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer with video"
-msgstr ""
+msgstr "پاسخ با تصویر"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call - %s"
-msgstr ""
+msgstr "تماس - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Call ended"
-msgstr ""
+msgstr "تماس پایان یافت"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call ended (%s)"
-msgstr ""
+msgstr "تماس پایان یافت (%s)"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Calling..."
-msgstr ""
+msgstr "در حال تماس..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Connecting..."
-msgstr ""
+msgstr "در حال اتصال..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Could not join the video chat"
-msgstr ""
+msgstr "پیوستن به گفتگوی تصویری ممکن نشد"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Decline"
-msgstr ""
+msgstr "رد کردن"
 
 #: gui/qt6ui/CallWindow.py
 msgid "End for everyone"
-msgstr ""
+msgstr "پایان برای همه"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "End the video chat for everyone in %s?"
-msgstr ""
+msgstr "گفتگوی تصویری برای همه افراد %s پایان یابد؟"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Hang up"
-msgstr ""
+msgstr "قطع تماس"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Incoming call - %s"
-msgstr ""
+msgstr "تماس ورودی - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming call..."
-msgstr ""
+msgstr "تماس ورودی..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming video call..."
-msgstr ""
+msgstr "تماس تصویری ورودی..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Leave"
-msgstr ""
+msgstr "ترک کردن"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Mute"
-msgstr ""
+msgstr "بی‌صدا"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The call failed"
-msgstr ""
+msgstr "تماس ناموفق بود"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The video chat ended"
-msgstr ""
+msgstr "گفتگوی تصویری پایان یافت"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera off"
-msgstr ""
+msgstr "خاموش کردن دوربین"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera on"
-msgstr ""
+msgstr "روشن کردن دوربین"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Unmute"
-msgstr ""
+msgstr "باصدا"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Video chat - %s"
-msgstr ""
+msgstr "گفتگوی تصویری - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You left the video chat"
-msgstr ""
+msgstr "گفتگوی تصویری را ترک کردید"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You were removed from the video chat"
-msgstr ""
+msgstr "از گفتگوی تصویری حذف شدید"
 
 #: gui/qt6ui/CallWindow.py
 msgid "microphone muted"
-msgstr ""
+msgstr "میکروفون بی‌صدا شد"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
-msgstr ""
+msgstr "تاریخچه تصویر نمایه"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chat history"
-msgstr ""
+msgstr "تاریخچه گفتگوها"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chats from"
-msgstr ""
+msgstr "گفتگوها از"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chats to"
-msgstr ""
+msgstr "گفتگوها تا"
 
 #: gui/qt6ui/ContactInformation.py
 #, python-format
 msgid "Contact information (%s)"
-msgstr ""
+msgstr "اطلاعات مخاطب (%s)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
-msgstr ""
+msgstr "کپی اطلاعات مخاطب"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "E-Mail"
-msgstr ""
+msgstr "ایمیل"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py
 msgid "Information"
-msgstr ""
+msgstr "اطلاعات"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Loading chat history. Hang tight for a moment..."
-msgstr ""
+msgstr "در حال بارگیری تاریخچه گفتگو. لحظه‌ای صبر کنید..."
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Max lines:"
-msgstr ""
+msgstr "حداکثر خطوط:"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py
 msgid "Message"
-msgstr ""
+msgstr "پیام"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Message history"
-msgstr ""
+msgstr "تاریخچه پیام‌ها"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 msgid "Nick"
-msgstr ""
+msgstr "نام مستعار"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Nick history"
-msgstr ""
+msgstr "تاریخچه نام مستعار"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "No"
-msgstr ""
+msgstr "نه"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "No chat history found"
-msgstr ""
+msgstr "هیچ تاریخچه گفتگویی پیدا نشد"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
-msgstr ""
+msgstr "تازه‌سازی"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Save"
-msgstr ""
+msgstr "ذخیره"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
-msgstr ""
+msgstr "ذخیره تاریخچه گفتگو"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
-msgstr ""
+msgstr "جستجو"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Search:"
-msgstr ""
+msgstr "جستجو:"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
-msgstr ""
+msgstr "صفحه‌گسترده (CSV)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
 #: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Status"
-msgstr ""
+msgstr "وضعیت"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Status history"
-msgstr ""
+msgstr "تاریخچه وضعیت"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Text"
-msgstr ""
+msgstr "متن"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
-msgstr ""
+msgstr "پیام‌ها برای نمایش خیلی زیادند"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Web page"
-msgstr ""
+msgstr "صفحه وب"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
-msgstr ""
+msgstr "بله"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "history"
-msgstr ""
+msgstr "تاریخچه"
 
 #: gui/qt6ui/ContactList.py
 msgid "No group"
-msgstr ""
+msgstr "بدون گروه"
 
 #: gui/qt6ui/ContactList.py
 msgid "Online"
-msgstr ""
+msgstr "آنلاین"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Account (@user or phone)"
-msgstr ""
+msgstr "حساب (@کاربر یا تلفن)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Add line"
-msgstr ""
+msgstr "افزودن خط"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Advanced: edit the format by hand"
-msgstr ""
+msgstr "پیشرفته: ویرایش دستی قالب"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
-msgstr ""
+msgstr "اعمال"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "At work"
-msgstr ""
+msgstr "سر کار"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid ""
@@ -1257,1177 +1310,1204 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
+"فیلدهای موجود: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL] برای نام‌ها، [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT] برای گروه‌ها؛ قالب‌بندی با [$b] [$i] [$small] "
+"[$COLOR=#rrggbb] و برچسب‌های بستن آن‌ها ([$/b]...)."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
-msgstr ""
+msgstr "پررنگ"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color"
-msgstr ""
+msgstr "انتخاب رنگ"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color..."
-msgstr ""
+msgstr "انتخاب رنگ..."
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Classic"
-msgstr ""
+msgstr "کلاسیک"
 
 #: gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "Color: %s"
-msgstr ""
+msgstr "رنگ: %s"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Compact"
-msgstr ""
+msgstr "فشرده"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Contacts: what each line shows"
-msgstr ""
+msgstr "مخاطبان: هر خط چه چیزی نشان می‌دهد"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Detailed"
-msgstr ""
+msgstr "مفصل"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Friends"
-msgstr ""
+msgstr "دوستان"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Group format"
-msgstr ""
+msgstr "قالب گروه"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Groups"
-msgstr ""
+msgstr "گروه‌ها"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
-msgstr ""
+msgstr "کج"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Merry Christmas :)"
-msgstr ""
+msgstr "کریسمس مبارک :)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move down"
-msgstr ""
+msgstr "انتقال به پایین"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move up"
-msgstr ""
+msgstr "انتقال به بالا"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Name"
-msgstr ""
+msgstr "نام"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online)"
-msgstr ""
+msgstr "نام (آنلاین)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online/total)"
-msgstr ""
+msgstr "نام (آنلاین/کل)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name only"
-msgstr ""
+msgstr "فقط نام"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Nick format"
-msgstr ""
+msgstr "قالب نام مستعار"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
 msgid "Personal message"
-msgstr ""
+msgstr "پیام شخصی"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Preview"
-msgstr ""
+msgstr "پیش‌نمایش"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Quick style:"
-msgstr ""
+msgstr "سبک سریع:"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
-msgstr ""
+msgstr "بازنشانی"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Show it next to the previous one"
-msgstr ""
+msgstr "کنار قبلی نشانش بده"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Small"
-msgstr ""
+msgstr "کوچک"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Telegram"
-msgstr ""
+msgstr "تلگرام"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Theme color"
-msgstr ""
+msgstr "رنگ پوسته"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "same line"
-msgstr ""
+msgstr "همان خط"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
+msgstr "%d پیام قدیمی‌تر بارگیری شد؛ برای خواندن آن‌ها به بالا بروید"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
-msgstr ""
+msgstr "%s در حال نوشتن است..."
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
-msgstr ""
+msgstr "افزودن ممکن نیست، شکلک پیش‌فرض"
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, own emoticon"
-msgstr ""
+msgstr "افزودن ممکن نیست، شکلک شخصی"
 
 #: gui/qt6ui/Conversation.py
 msgid "Cancel the reply"
-msgstr ""
+msgstr "لغو پاسخ"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
-msgstr ""
+msgstr "بارگیری پیام‌های قدیمی‌تر ممکن نشد: %s"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer accepted by %s"
-msgstr ""
+msgstr "انتقال فایل توسط %s پذیرفته شد"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer canceled by %s"
-msgstr ""
+msgstr "انتقال فایل توسط %s لغو شد"
 
 #: gui/qt6ui/Conversation.py
 msgid "File transfer completed!"
-msgstr ""
+msgstr "انتقال فایل کامل شد!"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer rejected by %s"
-msgstr ""
+msgstr "انتقال فایل توسط %s رد شد"
 
 #: gui/qt6ui/Conversation.py
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
+"جستجوی GIF غیرفعال است یا کلید API ندارد. می‌توانید آن را در ترجیحات، عمومی "
+"تنظیم کنید."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
-msgstr ""
+msgstr "پیوستن"
 
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
-msgstr ""
+msgstr "بارگیری پیام‌های قدیمی‌تر"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
-msgstr ""
+msgstr "در حال بارگیری..."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
 msgid "Open"
-msgstr ""
+msgstr "باز کردن"
 
 #: gui/qt6ui/Conversation.py
 msgid "Replying to"
-msgstr ""
+msgstr "در پاسخ به"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
-msgstr ""
+msgstr "ارسال"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send the message"
-msgstr ""
+msgstr "ارسال پیام"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Sending of %s canceled"
-msgstr ""
+msgstr "ارسال %s لغو شد"
 
 #: gui/qt6ui/Conversation.py
 msgid "There are no older messages"
-msgstr ""
+msgstr "پیام قدیمی‌تری وجود ندارد"
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
-msgstr ""
+msgstr "این اتاق پیام‌ها را روی سرور نگه نمی‌دارد"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topic:"
-msgstr ""
+msgstr "موضوع:"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
-msgstr ""
+msgstr "موضوع‌ها"
 
 #: gui/qt6ui/Conversation.py
 msgid "Video chat in progress"
-msgstr ""
+msgstr "گفتگوی تصویری در جریان است"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
-msgstr ""
+msgstr "در حال اتصال"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
-msgstr ""
+msgstr "درباره"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
-msgstr ""
+msgstr "پذیرفتن انتقال"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
-msgstr ""
+msgstr "نشانی"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Administrator"
-msgstr ""
+msgstr "مدیر"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
-msgstr ""
+msgstr "وابستگی"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
-msgstr ""
+msgstr "سرعت میانگین:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Banned"
-msgstr ""
+msgstr "محروم‌شده"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Birthday"
-msgstr ""
+msgstr "تاریخ تولد"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block contact"
-msgstr ""
+msgstr "مسدود کردن مخاطب"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block/Unblock contact"
-msgstr ""
+msgstr "مسدود/رفع مسدودی مخاطب"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Cancel transfer"
-msgstr ""
+msgstr "لغو انتقال"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
-msgstr ""
+msgstr "لغوشده"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this contact has OMEMO encryption..."
-msgstr ""
+msgstr "در حال بررسی اینکه آیا این مخاطب رمزگذاری OMEMO دارد..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this room allows OMEMO encryption..."
-msgstr ""
+msgstr "در حال بررسی اینکه آیا این اتاق اجازه رمزگذاری OMEMO می‌دهد..."
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
-msgstr ""
+msgstr "پاک کردن گفتگو"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
-msgstr ""
+msgstr "برای تنظیم تصویر نمایه خود اینجا کلیک کنید"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Click to see informations"
-msgstr ""
+msgstr "برای دیدن اطلاعات کلیک کنید"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/NiceBar.py gui/qt6ui/OmemoFingerprints.py gui/qt6ui/Popups.py
 #: gui/qt6ui/Preferences.py
 msgid "Close"
-msgstr ""
+msgstr "بستن"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Close transfer"
-msgstr ""
+msgstr "بستن انتقال"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
-msgstr ""
+msgstr "کامل‌شده"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
-msgstr ""
+msgstr "کپی ایمیل"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy nick"
-msgstr ""
+msgstr "کپی نام مستعار"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
-msgstr ""
+msgstr "کپی پیام شخصی"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Device fingerprints..."
-msgstr ""
+msgstr "اثر انگشت دستگاه‌ها..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
-msgstr ""
+msgstr "رمزگذاری"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
+"رمزگذاری برای این اتاق روشن است اما اتاق دیگر اجازه آن را نمی‌دهد: پیام‌ها "
+"فرستاده نخواهند شد. برای خاموش کردن رمزگذاری این اتاق کلیک کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
+"رمزگذاری الزامی است اما این مخاطب رمزگذاری OMEMO ندارد: پیام‌ها فرستاده "
+"نخواهند شد. برای خاموش کردن رمزگذاری این مخاطب کلیک کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
+"رمزگذاری برای این مخاطب الزامی است اما OMEMO در دسترس نیست: پیام‌ها فرستاده "
+"نخواهند شد. slixmpp-omemo را نصب کنید یا برای خاموش کردن رمزگذاری کلیک کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
-msgstr ""
+msgstr "ناموفق"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Format the selected text (bold, italic, spoiler...)"
-msgstr ""
+msgstr "قالب‌بندی متن انتخاب‌شده (پررنگ، کج، اسپویلر...)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
-msgstr ""
+msgstr "توسط اتاق پنهان شده"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
-msgstr ""
+msgstr "پنهان کردن تصویر نمایه"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide/Show avatar"
-msgstr ""
+msgstr "پنهان/نمایش تصویر نمایه"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "How to enable OMEMO encryption..."
-msgstr ""
+msgstr "چگونه رمزگذاری OMEMO را فعال کنیم..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
-msgstr ""
+msgstr "اطلاعات درباره %s"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
-msgstr ""
+msgstr "دعوت از یک دوست"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Member"
-msgstr ""
+msgstr "عضو"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
 msgstr ""
+"پیام‌ها بدون رمزگذاری فرستاده می‌شوند. برای روشن کردن رمزگذاری OMEMO کلیک "
+"کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
 msgstr ""
+"پیام‌های این اتاق بدون رمزگذاری فرستاده می‌شوند. برای روشن کردن رمزگذاری "
+"OMEMO کلیک کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
-msgstr ""
+msgstr "ناظر"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
-msgstr ""
+msgstr "نام مستعار"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
-msgstr ""
+msgstr "هیچ"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
-msgstr ""
+msgstr "رمزگذاری OMEMO در دسترس نیست: slixmpp-omemo را نصب کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
-msgstr ""
+msgstr "رمزگذاری OMEMO برای این اتاق روشن است. برای خاموش کردن کلیک کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
-msgstr ""
+msgstr "رمزگذاری OMEMO روشن است. برای خاموش کردن آن برای این مخاطب کلیک کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
-msgstr ""
+msgstr "باز کردن فایل"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open folder"
-msgstr ""
+msgstr "باز کردن پوشه"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Operating system"
-msgstr ""
+msgstr "سیستم‌عامل"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Owner"
-msgstr ""
+msgstr "مالک"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participant"
-msgstr ""
+msgstr "شرکت‌کننده"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participants"
-msgstr ""
+msgstr "شرکت‌کنندگان"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
-msgstr ""
+msgstr "تصاویر و فهرست شرکت‌کنندگان"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Private chat"
-msgstr ""
+msgstr "گفتگوی خصوصی"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Program"
-msgstr ""
+msgstr "برنامه"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
-msgstr ""
+msgstr "رد کردن انتقال"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Remove formatting"
-msgstr ""
+msgstr "حذف قالب‌بندی"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
-msgstr ""
+msgstr "درخواست توجه"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Resource"
-msgstr ""
+msgstr "منبع"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"
-msgstr ""
+msgstr "نقش"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font (only for me)"
-msgstr ""
+msgstr "انتخاب قلم (فقط برای من)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font color (only for me)"
-msgstr ""
+msgstr "انتخاب رنگ قلم (فقط برای من)"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
-msgstr ""
+msgstr "ارسال GIF"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send a file"
-msgstr ""
+msgstr "ارسال فایل"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send an emoticon"
-msgstr ""
+msgstr "ارسال شکلک"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Show avatar"
-msgstr ""
+msgstr "نمایش تصویر نمایه"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
+"پنل کناری با تصویر مخاطب و تصویر شما. در گفتگوهای گروهی فهرست شرکت‌کنندگان "
+"را با وضعیتشان نشان می‌دهد."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
-msgstr ""
+msgstr "وضعیت:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
+"این مخاطب رمزگذاری OMEMO ندارد: پیام‌ها بدون آن فرستاده می‌شوند. برای الزامی"
+" کردن رمزگذاری در هر صورت کلیک کنید."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
+"این اتاق اجازه رمزگذاری OMEMO نمی‌دهد: باید فقط برای اعضا باشد و نشانی واقعی"
+" شرکت‌کنندگان را نشان دهد. پیام‌ها بدون رمزگذاری فرستاده می‌شوند."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
-msgstr ""
+msgstr "در حال انتقال"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption off"
-msgstr ""
+msgstr "خاموش کردن رمزگذاری"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption on"
-msgstr ""
+msgstr "روشن کردن رمزگذاری"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
-msgstr ""
+msgstr "رفع مسدودی مخاطب"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video call"
-msgstr ""
+msgstr "تماس تصویری"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video chat"
-msgstr ""
+msgstr "گفتگوی تصویری"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
-msgstr ""
+msgstr "بازدیدکننده"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Voice call"
-msgstr ""
+msgstr "تماس صوتی"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
-msgstr ""
+msgstr "در انتظار"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
-msgstr ""
+msgstr "وب‌سایت"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Why this room is not encrypted..."
-msgstr ""
+msgstr "چرا این اتاق رمزگذاری نشده است..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
-msgstr ""
+msgstr "کپی"
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
 msgid "Debug"
-msgstr ""
+msgstr "اشکال‌زدایی"
 
 #: gui/qt6ui/DebugWindow.py
 msgid "Filter"
-msgstr ""
+msgstr "فیلتر"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "About %s"
-msgstr ""
+msgstr "درباره %s"
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
+msgstr "پذیرفتن موارد علامت‌خورده"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Account"
-msgstr ""
+msgstr "حساب"
 
 #: gui/qt6ui/Dialog.py
 msgid "Add group"
-msgstr ""
+msgstr "افزودن گروه"
 
 #: gui/qt6ui/Dialog.py
 msgid "Add user"
-msgstr ""
+msgstr "افزودن کاربر"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Change profile"
-msgstr ""
+msgstr "تغییر نمایه"
 
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
-msgstr ""
+msgstr "پاک کردن"
 
 #: gui/qt6ui/Dialog.py
 msgid "Confirm"
-msgstr ""
+msgstr "تأیید"
 
 #: gui/qt6ui/Dialog.py
 msgid "Contact alias"
-msgstr ""
+msgstr "نام دیگر مخاطب"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
-msgstr ""
+msgstr "سازندگان"
 
 #: gui/qt6ui/Dialog.py
 msgid "Decide later"
-msgstr ""
+msgstr "بعداً تصمیم می‌گیرم"
 
 #: gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
-msgstr ""
+msgstr "کشف اتاق‌ها..."
 
 #: gui/qt6ui/Dialog.py
 msgid "Error!"
-msgstr ""
+msgstr "خطا!"
 
 #: gui/qt6ui/Dialog.py
 msgid "Exception"
-msgstr ""
+msgstr "استثنا"
 
 #: gui/qt6ui/Dialog.py
 msgid "Group"
-msgstr ""
+msgstr "گروه"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/NewGroupDialog.py
 msgid "Group name"
-msgstr ""
+msgstr "نام گروه"
 
 #: gui/qt6ui/Dialog.py
 msgid "Host"
-msgstr ""
+msgstr "میزبان"
 
 #: gui/qt6ui/Dialog.py
 msgid "Invite friend"
-msgstr ""
+msgstr "دعوت از دوست"
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
+msgstr "مجوز"
 
 #: gui/qt6ui/Dialog.py
 msgid "Message:"
-msgstr ""
+msgstr "پیام:"
 
 #: gui/qt6ui/Dialog.py
 msgid "New group name"
-msgstr ""
+msgstr "نام جدید گروه"
 
 #: gui/qt6ui/Dialog.py
 msgid "Nick:"
-msgstr ""
+msgstr "نام مستعار:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
-msgstr ""
+msgstr "اختیاری"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"
-msgstr ""
+msgstr "گذرواژه"
 
 #: gui/qt6ui/Dialog.py
 msgid "Port"
-msgstr ""
+msgstr "درگاه"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
 #: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
 msgid "Preferences"
-msgstr ""
+msgstr "ترجیحات"
 
 #: gui/qt6ui/Dialog.py
 msgid "Question"
-msgstr ""
+msgstr "پرسش"
 
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
-msgstr ""
+msgstr "رد کردن همه"
 
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
-msgstr ""
+msgstr "تغییر نام گروه"
 
 #: gui/qt6ui/Dialog.py
 msgid "Required"
-msgstr ""
+msgstr "الزامی"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
-msgstr ""
+msgstr "اتاق"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
-msgstr ""
+msgstr "جستجو (Ctrl+F)"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
-msgstr ""
+msgstr "انتخاب رنگ"
 
 #: gui/qt6ui/Dialog.py
 msgid "Select font"
-msgstr ""
+msgstr "انتخاب قلم"
 
 #: gui/qt6ui/Dialog.py
 msgid "Server"
-msgstr ""
+msgstr "سرور"
 
 #: gui/qt6ui/Dialog.py
 msgid "Session:"
-msgstr ""
+msgstr "نشست:"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Set alias"
-msgstr ""
+msgstr "تنظیم نام دیگر"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
+"این افراد شما را به فهرست مخاطبان خود اضافه کردند. کسانی را که می‌خواهید به "
+"فهرست خود اضافه کنید علامت بزنید:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
-msgstr ""
+msgstr "این پنجره هنوز در نسخه Qt برنامه %s در دسترس نیست."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
+"برای نمایش کد، کتابخانه qrcode را نصب کنید (بسته python3-qrcode یا: pip "
+"install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
-msgstr ""
+msgstr "مترجمان"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
-msgstr ""
+msgstr "استفاده از روش HTTP"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use authentication"
-msgstr ""
+msgstr "استفاده از احراز هویت"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use proxy"
-msgstr ""
+msgstr "استفاده از پروکسی"
 
 #: gui/qt6ui/Dialog.py
 msgid "User"
-msgstr ""
+msgstr "کاربر"
 
 #: gui/qt6ui/Dialog.py
 msgid "User invitation"
-msgstr ""
+msgstr "دعوت کاربر"
 
 #: gui/qt6ui/Dialog.py
 msgid "Warning"
-msgstr ""
+msgstr "هشدار"
 
 #: gui/qt6ui/Dialog.py
 msgid "room@conference.server"
-msgstr ""
+msgstr "room@conference.server"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Activities"
-msgstr ""
+msgstr "فعالیت‌ها"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
-msgstr ""
+msgstr "افزودن شکلک"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Animals and nature"
-msgstr ""
+msgstr "حیوانات و طبیعت"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
-msgstr ""
+msgstr "بزرگ (50x50)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Change shortcut"
-msgstr ""
+msgstr "تغییر میان‌بر"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
-msgstr ""
+msgstr "افزودن شکلک ممکن نشد: فایل یک تصویر معتبر نیست"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
-msgstr ""
+msgstr "شکلک سفارشی %s حذف شود؟"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
-msgstr ""
+msgstr "میان‌بر خالی"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Flags"
-msgstr ""
+msgstr "پرچم‌ها"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Food and drink"
-msgstr ""
+msgstr "غذا و نوشیدنی"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Image"
-msgstr ""
+msgstr "تصویر"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "New shortcut"
-msgstr ""
+msgstr "میان‌بر جدید"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Objects"
-msgstr ""
+msgstr "اشیا"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "People"
-msgstr ""
+msgstr "افراد"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Recently used"
-msgstr ""
+msgstr "اخیراً استفاده‌شده"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Search emoji (in English)"
-msgstr ""
+msgstr "جستجوی ایموجی (به انگلیسی)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
-msgstr ""
+msgstr "میان‌بر"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut already in use"
-msgstr ""
+msgstr "میان‌بر از قبل استفاده شده است"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Small (16x16)"
-msgstr ""
+msgstr "کوچک (16x16)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Smileys and emotions"
-msgstr ""
+msgstr "شکلک‌ها و احساسات"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Symbols"
-msgstr ""
+msgstr "نمادها"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Travel and places"
-msgstr ""
+msgstr "سفر و مکان‌ها"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
-msgstr ""
+msgstr "بارگیری GIFها ممکن نشد: %s"
 
 #: gui/qt6ui/GifPicker.py
 msgid "Load more"
-msgstr ""
+msgstr "بارگیری بیشتر"
 
 #: gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
-msgstr ""
+msgstr "هیچ GIFی پیدا نشد"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
-msgstr ""
+msgstr "سرویس %s روی سیستم شما پشتیبانی نمی‌شود"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "Are you sure you want to delete the account %s ?"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید حساب %s را حذف کنید؟"
 
 #: gui/qt6ui/Login.py
 msgid "Auto-login"
-msgstr ""
+msgstr "ورود خودکار"
 
 #: gui/qt6ui/Login.py
 msgid "Choose your network"
-msgstr ""
+msgstr "شبکه خود را انتخاب کنید"
 
 #: gui/qt6ui/Login.py
 msgid "Connect"
-msgstr ""
+msgstr "اتصال"
 
 #: gui/qt6ui/Login.py
 msgid "Connect now"
-msgstr ""
+msgstr "اکنون متصل شو"
 
 #: gui/qt6ui/Login.py
 msgid "Delete user"
-msgstr ""
+msgstr "حذف کاربر"
 
 #: gui/qt6ui/Login.py
 msgid "Error while reading user config"
-msgstr ""
+msgstr "خطا هنگام خواندن پیکربندی کاربر"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "Reconnecting in %d seconds"
-msgstr ""
+msgstr "اتصال دوباره تا %d ثانیه دیگر"
 
 #: gui/qt6ui/Login.py
 msgid "Remember me"
-msgstr ""
+msgstr "مرا به خاطر بسپار"
 
 #: gui/qt6ui/Login.py
 msgid "Remember password"
-msgstr ""
+msgstr "گذرواژه را به خاطر بسپار"
 
 #: gui/qt6ui/Login.py
 msgid "user or password fields are empty"
-msgstr ""
+msgstr "فیلدهای کاربر یا گذرواژه خالی هستند"
 
 #: gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Click here to change your status"
-msgstr ""
+msgstr "برای تغییر وضعیت خود اینجا کلیک کنید"
 
 #: gui/qt6ui/MainWindow.py gui/qt6ui/Menus.py gui/qt6ui/StatusButton.py
 msgid "Invisible"
-msgstr ""
+msgstr "نامرئی"
 
 #: gui/qt6ui/Menus.py
 msgid "Add contact..."
-msgstr ""
+msgstr "افزودن مخاطب..."
 
 #: gui/qt6ui/Menus.py
 msgid "Block"
-msgstr ""
+msgstr "مسدود کردن"
 
 #: gui/qt6ui/Menus.py
 msgid "Check for updates"
-msgstr ""
+msgstr "بررسی به‌روزرسانی‌ها"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy room address"
-msgstr ""
+msgstr "کپی نشانی اتاق"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy to group"
-msgstr ""
+msgstr "کپی به گروه"
 
 #: gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
-msgstr ""
+msgstr "حذف گفتگوهای ذخیره‌شده"
 
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
-msgstr ""
+msgstr "گفتگوهای ذخیره‌شده با %s در این رایانه حذف شوند؟"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
-msgstr ""
+msgstr "قطع اتصال"
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
-msgstr ""
+msgstr "نشانی ایمیل"
 
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
-msgstr ""
+msgstr "_گروه‌بندی مخاطبان آفلاین"
 
 #: gui/qt6ui/Menus.py
 msgid "ID"
-msgstr ""
+msgstr "شناسه"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
-msgstr ""
+msgstr "پیوستن به گفتگوی گروهی..."
 
 #: gui/qt6ui/Menus.py
 msgid "Join room"
-msgstr ""
+msgstr "پیوستن به اتاق"
 
 #: gui/qt6ui/Menus.py
 msgid "Keep in contact list"
-msgstr ""
+msgstr "نگه داشتن در فهرست مخاطبان"
 
 #: gui/qt6ui/Menus.py
 msgid "Move to group"
-msgstr ""
+msgstr "انتقال به گروه"
 
 #: gui/qt6ui/Menus.py
 msgid "New group..."
-msgstr ""
+msgstr "گروه جدید..."
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _group"
-msgstr ""
+msgstr "مرتب‌سازی بر اساس _گروه"
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _status"
-msgstr ""
+msgstr "مرتب‌سازی بر اساس _وضعیت"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
-msgstr ""
+msgstr "خروج"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from contact list"
-msgstr ""
+msgstr "حذف از فهرست مخاطبان"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from group"
-msgstr ""
+msgstr "حذف از گروه"
 
 #: gui/qt6ui/Menus.py
 msgid "Rename"
-msgstr ""
+msgstr "تغییر نام"
 
 #: gui/qt6ui/Menus.py
 msgid "Set as favorite"
-msgstr ""
+msgstr "افزودن به برگزیده‌ها"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _blocked contacts"
-msgstr ""
+msgstr "نمایش مخاطبان _مسدودشده"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _empty groups"
-msgstr ""
+msgstr "نمایش گروه‌های _خالی"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _offline contacts"
-msgstr ""
+msgstr "نمایش مخاطبان _آفلاین"
 
 #: gui/qt6ui/Menus.py
 msgid "Show..."
-msgstr ""
+msgstr "نمایش..."
 
 #: gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
-msgstr ""
+msgstr "مرتب‌سازی مخاطبان بر اساس _نام"
 
 #: gui/qt6ui/Menus.py
 msgid "This cannot be undone."
-msgstr ""
+msgstr "این کار قابل بازگشت نیست."
 
 #: gui/qt6ui/Menus.py
 msgid "Unblock"
-msgstr ""
+msgstr "رفع مسدودی"
 
 #: gui/qt6ui/Menus.py
 msgid "Unset as favorite"
-msgstr ""
+msgstr "حذف از برگزیده‌ها"
 
 #: gui/qt6ui/Menus.py
 msgid "View information"
-msgstr ""
+msgstr "مشاهده اطلاعات"
 
 #: gui/qt6ui/Menus.py
 msgid "_Actions"
-msgstr ""
+msgstr "_اقدامات"
 
 #: gui/qt6ui/Menus.py
 msgid "_Contact"
-msgstr ""
+msgstr "_مخاطب"
 
 #: gui/qt6ui/Menus.py
 msgid "_File"
-msgstr ""
+msgstr "_فایل"
 
 #: gui/qt6ui/Menus.py
 msgid "_Group"
-msgstr ""
+msgstr "_گروه"
 
 #: gui/qt6ui/Menus.py
 msgid "_Help"
-msgstr ""
+msgstr "_راهنما"
 
 #: gui/qt6ui/Menus.py
 msgid "_Options"
-msgstr ""
+msgstr "_گزینه‌ها"
 
 #: gui/qt6ui/Menus.py
 msgid "_Profile"
-msgstr ""
+msgstr "_نمایه"
 
 #: gui/qt6ui/Menus.py
 msgid "_Website"
-msgstr ""
+msgstr "_وب‌سایت"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
-msgstr ""
+msgstr "%d اتاق در %s"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
-msgstr ""
+msgstr "%s هیچ اتاق عمومی ندارد"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
+msgstr "کشف اتاق‌ها"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
-msgstr ""
+msgstr "در حال جستجوی اتاق‌ها در %s..."
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
-msgstr ""
+msgstr "یک سرور بنویسید و جستجو را بزنید"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
-msgstr ""
+msgstr "سروری را که باید پرس‌وجو شود بنویسید"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
-msgstr ""
+msgstr "سرور XMPP برای پرس‌وجو:"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
-msgstr ""
+msgstr "server.org یا conference.server.org"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Choose a photo for the group"
-msgstr ""
+msgstr "یک عکس برای گروه انتخاب کنید"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Create"
-msgstr ""
+msgstr "ساختن"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Creating the group..."
-msgstr ""
+msgstr "در حال ساختن گروه..."
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Images"
-msgstr ""
+msgstr "تصاویر"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "Members: %d chosen"
-msgstr ""
+msgstr "اعضا: %d نفر انتخاب شده"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Members: choose who to add"
-msgstr ""
+msgstr "اعضا: انتخاب کنید چه کسانی اضافه شوند"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "New group"
-msgstr ""
+msgstr "گروه جدید"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "That file is not an image"
-msgstr ""
+msgstr "آن فایل تصویر نیست"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "The group could not be created: %s"
-msgstr ""
+msgstr "ساختن گروه ممکن نشد: %s"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
@@ -2435,23 +2515,27 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
+"گروه ساخته شد، اما این افراد به دلیل تنظیمات حریم خصوصی‌شان اضافه نشدند: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (inactive)"
-msgstr ""
+msgstr "%s (غیرفعال)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (this device)"
-msgstr ""
+msgstr "%s (این دستگاه)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
+"یک پیام فرستاده نشد: دستگاه جدیدی هست که هنوز درباره‌اش تصمیم نگرفته‌اید. "
+"اثر انگشت آن را بررسی کنید و آن را تأییدشده (یا غیرقابل اعتماد) علامت بزنید،"
+" سپس پیام را دوباره بفرستید."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2461,725 +2545,746 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
+"هر اثر انگشت را با آنچه آن دستگاه نشان می‌دهد مقایسه کنید (در Conversations،"
+" Gajim، Dino یا Monal: در جزئیات مخاطب یا تنظیمات OMEMO). اگر یکسان بودند، "
+"آن را تأییدشده علامت بزنید. پس از تأیید یک دستگاه از یک مخاطب، دستگاه‌های "
+"جدید آن مخاطب دیگر به‌طور خودکار مورد اعتماد نیستند: ابتدا از شما پرسیده "
+"می‌شود."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
-msgstr ""
+msgstr "کپی این اثر انگشت"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
 msgstr ""
+"دریافت دستگاه‌ها ممکن نشد. بررسی کنید که متصل هستید و دوباره امتحان کنید."
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Device %s"
-msgstr ""
+msgstr "دستگاه %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Devices of %s"
-msgstr ""
+msgstr "دستگاه‌های %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Do not trust"
-msgstr ""
+msgstr "اعتماد نکن"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Loading devices..."
-msgstr ""
+msgstr "در حال بارگیری دستگاه‌ها..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Mark as verified"
-msgstr ""
+msgstr "علامت‌گذاری به‌عنوان تأییدشده"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
+"این دستگاه را تأییدشده علامت بزنید: فقط پس از اطمینان از اینکه اثر انگشت "
+"همانی است که دستگاه نشان می‌دهد این کار را بکنید."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
-msgstr ""
+msgstr "جدید: در انتظار تصمیم شما"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Nobody else in this room has a device with OMEMO."
-msgstr ""
+msgstr "هیچ کس دیگری در این اتاق دستگاهی با OMEMO ندارد."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"
-msgstr ""
+msgstr "غیرقابل اعتماد"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "OMEMO fingerprints: %s"
-msgstr ""
+msgstr "اثر انگشت‌های OMEMO: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Saving..."
-msgstr ""
+msgstr "در حال ذخیره..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Stop encrypting for this device and hide its messages."
-msgstr ""
+msgstr "رمزگذاری برای این دستگاه را متوقف کن و پیام‌هایش را پنهان کن."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
-msgstr ""
+msgstr "این مخاطب هیچ دستگاهی با OMEMO ندارد."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This device"
-msgstr ""
+msgstr "این دستگاه"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Trusted without verifying"
-msgstr ""
+msgstr "مورد اعتماد بدون تأیید"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Verified"
-msgstr ""
+msgstr "تأییدشده"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Your other devices"
-msgstr ""
+msgstr "دستگاه‌های دیگر شما"
 
 #: gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
-msgstr ""
+msgstr "%d پیام ذخیره‌شده حذف شد"
 
 #: gui/qt6ui/Preferences.py
 msgid "API key:"
-msgstr ""
+msgstr "کلید API:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
-msgstr ""
+msgstr "اجازه پیمایش خودکار در گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
+msgstr "ارسال با Enter هم (Shift+Enter: خط جدید)"
 
 #: gui/qt6ui/Preferences.py
 msgid "Appearance"
-msgstr ""
+msgstr "ظاهر"
 
 #: gui/qt6ui/Preferences.py
 msgid "Author"
-msgstr ""
+msgstr "نویسنده"
 
 #: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
-msgstr ""
+msgstr "تشخیص خودکار"
 
 #: gui/qt6ui/Preferences.py
 msgid "Avatar on conversation left side"
-msgstr ""
+msgstr "تصویر نمایه در سمت چپ گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Behavior"
-msgstr ""
+msgstr "رفتار"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom"
-msgstr ""
+msgstr "پایین"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom right"
-msgstr ""
+msgstr "پایین راست"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
-msgstr ""
+msgstr "حباب‌هایی که دریافت می‌کنید:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Categories"
-msgstr ""
+msgstr "دسته‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
-msgstr ""
+msgstr "وقتی غیرفعالم وضعیتم را تغییر بده"
 
 #: gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
-msgstr ""
+msgstr "انتخاب یک پوشه"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list avatar size"
-msgstr ""
+msgstr "اندازه تصویر نمایه در فهرست مخاطبان"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list:"
-msgstr ""
+msgstr "فهرست مخاطبان:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation Window"
-msgstr ""
+msgstr "پنجره گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation avatar size"
-msgstr ""
+msgstr "اندازه تصویر نمایه در گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation history"
-msgstr ""
+msgstr "تاریخچه گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
-msgstr ""
+msgstr "پنجره گفتگو: زیر پیام‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
-msgstr ""
+msgstr "پنجره گفتگو: تصاویر"
 
 #: gui/qt6ui/Preferences.py
 msgid "Default"
-msgstr ""
+msgstr "پیش‌فرض"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
-msgstr ""
+msgstr "همه گفتگوهای ذخیره‌شده این حساب در این رایانه حذف شوند؟"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
-msgstr ""
+msgstr "حذف همه گفتگوهای ذخیره‌شده..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Deleting..."
-msgstr ""
+msgstr "در حال حذف..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Description"
-msgstr ""
+msgstr "توضیحات"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
+msgstr "غیرفعال"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
-msgstr ""
+msgstr "فعال کردن کلید Escape برای بستن زبانه‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Extensions"
-msgstr ""
+msgstr "افزونه‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
-msgstr ""
+msgstr "انتقال فایل‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
 msgstr ""
+"از طریق نماد می‌توانید پنجره را باز کنید، وضعیت خود را تغییر دهید یا خارج "
+"شوید."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
-msgstr ""
+msgstr "GIFها"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
+msgstr "GIPHY (به کلید API خودتان نیاز دارد)"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"
-msgstr ""
+msgstr "عمومی:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
-msgstr ""
+msgstr "نماد کنار ساعت"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
 msgstr ""
+"اگر خواندن متن روی رنگی که انتخاب می‌کنید سخت باشد، به رنگ سفید یا سیاه نشان"
+" داده می‌شود."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
+"اگر علامت نخورد، Enter یک خط جدید اضافه می‌کند و پیام‌ها با دکمه ارسال یا با"
+" Ctrl+Enter فرستاده می‌شوند"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
-msgstr ""
+msgstr "پوسته تصاویر"
 
 #: gui/qt6ui/Preferences.py
 msgid "Integrated mode"
-msgstr ""
+msgstr "حالت یکپارچه"
 
 #: gui/qt6ui/Preferences.py
 msgid "Language"
-msgstr ""
+msgstr "زبان"
 
 #: gui/qt6ui/Preferences.py
 msgid "Layout"
-msgstr ""
+msgstr "چیدمان"
 
 #: gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
-msgstr ""
+msgstr "برای استفاده از کلید همراه برنامه خالی بگذارید"
 
 #: gui/qt6ui/Preferences.py
 msgid "Left"
-msgstr ""
+msgstr "چپ"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
 msgstr ""
+"Luna به پنجره‌ها رنگ‌های پیام‌رسان‌های کلاسیک را می‌دهد: پنجره‌های بژ، "
+"انتخاب آبی و دکمه‌های گرد."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
-msgstr ""
+msgstr "پنجره اصلی"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
-msgstr ""
+msgstr "پنجره اصلی: زیر فهرست مخاطبان"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
-msgstr ""
+msgstr "پنجره اصلی: زیر منو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
-msgstr ""
+msgstr "پنجره اصلی: زیر تصویر و نام شما"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
-msgstr ""
+msgstr "رویدادهای پیام‌ها:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
-msgstr ""
+msgstr "گفتگوهای چندگانه"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute notifications"
-msgstr ""
+msgstr "بی‌صدا کردن اعلان‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds"
-msgstr ""
+msgstr "بی‌صدا کردن صداها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
-msgstr ""
+msgstr "وقتی گفتگو فعال است صداها را بی‌صدا کن"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notifications"
-msgstr ""
+msgstr "اعلان‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify also when the conversation has focus"
-msgstr ""
+msgstr "وقتی گفتگو فعال است هم اعلان بده"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact offline"
-msgstr ""
+msgstr "اعلان هنگام آفلاین شدن مخاطب"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact online"
-msgstr ""
+msgstr "اعلان هنگام آنلاین شدن مخاطب"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on received message"
-msgstr ""
+msgstr "اعلان هنگام دریافت پیام"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a contact is typing"
-msgstr ""
+msgstr "اعلان وقتی مخاطب در حال نوشتن است"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
+msgstr "اعلان وقتی نسخه جدیدی در دسترس است"
 
 #: gui/qt6ui/Preferences.py
 msgid "Only when available"
-msgstr ""
+msgstr "فقط وقتی در دسترسم"
 
 #: gui/qt6ui/Preferences.py
 msgid "Override incoming text color"
-msgstr ""
+msgstr "نادیده گرفتن رنگ متن ورودی"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact offline"
-msgstr ""
+msgstr "پخش صدا هنگام آفلاین شدن مخاطب"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact online"
-msgstr ""
+msgstr "پخش صدا هنگام آنلاین شدن مخاطب"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on first received message"
-msgstr ""
+msgstr "پخش صدا هنگام دریافت اولین پیام"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on nudge"
-msgstr ""
+msgstr "پخش صدا هنگام تلنگر"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on received message"
-msgstr ""
+msgstr "پخش صدا هنگام دریافت پیام"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on sent message"
-msgstr ""
+msgstr "پخش صدا هنگام ارسال پیام"
 
 #: gui/qt6ui/Preferences.py
 msgid "Plugins"
-msgstr ""
+msgstr "افزونه‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
-msgstr ""
+msgstr "پنجره‌های بازشو:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
+msgstr "موقعیت:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"
-msgstr ""
+msgstr "راست"
 
 #: gui/qt6ui/Preferences.py
 msgid "Same as the appearance"
-msgstr ""
+msgstr "مانند ظاهر"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
-msgstr ""
+msgstr "ذخیره تاریخچه گفتگو در این رایانه"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save files to:"
-msgstr ""
+msgstr "ذخیره فایل‌ها در:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
-msgstr ""
+msgstr "پیام‌های ذخیره‌شده برای نمایش هنگام باز کردن گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
-msgstr ""
+msgstr "جستجوی GIF با:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Seconds:"
-msgstr ""
+msgstr "ثانیه:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Select language:"
-msgstr ""
+msgstr "انتخاب زبان:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Selected"
-msgstr ""
+msgstr "انتخاب‌شده"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sending messages"
-msgstr ""
+msgstr "ارسال پیام‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
+msgstr "نمایش GIFها و تصاویری که به‌صورت پیوند فرستاده شده‌اند داخل گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
-msgstr ""
+msgstr "نمایش دکمه ارسال"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
-msgstr ""
+msgstr "نمایش تصویر نمایه در نوار وظیفه به جای نمادهای وضعیت"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show close button on tabs"
-msgstr ""
+msgstr "نمایش دکمه بستن روی زبانه‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation header"
-msgstr ""
+msgstr "نمایش سربرگ گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation toolbar"
-msgstr ""
+msgstr "نمایش نوار ابزار گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show emoticons"
-msgstr ""
+msgstr "نمایش شکلک‌ها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show me as"
-msgstr ""
+msgstr "نمایش من به‌عنوان"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
-msgstr ""
+msgstr "نمایش پیام‌ها در حباب‌های رنگی"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show the Chac Mool icon next to the clock"
-msgstr ""
+msgstr "نمایش نماد Chac Mool کنار ساعت"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
-msgstr ""
+msgstr "نمایش پنل کاربر"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
-msgstr ""
+msgstr "نمایش وقتی مخاطب در حال نوشتن است"
 
 #: gui/qt6ui/Preferences.py
 msgid "Single Window"
-msgstr ""
+msgstr "پنجره واحد"
 
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
-msgstr ""
+msgstr "نوار ابزار کوچک گفتگو"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
+"برخی بخش‌های Chac Mool بیش از یک نسخه دارند؛ اینجا انتخاب می‌کنید از کدام "
+"استفاده شود. افزونه‌ها می‌توانند گزینه‌های بیشتری اضافه کنند."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
-msgstr ""
+msgstr "مرتب‌سازی فایل‌های دریافتی بر اساس فرستنده"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sound theme"
-msgstr ""
+msgstr "پوسته صدا"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sounds"
-msgstr ""
+msgstr "صداها"
 
 #: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
-msgstr ""
+msgstr "شروع به‌صورت کوچک‌شده"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tab position"
-msgstr ""
+msgstr "موقعیت زبانه"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tabbed Conversations"
-msgstr ""
+msgstr "گفتگوهای زبانه‌دار"
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
-msgstr ""
+msgstr "زبان دفعه بعد که برنامه را باز کنید تغییر می‌کند."
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
+msgstr "پوسته و ظاهر"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
-msgstr ""
+msgstr "این کار قابل بازگشت نیست. تغییرات وضعیت و نام مستعار حفظ می‌شوند."
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
-msgstr ""
+msgstr "این میزکار به برنامه‌ها نمی‌گوید چه مدت غیرفعال بوده‌اید."
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
-msgstr ""
+msgstr "پیام‌ها این‌گونه به نظر خواهند رسید."
 
 #: gui/qt6ui/Preferences.py
 msgid "Top"
-msgstr ""
+msgstr "بالا"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top right"
-msgstr ""
+msgstr "بالا راست"
 
 #: gui/qt6ui/Preferences.py
 msgid "Try it"
-msgstr ""
+msgstr "امتحانش کن"
 
 #: gui/qt6ui/Preferences.py
 msgid "Updates:"
-msgstr ""
+msgstr "به‌روزرسانی‌ها:"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
+"استفاده از پنجره‌های بازشوی Chac Mool TL (سبک کلاسیک) به جای اعلان‌های سیستم"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
-msgstr ""
+msgstr "پنل کاربر:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
-msgstr ""
+msgstr "رویدادهای کاربران:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
-msgstr ""
+msgstr "رنگ‌ها و سبک پنجره:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
-msgstr ""
+msgstr "کلید API شما"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your bubbles:"
-msgstr ""
+msgstr "حباب‌های شما:"
 
 #: gui/qt6ui/Preferences.py
 msgid "after"
-msgstr ""
+msgstr "پس از"
 
 #: gui/qt6ui/Preferences.py
 msgid "minutes"
-msgstr ""
+msgstr "دقیقه"
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
-msgstr ""
+msgstr "ابزارکی برای نمایش پیام‌های گفتگو"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
-msgstr ""
+msgstr "افزودن به شکلک‌های من"
 
 #: gui/qt6ui/TextBox.py
 msgid "Clear selection"
-msgstr ""
+msgstr "پاک کردن انتخاب"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
-msgstr ""
+msgstr "ذخیره فایل رمزگذاری‌شده ممکن نشد: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
-msgstr ""
+msgstr "ذخیره فایل رمزگذاری‌شده ممکن نشد: کتابخانه رمزگذاری وجود ندارد"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
-msgstr ""
+msgstr "ذخیره فایل ممکن نشد: %s"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Delete %d selected..."
-msgstr ""
+msgstr "حذف %d مورد انتخاب‌شده..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
-msgstr ""
+msgstr "حذف..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
-msgstr ""
+msgstr "هدایت..."
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
-msgstr ""
+msgstr "هدایت‌شده از %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Monospace"
-msgstr ""
+msgstr "هم‌عرض"
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
-msgstr ""
+msgstr "واکنش‌های بیشتر..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Quote"
-msgstr ""
+msgstr "نقل قول"
 
 #: gui/qt6ui/TextBox.py
 msgid "React"
-msgstr ""
+msgstr "واکنش"
 
 #: gui/qt6ui/TextBox.py
 msgid "Remove my reaction"
-msgstr ""
+msgstr "حذف واکنش من"
 
 #: gui/qt6ui/TextBox.py
 msgid "Reply"
-msgstr ""
+msgstr "پاسخ"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
-msgstr ""
+msgstr "در %s ذخیره شد"
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
-msgstr ""
+msgstr "انتخاب"
 
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
-msgstr ""
+msgstr "اسپویلر"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
-msgstr ""
+msgstr "خط‌خورده"
 
 #: gui/qt6ui/TextBox.py
 msgid "Underline"
-msgstr ""
+msgstr "زیرخط‌دار"
 
 #: gui/qt6ui/TextBox.py
 msgid "Unselect"
-msgstr ""
+msgstr "لغو انتخاب"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
-msgstr ""
+msgstr "نمایش/پنهان"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows an icon next to the clock"
-msgstr ""
+msgstr "نمادی کنار ساعت نشان می‌دهد"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
-msgstr ""
+msgstr "اعلان‌ها را به‌صورت پیام‌های نماد کنار ساعت نشان می‌دهد"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
-msgstr ""
+msgstr "برای تنظیم پیام خود اینجا کلیک کنید"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
-msgstr ""
+msgstr "برای تنظیم نام مستعار خود اینجا کلیک کنید"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
-msgstr ""
+msgstr "(متوقف‌شده)"
 
 #: plugins/nowplaying/plugin.py
 msgid "Automatic (whatever is playing)"
-msgstr ""
+msgstr "خودکار (هر چه در حال پخش است)"
 
 #: plugins/nowplaying/plugin.py
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
 msgstr ""
+"در حال حاضر هیچ پخش‌کننده‌ای پیدا نشد. پخش‌کننده خود را باز کنید و چیزی پخش "
+"کنید، یا نام آن را بنویسید."
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"
-msgstr ""
+msgstr "پخش‌کننده‌ای که دنبال شود:"
 
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
-msgstr ""
+msgstr "پخش‌کننده‌هایی که اکنون پیدا شدند:"
 
 #: plugins/nowplaying/plugin.py
 msgid "What I'm listening to"
-msgstr ""
+msgstr "آنچه گوش می‌دهم"
 
 #: plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
-msgstr ""
+msgstr "پیش‌نمایش تلگرام"
 
 #: plugins/tiktok_preview/plugin.py
 msgid "TikTok preview"
-msgstr ""
+msgstr "پیش‌نمایش TikTok"
 
 #: plugins/youtube_preview/plugin.py
 msgid "YouTube preview"
-msgstr ""
+msgstr "پیش‌نمایش YouTube"
