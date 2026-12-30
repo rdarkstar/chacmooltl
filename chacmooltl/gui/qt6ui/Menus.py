@@ -224,7 +224,8 @@ class ContactMenu(QMenu):
         def separator():
             self._contact_actions.append(self.addSeparator())
 
-        if has(Session.SERVICE_CONTACT_MANAGING):
+        if has(Session.SERVICE_CONTACT_MANAGING) and \
+                getattr(session, 'contact_menu_add', True):
             add(_('Add'), handler.on_add_contact_selected,
                 _std_icon(QStyle.SP_FileDialogNewFolder))
         self.block = self.unblock = None

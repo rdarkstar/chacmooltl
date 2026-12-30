@@ -134,6 +134,9 @@ class Session(e3.Session):
     # la información del contacto no muestra «Historial de mensajes»
     # (mensajes personales): ya está el historial de conversaciones
     personal_message_history = False
+    # Acciones > Contacto no repite «Agregar» (ya está Acciones > Agregar
+    # contacto...)
+    contact_menu_add = False
 
     def formatted_html(self, text, ranges):
         '''el HTML de un mensaje con formatos [(formato, inicio, fin)]'''

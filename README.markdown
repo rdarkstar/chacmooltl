@@ -14,7 +14,7 @@ el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 reconocimiento a sus autores (ver [Créditos](#créditos--credits)); el código
 sigue bajo la misma licencia GPL.
 
-> **Estado:** en desarrollo (versión 0.12.6). Ya hay paquetes para Windows,
+> **Estado:** en desarrollo (versión 0.12.7). Ya hay paquetes para Windows,
 > Flatpak y Debian/Ubuntu (ver [Instalar](#instalar)), todavía en pruebas.
 > Ya no incluye el protocolo de MSN (Escargot).
 
@@ -93,6 +93,8 @@ El número de versión sube así: un cambio importante (algo nuevo que se
 nota) aumenta el número después del primer punto (0.**11**.0); un arreglo o
 cambio pequeño, el que va después del segundo punto (0.11.**1**).
 
+* **0.12.7** — En Telegram, Acciones > Contacto ya no repite «Agregar»
+  (está Acciones > Agregar contacto...).
 * **0.12.6** — En Telegram, la información de un contacto ya no muestra la
   pestaña «Historial de mensajes» (está «Historial de conversaciones»).
 * **0.12.5** — En Telegram, «Copiar información de contacto» ofrece «ID»
@@ -219,7 +221,7 @@ of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
 **Python 3** with a **Qt 6** interface. Its full history and credit to its
 authors are kept; the code remains under the same GPL license.
 
-> **Status:** in development (version 0.12.6). There are packages for
+> **Status:** in development (version 0.12.7). There are packages for
 > Windows, Flatpak and Debian/Ubuntu on the
 > [Releases](https://github.com/rdarkstar/chacmooltl/releases) page, still
 > being tested. The MSN (Escargot) protocol has been removed.
