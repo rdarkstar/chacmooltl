@@ -3,17 +3,17 @@ msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
 "POT-Creation-Date: 2026-12-29 17:51-0600\n"
-"PO-Revision-Date: 2012-09-12 18:13+0000\n"
-"Last-Translator: Hiunn-hué <Unknown>\n"
+"PO-Revision-Date: 2026-12-29 20:03-0600\n"
+"Last-Translator: Hiunn-hué <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Bookmarks: 541,-1,-1,-1,-1,-1,-1,-1,-1,-1\n"
 "X-Poedit-Country: TAIWAN\n"
 "X-Poedit-Language: Chinese\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Poedit-Bookmarks: 541,-1,-1,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: chacmooltl.py
 #, python-format
@@ -22,33 +22,37 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
+"%(name)s 有新版本可用：%(new)s（你的版本是 %(current)s）。\n"
+"\n"
+"要開啟下載頁面嗎？"
 
 #: chacmooltl.py
 #, python-format
 msgid "Could not add %s: %s"
-msgstr ""
+msgstr "無法新增 %s：%s"
 
 #: chacmooltl.py
 msgid "Log in with a QR code"
-msgstr ""
+msgstr "使用 QR 碼登入"
 
 #: chacmooltl.py
 msgid "Login code"
-msgstr ""
+msgstr "登入碼"
 
 #: chacmooltl.py
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
+"Telegram 不會把登入碼傳送到此程式。請在手機上開啟 Telegram，前往「設定 > 裝置 > 連結桌面裝置」，然後掃描此 QR 碼。"
 
 #: chacmooltl.py
 msgid "Two-step verification"
-msgstr ""
+msgstr "兩步驟驗證"
 
 #: chacmooltl.py
 msgid "Use a QR code instead"
-msgstr ""
+msgstr "改用 QR 碼"
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
 #, python-format
@@ -81,11 +85,11 @@ msgstr "離線"
 
 #: e3/common/gifsearch.py
 msgid "The GIF service rejected the API key"
-msgstr ""
+msgstr "GIF 服務拒絕了 API 金鑰"
 
 #: e3/common/gifsearch.py
 msgid "Too many searches; try again later"
-msgstr ""
+msgstr "搜尋次數過多；請稍後再試"
 
 #: e3/common/notification.py
 msgid "File transfer canceled"
@@ -113,90 +117,90 @@ msgstr "正在輸入訊息"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
-msgstr ""
+msgstr "你好！我把你加進了我的 Telegram 聯絡人。"
 
 #: e3/telegram/Session.py
 msgid "Password (optional)"
-msgstr ""
+msgstr "密碼（選填）"
 
 #: e3/telegram/Session.py
 msgid "Phone (+52...) or @username"
-msgstr ""
+msgstr "電話（+886...）或 @使用者名稱"
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
-msgstr ""
+msgstr "電話號碼（+886...）"
 
 #: e3/telegram/Session.py e3/telegram/Worker.py
 msgid "Saved Messages"
-msgstr ""
+msgstr "儲存的訊息"
 
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
-msgstr ""
+msgstr "Telegram 不傳送邀請：聯絡人會儲存到你的通訊錄並收到這則訊息，讓對方能把你加進他的通訊錄。"
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
-msgstr ""
+msgstr "兩步驟驗證密碼（如有）"
 
 #: e3/telegram/Session.py
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
-msgstr ""
+msgstr "輸入含國碼的電話號碼（+886912345678）或 Telegram @使用者名稱"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
-msgstr ""
+msgstr "（訊息無法使用）"
 
 #: e3/telegram/Worker.py e3/telegram/calls.py
 msgid "Calls are not available"
-msgstr ""
+msgstr "無法使用通話"
 
 #: e3/telegram/Worker.py
 msgid "Canceled call"
-msgstr ""
+msgstr "已取消的通話"
 
 #: e3/telegram/Worker.py
 msgid "Canceled video call"
-msgstr ""
+msgstr "已取消的視訊通話"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
-msgstr ""
+msgstr "連線中斷"
 
 #: e3/telegram/Worker.py
 msgid "Could not connect to Telegram"
-msgstr ""
+msgstr "無法連線到 Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
-msgstr ""
+msgstr "無法登入 Telegram：%s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not react to the message: %s"
-msgstr ""
+msgstr "無法回應該訊息：%s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not start Telegram: %s"
-msgstr ""
+msgstr "無法啟動 Telegram：%s"
 
 #: e3/telegram/Worker.py
 msgid "Declined call"
-msgstr ""
+msgstr "已拒絕的通話"
 
 #: e3/telegram/Worker.py
 msgid "Declined video call"
-msgstr ""
+msgstr "已拒絕的視訊通話"
 
 #: e3/telegram/Worker.py
 msgid "Deleted account"
-msgstr ""
+msgstr "已刪除的帳號"
 
 #: e3/telegram/Worker.py gui/qt6ui/Preferences.py
 msgid "General"
@@ -204,438 +208,440 @@ msgstr "一般"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
-msgstr ""
+msgstr "群組和頻道"
 
 #: e3/telegram/Worker.py
 msgid "Incoming call"
-msgstr ""
+msgstr "來電"
 
 #: e3/telegram/Worker.py
 msgid "Incoming video call"
-msgstr ""
+msgstr "視訊來電"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
-msgstr ""
+msgstr "最後上線"
 
 #: e3/telegram/Worker.py
 msgid "Link"
-msgstr ""
+msgstr "連結"
 
 #: e3/telegram/Worker.py
 msgid "Login canceled"
-msgstr ""
+msgstr "登入已取消"
 
 #: e3/telegram/Worker.py
 msgid "Members"
-msgstr ""
+msgstr "成員"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
-msgstr ""
+msgstr "訊息已轉傳給 %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "Missed call"
-msgstr ""
+msgstr "未接來電"
 
 #: e3/telegram/Worker.py
 msgid "Missed video call"
-msgstr ""
+msgstr "未接視訊通話"
 
 #: e3/telegram/Worker.py
 msgid "Not visible"
-msgstr ""
+msgstr "不可見"
 
 #: e3/telegram/Worker.py
 msgid "Online now"
-msgstr ""
+msgstr "目前在線"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing call"
-msgstr ""
+msgstr "撥出通話"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing video call"
-msgstr ""
+msgstr "撥出視訊通話"
 
 #: e3/telegram/Worker.py
 msgid "Phone"
-msgstr ""
+msgstr "電話"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr ""
+msgstr "Telegram 要求等待 %d 分鐘後再試。"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
-msgstr ""
+msgstr "Telegram 不接受該電話號碼。"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
-msgstr ""
+msgstr "Telegram 未接受登入。請再試一次。"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not return the new group"
-msgstr ""
+msgstr "Telegram 沒有回傳新群組"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not send the file"
-msgstr ""
+msgstr "Telegram 沒有傳送檔案"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
-msgstr ""
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
+msgstr "Telegram 需要程式金鑰（api_id 和 api_hash）。請到 my.telegram.org 取得並儲存到 %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
-msgstr ""
+msgstr "Telegram 已透過簡訊傳送代碼給你。請在此輸入："
 
 #: e3/telegram/Worker.py
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
-msgstr ""
+msgstr "Telegram 已在其 App 中傳送代碼給你（請查看手機或其他裝置）。請在此輸入："
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
-msgstr ""
+msgstr "Telegram 已傳送登入碼給你。請在此輸入："
 
 #: e3/telegram/Worker.py
 msgid "That code is not right. Write it again:"
-msgstr ""
+msgstr "代碼不正確。請重新輸入："
 
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
-msgstr ""
+msgstr "該號碼沒有 Telegram 帳號。請先在 Telegram App 中建立。"
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
-msgstr ""
+msgstr "密碼不正確。請重新輸入："
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
-msgstr ""
+msgstr "代碼已過期。請重新登入。"
 
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
-msgstr ""
+msgstr "檔案 %s 未傳送：%s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be forwarded to %s: %s"
-msgstr ""
+msgstr "無法將訊息轉傳給 %s：%s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be sent: %s"
-msgstr ""
+msgstr "無法傳送訊息：%s"
 
 #: e3/telegram/Worker.py
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
+"要使用 Telegram，請安裝 Telethon 函式庫（套件 python3-telethon，或：pip install telethon）。"
 
 #: e3/telegram/Worker.py
 msgid "Topic"
-msgstr ""
+msgstr "話題"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
-msgstr ""
+msgstr "未知"
 
 #: e3/telegram/Worker.py
 msgid "Username"
-msgstr ""
+msgstr "使用者名稱"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
-msgstr ""
+msgstr "請輸入含國碼的電話號碼，例如 +886912345678"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "You"
-msgstr ""
+msgstr "你"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
-msgstr ""
+msgstr "你的帳號啟用了兩步驟驗證。請輸入密碼："
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
+msgstr "[音訊]"
 
 #: e3/telegram/Worker.py
 msgid "[Contact]"
-msgstr ""
+msgstr "[聯絡人]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[File: %s]"
-msgstr ""
+msgstr "[檔案：%s]"
 
 #: e3/telegram/Worker.py
 msgid "[File]"
-msgstr ""
+msgstr "[檔案]"
 
 #: e3/telegram/Worker.py
 msgid "[GIF]"
-msgstr ""
+msgstr "[GIF]"
 
 #: e3/telegram/Worker.py
 msgid "[Location]"
-msgstr ""
+msgstr "[位置]"
 
 #: e3/telegram/Worker.py
 msgid "[Photo]"
-msgstr ""
+msgstr "[相片]"
 
 #: e3/telegram/Worker.py
 msgid "[Poll]"
-msgstr ""
+msgstr "[投票]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[Sticker %s]"
-msgstr ""
+msgstr "[貼圖 %s]"
 
 #: e3/telegram/Worker.py
 msgid "[Sticker]"
-msgstr ""
+msgstr "[貼圖]"
 
 #: e3/telegram/Worker.py
 msgid "[Video message]"
-msgstr ""
+msgstr "[視訊訊息]"
 
 #: e3/telegram/Worker.py
 msgid "[Video]"
-msgstr ""
+msgstr "[影片]"
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
-msgstr ""
+msgstr "[語音訊息]"
 
 #: e3/telegram/Worker.py
 msgid "a long time ago"
-msgstr ""
+msgstr "很久以前"
 
 #: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
-msgstr ""
+msgstr "這不是電話號碼或 @使用者名稱"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
-msgstr ""
+msgstr "最後上線 %s"
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
-msgstr ""
+msgstr "未連線到 Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "on %s at %s"
-msgstr ""
+msgstr "%s %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
-msgstr ""
+msgstr "在線"
 
 #: e3/telegram/Worker.py
 msgid "recently"
-msgstr ""
+msgstr "最近"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
+msgstr "某人"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
-msgstr ""
+msgstr "該名稱屬於群組或頻道，而不是個人"
 
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
-msgstr ""
+msgstr "該號碼未使用 Telegram（或不允許他人透過號碼找到）"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the contact was saved, but the message was not sent: %s"
-msgstr ""
+msgstr "聯絡人已儲存，但訊息未傳送：%s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the file is too big (%s)"
-msgstr ""
+msgstr "檔案太大（%s）"
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
-msgstr ""
+msgstr "該訊息已不存在"
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
-msgstr ""
+msgstr "沒有使用該名稱的 Telegram 使用者"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "today at %s"
-msgstr ""
+msgstr "今天 %s"
 
 #: e3/telegram/Worker.py
 msgid "within a month"
-msgstr ""
+msgstr "一個月內"
 
 #: e3/telegram/Worker.py
 msgid "within a week"
-msgstr ""
+msgstr "一週內"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
-msgstr ""
+msgstr "昨天 %s"
 
 #: e3/telegram/calls.py
 msgid "No microphone was found"
-msgstr ""
+msgstr "找不到麥克風"
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
-msgstr ""
+msgstr "找不到喇叭"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
-msgstr ""
+msgstr "此群組中沒有視訊聊天。只有管理員可以發起。"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
-msgstr ""
+msgstr "收到一則來自你不信任的裝置的訊息；該訊息未顯示。你可以在裝置指紋視窗中變更此設定。"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
-msgstr ""
+msgstr "收到一則 OMEMO 加密訊息；要閱讀加密訊息，請安裝 slixmpp-omemo。"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
-msgstr ""
+msgstr "收到一則此裝置無法閱讀的加密訊息（它不是為此裝置加密的）。"
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
+msgstr "驗證失敗"
 
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
-msgstr ""
+msgstr "無法連線到伺服器"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
-msgstr ""
+msgstr "（OMEMO 加密訊息）"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
-msgstr ""
+msgstr "（此裝置無法閱讀的加密訊息）"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "%s answered with an error: %s"
-msgstr ""
+msgstr "%s 回傳了錯誤：%s"
 
 #: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
-msgstr ""
+msgstr "%s 沒有回應"
 
 #: e3/xmpp/muc.py
 msgid "(message from a device you do not trust)"
-msgstr ""
+msgstr "（來自你不信任的裝置的訊息）"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "No group chat service found on %s"
-msgstr ""
+msgstr "在 %s 上找不到群組聊天服務"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
-msgstr ""
+msgstr "找不到伺服器 %s"
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
-msgstr ""
+msgstr "訊息未傳送：%s 沒有支援 OMEMO 加密的裝置。對此聯絡人關閉加密即可不加密傳送。"
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
-msgstr ""
+msgstr "訊息未傳送：%s 沒有支援 OMEMO 加密的裝置。對此聊天室關閉加密即可不加密傳送。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
-msgstr ""
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
+msgstr "訊息未傳送：此聯絡人已開啟加密，但無法使用 OMEMO（請安裝 slixmpp-omemo，或對此聯絡人關閉加密）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
-msgstr ""
+msgstr "訊息未傳送：此聊天室已開啟加密，但無法使用 OMEMO（請安裝 slixmpp-omemo，或對此聊天室關閉加密）。"
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
-msgstr ""
+msgstr "訊息未傳送：無法加密（%s）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
-msgstr ""
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
+msgstr "訊息未傳送：有一台新裝置你尚未做出決定（請在鎖頭選單中查看裝置指紋）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
-msgstr ""
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
+msgstr "訊息未傳送：聊天室裡沒有其他可加密的對象。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
-msgstr ""
+msgstr "訊息未傳送：此聊天室不允許 OMEMO 加密（必須僅限成員並顯示參與者的真實位址）。對此聊天室關閉加密即可不加密傳送。"
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
-msgstr ""
+msgstr "缺少加密函式庫"
 
 #: e3/xmpp/upload.py
 #, python-format
 msgid "the file is too big for your server (the limit is %s)"
-msgstr ""
+msgstr "檔案對你的伺服器來說太大（上限為 %s）"
 
 #: e3/xmpp/upload.py
 msgid "the server does not offer https uploads"
-msgstr ""
+msgstr "伺服器不提供 https 上傳"
 
 #: e3/xmpp/upload.py
 msgid "your server does not offer file uploads"
-msgstr ""
+msgstr "你的伺服器不提供檔案上傳"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
@@ -682,23 +688,23 @@ msgstr "刪除"
 #: gui/base/Conversation.py
 #, python-format
 msgid "Delete %d messages?"
-msgstr ""
+msgstr "刪除 %d 則訊息？"
 
 #: gui/base/Conversation.py
 msgid "Delete for everyone"
-msgstr ""
+msgstr "為所有人刪除"
 
 #: gui/base/Conversation.py
 msgid "Delete for me"
-msgstr ""
+msgstr "僅為我刪除"
 
 #: gui/base/Conversation.py
 msgid "Delete messages"
-msgstr ""
+msgstr "刪除訊息"
 
 #: gui/base/Conversation.py
 msgid "Delete this message?"
-msgstr ""
+msgstr "刪除這則訊息？"
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
@@ -706,7 +712,7 @@ msgstr "傳送訊息時發生錯誤"
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
-msgstr ""
+msgstr "轉傳給..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
@@ -714,69 +720,73 @@ msgstr "群組聊天"
 
 #: gui/base/Conversation.py
 msgid "In this group you can only delete your own messages."
-msgstr ""
+msgstr "在此群組中你只能刪除自己的訊息。"
 
 #: gui/base/Conversation.py
 msgid "It will be deleted for everyone in the group."
-msgstr ""
+msgstr "它將為群組中的所有人刪除。"
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
-msgstr ""
+msgstr "已對此聯絡人關閉 OMEMO 加密：訊息將不加密傳送。"
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
-msgstr ""
+msgstr "已對此聊天室關閉 OMEMO 加密：訊息將不加密傳送。"
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
-msgstr ""
+msgstr "已對此聯絡人開啟 OMEMO 加密。"
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this room."
-msgstr ""
+msgstr "已對此聊天室開啟 OMEMO 加密。"
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "The messages could not be deleted: %s"
-msgstr ""
+msgstr "無法刪除訊息：%s"
 
 #: gui/base/Conversation.py
 msgid "They will be deleted for everyone in the group."
-msgstr ""
+msgstr "它們將為群組中的所有人刪除。"
 
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
+"此聊天室無法使用 OMEMO 加密。OMEMO "
+"會為每個人的裝置加密，因此聊天室必須僅限成員並顯示參與者的真實位址（非匿名）。聊天室擁有者可以在聊天室設定中變更。"
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
+"要使用 OMEMO 加密對話，請安裝 slixmpp-omemo 並重新啟動 Chac Mool TL：\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Conversation.py
 msgid "You can delete it only for you, or for everyone in the chat."
-msgstr ""
+msgstr "你可以僅為自己刪除，或為聊天中的所有人刪除。"
 
 #: gui/base/Conversation.py
 msgid "You can delete them only for you, or for everyone in the chat."
-msgstr ""
+msgstr "你可以僅為自己刪除，或為聊天中的所有人刪除。"
 
 #: gui/base/Handler.py
 #, python-format
 msgid "\"%s\" is not a valid contact address.\n"
-msgstr ""
+msgstr "「%s」不是有效的聯絡人位址。\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
@@ -794,11 +804,11 @@ msgstr "確定要刪除 %s 群組？"
 
 #: gui/base/Handler.py
 msgid "Could not check for updates. Try again later."
-msgstr ""
+msgstr "無法檢查更新。請稍後再試。"
 
 #: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
-msgstr ""
+msgstr "加入群組聊天"
 
 #: gui/base/Handler.py
 #, python-format
@@ -806,10 +816,12 @@ msgid ""
 "New version available: %(ver)s\n"
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
+"有新版本可用：%(ver)s\n"
+"請從<a href=\"%(web)s\">Chac Mool 發行頁面</a>下載。"
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
-msgstr ""
+msgstr "在聊天室中的暱稱"
 
 #: gui/base/Handler.py
 msgid "No contact selected"
@@ -829,19 +841,19 @@ msgstr "目前沒有任何更新"
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
-msgstr ""
+msgstr "聊天室位址（例如 room@conference.server）"
 
 #: gui/base/Handler.py
 msgid "Write it like user@server.org"
-msgstr ""
+msgstr "格式如 user@server.org"
 
 #: gui/base/Handler.py
 msgid "Write the message for the contact."
-msgstr ""
+msgstr "輸入給聯絡人的訊息。"
 
 #: gui/base/Handler.py
 msgid "Write the name to save the contact with."
-msgstr ""
+msgstr "輸入儲存聯絡人所用的名稱。"
 
 #: gui/base/Handler.py
 msgid "translator-credits"
@@ -886,11 +898,11 @@ msgid ""
 "Applies to every link preview (YouTube, TikTok, X, Telegram). Without "
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
-msgstr ""
+msgstr "適用於所有連結預覽（YouTube、TikTok、X、Telegram）。不顯示縮圖時只顯示標題和作者。僅對新訊息生效。"
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
-msgstr ""
+msgstr "在連結預覽中顯示縮圖"
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
@@ -899,12 +911,12 @@ msgstr "刪除使用者時發生錯誤"
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Download %s"
-msgstr ""
+msgstr "下載 %s"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Encrypted file: %s"
-msgstr ""
+msgstr "加密檔案：%s"
 
 #: gui/base/MarkupParser.py
 msgid "view more"
@@ -916,27 +928,27 @@ msgstr "找不到 Sounds.plist"
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
-msgstr ""
+msgstr "不在時鐘旁顯示任何圖示。"
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
-msgstr ""
+msgstr "無圖示"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
-msgstr ""
+msgstr "Luna（經典）"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna M"
-msgstr ""
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"
-msgstr ""
+msgstr "系統"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
-msgstr ""
+msgstr "新增"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -973,12 +985,12 @@ msgstr "沒有選擇圖片"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
-msgstr ""
+msgstr "確定"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
@@ -986,11 +998,11 @@ msgstr "全部移除"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
-msgstr ""
+msgstr "選取圖片區域"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
-msgstr ""
+msgstr "大小"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
@@ -998,7 +1010,7 @@ msgstr "系統圖示"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
-msgstr ""
+msgstr "該檔案不是有效的圖片"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
@@ -1007,130 +1019,130 @@ msgstr "曾用過的圖示"
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d participants"
-msgstr ""
+msgstr "%d 位參與者"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
-msgstr ""
+msgstr "%s 拒絕了通話"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
-msgstr ""
+msgstr "%s 正在進行另一通通話"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 msgid "1 participant"
-msgstr ""
+msgstr "1 位參與者"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer"
-msgstr ""
+msgstr "接聽"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer with video"
-msgstr ""
+msgstr "視訊接聽"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call - %s"
-msgstr ""
+msgstr "通話 - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Call ended"
-msgstr ""
+msgstr "通話已結束"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call ended (%s)"
-msgstr ""
+msgstr "通話已結束（%s）"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Calling..."
-msgstr ""
+msgstr "正在撥號..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Connecting..."
-msgstr ""
+msgstr "正在連線..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Could not join the video chat"
-msgstr ""
+msgstr "無法加入視訊聊天"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Decline"
-msgstr ""
+msgstr "拒絕"
 
 #: gui/qt6ui/CallWindow.py
 msgid "End for everyone"
-msgstr ""
+msgstr "為所有人結束"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "End the video chat for everyone in %s?"
-msgstr ""
+msgstr "要為 %s 中的所有人結束視訊聊天嗎？"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Hang up"
-msgstr ""
+msgstr "掛斷"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Incoming call - %s"
-msgstr ""
+msgstr "來電 - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming call..."
-msgstr ""
+msgstr "來電..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming video call..."
-msgstr ""
+msgstr "視訊來電..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Leave"
-msgstr ""
+msgstr "離開"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Mute"
-msgstr ""
+msgstr "靜音"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The call failed"
-msgstr ""
+msgstr "通話失敗"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The video chat ended"
-msgstr ""
+msgstr "視訊聊天已結束"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera off"
-msgstr ""
+msgstr "關閉攝影機"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera on"
-msgstr ""
+msgstr "開啟攝影機"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Unmute"
-msgstr ""
+msgstr "取消靜音"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Video chat - %s"
-msgstr ""
+msgstr "視訊聊天 - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You left the video chat"
-msgstr ""
+msgstr "你已離開視訊聊天"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You were removed from the video chat"
-msgstr ""
+msgstr "你已被移出視訊聊天"
 
 #: gui/qt6ui/CallWindow.py
 msgid "microphone muted"
-msgstr ""
+msgstr "麥克風已靜音"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
@@ -1201,7 +1213,7 @@ msgstr "無對話紀錄"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
-msgstr ""
+msgstr "重新整理"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Save"
@@ -1209,12 +1221,12 @@ msgstr "儲存"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
-msgstr ""
+msgstr "儲存對話記錄"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Search:"
@@ -1222,7 +1234,7 @@ msgstr "搜尋："
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
-msgstr ""
+msgstr "試算表（CSV）"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
@@ -1236,7 +1248,7 @@ msgstr "狀態記錄"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Text"
-msgstr ""
+msgstr "文字"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
@@ -1244,7 +1256,7 @@ msgstr "訊息量太大，無法全部顯示"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Web page"
-msgstr ""
+msgstr "網頁"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
@@ -1252,7 +1264,7 @@ msgstr "是"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "history"
-msgstr ""
+msgstr "記錄"
 
 #: gui/qt6ui/ContactList.py
 msgid "No group"
@@ -1264,15 +1276,15 @@ msgstr "上線"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Account (@user or phone)"
-msgstr ""
+msgstr "帳號（@使用者 或電話）"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Add line"
-msgstr ""
+msgstr "新增行"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Advanced: edit the format by hand"
-msgstr ""
+msgstr "進階：手動編輯格式"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
@@ -1280,7 +1292,7 @@ msgstr "套用"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "At work"
-msgstr ""
+msgstr "工作中"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid ""
@@ -1289,43 +1301,46 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
+"可用欄位：名稱可用 [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL]，群組可用 [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT]；可用"
+" [$b] [$i] [$small] [$COLOR=#rrggbb] 及其結束標記（[$/b]...）設定格式。"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
-msgstr ""
+msgstr "粗體"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color"
-msgstr ""
+msgstr "選擇顏色"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color..."
-msgstr ""
+msgstr "選擇顏色..."
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Classic"
-msgstr ""
+msgstr "經典"
 
 #: gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "Color: %s"
-msgstr ""
+msgstr "顏色：%s"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Compact"
-msgstr ""
+msgstr "緊湊"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Contacts: what each line shows"
-msgstr ""
+msgstr "聯絡人：每行顯示的內容"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Detailed"
-msgstr ""
+msgstr "詳細"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Friends"
-msgstr ""
+msgstr "好友"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Group format"
@@ -1333,23 +1348,23 @@ msgstr "群組格式"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Groups"
-msgstr ""
+msgstr "群組"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
-msgstr ""
+msgstr "斜體"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Merry Christmas :)"
-msgstr ""
+msgstr "聖誕快樂 :)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move down"
-msgstr ""
+msgstr "下移"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move up"
-msgstr ""
+msgstr "上移"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
@@ -1358,15 +1373,15 @@ msgstr "名稱"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online)"
-msgstr ""
+msgstr "名稱（在線）"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online/total)"
-msgstr ""
+msgstr "名稱（在線/總數）"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name only"
-msgstr ""
+msgstr "僅名稱"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Nick format"
@@ -1378,11 +1393,11 @@ msgstr "個人訊息"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Preview"
-msgstr ""
+msgstr "預覽"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Quick style:"
-msgstr ""
+msgstr "快速樣式："
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
@@ -1390,33 +1405,33 @@ msgstr "重設"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Show it next to the previous one"
-msgstr ""
+msgstr "顯示在上一項旁邊"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Small"
-msgstr ""
+msgstr "小"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Theme color"
-msgstr ""
+msgstr "主題顏色"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "same line"
-msgstr ""
+msgstr "同一行"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
+msgstr "已載入 %d 則較早的訊息；向上捲動即可閱讀"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
-msgstr ""
+msgstr "%s 正在輸入..."
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
@@ -1428,12 +1443,12 @@ msgstr "無法新增表情符號"
 
 #: gui/qt6ui/Conversation.py
 msgid "Cancel the reply"
-msgstr ""
+msgstr "取消回覆"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
-msgstr ""
+msgstr "無法載入較早的訊息：%s"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
@@ -1458,68 +1473,68 @@ msgstr "%s 拒絕傳送檔案"
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
-msgstr ""
+msgstr "GIF 搜尋已關閉或沒有 API 金鑰。你可以在「偏好設定 > 一般」中設定。"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
-msgstr ""
+msgstr "加入"
 
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
-msgstr ""
+msgstr "載入較早的訊息"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
-msgstr ""
+msgstr "正在載入..."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
 msgid "Open"
-msgstr ""
+msgstr "開啟"
 
 #: gui/qt6ui/Conversation.py
 msgid "Replying to"
-msgstr ""
+msgstr "回覆"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
-msgstr ""
+msgstr "傳送"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send the message"
-msgstr ""
+msgstr "傳送訊息"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Sending of %s canceled"
-msgstr ""
+msgstr "已取消傳送 %s"
 
 #: gui/qt6ui/Conversation.py
 msgid "There are no older messages"
-msgstr ""
+msgstr "沒有更早的訊息"
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
-msgstr ""
+msgstr "此聊天室不在伺服器上保存訊息"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topic:"
-msgstr ""
+msgstr "話題："
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
-msgstr ""
+msgstr "話題"
 
 #: gui/qt6ui/Conversation.py
 msgid "Video chat in progress"
-msgstr ""
+msgstr "視訊聊天進行中"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
-msgstr ""
+msgstr "正在連線"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
-msgstr ""
+msgstr "關於"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
@@ -1527,15 +1542,15 @@ msgstr "同意傳送檔案"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
-msgstr ""
+msgstr "位址"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Administrator"
-msgstr ""
+msgstr "管理員"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
-msgstr ""
+msgstr "隸屬關係"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
@@ -1543,11 +1558,11 @@ msgstr "平均速度："
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Banned"
-msgstr ""
+msgstr "已封鎖"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Birthday"
-msgstr ""
+msgstr "生日"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block contact"
@@ -1563,15 +1578,15 @@ msgstr "取消傳送檔案"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
-msgstr ""
+msgstr "已取消"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this contact has OMEMO encryption..."
-msgstr ""
+msgstr "正在檢查此聯絡人是否支援 OMEMO 加密..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this room allows OMEMO encryption..."
-msgstr ""
+msgstr "正在檢查此聊天室是否允許 OMEMO 加密..."
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
@@ -1597,7 +1612,7 @@ msgstr "關閉檔案傳送"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
-msgstr ""
+msgstr "已完成"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
@@ -1613,41 +1628,41 @@ msgstr "複製個人訊息"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Device fingerprints..."
-msgstr ""
+msgstr "裝置指紋..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
-msgstr ""
+msgstr "加密"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
-msgstr ""
+msgstr "此聊天室已開啟加密，但聊天室已不再允許加密：訊息將不會傳送。按一下可對此聊天室關閉加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
-msgstr ""
+msgstr "要求加密，但此聯絡人不支援 OMEMO 加密：訊息將不會傳送。按一下可對此聯絡人關閉加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
-msgstr ""
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+msgstr "此聯絡人要求加密，但無法使用 OMEMO：訊息將不會傳送。請安裝 slixmpp-omemo 或按一下以關閉加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
-msgstr ""
+msgstr "失敗"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Format the selected text (bold, italic, spoiler...)"
-msgstr ""
+msgstr "設定所選文字的格式（粗體、斜體、暴雷...）"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
-msgstr ""
+msgstr "已被聊天室隱藏"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
@@ -1659,12 +1674,12 @@ msgstr "隱藏/顯示個人圖示"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "How to enable OMEMO encryption..."
-msgstr ""
+msgstr "如何開啟 OMEMO 加密..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
-msgstr ""
+msgstr "關於 %s 的資訊"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
@@ -1672,22 +1687,22 @@ msgstr "邀請連絡人"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Member"
-msgstr ""
+msgstr "成員"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
-msgstr ""
+msgstr "訊息以不加密方式傳送。按一下可開啟 OMEMO 加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
-msgstr ""
+msgstr "傳送到此聊天室的訊息未加密。按一下可開啟 OMEMO 加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
-msgstr ""
+msgstr "主持人"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1695,19 +1710,19 @@ msgstr "暱稱"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
-msgstr ""
+msgstr "無"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
-msgstr ""
+msgstr "無法使用 OMEMO 加密：請安裝 slixmpp-omemo。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
-msgstr ""
+msgstr "此聊天室已開啟 OMEMO 加密。按一下可關閉。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
-msgstr ""
+msgstr "OMEMO 加密已開啟。按一下可對此聯絡人關閉。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1719,31 +1734,31 @@ msgstr "開啟資料夾"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Operating system"
-msgstr ""
+msgstr "作業系統"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Owner"
-msgstr ""
+msgstr "擁有者"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participant"
-msgstr ""
+msgstr "參與者"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participants"
-msgstr ""
+msgstr "參與者"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
-msgstr ""
+msgstr "圖片和參與者清單"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Private chat"
-msgstr ""
+msgstr "私人聊天"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Program"
-msgstr ""
+msgstr "程式"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
@@ -1751,7 +1766,7 @@ msgstr "拒絕傳送檔案"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Remove formatting"
-msgstr ""
+msgstr "清除格式"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
@@ -1759,23 +1774,23 @@ msgstr "傳送來電震動"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Resource"
-msgstr ""
+msgstr "資源"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"
-msgstr ""
+msgstr "角色"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font (only for me)"
-msgstr ""
+msgstr "選擇字型（僅對我）"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font color (only for me)"
-msgstr ""
+msgstr "選擇字型顏色（僅對我）"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
-msgstr ""
+msgstr "傳送 GIF"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send a file"
@@ -1791,9 +1806,9 @@ msgstr "顯示個人圖示"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
-msgstr ""
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
+msgstr "顯示聯絡人和你的圖片的側邊欄。在群組對話中，它會顯示參與者清單及其狀態。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1801,27 +1816,28 @@ msgstr "狀態："
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
-msgstr ""
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
+msgstr "此聯絡人不支援 OMEMO 加密：訊息以不加密方式傳送。按一下可仍然要求加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
-msgstr ""
+"the real addresses of its participants. Messages are sent without "
+"encryption."
+msgstr "此聊天室不允許 OMEMO 加密：必須僅限成員並顯示參與者的真實位址。訊息以不加密方式傳送。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
-msgstr ""
+msgstr "正在傳輸"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption off"
-msgstr ""
+msgstr "關閉加密"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption on"
-msgstr ""
+msgstr "開啟加密"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
@@ -1829,23 +1845,23 @@ msgstr "取消封鎖聯絡人"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video call"
-msgstr ""
+msgstr "視訊通話"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video chat"
-msgstr ""
+msgstr "視訊聊天"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
-msgstr ""
+msgstr "訪客"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Voice call"
-msgstr ""
+msgstr "語音通話"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
-msgstr ""
+msgstr "等待中"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
@@ -1853,11 +1869,11 @@ msgstr "網站"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Why this room is not encrypted..."
-msgstr ""
+msgstr "為什麼此聊天室未加密..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
-msgstr ""
+msgstr "複製"
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
 msgid "Debug"
@@ -1870,11 +1886,11 @@ msgstr "篩選"
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "About %s"
-msgstr ""
+msgstr "關於 %s"
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
+msgstr "接受勾選項"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Account"
@@ -1894,7 +1910,7 @@ msgstr "修改個人資料"
 
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 #: gui/qt6ui/Dialog.py
 msgid "Confirm"
@@ -1906,15 +1922,15 @@ msgstr "連絡人別名"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
-msgstr ""
+msgstr "致謝"
 
 #: gui/qt6ui/Dialog.py
 msgid "Decide later"
-msgstr ""
+msgstr "稍後決定"
 
 #: gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
-msgstr ""
+msgstr "探索聊天室..."
 
 #: gui/qt6ui/Dialog.py
 msgid "Error!"
@@ -1942,7 +1958,7 @@ msgstr "邀請朋友"
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
+msgstr "授權條款"
 
 #: gui/qt6ui/Dialog.py
 msgid "Message:"
@@ -1958,7 +1974,7 @@ msgstr "暱稱："
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
-msgstr ""
+msgstr "選填"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"
@@ -1975,11 +1991,11 @@ msgstr "偏好設定"
 
 #: gui/qt6ui/Dialog.py
 msgid "Question"
-msgstr ""
+msgstr "問題"
 
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
-msgstr ""
+msgstr "全部拒絕"
 
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
@@ -1987,11 +2003,11 @@ msgstr "重新命名群組"
 
 #: gui/qt6ui/Dialog.py
 msgid "Required"
-msgstr ""
+msgstr "必填"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
-msgstr ""
+msgstr "聊天室"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
@@ -2019,24 +2035,24 @@ msgstr "設定別名"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
-msgstr ""
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
+msgstr "這些人把你加進了他們的聯絡人清單。勾選你想加進自己清單的人："
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
-msgstr ""
+msgstr "此視窗在 %s 的 Qt 版本中尚無法使用。"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
-msgstr ""
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
+msgstr "要顯示 QR 碼，請安裝 qrcode 函式庫（套件 python3-qrcode，或：pip install qrcode）。"
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
-msgstr ""
+msgstr "譯者"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
@@ -2064,11 +2080,11 @@ msgstr "警告"
 
 #: gui/qt6ui/Dialog.py
 msgid "room@conference.server"
-msgstr ""
+msgstr "room@conference.server"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Activities"
-msgstr ""
+msgstr "活動"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
@@ -2076,7 +2092,7 @@ msgstr "新增表情符號"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Animals and nature"
-msgstr ""
+msgstr "動物與自然"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
@@ -2088,12 +2104,12 @@ msgstr "變更快速鍵"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
-msgstr ""
+msgstr "無法新增表情：該檔案不是有效的圖片"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
-msgstr ""
+msgstr "刪除自訂表情 %s？"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
@@ -2101,11 +2117,11 @@ msgstr "沒有設定快速鍵"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Flags"
-msgstr ""
+msgstr "旗幟"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Food and drink"
-msgstr ""
+msgstr "食物與飲料"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Image"
@@ -2117,19 +2133,19 @@ msgstr "新的快速鍵"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Objects"
-msgstr ""
+msgstr "物品"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "People"
-msgstr ""
+msgstr "人物"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Recently used"
-msgstr ""
+msgstr "最近使用"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Search emoji (in English)"
-msgstr ""
+msgstr "搜尋表情符號（英文）"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -2145,28 +2161,28 @@ msgstr "小型 (16x16)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Smileys and emotions"
-msgstr ""
+msgstr "笑臉與情感"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Symbols"
-msgstr ""
+msgstr "符號"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Travel and places"
-msgstr ""
+msgstr "旅遊與地點"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
-msgstr ""
+msgstr "無法載入 GIF：%s"
 
 #: gui/qt6ui/GifPicker.py
 msgid "Load more"
-msgstr ""
+msgstr "載入更多"
 
 #: gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
-msgstr ""
+msgstr "找不到 GIF"
 
 #: gui/qt6ui/Login.py
 #, python-format
@@ -2188,7 +2204,7 @@ msgstr "選擇您的網路"
 
 #: gui/qt6ui/Login.py
 msgid "Connect"
-msgstr ""
+msgstr "連線"
 
 #: gui/qt6ui/Login.py
 msgid "Connect now"
@@ -2229,7 +2245,7 @@ msgstr "隱身"
 
 #: gui/qt6ui/Menus.py
 msgid "Add contact..."
-msgstr ""
+msgstr "新增聯絡人..."
 
 #: gui/qt6ui/Menus.py
 msgid "Block"
@@ -2241,7 +2257,7 @@ msgstr "檢查更新"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy room address"
-msgstr ""
+msgstr "複製聊天室位址"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy to group"
@@ -2249,16 +2265,16 @@ msgstr "複製到別的群組"
 
 #: gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
-msgstr ""
+msgstr "刪除已儲存的對話"
 
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
-msgstr ""
+msgstr "刪除此電腦上儲存的與 %s 的對話？"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
-msgstr ""
+msgstr "中斷連線"
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
@@ -2270,19 +2286,19 @@ msgstr "將離線的連絡人分成一組(_R)"
 
 #: gui/qt6ui/Menus.py
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
-msgstr ""
+msgstr "加入群組聊天..."
 
 #: gui/qt6ui/Menus.py
 msgid "Join room"
-msgstr ""
+msgstr "加入聊天室"
 
 #: gui/qt6ui/Menus.py
 msgid "Keep in contact list"
-msgstr ""
+msgstr "保留在聯絡人清單中"
 
 #: gui/qt6ui/Menus.py
 msgid "Move to group"
@@ -2290,7 +2306,7 @@ msgstr "移動到別的群組"
 
 #: gui/qt6ui/Menus.py
 msgid "New group..."
-msgstr ""
+msgstr "新增群組..."
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _group"
@@ -2306,7 +2322,7 @@ msgstr "結束"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from contact list"
-msgstr ""
+msgstr "從聯絡人清單中移除"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from group"
@@ -2342,7 +2358,7 @@ msgstr "以暱稱排序聯絡人"
 
 #: gui/qt6ui/Menus.py
 msgid "This cannot be undone."
-msgstr ""
+msgstr "此動作無法復原。"
 
 #: gui/qt6ui/Menus.py
 msgid "Unblock"
@@ -2391,99 +2407,99 @@ msgstr "網站(_W)"
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
-msgstr ""
+msgstr "%d 個聊天室（%s）"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
-msgstr ""
+msgstr "%s 沒有公開聊天室"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
+msgstr "探索聊天室"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
-msgstr ""
+msgstr "正在 %s 上搜尋聊天室..."
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
-msgstr ""
+msgstr "輸入伺服器後按「搜尋」"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
-msgstr ""
+msgstr "輸入要查詢的伺服器"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
-msgstr ""
+msgstr "要查詢的 XMPP 伺服器："
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
-msgstr ""
+msgstr "server.org 或 conference.server.org"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Choose a photo for the group"
-msgstr ""
+msgstr "為群組選擇一張相片"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Create"
-msgstr ""
+msgstr "建立"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Creating the group..."
-msgstr ""
+msgstr "正在建立群組..."
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Images"
-msgstr ""
+msgstr "圖片"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "Members: %d chosen"
-msgstr ""
+msgstr "成員：已選 %d 人"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Members: choose who to add"
-msgstr ""
+msgstr "成員：選擇要新增的人"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "New group"
-msgstr ""
+msgstr "新增群組"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "That file is not an image"
-msgstr ""
+msgstr "該檔案不是圖片"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "The group could not be created: %s"
-msgstr ""
+msgstr "無法建立群組：%s"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
-msgstr ""
+msgstr "群組已建立，但由於隱私設定，以下人員無法新增：%s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (inactive)"
-msgstr ""
+msgstr "%s（非使用中）"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (this device)"
-msgstr ""
+msgstr "%s（此裝置）"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
-msgstr ""
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
+msgstr "有一則訊息未傳送：有一台新裝置你尚未做出決定。請核對其指紋並將其標記為已驗證（或不信任），然後重新傳送訊息。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2493,96 +2509,98 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
+"將每個指紋與該裝置本身顯示的指紋比對（在 Conversations、Gajim、Dino 或 Monal 中：位於聯絡人詳細資料或 OMEMO "
+"設定）。如果一致，請將其標記為已驗證。驗證某位聯絡人的一台裝置後，該聯絡人的新裝置將不再自動受信任：系統會先詢問你。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
-msgstr ""
+msgstr "複製此指紋"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
-msgstr ""
+msgstr "無法取得裝置。請檢查你是否已連線，然後再試一次。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Device %s"
-msgstr ""
+msgstr "裝置 %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Devices of %s"
-msgstr ""
+msgstr "%s 的裝置"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Do not trust"
-msgstr ""
+msgstr "不信任"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Loading devices..."
-msgstr ""
+msgstr "正在載入裝置..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Mark as verified"
-msgstr ""
+msgstr "標記為已驗證"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
-msgstr ""
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
+msgstr "將此裝置標記為已驗證：請僅在確認指紋與裝置顯示的一致後再這麼做。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
-msgstr ""
+msgstr "新裝置：等待你的決定"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Nobody else in this room has a device with OMEMO."
-msgstr ""
+msgstr "此聊天室中沒有其他人擁有支援 OMEMO 的裝置。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"
-msgstr ""
+msgstr "不信任"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "OMEMO fingerprints: %s"
-msgstr ""
+msgstr "OMEMO 指紋：%s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Saving..."
-msgstr ""
+msgstr "正在儲存..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Stop encrypting for this device and hide its messages."
-msgstr ""
+msgstr "停止為此裝置加密並隱藏其訊息。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
-msgstr ""
+msgstr "此聯絡人沒有支援 OMEMO 的裝置。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This device"
-msgstr ""
+msgstr "此裝置"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Trusted without verifying"
-msgstr ""
+msgstr "未經驗證即信任"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Verified"
-msgstr ""
+msgstr "已驗證"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Your other devices"
-msgstr ""
+msgstr "你的其他裝置"
 
 #: gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
-msgstr ""
+msgstr "已刪除 %d 則儲存的訊息"
 
 #: gui/qt6ui/Preferences.py
 msgid "API key:"
-msgstr ""
+msgstr "API 金鑰："
 
 #: gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
@@ -2590,7 +2608,7 @@ msgstr "對話中使用自動捲軸"
 
 #: gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
+msgstr "也可按 Enter 傳送（Shift+Enter：換行）"
 
 #: gui/qt6ui/Preferences.py
 msgid "Appearance"
@@ -2618,11 +2636,11 @@ msgstr "底部"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom right"
-msgstr ""
+msgstr "右下"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
-msgstr ""
+msgstr "收到的泡泡："
 
 #: gui/qt6ui/Preferences.py
 msgid "Categories"
@@ -2630,7 +2648,7 @@ msgstr "分類"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
-msgstr ""
+msgstr "在我閒置時變更我的狀態"
 
 #: gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
@@ -2654,31 +2672,31 @@ msgstr "對話視窗的圖示尺寸"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation history"
-msgstr ""
+msgstr "對話記錄"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
-msgstr ""
+msgstr "對話視窗：訊息下方"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
-msgstr ""
+msgstr "對話視窗：圖片"
 
 #: gui/qt6ui/Preferences.py
 msgid "Default"
-msgstr ""
+msgstr "預設"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
-msgstr ""
+msgstr "刪除此電腦上為此帳號儲存的所有對話？"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
-msgstr ""
+msgstr "刪除所有已儲存的對話..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Deleting..."
-msgstr ""
+msgstr "正在刪除..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Description"
@@ -2686,7 +2704,7 @@ msgstr "簡介"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
+msgstr "已停用"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
@@ -2702,15 +2720,15 @@ msgstr "檔案傳送"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
-msgstr ""
+msgstr "透過圖示可以開啟視窗、變更狀態或結束。"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
-msgstr ""
+msgstr "GIF"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
+msgstr "GIPHY（需要你自己的 API 金鑰）"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"
@@ -2718,19 +2736,19 @@ msgstr "一般:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
-msgstr ""
+msgstr "時鐘旁的圖示"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
-msgstr ""
+msgstr "如果文字在所選顏色上難以閱讀，會改用白色或黑色顯示。"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
-msgstr ""
+msgstr "如果不勾選，Enter 會換行，訊息需用「傳送」按鈕或 Ctrl+Enter 傳送"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
@@ -2750,7 +2768,7 @@ msgstr "版面配置"
 
 #: gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
-msgstr ""
+msgstr "留空則使用內建金鑰"
 
 #: gui/qt6ui/Preferences.py
 msgid "Left"
@@ -2760,7 +2778,7 @@ msgstr "左側"
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
-msgstr ""
+msgstr "Luna 讓視窗呈現經典即時通訊軟體的配色：米色視窗、藍色選取和圓角按鈕。"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
@@ -2768,15 +2786,15 @@ msgstr "主視窗"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
-msgstr ""
+msgstr "主視窗：聯絡人清單下方"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
-msgstr ""
+msgstr "主視窗：選單下方"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
-msgstr ""
+msgstr "主視窗：你的圖片和名稱下方"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -2824,7 +2842,7 @@ msgstr "連絡人在打字的時候提醒我"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
+msgstr "有新版本時通知"
 
 #: gui/qt6ui/Preferences.py
 msgid "Only when available"
@@ -2864,11 +2882,11 @@ msgstr "外掛程式"
 
 #: gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
-msgstr ""
+msgstr "彈出視窗："
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
+msgstr "位置："
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"
@@ -2876,11 +2894,11 @@ msgstr "右側"
 
 #: gui/qt6ui/Preferences.py
 msgid "Same as the appearance"
-msgstr ""
+msgstr "與外觀相同"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
-msgstr ""
+msgstr "在此電腦上儲存對話記錄"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save files to:"
@@ -2888,15 +2906,15 @@ msgstr "將檔案儲存到："
 
 #: gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
-msgstr ""
+msgstr "開啟對話時顯示的已儲存訊息數"
 
 #: gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
-msgstr ""
+msgstr "GIF 搜尋服務："
 
 #: gui/qt6ui/Preferences.py
 msgid "Seconds:"
-msgstr ""
+msgstr "秒："
 
 #: gui/qt6ui/Preferences.py
 msgid "Select language:"
@@ -2908,15 +2926,15 @@ msgstr "已選取"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sending messages"
-msgstr ""
+msgstr "傳送訊息"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
+msgstr "在對話中顯示以連結傳送的 GIF 和圖片"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
-msgstr ""
+msgstr "顯示「傳送」按鈕"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
@@ -2940,15 +2958,15 @@ msgstr "顯示表情符號"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show me as"
-msgstr ""
+msgstr "將我顯示為"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
-msgstr ""
+msgstr "以彩色泡泡顯示訊息"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show the Chac Mool icon next to the clock"
-msgstr ""
+msgstr "在時鐘旁顯示 Chac Mool 圖示"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
@@ -2956,7 +2974,7 @@ msgstr "顯示使用者面板"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
-msgstr ""
+msgstr "顯示聯絡人正在輸入"
 
 #: gui/qt6ui/Preferences.py
 msgid "Single Window"
@@ -2970,7 +2988,7 @@ msgstr "使用小型對話工具列"
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
-msgstr ""
+msgstr "Chac Mool 的某些部分有多個版本，你可以在這裡選擇使用哪一個。外掛可以新增更多選項。"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
@@ -2998,23 +3016,23 @@ msgstr "分頁式對話視窗"
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
-msgstr ""
+msgstr "語言將在下次開啟程式時變更。"
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
+msgstr "主題與外觀"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
-msgstr ""
+msgstr "此動作無法復原。狀態和暱稱的變更會保留。"
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
-msgstr ""
+msgstr "此桌面環境不會告訴程式你閒置了多久。"
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
-msgstr ""
+msgstr "訊息將顯示為這樣。"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top"
@@ -3022,20 +3040,20 @@ msgstr "頂端"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top right"
-msgstr ""
+msgstr "右上"
 
 #: gui/qt6ui/Preferences.py
 msgid "Try it"
-msgstr ""
+msgstr "試試看"
 
 #: gui/qt6ui/Preferences.py
 msgid "Updates:"
-msgstr ""
+msgstr "更新："
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
-msgstr ""
+msgstr "使用 Chac Mool TL 的彈出視窗（經典樣式）代替系統通知"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
@@ -3047,23 +3065,23 @@ msgstr "使用者事件："
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
-msgstr ""
+msgstr "視窗顏色和樣式："
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
-msgstr ""
+msgstr "你的 API 金鑰"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your bubbles:"
-msgstr ""
+msgstr "你的泡泡："
 
 #: gui/qt6ui/Preferences.py
 msgid "after"
-msgstr ""
+msgstr "之後"
 
 #: gui/qt6ui/Preferences.py
 msgid "minutes"
-msgstr ""
+msgstr "分鐘"
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
@@ -3071,104 +3089,104 @@ msgstr "一款用來顯示對話訊息的小工具"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
-msgstr ""
+msgstr "新增到我的表情"
 
 #: gui/qt6ui/TextBox.py
 msgid "Clear selection"
-msgstr ""
+msgstr "清除選取"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
-msgstr ""
+msgstr "無法儲存加密檔案：%s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
-msgstr ""
+msgstr "無法儲存加密檔案：缺少加密函式庫"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
-msgstr ""
+msgstr "無法儲存檔案：%s"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Delete %d selected..."
-msgstr ""
+msgstr "刪除所選的 %d 則..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
-msgstr ""
+msgstr "刪除..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
-msgstr ""
+msgstr "轉傳..."
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
-msgstr ""
+msgstr "轉傳自 %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Monospace"
-msgstr ""
+msgstr "等寬"
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
-msgstr ""
+msgstr "更多回應..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Quote"
-msgstr ""
+msgstr "引用"
 
 #: gui/qt6ui/TextBox.py
 msgid "React"
-msgstr ""
+msgstr "回應"
 
 #: gui/qt6ui/TextBox.py
 msgid "Remove my reaction"
-msgstr ""
+msgstr "移除我的回應"
 
 #: gui/qt6ui/TextBox.py
 msgid "Reply"
-msgstr ""
+msgstr "回覆"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
-msgstr ""
+msgstr "已儲存到 %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
-msgstr ""
+msgstr "選取"
 
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
-msgstr ""
+msgstr "暴雷"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
-msgstr ""
+msgstr "刪除線"
 
 #: gui/qt6ui/TextBox.py
 msgid "Underline"
-msgstr ""
+msgstr "底線"
 
 #: gui/qt6ui/TextBox.py
 msgid "Unselect"
-msgstr ""
+msgstr "取消選取"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
-msgstr ""
+msgstr "顯示/隱藏"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows an icon next to the clock"
-msgstr ""
+msgstr "在時鐘旁顯示一個圖示"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
-msgstr ""
+msgstr "將通知顯示為時鐘旁圖示的訊息"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
@@ -3180,38 +3198,38 @@ msgstr "點擊此處設定你的暱稱"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
-msgstr ""
+msgstr "（已暫停）"
 
 #: plugins/nowplaying/plugin.py
 msgid "Automatic (whatever is playing)"
-msgstr ""
+msgstr "自動（正在播放的內容）"
 
 #: plugins/nowplaying/plugin.py
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
-msgstr ""
+msgstr "目前找不到播放器。請開啟播放器並播放內容，或輸入播放器名稱。"
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"
-msgstr ""
+msgstr "要追蹤的播放器："
 
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
-msgstr ""
+msgstr "目前找到的播放器："
 
 #: plugins/nowplaying/plugin.py
 msgid "What I'm listening to"
-msgstr ""
+msgstr "我正在聽"
 
 #: plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
-msgstr ""
+msgstr "Telegram 預覽"
 
 #: plugins/tiktok_preview/plugin.py
 msgid "TikTok preview"
-msgstr ""
+msgstr "TikTok 預覽"
 
 #: plugins/youtube_preview/plugin.py
 msgid "YouTube preview"
-msgstr ""
+msgstr "YouTube 預覽"

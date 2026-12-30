@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
 "POT-Creation-Date: 2026-12-29 17:51-0600\n"
-"PO-Revision-Date: 2012-09-12 12:46+0000\n"
-"Last-Translator: Bas Duineveld <basduineveld@gmail.com>\n"
+"PO-Revision-Date: 2026-12-29 20:03-0600\n"
+"Last-Translator: Bas Duineveld <basduineveld@gmail.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Dutch <LL@li.org>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
@@ -19,33 +19,39 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
+"Er is een nieuwe versie van %(name)s beschikbaar: %(new)s (je hebt %(current)s).\n"
+"\n"
+"Downloadpagina openen?"
 
 #: chacmooltl.py
 #, python-format
 msgid "Could not add %s: %s"
-msgstr ""
+msgstr "Kan %s niet toevoegen: %s"
 
 #: chacmooltl.py
 msgid "Log in with a QR code"
-msgstr ""
+msgstr "Inloggen met een QR-code"
 
 #: chacmooltl.py
 msgid "Login code"
-msgstr ""
+msgstr "Inlogcode"
 
 #: chacmooltl.py
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
+"Telegram stuurt de inlogcode niet naar dit programma. Open Telegram op je "
+"telefoon, ga naar Instellingen > Apparaten > Desktopapparaat koppelen en "
+"scan deze code."
 
 #: chacmooltl.py
 msgid "Two-step verification"
-msgstr ""
+msgstr "Tweestapsverificatie"
 
 #: chacmooltl.py
 msgid "Use a QR code instead"
-msgstr ""
+msgstr "In plaats daarvan een QR-code gebruiken"
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
 #, python-format
@@ -78,11 +84,11 @@ msgstr "Offline"
 
 #: e3/common/gifsearch.py
 msgid "The GIF service rejected the API key"
-msgstr ""
+msgstr "De GIF-dienst heeft de API-sleutel geweigerd"
 
 #: e3/common/gifsearch.py
 msgid "Too many searches; try again later"
-msgstr ""
+msgstr "Te veel zoekopdrachten; probeer het later opnieuw"
 
 #: e3/common/notification.py
 msgid "File transfer canceled"
@@ -110,90 +116,94 @@ msgstr "is een bericht aan het typen"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
-msgstr ""
+msgstr "Hoi! Ik heb je toegevoegd aan mijn Telegram-contacten."
 
 #: e3/telegram/Session.py
 msgid "Password (optional)"
-msgstr ""
+msgstr "Wachtwoord (optioneel)"
 
 #: e3/telegram/Session.py
 msgid "Phone (+52...) or @username"
-msgstr ""
+msgstr "Telefoon (+31...) of @gebruikersnaam"
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
-msgstr ""
+msgstr "Telefoonnummer (+31...)"
 
 #: e3/telegram/Session.py e3/telegram/Worker.py
 msgid "Saved Messages"
-msgstr ""
+msgstr "Opgeslagen berichten"
 
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
+"Telegram stuurt geen uitnodigingen: het contact wordt opgeslagen in je "
+"adresboek en krijgt dit bericht, zodat het jou aan het zijne kan toevoegen."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
-msgstr ""
+msgstr "Wachtwoord voor tweestapsverificatie (indien ingesteld)"
 
 #: e3/telegram/Session.py
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
 msgstr ""
+"Typ een telefoonnummer met landcode (+31612345678) of een "
+"Telegram-@gebruikersnaam"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
-msgstr ""
+msgstr "(bericht niet beschikbaar)"
 
 #: e3/telegram/Worker.py e3/telegram/calls.py
 msgid "Calls are not available"
-msgstr ""
+msgstr "Bellen is niet beschikbaar"
 
 #: e3/telegram/Worker.py
 msgid "Canceled call"
-msgstr ""
+msgstr "Geannuleerde oproep"
 
 #: e3/telegram/Worker.py
 msgid "Canceled video call"
-msgstr ""
+msgstr "Geannuleerde video-oproep"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
-msgstr ""
+msgstr "Verbinding verbroken"
 
 #: e3/telegram/Worker.py
 msgid "Could not connect to Telegram"
-msgstr ""
+msgstr "Kan geen verbinding maken met Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
-msgstr ""
+msgstr "Kan niet inloggen bij Telegram: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not react to the message: %s"
-msgstr ""
+msgstr "Kan niet op het bericht reageren: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not start Telegram: %s"
-msgstr ""
+msgstr "Kan Telegram niet starten: %s"
 
 #: e3/telegram/Worker.py
 msgid "Declined call"
-msgstr ""
+msgstr "Geweigerde oproep"
 
 #: e3/telegram/Worker.py
 msgid "Declined video call"
-msgstr ""
+msgstr "Geweigerde video-oproep"
 
 #: e3/telegram/Worker.py
 msgid "Deleted account"
-msgstr ""
+msgstr "Verwijderd account"
 
 #: e3/telegram/Worker.py gui/qt6ui/Preferences.py
 msgid "General"
@@ -201,372 +211,391 @@ msgstr "Algemeen"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
-msgstr ""
+msgstr "Groepen en kanalen"
 
 #: e3/telegram/Worker.py
 msgid "Incoming call"
-msgstr ""
+msgstr "Inkomende oproep"
 
 #: e3/telegram/Worker.py
 msgid "Incoming video call"
-msgstr ""
+msgstr "Inkomende video-oproep"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
-msgstr ""
+msgstr "Laatst gezien"
 
 #: e3/telegram/Worker.py
 msgid "Link"
-msgstr ""
+msgstr "Link"
 
 #: e3/telegram/Worker.py
 msgid "Login canceled"
-msgstr ""
+msgstr "Inloggen geannuleerd"
 
 #: e3/telegram/Worker.py
 msgid "Members"
-msgstr ""
+msgstr "Leden"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
-msgstr ""
+msgstr "Bericht doorgestuurd naar %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "Missed call"
-msgstr ""
+msgstr "Gemiste oproep"
 
 #: e3/telegram/Worker.py
 msgid "Missed video call"
-msgstr ""
+msgstr "Gemiste video-oproep"
 
 #: e3/telegram/Worker.py
 msgid "Not visible"
-msgstr ""
+msgstr "Niet zichtbaar"
 
 #: e3/telegram/Worker.py
 msgid "Online now"
-msgstr ""
+msgstr "Nu online"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing call"
-msgstr ""
+msgstr "Uitgaande oproep"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing video call"
-msgstr ""
+msgstr "Uitgaande video-oproep"
 
 #: e3/telegram/Worker.py
 msgid "Phone"
-msgstr ""
+msgstr "Telefoon"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
 msgstr ""
+"Telegram vraagt %d minuten te wachten voordat je het opnieuw probeert."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
-msgstr ""
+msgstr "Telegram heeft dat telefoonnummer niet geaccepteerd."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
-msgstr ""
+msgstr "Telegram heeft het inloggen niet geaccepteerd. Probeer het opnieuw."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not return the new group"
-msgstr ""
+msgstr "Telegram heeft de nieuwe groep niet teruggegeven"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not send the file"
-msgstr ""
+msgstr "Telegram heeft het bestand niet verzonden"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
+"Telegram heeft de programmasleutels nodig (api_id en api_hash). Haal ze op "
+"via my.telegram.org en sla ze op in %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
-msgstr ""
+msgstr "Telegram heeft je een code per sms gestuurd. Typ hem hier:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
 msgstr ""
+"Telegram heeft je een code gestuurd in de app (kijk op je telefoon of een "
+"ander apparaat). Typ hem hier:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
-msgstr ""
+msgstr "Telegram heeft je een inlogcode gestuurd. Typ hem hier:"
 
 #: e3/telegram/Worker.py
 msgid "That code is not right. Write it again:"
-msgstr ""
+msgstr "Die code klopt niet. Typ hem opnieuw:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
 msgstr ""
+"Dat nummer heeft geen Telegram-account. Maak het eerst aan in de Telegram-"
+"app."
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
-msgstr ""
+msgstr "Dat wachtwoord klopt niet. Typ het opnieuw:"
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
-msgstr ""
+msgstr "De code is verlopen. Probeer opnieuw in te loggen."
 
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
-msgstr ""
+msgstr "Het bestand %s is niet verzonden: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be forwarded to %s: %s"
-msgstr ""
+msgstr "Het bericht kon niet worden doorgestuurd naar %s: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be sent: %s"
-msgstr ""
+msgstr "Het bericht kon niet worden verzonden: %s"
 
 #: e3/telegram/Worker.py
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
+"Installeer de bibliotheek Telethon om Telegram te gebruiken (pakket "
+"python3-telethon, of: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
-msgstr ""
+msgstr "Onderwerp"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
-msgstr ""
+msgstr "Onbekend"
 
 #: e3/telegram/Worker.py
 msgid "Username"
-msgstr ""
+msgstr "Gebruikersnaam"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
-msgstr ""
+msgstr "Typ je telefoonnummer met de landcode, bijvoorbeeld +31612345678"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "You"
-msgstr ""
+msgstr "Jij"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
-msgstr ""
+msgstr "Je account heeft tweestapsverificatie. Typ het wachtwoord:"
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
+msgstr "[Audio]"
 
 #: e3/telegram/Worker.py
 msgid "[Contact]"
-msgstr ""
+msgstr "[Contact]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[File: %s]"
-msgstr ""
+msgstr "[Bestand: %s]"
 
 #: e3/telegram/Worker.py
 msgid "[File]"
-msgstr ""
+msgstr "[Bestand]"
 
 #: e3/telegram/Worker.py
 msgid "[GIF]"
-msgstr ""
+msgstr "[GIF]"
 
 #: e3/telegram/Worker.py
 msgid "[Location]"
-msgstr ""
+msgstr "[Locatie]"
 
 #: e3/telegram/Worker.py
 msgid "[Photo]"
-msgstr ""
+msgstr "[Foto]"
 
 #: e3/telegram/Worker.py
 msgid "[Poll]"
-msgstr ""
+msgstr "[Peiling]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[Sticker %s]"
-msgstr ""
+msgstr "[Sticker %s]"
 
 #: e3/telegram/Worker.py
 msgid "[Sticker]"
-msgstr ""
+msgstr "[Sticker]"
 
 #: e3/telegram/Worker.py
 msgid "[Video message]"
-msgstr ""
+msgstr "[Videobericht]"
 
 #: e3/telegram/Worker.py
 msgid "[Video]"
-msgstr ""
+msgstr "[Video]"
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
-msgstr ""
+msgstr "[Spraakbericht]"
 
 #: e3/telegram/Worker.py
 msgid "a long time ago"
-msgstr ""
+msgstr "lang geleden"
 
 #: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
-msgstr ""
+msgstr "het is geen telefoonnummer of @gebruikersnaam"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
-msgstr ""
+msgstr "laatst gezien %s"
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
-msgstr ""
+msgstr "niet verbonden met Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "on %s at %s"
-msgstr ""
+msgstr "op %s om %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
-msgstr ""
+msgstr "online"
 
 #: e3/telegram/Worker.py
 msgid "recently"
-msgstr ""
+msgstr "onlangs"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
+msgstr "iemand"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
-msgstr ""
+msgstr "die naam is van een groep of kanaal, niet van een persoon"
 
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
 msgstr ""
+"dat nummer gebruikt geen Telegram (of laat zich niet vinden via het nummer)"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the contact was saved, but the message was not sent: %s"
-msgstr ""
+msgstr "het contact is opgeslagen, maar het bericht is niet verzonden: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the file is too big (%s)"
-msgstr ""
+msgstr "het bestand is te groot (%s)"
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
-msgstr ""
+msgstr "het bericht bestaat niet meer"
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
-msgstr ""
+msgstr "er is geen Telegram-gebruiker met die naam"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "today at %s"
-msgstr ""
+msgstr "vandaag om %s"
 
 #: e3/telegram/Worker.py
 msgid "within a month"
-msgstr ""
+msgstr "in de afgelopen maand"
 
 #: e3/telegram/Worker.py
 msgid "within a week"
-msgstr ""
+msgstr "in de afgelopen week"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
-msgstr ""
+msgstr "gisteren om %s"
 
 #: e3/telegram/calls.py
 msgid "No microphone was found"
-msgstr ""
+msgstr "Geen microfoon gevonden"
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
-msgstr ""
+msgstr "Geen luidsprekers gevonden"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
 msgstr ""
+"Er is geen videochat in deze groep. Alleen de beheerders kunnen er een "
+"starten."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
 msgstr ""
+"Er is een bericht binnengekomen van een apparaat dat je niet vertrouwt; het "
+"wordt niet getoond. Je kunt dit wijzigen in het venster met "
+"apparaatvingerafdrukken."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
+"Er is een met OMEMO versleuteld bericht binnengekomen; installeer slixmpp-"
+"omemo om versleutelde berichten te lezen."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
+"Er is een versleuteld bericht binnengekomen dat dit apparaat niet kan lezen "
+"(het was er niet voor versleuteld)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
+msgstr "Authenticatie mislukt"
 
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
-msgstr ""
+msgstr "Kan geen verbinding maken met de server"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
-msgstr ""
+msgstr "(met OMEMO versleuteld bericht)"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
-msgstr ""
+msgstr "(versleuteld bericht dat dit apparaat niet kan lezen)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "%s answered with an error: %s"
-msgstr ""
+msgstr "%s antwoordde met een fout: %s"
 
 #: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
-msgstr ""
+msgstr "%s antwoordde niet"
 
 #: e3/xmpp/muc.py
 msgid "(message from a device you do not trust)"
-msgstr ""
+msgstr "(bericht van een apparaat dat je niet vertrouwt)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "No group chat service found on %s"
-msgstr ""
+msgstr "Geen groepschatdienst gevonden op %s"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
-msgstr ""
+msgstr "Server %s niet gevonden"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -574,6 +603,9 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
+"Het bericht is niet verzonden: %s heeft geen apparaat met OMEMO-"
+"versleuteling. Schakel versleuteling uit voor dit contact om het "
+"onversleuteld te verzenden."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -581,58 +613,76 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Het bericht is niet verzonden: %s heeft geen apparaat met OMEMO-"
+"versleuteling. Schakel versleuteling uit voor deze ruimte om het "
+"onversleuteld te verzenden."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
+"Het bericht is niet verzonden: versleuteling staat aan voor dit contact, "
+"maar OMEMO is niet beschikbaar (installeer slixmpp-omemo of schakel "
+"versleuteling uit voor dit contact)."
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
+"Het bericht is niet verzonden: versleuteling staat aan voor deze ruimte, "
+"maar OMEMO is niet beschikbaar (installeer slixmpp-omemo of schakel "
+"versleuteling uit voor deze ruimte)."
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
-msgstr ""
+msgstr "Het bericht is niet verzonden: het kon niet worden versleuteld (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
+"Het bericht is niet verzonden: er is een nieuw apparaat waarover je nog niet"
+" hebt beslist (zie de apparaatvingerafdrukken in het menu van het slot)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr ""
+"Het bericht is niet verzonden: er is niemand anders in de ruimte om het voor"
+" te versleutelen."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Het bericht is niet verzonden: deze ruimte staat geen OMEMO-versleuteling "
+"toe (ze moet alleen voor leden zijn en de echte adressen van de deelnemers "
+"tonen). Schakel versleuteling uit voor deze ruimte om het onversleuteld te "
+"verzenden."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
-msgstr ""
+msgstr "de versleutelingsbibliotheek ontbreekt"
 
 #: e3/xmpp/upload.py
 #, python-format
 msgid "the file is too big for your server (the limit is %s)"
-msgstr ""
+msgstr "het bestand is te groot voor je server (de limiet is %s)"
 
 #: e3/xmpp/upload.py
 msgid "the server does not offer https uploads"
-msgstr ""
+msgstr "de server biedt geen uploads via https"
 
 #: e3/xmpp/upload.py
 msgid "your server does not offer file uploads"
-msgstr ""
+msgstr "je server biedt geen bestandsuploads"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
@@ -679,23 +729,23 @@ msgstr "Verwijder"
 #: gui/base/Conversation.py
 #, python-format
 msgid "Delete %d messages?"
-msgstr ""
+msgstr "%d berichten verwijderen?"
 
 #: gui/base/Conversation.py
 msgid "Delete for everyone"
-msgstr ""
+msgstr "Voor iedereen verwijderen"
 
 #: gui/base/Conversation.py
 msgid "Delete for me"
-msgstr ""
+msgstr "Voor mij verwijderen"
 
 #: gui/base/Conversation.py
 msgid "Delete messages"
-msgstr ""
+msgstr "Berichten verwijderen"
 
 #: gui/base/Conversation.py
 msgid "Delete this message?"
-msgstr ""
+msgstr "Dit bericht verwijderen?"
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
@@ -703,7 +753,7 @@ msgstr "Fout bij afleveren bericht"
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
-msgstr ""
+msgstr "Doorsturen naar..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
@@ -711,69 +761,81 @@ msgstr "Groepsgesprek"
 
 #: gui/base/Conversation.py
 msgid "In this group you can only delete your own messages."
-msgstr ""
+msgstr "In deze groep kun je alleen je eigen berichten verwijderen."
 
 #: gui/base/Conversation.py
 msgid "It will be deleted for everyone in the group."
-msgstr ""
+msgstr "Het wordt voor iedereen in de groep verwijderd."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
 msgstr ""
+"OMEMO-versleuteling uitgeschakeld voor dit contact: berichten worden "
+"onversleuteld verzonden."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
 msgstr ""
+"OMEMO-versleuteling uitgeschakeld voor deze ruimte: berichten worden "
+"onversleuteld verzonden."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
-msgstr ""
+msgstr "OMEMO-versleuteling ingeschakeld voor dit contact."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this room."
-msgstr ""
+msgstr "OMEMO-versleuteling ingeschakeld voor deze ruimte."
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "The messages could not be deleted: %s"
-msgstr ""
+msgstr "De berichten konden niet worden verwijderd: %s"
 
 #: gui/base/Conversation.py
 msgid "They will be deleted for everyone in the group."
-msgstr ""
+msgstr "Ze worden voor iedereen in de groep verwijderd."
 
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
+"Deze ruimte kan niet met OMEMO worden versleuteld. OMEMO versleutelt voor de"
+" apparaten van iedere persoon, dus de ruimte moet alleen voor leden zijn en "
+"de echte adressen van de deelnemers tonen (niet anoniem). De eigenaar van de"
+" ruimte kan dat in de ruimte-instellingen wijzigen."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
+"Installeer slixmpp-omemo en start Chac Mool TL opnieuw om gesprekken met OMEMO te versleutelen:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Conversation.py
 msgid "You can delete it only for you, or for everyone in the chat."
 msgstr ""
+"Je kunt het alleen voor jezelf verwijderen, of voor iedereen in de chat."
 
 #: gui/base/Conversation.py
 msgid "You can delete them only for you, or for everyone in the chat."
 msgstr ""
+"Je kunt ze alleen voor jezelf verwijderen, of voor iedereen in de chat."
 
 #: gui/base/Handler.py
 #, python-format
 msgid "\"%s\" is not a valid contact address.\n"
-msgstr ""
+msgstr "\"%s\" is geen geldig contactadres.\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
@@ -791,11 +853,11 @@ msgstr "Weet u zeker dat u de groep %s wilt verwijderen?"
 
 #: gui/base/Handler.py
 msgid "Could not check for updates. Try again later."
-msgstr ""
+msgstr "Kan niet controleren op updates. Probeer het later opnieuw."
 
 #: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
-msgstr ""
+msgstr "Deelnemen aan groepschat"
 
 #: gui/base/Handler.py
 #, python-format
@@ -803,10 +865,12 @@ msgid ""
 "New version available: %(ver)s\n"
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
+"Nieuwe versie beschikbaar: %(ver)s\n"
+"Download hem van de <a href=\"%(web)s\">releasepagina van Chac Mool</a>."
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
-msgstr ""
+msgstr "Bijnaam in de ruimte"
 
 #: gui/base/Handler.py
 msgid "No contact selected"
@@ -826,19 +890,19 @@ msgstr "Geen update beschikbaar"
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
-msgstr ""
+msgstr "Adres van de ruimte (bijv. room@conference.server)"
 
 #: gui/base/Handler.py
 msgid "Write it like user@server.org"
-msgstr ""
+msgstr "Typ het als user@server.org"
 
 #: gui/base/Handler.py
 msgid "Write the message for the contact."
-msgstr ""
+msgstr "Typ het bericht voor het contact."
 
 #: gui/base/Handler.py
 msgid "Write the name to save the contact with."
-msgstr ""
+msgstr "Typ de naam waaronder het contact wordt opgeslagen."
 
 #: gui/base/Handler.py
 msgid "translator-credits"
@@ -885,10 +949,13 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
+"Geldt voor elke linkvoorvertoning (YouTube, TikTok, X, Telegram). Zonder "
+"miniaturen worden alleen de titel en de auteur getoond. Geldt voor nieuwe "
+"berichten."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
-msgstr ""
+msgstr "Miniaturen tonen in linkvoorvertoningen"
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
@@ -897,12 +964,12 @@ msgstr "Fout bij verwijderen van gebruiker"
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Download %s"
-msgstr ""
+msgstr "%s downloaden"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Encrypted file: %s"
-msgstr ""
+msgstr "Versleuteld bestand: %s"
 
 #: gui/base/MarkupParser.py
 msgid "view more"
@@ -914,27 +981,27 @@ msgstr "Sounds.plist niet gevonden"
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
-msgstr ""
+msgstr "Toont geen pictogram naast de klok."
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
-msgstr ""
+msgstr "Geen pictogram"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
-msgstr ""
+msgstr "Luna (klassiek)"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna M"
-msgstr ""
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"
-msgstr ""
+msgstr "Systeem"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
-msgstr ""
+msgstr "Toevoegen"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -971,12 +1038,12 @@ msgstr "Geen afbeelding geselecteerd"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
-msgstr ""
+msgstr "Verwijderen"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
@@ -984,11 +1051,11 @@ msgstr "Verwijder alles"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
-msgstr ""
+msgstr "Selecteer het gebied van de afbeelding"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
-msgstr ""
+msgstr "Grootte"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
@@ -996,7 +1063,7 @@ msgstr "Systeemafbeeldingen"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
-msgstr ""
+msgstr "Het bestand is geen geldige afbeelding"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
@@ -1005,130 +1072,130 @@ msgstr "Gebruikt"
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d participants"
-msgstr ""
+msgstr "%d deelnemers"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
-msgstr ""
+msgstr "%s heeft de oproep geweigerd"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
-msgstr ""
+msgstr "%s is in gesprek"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 msgid "1 participant"
-msgstr ""
+msgstr "1 deelnemer"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer"
-msgstr ""
+msgstr "Opnemen"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer with video"
-msgstr ""
+msgstr "Opnemen met video"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call - %s"
-msgstr ""
+msgstr "Oproep - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Call ended"
-msgstr ""
+msgstr "Oproep beëindigd"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call ended (%s)"
-msgstr ""
+msgstr "Oproep beëindigd (%s)"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Calling..."
-msgstr ""
+msgstr "Bellen..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Connecting..."
-msgstr ""
+msgstr "Verbinden..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Could not join the video chat"
-msgstr ""
+msgstr "Kan niet deelnemen aan de videochat"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Decline"
-msgstr ""
+msgstr "Weigeren"
 
 #: gui/qt6ui/CallWindow.py
 msgid "End for everyone"
-msgstr ""
+msgstr "Voor iedereen beëindigen"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "End the video chat for everyone in %s?"
-msgstr ""
+msgstr "De videochat voor iedereen in %s beëindigen?"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Hang up"
-msgstr ""
+msgstr "Ophangen"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Incoming call - %s"
-msgstr ""
+msgstr "Inkomende oproep - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming call..."
-msgstr ""
+msgstr "Inkomende oproep..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming video call..."
-msgstr ""
+msgstr "Inkomende video-oproep..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Leave"
-msgstr ""
+msgstr "Verlaten"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Mute"
-msgstr ""
+msgstr "Dempen"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The call failed"
-msgstr ""
+msgstr "De oproep is mislukt"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The video chat ended"
-msgstr ""
+msgstr "De videochat is beëindigd"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera off"
-msgstr ""
+msgstr "Camera uitzetten"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera on"
-msgstr ""
+msgstr "Camera aanzetten"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Unmute"
-msgstr ""
+msgstr "Dempen opheffen"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Video chat - %s"
-msgstr ""
+msgstr "Videochat - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You left the video chat"
-msgstr ""
+msgstr "Je hebt de videochat verlaten"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You were removed from the video chat"
-msgstr ""
+msgstr "Je bent uit de videochat verwijderd"
 
 #: gui/qt6ui/CallWindow.py
 msgid "microphone muted"
-msgstr ""
+msgstr "microfoon gedempt"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
@@ -1199,7 +1266,7 @@ msgstr "Geen chatgeschiedenis gevonden"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
-msgstr ""
+msgstr "Vernieuwen"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Save"
@@ -1207,12 +1274,12 @@ msgstr "Sla op"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
-msgstr ""
+msgstr "Gespreksgeschiedenis opslaan"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
-msgstr ""
+msgstr "Zoeken"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Search:"
@@ -1220,7 +1287,7 @@ msgstr "Zoek:"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
-msgstr ""
+msgstr "Spreadsheet (CSV)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
@@ -1234,7 +1301,7 @@ msgstr "Statusgeschiedenis"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Text"
-msgstr ""
+msgstr "Tekst"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
@@ -1242,7 +1309,7 @@ msgstr "Teveel berichten om weer te geven"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Web page"
-msgstr ""
+msgstr "Webpagina"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
@@ -1250,7 +1317,7 @@ msgstr "Ja"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "history"
-msgstr ""
+msgstr "geschiedenis"
 
 #: gui/qt6ui/ContactList.py
 msgid "No group"
@@ -1262,15 +1329,15 @@ msgstr "Beschikbaar"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Account (@user or phone)"
-msgstr ""
+msgstr "Account (@gebruiker of telefoon)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Add line"
-msgstr ""
+msgstr "Regel toevoegen"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Advanced: edit the format by hand"
-msgstr ""
+msgstr "Geavanceerd: opmaak handmatig bewerken"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
@@ -1278,7 +1345,7 @@ msgstr "Toepassen"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "At work"
-msgstr ""
+msgstr "Op het werk"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid ""
@@ -1287,43 +1354,47 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
+"Beschikbare velden: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL] voor namen, [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT] voor groepen; opmaak met [$b] [$i] [$small] [$COLOR=#rrggbb] "
+"en hun sluittags ([$/b]...)."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
-msgstr ""
+msgstr "Vet"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color"
-msgstr ""
+msgstr "Kleur kiezen"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color..."
-msgstr ""
+msgstr "Kleur kiezen..."
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Classic"
-msgstr ""
+msgstr "Klassiek"
 
 #: gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "Color: %s"
-msgstr ""
+msgstr "Kleur: %s"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Compact"
-msgstr ""
+msgstr "Compact"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Contacts: what each line shows"
-msgstr ""
+msgstr "Contacten: wat elke regel toont"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Detailed"
-msgstr ""
+msgstr "Gedetailleerd"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Friends"
-msgstr ""
+msgstr "Vrienden"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Group format"
@@ -1331,23 +1402,23 @@ msgstr "Groepsformaat"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Groups"
-msgstr ""
+msgstr "Groepen"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
-msgstr ""
+msgstr "Cursief"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Merry Christmas :)"
-msgstr ""
+msgstr "Vrolijk kerstfeest :)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move down"
-msgstr ""
+msgstr "Omlaag"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move up"
-msgstr ""
+msgstr "Omhoog"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
@@ -1356,15 +1427,15 @@ msgstr "Naam"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online)"
-msgstr ""
+msgstr "Naam (online)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online/total)"
-msgstr ""
+msgstr "Naam (online/totaal)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name only"
-msgstr ""
+msgstr "Alleen naam"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Nick format"
@@ -1376,11 +1447,11 @@ msgstr "Persoonlijk bericht"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Preview"
-msgstr ""
+msgstr "Voorbeeld"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Quick style:"
-msgstr ""
+msgstr "Snelle stijl:"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
@@ -1388,33 +1459,33 @@ msgstr "Herstel"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Show it next to the previous one"
-msgstr ""
+msgstr "Toon het naast de vorige"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Small"
-msgstr ""
+msgstr "Klein"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Theme color"
-msgstr ""
+msgstr "Themakleur"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "same line"
-msgstr ""
+msgstr "zelfde regel"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
+msgstr "%d oudere berichten geladen; scroll omhoog om ze te lezen"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
-msgstr ""
+msgstr "%s is aan het typen..."
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
@@ -1426,12 +1497,12 @@ msgstr "Kan eigen emoticon niet toevoegen"
 
 #: gui/qt6ui/Conversation.py
 msgid "Cancel the reply"
-msgstr ""
+msgstr "Antwoord annuleren"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
-msgstr ""
+msgstr "Kan oudere berichten niet laden: %s"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
@@ -1457,67 +1528,69 @@ msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
+"Zoeken naar GIF's is uitgeschakeld of heeft geen API-sleutel. Je kunt het "
+"instellen in Voorkeuren, Algemeen."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
-msgstr ""
+msgstr "Deelnemen"
 
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
-msgstr ""
+msgstr "Oudere berichten laden"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
-msgstr ""
+msgstr "Laden..."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
 msgid "Open"
-msgstr ""
+msgstr "Openen"
 
 #: gui/qt6ui/Conversation.py
 msgid "Replying to"
-msgstr ""
+msgstr "Antwoord op"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
-msgstr ""
+msgstr "Verzenden"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send the message"
-msgstr ""
+msgstr "Het bericht verzenden"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Sending of %s canceled"
-msgstr ""
+msgstr "Verzenden van %s geannuleerd"
 
 #: gui/qt6ui/Conversation.py
 msgid "There are no older messages"
-msgstr ""
+msgstr "Er zijn geen oudere berichten"
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
-msgstr ""
+msgstr "Deze ruimte bewaart geen berichten op de server"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topic:"
-msgstr ""
+msgstr "Onderwerp:"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
-msgstr ""
+msgstr "Onderwerpen"
 
 #: gui/qt6ui/Conversation.py
 msgid "Video chat in progress"
-msgstr ""
+msgstr "Videochat bezig"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
-msgstr ""
+msgstr "Verbinden"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
-msgstr ""
+msgstr "Over"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
@@ -1525,15 +1598,15 @@ msgstr "Accepteer bestandsoverdracht"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
-msgstr ""
+msgstr "Adres"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Administrator"
-msgstr ""
+msgstr "Beheerder"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
-msgstr ""
+msgstr "Aansluiting"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
@@ -1541,11 +1614,11 @@ msgstr "Gemiddelde snelheid:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Banned"
-msgstr ""
+msgstr "Verbannen"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Birthday"
-msgstr ""
+msgstr "Verjaardag"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block contact"
@@ -1561,15 +1634,15 @@ msgstr "Annuleer bestandsoverdracht"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
-msgstr ""
+msgstr "Geannuleerd"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this contact has OMEMO encryption..."
-msgstr ""
+msgstr "Controleren of dit contact OMEMO-versleuteling heeft..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this room allows OMEMO encryption..."
-msgstr ""
+msgstr "Controleren of deze ruimte OMEMO-versleuteling toestaat..."
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
@@ -1595,7 +1668,7 @@ msgstr "Sluit bestandsoverdracht"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
-msgstr ""
+msgstr "Voltooid"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
@@ -1611,41 +1684,50 @@ msgstr "Kopieer persoonlijk bericht"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Device fingerprints..."
-msgstr ""
+msgstr "Apparaatvingerafdrukken..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
-msgstr ""
+msgstr "Versleuteling"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
+"Versleuteling staat aan voor deze ruimte, maar de ruimte staat het niet meer"
+" toe: berichten worden NIET verzonden. Klik om versleuteling uit te "
+"schakelen voor deze ruimte."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
+"Versleuteling is vereist, maar dit contact heeft geen OMEMO-versleuteling: "
+"berichten worden NIET verzonden. Klik om versleuteling uit te schakelen voor"
+" dit contact."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
+"Versleuteling is vereist voor dit contact, maar OMEMO is niet beschikbaar: "
+"berichten worden NIET verzonden. Installeer slixmpp-omemo of klik om "
+"versleuteling uit te schakelen."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
-msgstr ""
+msgstr "Mislukt"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Format the selected text (bold, italic, spoiler...)"
-msgstr ""
+msgstr "Geselecteerde tekst opmaken (vet, cursief, spoiler...)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
-msgstr ""
+msgstr "Verborgen door de ruimte"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
@@ -1657,12 +1739,12 @@ msgstr "Toon/verberg schermafbeelding"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "How to enable OMEMO encryption..."
-msgstr ""
+msgstr "Zo schakel je OMEMO-versleuteling in..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
-msgstr ""
+msgstr "Informatie over %s"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
@@ -1670,22 +1752,26 @@ msgstr "Nodig een vriend(in) uit"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Member"
-msgstr ""
+msgstr "Lid"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
 msgstr ""
+"Berichten worden onversleuteld verzonden. Klik om OMEMO-versleuteling in te "
+"schakelen."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
 msgstr ""
+"Berichten naar deze ruimte worden onversleuteld verzonden. Klik om OMEMO-"
+"versleuteling in te schakelen."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
-msgstr ""
+msgstr "Moderator"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1693,19 +1779,21 @@ msgstr "Schermnaam"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
-msgstr ""
+msgstr "Geen"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
-msgstr ""
+msgstr "OMEMO-versleuteling is niet beschikbaar: installeer slixmpp-omemo."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
 msgstr ""
+"OMEMO-versleuteling staat aan voor deze ruimte. Klik om ze uit te schakelen."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
 msgstr ""
+"OMEMO-versleuteling staat aan. Klik om ze uit te schakelen voor dit contact."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1717,31 +1805,31 @@ msgstr "Open map"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Operating system"
-msgstr ""
+msgstr "Besturingssysteem"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Owner"
-msgstr ""
+msgstr "Eigenaar"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participant"
-msgstr ""
+msgstr "Deelnemer"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participants"
-msgstr ""
+msgstr "Deelnemers"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
-msgstr ""
+msgstr "Afbeeldingen en deelnemerslijst"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Private chat"
-msgstr ""
+msgstr "Privéchat"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Program"
-msgstr ""
+msgstr "Programma"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
@@ -1749,7 +1837,7 @@ msgstr "Weiger bestandsoverdracht"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Remove formatting"
-msgstr ""
+msgstr "Opmaak verwijderen"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
@@ -1757,23 +1845,23 @@ msgstr "Verzoek aandacht"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Resource"
-msgstr ""
+msgstr "Bron"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"
-msgstr ""
+msgstr "Rol"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font (only for me)"
-msgstr ""
+msgstr "Lettertype kiezen (alleen voor mij)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font color (only for me)"
-msgstr ""
+msgstr "Tekstkleur kiezen (alleen voor mij)"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
-msgstr ""
+msgstr "Een GIF verzenden"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send a file"
@@ -1789,9 +1877,11 @@ msgstr "Toon schermafbeelding"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
+"Zijpaneel met de afbeelding van het contact en die van jou. In "
+"groepsgesprekken toont het de deelnemerslijst met hun status."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1799,27 +1889,33 @@ msgstr "Status:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
+"Dit contact heeft geen OMEMO-versleuteling: berichten worden zonder "
+"verzonden. Klik om toch versleuteling te vereisen."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
+"Deze ruimte staat geen OMEMO-versleuteling toe: ze moet alleen voor leden "
+"zijn en de echte adressen van de deelnemers tonen. Berichten worden "
+"onversleuteld verzonden."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
-msgstr ""
+msgstr "Bezig met overdragen"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption off"
-msgstr ""
+msgstr "Versleuteling uitschakelen"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption on"
-msgstr ""
+msgstr "Versleuteling inschakelen"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
@@ -1827,23 +1923,23 @@ msgstr "Deblokkeer contactpersoon"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video call"
-msgstr ""
+msgstr "Video-oproep"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video chat"
-msgstr ""
+msgstr "Videochat"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
-msgstr ""
+msgstr "Bezoeker"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Voice call"
-msgstr ""
+msgstr "Spraakoproep"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
-msgstr ""
+msgstr "Wachten"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
@@ -1851,11 +1947,11 @@ msgstr "Website"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Why this room is not encrypted..."
-msgstr ""
+msgstr "Waarom deze ruimte niet versleuteld is..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
-msgstr ""
+msgstr "Kopiëren"
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
 msgid "Debug"
@@ -1868,11 +1964,11 @@ msgstr "Filter"
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "About %s"
-msgstr ""
+msgstr "Over %s"
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
+msgstr "Aangevinkte accepteren"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Account"
@@ -1892,7 +1988,7 @@ msgstr "Wijzig profiel"
 
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
-msgstr ""
+msgstr "Wissen"
 
 #: gui/qt6ui/Dialog.py
 msgid "Confirm"
@@ -1904,15 +2000,15 @@ msgstr "Weergavenaam contact"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
-msgstr ""
+msgstr "Met dank aan"
 
 #: gui/qt6ui/Dialog.py
 msgid "Decide later"
-msgstr ""
+msgstr "Later beslissen"
 
 #: gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
-msgstr ""
+msgstr "Ruimtes ontdekken..."
 
 #: gui/qt6ui/Dialog.py
 msgid "Error!"
@@ -1940,7 +2036,7 @@ msgstr "Nodig vriend(in) uit"
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
+msgstr "Licentie"
 
 #: gui/qt6ui/Dialog.py
 msgid "Message:"
@@ -1956,7 +2052,7 @@ msgstr "Schermnaam:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
-msgstr ""
+msgstr "Optioneel"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"
@@ -1973,11 +2069,11 @@ msgstr "Instellingen"
 
 #: gui/qt6ui/Dialog.py
 msgid "Question"
-msgstr ""
+msgstr "Vraag"
 
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
-msgstr ""
+msgstr "Alles weigeren"
 
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
@@ -1985,11 +2081,11 @@ msgstr "Groep hernoemen"
 
 #: gui/qt6ui/Dialog.py
 msgid "Required"
-msgstr ""
+msgstr "Verplicht"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
-msgstr ""
+msgstr "Ruimte"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
@@ -2017,24 +2113,28 @@ msgstr "Weergavenaam instellen"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
+"Deze mensen hebben je aan hun contactenlijst toegevoegd. Vink aan wie je aan"
+" de jouwe wilt toevoegen:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
-msgstr ""
+msgstr "Dit venster is nog niet beschikbaar in de Qt-versie van %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
+"Installeer de bibliotheek qrcode om de code te tonen (pakket python3-qrcode,"
+" of: pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
-msgstr ""
+msgstr "Vertalers"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
@@ -2062,11 +2162,11 @@ msgstr "Waarschuwing"
 
 #: gui/qt6ui/Dialog.py
 msgid "room@conference.server"
-msgstr ""
+msgstr "room@conference.server"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Activities"
-msgstr ""
+msgstr "Activiteiten"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
@@ -2074,7 +2174,7 @@ msgstr "Voeg emoticon toe"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Animals and nature"
-msgstr ""
+msgstr "Dieren en natuur"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
@@ -2087,11 +2187,12 @@ msgstr "Wijzig sneltoets"
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr ""
+"Kan de emoticon niet toevoegen: het bestand is geen geldige afbeelding"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
-msgstr ""
+msgstr "De eigen emoticon %s verwijderen?"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
@@ -2099,11 +2200,11 @@ msgstr "Lege sneltoets"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Flags"
-msgstr ""
+msgstr "Vlaggen"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Food and drink"
-msgstr ""
+msgstr "Eten en drinken"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Image"
@@ -2115,19 +2216,19 @@ msgstr "Nieuwe sneltoets"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Objects"
-msgstr ""
+msgstr "Objecten"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "People"
-msgstr ""
+msgstr "Mensen"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Recently used"
-msgstr ""
+msgstr "Recent gebruikt"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Search emoji (in English)"
-msgstr ""
+msgstr "Emoji zoeken (in het Engels)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -2143,28 +2244,28 @@ msgstr "Klein (16x16)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Smileys and emotions"
-msgstr ""
+msgstr "Smileys en emoties"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Symbols"
-msgstr ""
+msgstr "Symbolen"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Travel and places"
-msgstr ""
+msgstr "Reizen en plaatsen"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
-msgstr ""
+msgstr "Kan GIF's niet laden: %s"
 
 #: gui/qt6ui/GifPicker.py
 msgid "Load more"
-msgstr ""
+msgstr "Meer laden"
 
 #: gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
-msgstr ""
+msgstr "Geen GIF's gevonden"
 
 #: gui/qt6ui/Login.py
 #, python-format
@@ -2186,7 +2287,7 @@ msgstr "Kies uw netwerk"
 
 #: gui/qt6ui/Login.py
 msgid "Connect"
-msgstr ""
+msgstr "Verbinden"
 
 #: gui/qt6ui/Login.py
 msgid "Connect now"
@@ -2227,7 +2328,7 @@ msgstr "Onzichtbaar"
 
 #: gui/qt6ui/Menus.py
 msgid "Add contact..."
-msgstr ""
+msgstr "Contact toevoegen..."
 
 #: gui/qt6ui/Menus.py
 msgid "Block"
@@ -2239,7 +2340,7 @@ msgstr "Controleer op updates"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy room address"
-msgstr ""
+msgstr "Adres van de ruimte kopiëren"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy to group"
@@ -2247,16 +2348,17 @@ msgstr "Kopieer naar groep"
 
 #: gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
-msgstr ""
+msgstr "Opgeslagen gesprekken verwijderen"
 
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
 msgstr ""
+"De gesprekken met %s die op deze computer zijn opgeslagen verwijderen?"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
-msgstr ""
+msgstr "Verbinding verbreken"
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
@@ -2268,19 +2370,19 @@ msgstr "G_roepeer offline contactpersonen"
 
 #: gui/qt6ui/Menus.py
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
-msgstr ""
+msgstr "Deelnemen aan groepschat..."
 
 #: gui/qt6ui/Menus.py
 msgid "Join room"
-msgstr ""
+msgstr "Deelnemen aan ruimte"
 
 #: gui/qt6ui/Menus.py
 msgid "Keep in contact list"
-msgstr ""
+msgstr "In contactenlijst houden"
 
 #: gui/qt6ui/Menus.py
 msgid "Move to group"
@@ -2288,7 +2390,7 @@ msgstr "Verplaats naar groep"
 
 #: gui/qt6ui/Menus.py
 msgid "New group..."
-msgstr ""
+msgstr "Nieuwe groep..."
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _group"
@@ -2304,7 +2406,7 @@ msgstr "Afsluiten"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from contact list"
-msgstr ""
+msgstr "Uit contactenlijst verwijderen"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from group"
@@ -2340,7 +2442,7 @@ msgstr "Sorteer contacten op _naam"
 
 #: gui/qt6ui/Menus.py
 msgid "This cannot be undone."
-msgstr ""
+msgstr "Dit kan niet ongedaan worden gemaakt."
 
 #: gui/qt6ui/Menus.py
 msgid "Unblock"
@@ -2389,75 +2491,75 @@ msgstr "_Website"
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
-msgstr ""
+msgstr "%d ruimtes op %s"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
-msgstr ""
+msgstr "%s heeft geen openbare ruimtes"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
+msgstr "Ruimtes ontdekken"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
-msgstr ""
+msgstr "Ruimtes zoeken op %s..."
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
-msgstr ""
+msgstr "Typ een server en druk op Zoeken"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
-msgstr ""
+msgstr "Typ de server om te raadplegen"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
-msgstr ""
+msgstr "XMPP-server om te raadplegen:"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
-msgstr ""
+msgstr "server.org of conference.server.org"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Choose a photo for the group"
-msgstr ""
+msgstr "Kies een foto voor de groep"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Create"
-msgstr ""
+msgstr "Aanmaken"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Creating the group..."
-msgstr ""
+msgstr "Groep aanmaken..."
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Images"
-msgstr ""
+msgstr "Afbeeldingen"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "Members: %d chosen"
-msgstr ""
+msgstr "Leden: %d gekozen"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Members: choose who to add"
-msgstr ""
+msgstr "Leden: kies wie je toevoegt"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "New group"
-msgstr ""
+msgstr "Nieuwe groep"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "That file is not an image"
-msgstr ""
+msgstr "Dat bestand is geen afbeelding"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "The group could not be created: %s"
-msgstr ""
+msgstr "De groep kon niet worden aangemaakt: %s"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
@@ -2465,23 +2567,28 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
+"De groep is aangemaakt, maar deze mensen konden niet worden toegevoegd "
+"vanwege hun privacy-instellingen: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (inactive)"
-msgstr ""
+msgstr "%s (inactief)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (this device)"
-msgstr ""
+msgstr "%s (dit apparaat)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
+"Een bericht is niet verzonden: er is een nieuw apparaat waarover je nog niet"
+" hebt beslist. Controleer de vingerafdruk en markeer het als geverifieerd "
+"(of als niet vertrouwd), en verzend het bericht dan opnieuw."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2491,96 +2598,106 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
+"Vergelijk elke vingerafdruk met die op het apparaat zelf (in Conversations, "
+"Gajim, Dino of Monal: in de contactgegevens of de OMEMO-instellingen). Als "
+"ze overeenkomen, markeer het dan als geverifieerd. Nadat je een apparaat van"
+" een contact hebt geverifieerd, worden nieuwe apparaten van dat contact niet"
+" meer automatisch vertrouwd: er wordt je eerst gevraagd."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
-msgstr ""
+msgstr "Deze vingerafdruk kopiëren"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
 msgstr ""
+"Kan de apparaten niet ophalen. Controleer of je verbonden bent en probeer "
+"het opnieuw."
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Device %s"
-msgstr ""
+msgstr "Apparaat %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Devices of %s"
-msgstr ""
+msgstr "Apparaten van %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Do not trust"
-msgstr ""
+msgstr "Niet vertrouwen"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Loading devices..."
-msgstr ""
+msgstr "Apparaten laden..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Mark as verified"
-msgstr ""
+msgstr "Als geverifieerd markeren"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
+"Markeer dit apparaat als geverifieerd: doe dit alleen nadat je hebt "
+"gecontroleerd dat de vingerafdruk dezelfde is als die het apparaat toont."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
-msgstr ""
+msgstr "Nieuw: wacht op je beslissing"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Nobody else in this room has a device with OMEMO."
-msgstr ""
+msgstr "Niemand anders in deze ruimte heeft een apparaat met OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"
-msgstr ""
+msgstr "Niet vertrouwd"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "OMEMO fingerprints: %s"
-msgstr ""
+msgstr "OMEMO-vingerafdrukken: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Saving..."
-msgstr ""
+msgstr "Opslaan..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Stop encrypting for this device and hide its messages."
 msgstr ""
+"Stoppen met versleutelen voor dit apparaat en de berichten ervan verbergen."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
-msgstr ""
+msgstr "Dit contact heeft geen apparaat met OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This device"
-msgstr ""
+msgstr "Dit apparaat"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Trusted without verifying"
-msgstr ""
+msgstr "Vertrouwd zonder verificatie"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Verified"
-msgstr ""
+msgstr "Geverifieerd"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Your other devices"
-msgstr ""
+msgstr "Je andere apparaten"
 
 #: gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
-msgstr ""
+msgstr "%d opgeslagen berichten verwijderd"
 
 #: gui/qt6ui/Preferences.py
 msgid "API key:"
-msgstr ""
+msgstr "API-sleutel:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
@@ -2588,7 +2705,7 @@ msgstr "Sta autoscroll in gesprek toe"
 
 #: gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
+msgstr "Ook verzenden met Enter (Shift+Enter: nieuwe regel)"
 
 #: gui/qt6ui/Preferences.py
 msgid "Appearance"
@@ -2616,11 +2733,11 @@ msgstr "Onder"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom right"
-msgstr ""
+msgstr "Rechtsonder"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
-msgstr ""
+msgstr "Ontvangen ballonnen:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Categories"
@@ -2628,7 +2745,7 @@ msgstr "Categorieën"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
-msgstr ""
+msgstr "Mijn status wijzigen als ik inactief ben"
 
 #: gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
@@ -2652,31 +2769,33 @@ msgstr "Grootte schermafbeelding in gespreksvenster"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation history"
-msgstr ""
+msgstr "Gespreksgeschiedenis"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
-msgstr ""
+msgstr "Gespreksvenster: onder de berichten"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
-msgstr ""
+msgstr "Gespreksvenster: afbeeldingen"
 
 #: gui/qt6ui/Preferences.py
 msgid "Default"
-msgstr ""
+msgstr "Standaard"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
 msgstr ""
+"Alle gesprekken van dit account die op deze computer zijn opgeslagen "
+"verwijderen?"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
-msgstr ""
+msgstr "Alle opgeslagen gesprekken verwijderen..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Deleting..."
-msgstr ""
+msgstr "Verwijderen..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Description"
@@ -2684,7 +2803,7 @@ msgstr "Omschrijving"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
+msgstr "Uitgeschakeld"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
@@ -2701,14 +2820,16 @@ msgstr "Bestandsoverdrachten"
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
 msgstr ""
+"Via het pictogram kun je het venster openen, je status wijzigen of "
+"afsluiten."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
-msgstr ""
+msgstr "GIF's"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
+msgstr "GIPHY (vereist je eigen API-sleutel)"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"
@@ -2716,19 +2837,23 @@ msgstr "Algemeen:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
-msgstr ""
+msgstr "Pictogram naast de klok"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
 msgstr ""
+"Als de tekst moeilijk leesbaar zou zijn op de gekozen kleur, wordt hij wit "
+"of zwart weergegeven."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
+"Als dit niet is aangevinkt, voegt Enter een nieuwe regel toe en worden "
+"berichten verzonden met de knop Verzenden of met Ctrl+Enter"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
@@ -2748,7 +2873,7 @@ msgstr "Indeling"
 
 #: gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
-msgstr ""
+msgstr "Leeg laten om de meegeleverde sleutel te gebruiken"
 
 #: gui/qt6ui/Preferences.py
 msgid "Left"
@@ -2759,6 +2884,8 @@ msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
 msgstr ""
+"Luna geeft de vensters de kleuren van de klassieke messengers: beige "
+"vensters, blauwe selectie en afgeronde knoppen."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
@@ -2766,15 +2893,15 @@ msgstr "Hoofdvenster"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
-msgstr ""
+msgstr "Hoofdvenster: onder de contactenlijst"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
-msgstr ""
+msgstr "Hoofdvenster: onder het menu"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
-msgstr ""
+msgstr "Hoofdvenster: onder je afbeelding en naam"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -2822,7 +2949,7 @@ msgstr "Melding wanneer een contactpersoon aan het typen is"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
+msgstr "Melden als er een nieuwe versie beschikbaar is"
 
 #: gui/qt6ui/Preferences.py
 msgid "Only when available"
@@ -2862,11 +2989,11 @@ msgstr "Plug-ins"
 
 #: gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
-msgstr ""
+msgstr "Pop-upvensters:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
+msgstr "Positie:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"
@@ -2874,11 +3001,11 @@ msgstr "Rechts"
 
 #: gui/qt6ui/Preferences.py
 msgid "Same as the appearance"
-msgstr ""
+msgstr "Zelfde als het uiterlijk"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
-msgstr ""
+msgstr "Gespreksgeschiedenis op deze computer opslaan"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save files to:"
@@ -2886,15 +3013,15 @@ msgstr "Sla bestanden op in:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
-msgstr ""
+msgstr "Opgeslagen berichten om te tonen bij het openen van een gesprek"
 
 #: gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
-msgstr ""
+msgstr "GIF's zoeken met:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Seconds:"
-msgstr ""
+msgstr "Seconden:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Select language:"
@@ -2906,15 +3033,16 @@ msgstr "Geselecteerd"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sending messages"
-msgstr ""
+msgstr "Berichten verzenden"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
 msgstr ""
+"GIF's en afbeeldingen die als link zijn verzonden in het gesprek tonen"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
-msgstr ""
+msgstr "Een knop Verzenden tonen"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
@@ -2938,15 +3066,15 @@ msgstr "Toon emoticons"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show me as"
-msgstr ""
+msgstr "Mij tonen als"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
-msgstr ""
+msgstr "Berichten in gekleurde ballonnen tonen"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show the Chac Mool icon next to the clock"
-msgstr ""
+msgstr "Het Chac Mool-pictogram naast de klok tonen"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
@@ -2954,7 +3082,7 @@ msgstr "Toon gebruikerspaneel"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
-msgstr ""
+msgstr "Tonen wanneer het contact typt"
 
 #: gui/qt6ui/Preferences.py
 msgid "Single Window"
@@ -2969,6 +3097,8 @@ msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
+"Sommige onderdelen van Chac Mool hebben meer dan één versie; hier kies je "
+"welke je gebruikt. Plug-ins kunnen meer opties toevoegen."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
@@ -2996,23 +3126,25 @@ msgstr "Gesprekken op tabbladen"
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
-msgstr ""
+msgstr "De taal verandert de volgende keer dat je het programma opent."
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
+msgstr "Thema en uiterlijk"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
 msgstr ""
+"Dit kan niet ongedaan worden gemaakt. Status- en bijnaamwijzigingen blijven "
+"bewaard."
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
-msgstr ""
+msgstr "Deze desktop vertelt programma's niet hoe lang je inactief bent."
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
-msgstr ""
+msgstr "Zo zien berichten eruit."
 
 #: gui/qt6ui/Preferences.py
 msgid "Top"
@@ -3020,20 +3152,22 @@ msgstr "Boven"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top right"
-msgstr ""
+msgstr "Rechtsboven"
 
 #: gui/qt6ui/Preferences.py
 msgid "Try it"
-msgstr ""
+msgstr "Proberen"
 
 #: gui/qt6ui/Preferences.py
 msgid "Updates:"
-msgstr ""
+msgstr "Updates:"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
+"Pop-ups van Chac Mool TL (klassieke stijl) gebruiken in plaats van "
+"systeemmeldingen"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
@@ -3045,23 +3179,23 @@ msgstr "Gebruikersgebeurtenissen:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
-msgstr ""
+msgstr "Kleuren en stijl van vensters:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
-msgstr ""
+msgstr "Je API-sleutel"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your bubbles:"
-msgstr ""
+msgstr "Jouw ballonnen:"
 
 #: gui/qt6ui/Preferences.py
 msgid "after"
-msgstr ""
+msgstr "na"
 
 #: gui/qt6ui/Preferences.py
 msgid "minutes"
-msgstr ""
+msgstr "minuten"
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
@@ -3069,104 +3203,106 @@ msgstr "Een widget om gespreksberichten weer te geven"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
-msgstr ""
+msgstr "Toevoegen aan mijn emoticons"
 
 #: gui/qt6ui/TextBox.py
 msgid "Clear selection"
-msgstr ""
+msgstr "Selectie wissen"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
-msgstr ""
+msgstr "Kan het versleutelde bestand niet opslaan: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
 msgstr ""
+"Kan het versleutelde bestand niet opslaan: de versleutelingsbibliotheek "
+"ontbreekt"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
-msgstr ""
+msgstr "Kan het bestand niet opslaan: %s"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Delete %d selected..."
-msgstr ""
+msgstr "%d geselecteerde verwijderen..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
-msgstr ""
+msgstr "Verwijderen..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
-msgstr ""
+msgstr "Doorsturen..."
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
-msgstr ""
+msgstr "Doorgestuurd van %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Monospace"
-msgstr ""
+msgstr "Vaste breedte"
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
-msgstr ""
+msgstr "Meer reacties..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Quote"
-msgstr ""
+msgstr "Citaat"
 
 #: gui/qt6ui/TextBox.py
 msgid "React"
-msgstr ""
+msgstr "Reageren"
 
 #: gui/qt6ui/TextBox.py
 msgid "Remove my reaction"
-msgstr ""
+msgstr "Mijn reactie verwijderen"
 
 #: gui/qt6ui/TextBox.py
 msgid "Reply"
-msgstr ""
+msgstr "Beantwoorden"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
-msgstr ""
+msgstr "Opgeslagen in %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
-msgstr ""
+msgstr "Selecteren"
 
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
-msgstr ""
+msgstr "Spoiler"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
-msgstr ""
+msgstr "Doorhalen"
 
 #: gui/qt6ui/TextBox.py
 msgid "Underline"
-msgstr ""
+msgstr "Onderstrepen"
 
 #: gui/qt6ui/TextBox.py
 msgid "Unselect"
-msgstr ""
+msgstr "Deselecteren"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
-msgstr ""
+msgstr "Tonen/verbergen"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows an icon next to the clock"
-msgstr ""
+msgstr "Toont een pictogram naast de klok"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
-msgstr ""
+msgstr "Toont meldingen als berichten van het pictogram naast de klok"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
@@ -3178,38 +3314,40 @@ msgstr "Klik hier om uw schermnaam in te stellen"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
-msgstr ""
+msgstr "(gepauzeerd)"
 
 #: plugins/nowplaying/plugin.py
 msgid "Automatic (whatever is playing)"
-msgstr ""
+msgstr "Automatisch (wat er ook speelt)"
 
 #: plugins/nowplaying/plugin.py
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
 msgstr ""
+"Er is nu geen speler gevonden. Open je speler en speel iets af, of typ de "
+"naam ervan."
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"
-msgstr ""
+msgstr "Te volgen speler:"
 
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
-msgstr ""
+msgstr "Nu gevonden spelers:"
 
 #: plugins/nowplaying/plugin.py
 msgid "What I'm listening to"
-msgstr ""
+msgstr "Wat ik nu luister"
 
 #: plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
-msgstr ""
+msgstr "Telegram-voorvertoning"
 
 #: plugins/tiktok_preview/plugin.py
 msgid "TikTok preview"
-msgstr ""
+msgstr "TikTok-voorvertoning"
 
 #: plugins/youtube_preview/plugin.py
 msgid "YouTube preview"
-msgstr ""
+msgstr "YouTube-voorvertoning"

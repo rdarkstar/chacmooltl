@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
 "POT-Creation-Date: 2026-12-29 17:51-0600\n"
-"PO-Revision-Date: 2012-08-31 09:07+0000\n"
-"Last-Translator: Guybrush88 <Unknown>\n"
+"PO-Revision-Date: 2026-12-29 20:03-0600\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Romanian <ro@li.org>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
@@ -18,33 +18,39 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
+"Este disponibilă o versiune nouă de %(name)s: %(new)s (ai %(current)s).\n"
+"\n"
+"Deschizi pagina de descărcare?"
 
 #: chacmooltl.py
 #, python-format
 msgid "Could not add %s: %s"
-msgstr ""
+msgstr "Nu s-a putut adăuga %s: %s"
 
 #: chacmooltl.py
 msgid "Log in with a QR code"
-msgstr ""
+msgstr "Autentificare cu cod QR"
 
 #: chacmooltl.py
 msgid "Login code"
-msgstr ""
+msgstr "Cod de autentificare"
 
 #: chacmooltl.py
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
+"Telegram nu trimite codul de autentificare acestui program. Pe telefon, "
+"deschide Telegram, mergi la Setări > Dispozitive > Conectează un dispozitiv "
+"desktop și scanează acest cod."
 
 #: chacmooltl.py
 msgid "Two-step verification"
-msgstr ""
+msgstr "Verificare în doi pași"
 
 #: chacmooltl.py
 msgid "Use a QR code instead"
-msgstr ""
+msgstr "Folosește un cod QR"
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
 #, python-format
@@ -53,7 +59,7 @@ msgstr "%s v-a ghiontit!"
 
 #: e3/base/Logger.py gui/base/Conversation.py
 msgid "You just sent a nudge!"
-msgstr ""
+msgstr "Tocmai ai trimis un bâzâit!"
 
 #: e3/base/status.py
 msgid "Available"
@@ -77,23 +83,23 @@ msgstr "Deconectat"
 
 #: e3/common/gifsearch.py
 msgid "The GIF service rejected the API key"
-msgstr ""
+msgstr "Serviciul GIF a respins cheia API"
 
 #: e3/common/gifsearch.py
 msgid "Too many searches; try again later"
-msgstr ""
+msgstr "Prea multe căutări; încearcă mai târziu"
 
 #: e3/common/notification.py
 msgid "File transfer canceled"
-msgstr ""
+msgstr "Transferul fișierului a fost anulat"
 
 #: e3/common/notification.py
 msgid "File transfer invitation"
-msgstr ""
+msgstr "Invitație de transfer de fișier"
 
 #: e3/common/notification.py
 msgid "File transfer successful"
-msgstr ""
+msgstr "Transfer de fișier reușit"
 
 #: e3/common/notification.py
 msgid "is offline"
@@ -105,94 +111,98 @@ msgstr "s-a conectat"
 
 #: e3/common/notification.py
 msgid "is typing a message"
-msgstr ""
+msgstr "scrie un mesaj"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
-msgstr ""
+msgstr "Salut! Te-am adăugat în contactele mele de Telegram."
 
 #: e3/telegram/Session.py
 msgid "Password (optional)"
-msgstr ""
+msgstr "Parolă (opțional)"
 
 #: e3/telegram/Session.py
 msgid "Phone (+52...) or @username"
-msgstr ""
+msgstr "Telefon (+40...) sau @numeutilizator"
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
-msgstr ""
+msgstr "Număr de telefon (+40...)"
 
 #: e3/telegram/Session.py e3/telegram/Worker.py
 msgid "Saved Messages"
-msgstr ""
+msgstr "Mesaje salvate"
 
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
+"Telegram nu trimite invitații: contactul este salvat în agenda ta și "
+"primește acest mesaj, ca să te poată adăuga în agenda lui."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
-msgstr ""
+msgstr "Parola verificării în doi pași (dacă există)"
 
 #: e3/telegram/Session.py
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
 msgstr ""
+"Scrie un număr de telefon cu prefixul țării (+40721234567) sau un "
+"@numeutilizator de Telegram"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
-msgstr ""
+msgstr "(mesaj indisponibil)"
 
 #: e3/telegram/Worker.py e3/telegram/calls.py
 msgid "Calls are not available"
-msgstr ""
+msgstr "Apelurile nu sunt disponibile"
 
 #: e3/telegram/Worker.py
 msgid "Canceled call"
-msgstr ""
+msgstr "Apel anulat"
 
 #: e3/telegram/Worker.py
 msgid "Canceled video call"
-msgstr ""
+msgstr "Apel video anulat"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
-msgstr ""
+msgstr "Conexiune pierdută"
 
 #: e3/telegram/Worker.py
 msgid "Could not connect to Telegram"
-msgstr ""
+msgstr "Nu s-a putut conecta la Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
-msgstr ""
+msgstr "Nu s-a putut face autentificarea în Telegram: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not react to the message: %s"
-msgstr ""
+msgstr "Nu s-a putut reacționa la mesaj: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not start Telegram: %s"
-msgstr ""
+msgstr "Nu s-a putut porni Telegram: %s"
 
 #: e3/telegram/Worker.py
 msgid "Declined call"
-msgstr ""
+msgstr "Apel respins"
 
 #: e3/telegram/Worker.py
 msgid "Declined video call"
-msgstr ""
+msgstr "Apel video respins"
 
 #: e3/telegram/Worker.py
 msgid "Deleted account"
-msgstr ""
+msgstr "Cont șters"
 
 #: e3/telegram/Worker.py gui/qt6ui/Preferences.py
 msgid "General"
@@ -200,372 +210,389 @@ msgstr "Generalități"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
-msgstr ""
+msgstr "Grupuri și canale"
 
 #: e3/telegram/Worker.py
 msgid "Incoming call"
-msgstr ""
+msgstr "Apel primit"
 
 #: e3/telegram/Worker.py
 msgid "Incoming video call"
-msgstr ""
+msgstr "Apel video primit"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
-msgstr ""
+msgstr "Văzut ultima dată"
 
 #: e3/telegram/Worker.py
 msgid "Link"
-msgstr ""
+msgstr "Link"
 
 #: e3/telegram/Worker.py
 msgid "Login canceled"
-msgstr ""
+msgstr "Autentificare anulată"
 
 #: e3/telegram/Worker.py
 msgid "Members"
-msgstr ""
+msgstr "Membri"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
-msgstr ""
+msgstr "Mesaj redirecționat către %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "Missed call"
-msgstr ""
+msgstr "Apel pierdut"
 
 #: e3/telegram/Worker.py
 msgid "Missed video call"
-msgstr ""
+msgstr "Apel video pierdut"
 
 #: e3/telegram/Worker.py
 msgid "Not visible"
-msgstr ""
+msgstr "Nevizibil"
 
 #: e3/telegram/Worker.py
 msgid "Online now"
-msgstr ""
+msgstr "Online acum"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing call"
-msgstr ""
+msgstr "Apel efectuat"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing video call"
-msgstr ""
+msgstr "Apel video efectuat"
 
 #: e3/telegram/Worker.py
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr ""
+msgstr "Telegram cere să aștepți %d minute înainte de a încerca din nou."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
-msgstr ""
+msgstr "Telegram nu a acceptat acel număr de telefon."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
-msgstr ""
+msgstr "Telegram nu a acceptat autentificarea. Încearcă din nou."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not return the new group"
-msgstr ""
+msgstr "Telegram nu a returnat grupul nou"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not send the file"
-msgstr ""
+msgstr "Telegram nu a trimis fișierul"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
+"Telegram are nevoie de cheile programului (api_id și api_hash). Obține-le de"
+" pe my.telegram.org și salvează-le în %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
-msgstr ""
+msgstr "Telegram ți-a trimis un cod prin SMS. Scrie-l aici:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
 msgstr ""
+"Telegram ți-a trimis un cod în aplicația sa (uită-te pe telefon sau pe alt "
+"dispozitiv). Scrie-l aici:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
-msgstr ""
+msgstr "Telegram ți-a trimis un cod de autentificare. Scrie-l aici:"
 
 #: e3/telegram/Worker.py
 msgid "That code is not right. Write it again:"
-msgstr ""
+msgstr "Codul nu este corect. Scrie-l din nou:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
 msgstr ""
+"Acel număr nu are cont Telegram. Creează-l mai întâi în aplicația Telegram."
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
-msgstr ""
+msgstr "Parola nu este corectă. Scrie-o din nou:"
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
-msgstr ""
+msgstr "Codul a expirat. Încearcă să te autentifici din nou."
 
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
-msgstr ""
+msgstr "Fișierul %s nu a fost trimis: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be forwarded to %s: %s"
-msgstr ""
+msgstr "Mesajul nu a putut fi redirecționat către %s: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be sent: %s"
-msgstr ""
+msgstr "Mesajul nu a putut fi trimis: %s"
 
 #: e3/telegram/Worker.py
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
+"Pentru a folosi Telegram, instalează biblioteca Telethon (pachetul "
+"python3-telethon sau: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
-msgstr ""
+msgstr "Subiect"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
-msgstr ""
+msgstr "Necunoscut"
 
 #: e3/telegram/Worker.py
 msgid "Username"
-msgstr ""
+msgstr "Nume de utilizator"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
 msgstr ""
+"Scrie numărul tău de telefon cu prefixul țării, de exemplu +40721234567"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "You"
-msgstr ""
+msgstr "Tu"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
-msgstr ""
+msgstr "Contul tău are verificare în doi pași. Scrie parola:"
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
+msgstr "[Audio]"
 
 #: e3/telegram/Worker.py
 msgid "[Contact]"
-msgstr ""
+msgstr "[Contact]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[File: %s]"
-msgstr ""
+msgstr "[Fișier: %s]"
 
 #: e3/telegram/Worker.py
 msgid "[File]"
-msgstr ""
+msgstr "[Fișier]"
 
 #: e3/telegram/Worker.py
 msgid "[GIF]"
-msgstr ""
+msgstr "[GIF]"
 
 #: e3/telegram/Worker.py
 msgid "[Location]"
-msgstr ""
+msgstr "[Locație]"
 
 #: e3/telegram/Worker.py
 msgid "[Photo]"
-msgstr ""
+msgstr "[Fotografie]"
 
 #: e3/telegram/Worker.py
 msgid "[Poll]"
-msgstr ""
+msgstr "[Sondaj]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[Sticker %s]"
-msgstr ""
+msgstr "[Autocolant %s]"
 
 #: e3/telegram/Worker.py
 msgid "[Sticker]"
-msgstr ""
+msgstr "[Autocolant]"
 
 #: e3/telegram/Worker.py
 msgid "[Video message]"
-msgstr ""
+msgstr "[Mesaj video]"
 
 #: e3/telegram/Worker.py
 msgid "[Video]"
-msgstr ""
+msgstr "[Video]"
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
-msgstr ""
+msgstr "[Mesaj vocal]"
 
 #: e3/telegram/Worker.py
 msgid "a long time ago"
-msgstr ""
+msgstr "cu mult timp în urmă"
 
 #: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
-msgstr ""
+msgstr "nu este un număr de telefon sau un @numeutilizator"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
-msgstr ""
+msgstr "văzut ultima dată %s"
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
-msgstr ""
+msgstr "neconectat la Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "on %s at %s"
-msgstr ""
+msgstr "pe %s la %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
-msgstr ""
+msgstr "online"
 
 #: e3/telegram/Worker.py
 msgid "recently"
-msgstr ""
+msgstr "recent"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
+msgstr "cineva"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
-msgstr ""
+msgstr "acel nume este al unui grup sau canal, nu al unei persoane"
 
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
 msgstr ""
+"acel număr nu folosește Telegram (sau nu permite să fie găsit după număr)"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the contact was saved, but the message was not sent: %s"
-msgstr ""
+msgstr "contactul a fost salvat, dar mesajul nu a fost trimis: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the file is too big (%s)"
-msgstr ""
+msgstr "fișierul este prea mare (%s)"
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
-msgstr ""
+msgstr "mesajul nu mai există"
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
-msgstr ""
+msgstr "nu există niciun utilizator Telegram cu acel nume"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "today at %s"
-msgstr ""
+msgstr "azi la %s"
 
 #: e3/telegram/Worker.py
 msgid "within a month"
-msgstr ""
+msgstr "în ultima lună"
 
 #: e3/telegram/Worker.py
 msgid "within a week"
-msgstr ""
+msgstr "în ultima săptămână"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
-msgstr ""
+msgstr "ieri la %s"
 
 #: e3/telegram/calls.py
 msgid "No microphone was found"
-msgstr ""
+msgstr "Nu s-a găsit niciun microfon"
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
-msgstr ""
+msgstr "Nu s-au găsit difuzoare"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
 msgstr ""
+"Nu există niciun chat video în acest grup. Doar administratorii pot porni "
+"unul."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
 msgstr ""
+"A sosit un mesaj de pe un dispozitiv în care nu ai încredere; nu este "
+"afișat. Poți schimba asta în fereastra amprentelor dispozitivelor."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
+"A sosit un mesaj criptat cu OMEMO; pentru a citi mesaje criptate instalează "
+"slixmpp-omemo."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
+"A sosit un mesaj criptat pe care acest dispozitiv nu îl poate citi (nu a "
+"fost criptat pentru el)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
+msgstr "Autentificarea a eșuat"
 
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
-msgstr ""
+msgstr "Nu s-a putut conecta la server"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
-msgstr ""
+msgstr "(mesaj criptat cu OMEMO)"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
-msgstr ""
+msgstr "(mesaj criptat pe care acest dispozitiv nu îl poate citi)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "%s answered with an error: %s"
-msgstr ""
+msgstr "%s a răspuns cu o eroare: %s"
 
 #: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
-msgstr ""
+msgstr "%s nu a răspuns"
 
 #: e3/xmpp/muc.py
 msgid "(message from a device you do not trust)"
-msgstr ""
+msgstr "(mesaj de pe un dispozitiv în care nu ai încredere)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "No group chat service found on %s"
-msgstr ""
+msgstr "Nu s-a găsit niciun serviciu de chat de grup pe %s"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
-msgstr ""
+msgstr "Serverul %s nu a fost găsit"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -573,6 +600,8 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
+"Mesajul nu a fost trimis: %s nu are niciun dispozitiv cu criptare OMEMO. "
+"Dezactivează criptarea pentru acest contact ca să-l trimiți necriptat."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -580,72 +609,88 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Mesajul nu a fost trimis: %s nu are niciun dispozitiv cu criptare OMEMO. "
+"Dezactivează criptarea pentru această cameră ca să-l trimiți necriptat."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
+"Mesajul nu a fost trimis: criptarea este activată pentru acest contact, dar "
+"OMEMO nu este disponibil (instalează slixmpp-omemo sau dezactivează "
+"criptarea pentru acest contact)."
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
+"Mesajul nu a fost trimis: criptarea este activată pentru această cameră, dar"
+" OMEMO nu este disponibil (instalează slixmpp-omemo sau dezactivează "
+"criptarea pentru această cameră)."
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
-msgstr ""
+msgstr "Mesajul nu a fost trimis: nu a putut fi criptat (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
+"Mesajul nu a fost trimis: există un dispozitiv nou despre care nu ai decis "
+"încă (vezi amprentele dispozitivelor, în meniul lacătului)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr ""
+"Mesajul nu a fost trimis: nu mai este nimeni în cameră pentru care să fie "
+"criptat."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Mesajul nu a fost trimis: această cameră nu permite criptarea OMEMO (trebuie"
+" să fie doar pentru membri și să arate adresele reale ale participanților). "
+"Dezactivează criptarea pentru această cameră ca să-l trimiți necriptat."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
-msgstr ""
+msgstr "lipsește biblioteca de criptare"
 
 #: e3/xmpp/upload.py
 #, python-format
 msgid "the file is too big for your server (the limit is %s)"
-msgstr ""
+msgstr "fișierul este prea mare pentru serverul tău (limita este %s)"
 
 #: e3/xmpp/upload.py
 msgid "the server does not offer https uploads"
-msgstr ""
+msgstr "serverul nu oferă încărcări https"
 
 #: e3/xmpp/upload.py
 msgid "your server does not offer file uploads"
-msgstr ""
+msgstr "serverul tău nu oferă încărcarea fișierelor"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
 #, python-format
 msgid "%s is not a directory"
-msgstr ""
+msgstr "%s nu este un dosar"
 
 #: gui/base/AdiumEmoteThemes.py
 msgid "Emoticons.plist not found"
-msgstr ""
+msgstr "Emoticons.plist nu a fost găsit"
 
 #: gui/base/AvatarManager.py
 msgid "could not remove"
-msgstr ""
+msgstr "nu s-a putut elimina"
 
 #: gui/base/ContactList.py gui/qt6ui/ContactInformation.py
 #: gui/qt6ui/ContactList.py
@@ -655,7 +700,7 @@ msgstr "Blocat(ă)"
 #: gui/base/Conversation.py
 #, python-format
 msgid "%d members"
-msgstr ""
+msgstr "%d membri"
 
 #: gui/base/Conversation.py
 #, python-format
@@ -669,7 +714,7 @@ msgstr "%s a părăsit discuția"
 
 #: gui/base/Conversation.py gui/base/Handler.py
 msgid "Are you sure you want to block this contact?"
-msgstr ""
+msgstr "Sigur vrei să blochezi acest contact?"
 
 #: gui/base/Conversation.py gui/qt6ui/EmotesWindow.py
 msgid "Delete"
@@ -678,31 +723,31 @@ msgstr "Șterge"
 #: gui/base/Conversation.py
 #, python-format
 msgid "Delete %d messages?"
-msgstr ""
+msgstr "Ștergi %d mesaje?"
 
 #: gui/base/Conversation.py
 msgid "Delete for everyone"
-msgstr ""
+msgstr "Șterge pentru toți"
 
 #: gui/base/Conversation.py
 msgid "Delete for me"
-msgstr ""
+msgstr "Șterge pentru mine"
 
 #: gui/base/Conversation.py
 msgid "Delete messages"
-msgstr ""
+msgstr "Șterge mesajele"
 
 #: gui/base/Conversation.py
 msgid "Delete this message?"
-msgstr ""
+msgstr "Ștergi acest mesaj?"
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
-msgstr ""
+msgstr "Eroare la livrarea mesajului"
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
-msgstr ""
+msgstr "Redirecționează către..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
@@ -710,73 +755,83 @@ msgstr "Discuție în grup"
 
 #: gui/base/Conversation.py
 msgid "In this group you can only delete your own messages."
-msgstr ""
+msgstr "În acest grup poți șterge doar mesajele tale."
 
 #: gui/base/Conversation.py
 msgid "It will be deleted for everyone in the group."
-msgstr ""
+msgstr "Va fi șters pentru toți din grup."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
 msgstr ""
+"Criptarea OMEMO a fost dezactivată pentru acest contact: mesajele vor fi "
+"trimise necriptate."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
 msgstr ""
+"Criptarea OMEMO a fost dezactivată pentru această cameră: mesajele vor fi "
+"trimise necriptate."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
-msgstr ""
+msgstr "Criptarea OMEMO a fost activată pentru acest contact."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this room."
-msgstr ""
+msgstr "Criptarea OMEMO a fost activată pentru această cameră."
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "The messages could not be deleted: %s"
-msgstr ""
+msgstr "Mesajele nu au putut fi șterse: %s"
 
 #: gui/base/Conversation.py
 msgid "They will be deleted for everyone in the group."
-msgstr ""
+msgstr "Vor fi șterse pentru toți din grup."
 
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
+"Această cameră nu poate fi criptată cu OMEMO. OMEMO criptează pentru "
+"dispozitivele fiecărei persoane, așa că camera trebuie să fie doar pentru "
+"membri și să arate adresele reale ale participanților (non-anonimă). "
+"Proprietarul camerei poate schimba asta în setările camerei."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
+"Pentru a cripta conversațiile cu OMEMO, instalează slixmpp-omemo și repornește Chac Mool TL:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Conversation.py
 msgid "You can delete it only for you, or for everyone in the chat."
-msgstr ""
+msgstr "Îl poți șterge doar pentru tine sau pentru toți din chat."
 
 #: gui/base/Conversation.py
 msgid "You can delete them only for you, or for everyone in the chat."
-msgstr ""
+msgstr "Le poți șterge doar pentru tine sau pentru toți din chat."
 
 #: gui/base/Handler.py
 #, python-format
 msgid "\"%s\" is not a valid contact address.\n"
-msgstr ""
+msgstr "„%s” nu este o adresă de contact validă.\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
-msgstr ""
+msgstr "Un client de mesagerie instantanee simplu, dar puternic"
 
 #: gui/base/Handler.py
 #, python-format
@@ -786,15 +841,15 @@ msgstr "Sunteţi sigur că doriţi să ştergeţi %s?"
 #: gui/base/Handler.py
 #, python-format
 msgid "Are you sure you want to delete the %s group?"
-msgstr ""
+msgstr "Sigur vrei să ștergi grupul %s?"
 
 #: gui/base/Handler.py
 msgid "Could not check for updates. Try again later."
-msgstr ""
+msgstr "Nu s-au putut verifica actualizările. Încearcă mai târziu."
 
 #: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
-msgstr ""
+msgstr "Intră într-un chat de grup"
 
 #: gui/base/Handler.py
 #, python-format
@@ -802,10 +857,12 @@ msgid ""
 "New version available: %(ver)s\n"
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
+"Este disponibilă o versiune nouă: %(ver)s\n"
+"Descarc-o de pe <a href=\"%(web)s\">pagina de versiuni Chac Mool</a>."
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
-msgstr ""
+msgstr "Pseudonim în cameră"
 
 #: gui/base/Handler.py
 msgid "No contact selected"
@@ -825,19 +882,19 @@ msgstr "Nicio actualizare disponibilă"
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
-msgstr ""
+msgstr "Adresa camerei (ex.: room@conference.server)"
 
 #: gui/base/Handler.py
 msgid "Write it like user@server.org"
-msgstr ""
+msgstr "Scrie-o ca user@server.org"
 
 #: gui/base/Handler.py
 msgid "Write the message for the contact."
-msgstr ""
+msgstr "Scrie mesajul pentru contact."
 
 #: gui/base/Handler.py
 msgid "Write the name to save the contact with."
-msgstr ""
+msgstr "Scrie numele cu care să fie salvat contactul."
 
 #: gui/base/Handler.py
 msgid "translator-credits"
@@ -851,7 +908,7 @@ msgstr ""
 
 #: gui/base/ImagesThemes.py
 msgid "image theme incomplete"
-msgstr ""
+msgstr "tema de imagini este incompletă"
 
 #: gui/base/LinkPreview.py
 msgid ""
@@ -859,56 +916,59 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
+"Se aplică tuturor previzualizărilor de linkuri (YouTube, TikTok, X, "
+"Telegram). Fără miniaturi se afișează doar titlul și autorul. Se aplică "
+"mesajelor noi."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
-msgstr ""
+msgstr "Afișează miniaturi în previzualizările linkurilor"
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
-msgstr ""
+msgstr "Eroare la ștergerea utilizatorului"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Download %s"
-msgstr ""
+msgstr "Descarcă %s"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Encrypted file: %s"
-msgstr ""
+msgstr "Fișier criptat: %s"
 
 #: gui/base/MarkupParser.py
 msgid "view more"
-msgstr ""
+msgstr "vezi mai mult"
 
 #: gui/base/SoundThemes.py
 msgid "Sounds.plist not found"
-msgstr ""
+msgstr "Sounds.plist nu a fost găsit"
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
-msgstr ""
+msgstr "Nu afișează nicio pictogramă lângă ceas."
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
-msgstr ""
+msgstr "Fără pictogramă"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
-msgstr ""
+msgstr "Luna (clasic)"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna M"
-msgstr ""
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"
-msgstr ""
+msgstr "Sistem"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
-msgstr ""
+msgstr "Adaugă"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -945,12 +1005,12 @@ msgstr "Nu a fost selectată nici o imagine"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
-msgstr ""
+msgstr "Elimină"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
@@ -958,11 +1018,11 @@ msgstr "Elimină tot"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
-msgstr ""
+msgstr "Selectează zona imaginii"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
-msgstr ""
+msgstr "Dimensiune"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
@@ -970,7 +1030,7 @@ msgstr "Imagini de sistem"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
-msgstr ""
+msgstr "Fișierul nu este o imagine validă"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
@@ -979,155 +1039,155 @@ msgstr "Utilizat"
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d participants"
-msgstr ""
+msgstr "%d participanți"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
-msgstr ""
+msgstr "%s a respins apelul"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
-msgstr ""
+msgstr "%s este ocupat într-un alt apel"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 msgid "1 participant"
-msgstr ""
+msgstr "1 participant"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer"
-msgstr ""
+msgstr "Răspunde"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer with video"
-msgstr ""
+msgstr "Răspunde cu video"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call - %s"
-msgstr ""
+msgstr "Apel - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Call ended"
-msgstr ""
+msgstr "Apel încheiat"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call ended (%s)"
-msgstr ""
+msgstr "Apel încheiat (%s)"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Calling..."
-msgstr ""
+msgstr "Se apelează..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Connecting..."
-msgstr ""
+msgstr "Se conectează..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Could not join the video chat"
-msgstr ""
+msgstr "Nu s-a putut intra în chatul video"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Decline"
-msgstr ""
+msgstr "Respinge"
 
 #: gui/qt6ui/CallWindow.py
 msgid "End for everyone"
-msgstr ""
+msgstr "Încheie pentru toți"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "End the video chat for everyone in %s?"
-msgstr ""
+msgstr "Închei chatul video pentru toți din %s?"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Hang up"
-msgstr ""
+msgstr "Închide"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Incoming call - %s"
-msgstr ""
+msgstr "Apel primit - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming call..."
-msgstr ""
+msgstr "Apel primit..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming video call..."
-msgstr ""
+msgstr "Apel video primit..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Leave"
-msgstr ""
+msgstr "Ieși"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Mute"
-msgstr ""
+msgstr "Dezactivează microfonul"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The call failed"
-msgstr ""
+msgstr "Apelul a eșuat"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The video chat ended"
-msgstr ""
+msgstr "Chatul video s-a încheiat"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera off"
-msgstr ""
+msgstr "Oprește camera"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera on"
-msgstr ""
+msgstr "Pornește camera"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Unmute"
-msgstr ""
+msgstr "Activează microfonul"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Video chat - %s"
-msgstr ""
+msgstr "Chat video - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You left the video chat"
-msgstr ""
+msgstr "Ai ieșit din chatul video"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You were removed from the video chat"
-msgstr ""
+msgstr "Ai fost scos din chatul video"
 
 #: gui/qt6ui/CallWindow.py
 msgid "microphone muted"
-msgstr ""
+msgstr "microfon dezactivat"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
-msgstr ""
+msgstr "Istoricul avatarurilor"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chat history"
-msgstr ""
+msgstr "Istoricul conversațiilor"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chats from"
-msgstr ""
+msgstr "Conversații de la"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chats to"
-msgstr ""
+msgstr "Conversații până la"
 
 #: gui/qt6ui/ContactInformation.py
 #, python-format
 msgid "Contact information (%s)"
-msgstr ""
+msgstr "Informații despre contact (%s)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
-msgstr ""
+msgstr "Copiază informațiile contactului"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "E-Mail"
@@ -1140,11 +1200,11 @@ msgstr "Informații"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Loading chat history. Hang tight for a moment..."
-msgstr ""
+msgstr "Se încarcă istoricul conversațiilor. Așteaptă puțin..."
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Max lines:"
-msgstr ""
+msgstr "Număr maxim de rânduri:"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py
@@ -1153,7 +1213,7 @@ msgstr "Mesaj"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Message history"
-msgstr ""
+msgstr "Istoricul mesajelor"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 msgid "Nick"
@@ -1161,7 +1221,7 @@ msgstr "Pseudonim"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Nick history"
-msgstr ""
+msgstr "Istoricul pseudonimelor"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "No"
@@ -1169,11 +1229,11 @@ msgstr "Nu"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "No chat history found"
-msgstr ""
+msgstr "Nu s-a găsit niciun istoric al conversațiilor"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
-msgstr ""
+msgstr "Reîmprospătează"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Save"
@@ -1181,12 +1241,12 @@ msgstr "Salvează"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
-msgstr ""
+msgstr "Salvează istoricul conversației"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
-msgstr ""
+msgstr "Caută"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Search:"
@@ -1194,7 +1254,7 @@ msgstr "Caută:"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
-msgstr ""
+msgstr "Foaie de calcul (CSV)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
@@ -1204,19 +1264,19 @@ msgstr "Starea"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Status history"
-msgstr ""
+msgstr "Istoricul stărilor"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
-msgstr ""
+msgstr "Prea multe mesaje de afișat"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Web page"
-msgstr ""
+msgstr "Pagină web"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
@@ -1224,7 +1284,7 @@ msgstr "Da"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "history"
-msgstr ""
+msgstr "istoric"
 
 #: gui/qt6ui/ContactList.py
 msgid "No group"
@@ -1236,15 +1296,15 @@ msgstr "Conectat"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Account (@user or phone)"
-msgstr ""
+msgstr "Cont (@utilizator sau telefon)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Add line"
-msgstr ""
+msgstr "Adaugă un rând"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Advanced: edit the format by hand"
-msgstr ""
+msgstr "Avansat: editează formatul manual"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
@@ -1252,7 +1312,7 @@ msgstr "Aplică"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "At work"
-msgstr ""
+msgstr "La serviciu"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid ""
@@ -1261,67 +1321,71 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
+"Câmpuri disponibile: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS]"
+" [$LAST_SEEN] [$BLOCKED] [$NL] pentru nume, [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT] pentru grupuri; formatare cu [$b] [$i] [$small] "
+"[$COLOR=#rrggbb] și etichetele lor de închidere ([$/b]...)."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
-msgstr ""
+msgstr "Aldin"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color"
-msgstr ""
+msgstr "Alege culoarea"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color..."
-msgstr ""
+msgstr "Alege culoarea..."
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Classic"
-msgstr ""
+msgstr "Clasic"
 
 #: gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "Color: %s"
-msgstr ""
+msgstr "Culoare: %s"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Compact"
-msgstr ""
+msgstr "Compact"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Contacts: what each line shows"
-msgstr ""
+msgstr "Contacte: ce arată fiecare rând"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Detailed"
-msgstr ""
+msgstr "Detaliat"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Friends"
-msgstr ""
+msgstr "Prieteni"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Group format"
-msgstr ""
+msgstr "Formatul grupului"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Groups"
-msgstr ""
+msgstr "Grupuri"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
-msgstr ""
+msgstr "Cursiv"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Merry Christmas :)"
-msgstr ""
+msgstr "Crăciun fericit :)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move down"
-msgstr ""
+msgstr "Mută în jos"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move up"
-msgstr ""
+msgstr "Mută în sus"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
@@ -1330,31 +1394,31 @@ msgstr "Nume"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online)"
-msgstr ""
+msgstr "Nume (online)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online/total)"
-msgstr ""
+msgstr "Nume (online/total)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name only"
-msgstr ""
+msgstr "Doar numele"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Nick format"
-msgstr ""
+msgstr "Formatul pseudonimului"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
 msgid "Personal message"
-msgstr ""
+msgstr "Mesaj personal"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Preview"
-msgstr ""
+msgstr "Previzualizare"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Quick style:"
-msgstr ""
+msgstr "Stil rapid:"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
@@ -1362,152 +1426,154 @@ msgstr "Resetează"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Show it next to the previous one"
-msgstr ""
+msgstr "Afișează-l lângă cel anterior"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Small"
-msgstr ""
+msgstr "Mic"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Theme color"
-msgstr ""
+msgstr "Culoarea temei"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "same line"
-msgstr ""
+msgstr "același rând"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
+msgstr "S-au încărcat %d mesaje mai vechi; derulează în sus ca să le citești"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
-msgstr ""
+msgstr "%s scrie..."
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
-msgstr ""
+msgstr "Nu se poate adăuga: emoticon implicit"
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, own emoticon"
-msgstr ""
+msgstr "Nu se poate adăuga: emoticon propriu"
 
 #: gui/qt6ui/Conversation.py
 msgid "Cancel the reply"
-msgstr ""
+msgstr "Anulează răspunsul"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
-msgstr ""
+msgstr "Nu s-au putut încărca mesajele mai vechi: %s"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer accepted by %s"
-msgstr ""
+msgstr "%s a acceptat transferul fișierului"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer canceled by %s"
-msgstr ""
+msgstr "%s a anulat transferul fișierului"
 
 #: gui/qt6ui/Conversation.py
 msgid "File transfer completed!"
-msgstr ""
+msgstr "Transferul fișierului s-a încheiat!"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer rejected by %s"
-msgstr ""
+msgstr "%s a respins transferul fișierului"
 
 #: gui/qt6ui/Conversation.py
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
+"Căutarea GIF este dezactivată sau nu are cheie API. O poți configura în "
+"Preferințe, General."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
-msgstr ""
+msgstr "Intră"
 
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
-msgstr ""
+msgstr "Încarcă mesaje mai vechi"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
-msgstr ""
+msgstr "Se încarcă..."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
 msgid "Open"
-msgstr ""
+msgstr "Deschide"
 
 #: gui/qt6ui/Conversation.py
 msgid "Replying to"
-msgstr ""
+msgstr "Răspuns pentru"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
-msgstr ""
+msgstr "Trimite"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send the message"
-msgstr ""
+msgstr "Trimite mesajul"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Sending of %s canceled"
-msgstr ""
+msgstr "Trimiterea %s a fost anulată"
 
 #: gui/qt6ui/Conversation.py
 msgid "There are no older messages"
-msgstr ""
+msgstr "Nu există mesaje mai vechi"
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
-msgstr ""
+msgstr "Această cameră nu păstrează mesajele pe server"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topic:"
-msgstr ""
+msgstr "Subiect:"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
-msgstr ""
+msgstr "Subiecte"
 
 #: gui/qt6ui/Conversation.py
 msgid "Video chat in progress"
-msgstr ""
+msgstr "Chat video în desfășurare"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
-msgstr ""
+msgstr "Se conectează"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
-msgstr ""
+msgstr "Despre"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
-msgstr ""
+msgstr "Acceptă transferul"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
-msgstr ""
+msgstr "Adresă"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Administrator"
-msgstr ""
+msgstr "Administrator"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
-msgstr ""
+msgstr "Afiliere"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
@@ -1515,11 +1581,11 @@ msgstr "Viteza medie:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Banned"
-msgstr ""
+msgstr "Interzis"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Birthday"
-msgstr ""
+msgstr "Zi de naștere"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block contact"
@@ -1527,35 +1593,35 @@ msgstr "Blochează contactul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block/Unblock contact"
-msgstr ""
+msgstr "Blochează/deblochează contactul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Anulează transferul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
-msgstr ""
+msgstr "Anulat"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this contact has OMEMO encryption..."
-msgstr ""
+msgstr "Se verifică dacă acest contact are criptare OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this room allows OMEMO encryption..."
-msgstr ""
+msgstr "Se verifică dacă această cameră permite criptarea OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
-msgstr ""
+msgstr "Golește conversația"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
-msgstr ""
+msgstr "Fă clic aici pentru a-ți seta avatarul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Click to see informations"
-msgstr ""
+msgstr "Fă clic pentru a vedea informațiile"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/NiceBar.py gui/qt6ui/OmemoFingerprints.py gui/qt6ui/Popups.py
@@ -1565,101 +1631,113 @@ msgstr "Închide"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Close transfer"
-msgstr ""
+msgstr "Închide transferul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
-msgstr ""
+msgstr "Finalizat"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
-msgstr ""
+msgstr "Copiază e-mailul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy nick"
-msgstr ""
+msgstr "Copiază pseudonimul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
-msgstr ""
+msgstr "Copiază mesajul personal"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Device fingerprints..."
-msgstr ""
+msgstr "Amprentele dispozitivelor..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
-msgstr ""
+msgstr "Criptare"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
+"Criptarea este activată pentru această cameră, dar camera nu o mai permite: "
+"mesajele NU vor fi trimise. Fă clic pentru a dezactiva criptarea acestei "
+"camere."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
+"Criptarea este obligatorie, dar acest contact nu are criptare OMEMO: "
+"mesajele NU vor fi trimise. Fă clic pentru a dezactiva criptarea acestui "
+"contact."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
+"Criptarea este obligatorie pentru acest contact, dar OMEMO nu este "
+"disponibil: mesajele NU vor fi trimise. Instalează slixmpp-omemo sau fă clic"
+" pentru a dezactiva criptarea."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
-msgstr ""
+msgstr "Eșuat"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Format the selected text (bold, italic, spoiler...)"
-msgstr ""
+msgstr "Formatează textul selectat (aldin, cursiv, spoiler...)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
-msgstr ""
+msgstr "Ascuns de cameră"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
-msgstr ""
+msgstr "Ascunde avatarul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide/Show avatar"
-msgstr ""
+msgstr "Ascunde/arată avatarul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "How to enable OMEMO encryption..."
-msgstr ""
+msgstr "Cum activezi criptarea OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
-msgstr ""
+msgstr "Informații despre %s"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
-msgstr ""
+msgstr "Invită un prieten"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Member"
-msgstr ""
+msgstr "Membru"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
 msgstr ""
+"Mesajele sunt trimise necriptate. Fă clic pentru a activa criptarea OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
 msgstr ""
+"Mesajele către această cameră sunt trimise necriptate. Fă clic pentru a "
+"activa criptarea OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
-msgstr ""
+msgstr "Moderator"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1667,19 +1745,23 @@ msgstr "Pseudonim"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
-msgstr ""
+msgstr "Niciunul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
-msgstr ""
+msgstr "Criptarea OMEMO nu este disponibilă: instalează slixmpp-omemo."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
 msgstr ""
+"Criptarea OMEMO este activată pentru această cameră. Fă clic pentru a o "
+"dezactiva."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
 msgstr ""
+"Criptarea OMEMO este activată. Fă clic pentru a o dezactiva pentru acest "
+"contact."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1691,63 +1773,63 @@ msgstr "Deschide dosar"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Operating system"
-msgstr ""
+msgstr "Sistem de operare"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Owner"
-msgstr ""
+msgstr "Proprietar"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participant"
-msgstr ""
+msgstr "Participant"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participants"
-msgstr ""
+msgstr "Participanți"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
-msgstr ""
+msgstr "Imagini și lista participanților"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Private chat"
-msgstr ""
+msgstr "Chat privat"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Program"
-msgstr ""
+msgstr "Program"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
-msgstr ""
+msgstr "Respinge transferul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Remove formatting"
-msgstr ""
+msgstr "Elimină formatarea"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
-msgstr ""
+msgstr "Cere atenție"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Resource"
-msgstr ""
+msgstr "Resursă"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"
-msgstr ""
+msgstr "Rol"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font (only for me)"
-msgstr ""
+msgstr "Alege fontul (doar pentru mine)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font color (only for me)"
-msgstr ""
+msgstr "Alege culoarea fontului (doar pentru mine)"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
-msgstr ""
+msgstr "Trimite un GIF"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send a file"
@@ -1755,17 +1837,19 @@ msgstr "Trimite un fișier"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send an emoticon"
-msgstr ""
+msgstr "Trimite un emoticon"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Show avatar"
-msgstr ""
+msgstr "Arată avatarul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
+"Panou lateral cu imaginea contactului și a ta. În conversațiile de grup "
+"arată lista participanților cu starea lor."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1773,51 +1857,57 @@ msgstr "Stare:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
+"Acest contact nu are criptare OMEMO: mesajele sunt trimise fără ea. Fă clic "
+"pentru a cere totuși criptarea."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
+"Această cameră nu permite criptarea OMEMO: trebuie să fie doar pentru membri"
+" și să arate adresele reale ale participanților. Mesajele sunt trimise "
+"necriptate."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
-msgstr ""
+msgstr "Se transferă"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption off"
-msgstr ""
+msgstr "Dezactivează criptarea"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption on"
-msgstr ""
+msgstr "Activează criptarea"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
-msgstr ""
+msgstr "Deblochează contactul"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video call"
-msgstr ""
+msgstr "Apel video"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video chat"
-msgstr ""
+msgstr "Chat video"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
-msgstr ""
+msgstr "Vizitator"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Voice call"
-msgstr ""
+msgstr "Apel vocal"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
-msgstr ""
+msgstr "În așteptare"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
@@ -1825,11 +1915,11 @@ msgstr "Situl web"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Why this room is not encrypted..."
-msgstr ""
+msgstr "De ce această cameră nu este criptată..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
-msgstr ""
+msgstr "Copiază"
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
 msgid "Debug"
@@ -1842,11 +1932,11 @@ msgstr "Filtru"
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "About %s"
-msgstr ""
+msgstr "Despre %s"
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
+msgstr "Acceptă selectații"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Account"
@@ -1862,11 +1952,11 @@ msgstr "Adaugă utilizator"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Change profile"
-msgstr ""
+msgstr "Schimbă profilul"
 
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
-msgstr ""
+msgstr "Golește"
 
 #: gui/qt6ui/Dialog.py
 msgid "Confirm"
@@ -1878,15 +1968,15 @@ msgstr "Contactează alias"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
-msgstr ""
+msgstr "Mulțumiri"
 
 #: gui/qt6ui/Dialog.py
 msgid "Decide later"
-msgstr ""
+msgstr "Decide mai târziu"
 
 #: gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
-msgstr ""
+msgstr "Descoperă camere..."
 
 #: gui/qt6ui/Dialog.py
 msgid "Error!"
@@ -1910,11 +2000,11 @@ msgstr "Gazdă"
 
 #: gui/qt6ui/Dialog.py
 msgid "Invite friend"
-msgstr ""
+msgstr "Invită un prieten"
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
+msgstr "Licență"
 
 #: gui/qt6ui/Dialog.py
 msgid "Message:"
@@ -1930,7 +2020,7 @@ msgstr "Pseudonim:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
-msgstr ""
+msgstr "Opțional"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"
@@ -1947,11 +2037,11 @@ msgstr "Preferințe"
 
 #: gui/qt6ui/Dialog.py
 msgid "Question"
-msgstr ""
+msgstr "Întrebare"
 
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
-msgstr ""
+msgstr "Respinge tot"
 
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
@@ -1959,15 +2049,15 @@ msgstr "Redenumește grup"
 
 #: gui/qt6ui/Dialog.py
 msgid "Required"
-msgstr ""
+msgstr "Obligatoriu"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
-msgstr ""
+msgstr "Cameră"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
-msgstr ""
+msgstr "Caută (Ctrl+F)"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
@@ -1983,7 +2073,7 @@ msgstr "Server"
 
 #: gui/qt6ui/Dialog.py
 msgid "Session:"
-msgstr ""
+msgstr "Sesiune:"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Set alias"
@@ -1991,28 +2081,32 @@ msgstr "Setează alias"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
+"Aceste persoane te-au adăugat în lista lor de contacte. Bifează-le pe cele "
+"pe care vrei să le adaugi în lista ta:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
-msgstr ""
+msgstr "Această fereastră nu este încă disponibilă în versiunea Qt a %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
+"Pentru a afișa codul, instalează biblioteca qrcode (pachetul python3-qrcode "
+"sau: pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
-msgstr ""
+msgstr "Traducători"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
-msgstr ""
+msgstr "Folosește metoda HTTP"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use authentication"
@@ -2036,11 +2130,11 @@ msgstr "Atenție"
 
 #: gui/qt6ui/Dialog.py
 msgid "room@conference.server"
-msgstr ""
+msgstr "room@conference.server"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Activities"
-msgstr ""
+msgstr "Activități"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
@@ -2048,11 +2142,11 @@ msgstr "Adăugare emoticon"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Animals and nature"
-msgstr ""
+msgstr "Animale și natură"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
-msgstr ""
+msgstr "Mare (50x50)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Change shortcut"
@@ -2060,12 +2154,12 @@ msgstr "Schimbă scurtătura"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
-msgstr ""
+msgstr "Emoticonul nu a putut fi adăugat: fișierul nu este o imagine validă"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
-msgstr ""
+msgstr "Ștergi emoticonul personalizat %s?"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
@@ -2073,11 +2167,11 @@ msgstr "Scurtătura goală"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Flags"
-msgstr ""
+msgstr "Steaguri"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Food and drink"
-msgstr ""
+msgstr "Mâncare și băutură"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Image"
@@ -2089,19 +2183,19 @@ msgstr "Scurtătură nouă"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Objects"
-msgstr ""
+msgstr "Obiecte"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "People"
-msgstr ""
+msgstr "Oameni"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Recently used"
-msgstr ""
+msgstr "Folosite recent"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Search emoji (in English)"
-msgstr ""
+msgstr "Caută emoji (în engleză)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -2117,33 +2211,33 @@ msgstr "Mică (16x16)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Smileys and emotions"
-msgstr ""
+msgstr "Fețe și emoții"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Symbols"
-msgstr ""
+msgstr "Simboluri"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Travel and places"
-msgstr ""
+msgstr "Călătorii și locuri"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
-msgstr ""
+msgstr "GIF-urile nu au putut fi încărcate: %s"
 
 #: gui/qt6ui/GifPicker.py
 msgid "Load more"
-msgstr ""
+msgstr "Încarcă mai multe"
 
 #: gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
-msgstr ""
+msgstr "Nu s-au găsit GIF-uri"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
-msgstr ""
+msgstr "Serviciul %s nu este acceptat pe sistemul tău"
 
 #: gui/qt6ui/Login.py
 #, python-format
@@ -2156,15 +2250,15 @@ msgstr "Conectare automată"
 
 #: gui/qt6ui/Login.py
 msgid "Choose your network"
-msgstr ""
+msgstr "Alege rețeaua"
 
 #: gui/qt6ui/Login.py
 msgid "Connect"
-msgstr ""
+msgstr "Conectează"
 
 #: gui/qt6ui/Login.py
 msgid "Connect now"
-msgstr ""
+msgstr "Conectează-te acum"
 
 #: gui/qt6ui/Login.py
 msgid "Delete user"
@@ -2172,12 +2266,12 @@ msgstr "Șterge utilizator"
 
 #: gui/qt6ui/Login.py
 msgid "Error while reading user config"
-msgstr ""
+msgstr "Eroare la citirea configurației utilizatorului"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "Reconnecting in %d seconds"
-msgstr ""
+msgstr "Reconectare în %d secunde"
 
 #: gui/qt6ui/Login.py
 msgid "Remember me"
@@ -2189,7 +2283,7 @@ msgstr "Memorează parola"
 
 #: gui/qt6ui/Login.py
 msgid "user or password fields are empty"
-msgstr ""
+msgstr "câmpurile de utilizator sau parolă sunt goale"
 
 #: gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Click here to change your status"
@@ -2201,7 +2295,7 @@ msgstr "Invizibil"
 
 #: gui/qt6ui/Menus.py
 msgid "Add contact..."
-msgstr ""
+msgstr "Adaugă contact..."
 
 #: gui/qt6ui/Menus.py
 msgid "Block"
@@ -2213,24 +2307,24 @@ msgstr "Verifică dacă există actualizări"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy room address"
-msgstr ""
+msgstr "Copiază adresa camerei"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy to group"
-msgstr ""
+msgstr "Copiază în grup"
 
 #: gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
-msgstr ""
+msgstr "Șterge conversațiile salvate"
 
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
-msgstr ""
+msgstr "Ștergi conversațiile cu %s salvate pe acest computer?"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
-msgstr ""
+msgstr "Deconectează"
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
@@ -2238,39 +2332,39 @@ msgstr "Adresă email"
 
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
-msgstr ""
+msgstr "_Grupează contactele offline"
 
 #: gui/qt6ui/Menus.py
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
-msgstr ""
+msgstr "Intră într-un chat de grup..."
 
 #: gui/qt6ui/Menus.py
 msgid "Join room"
-msgstr ""
+msgstr "Intră în cameră"
 
 #: gui/qt6ui/Menus.py
 msgid "Keep in contact list"
-msgstr ""
+msgstr "Păstrează în lista de contacte"
 
 #: gui/qt6ui/Menus.py
 msgid "Move to group"
-msgstr ""
+msgstr "Mută în grup"
 
 #: gui/qt6ui/Menus.py
 msgid "New group..."
-msgstr ""
+msgstr "Grup nou..."
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _group"
-msgstr ""
+msgstr "Ordonează după _grup"
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _status"
-msgstr ""
+msgstr "Ordonează după _stare"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
@@ -2278,7 +2372,7 @@ msgstr "Termină"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from contact list"
-msgstr ""
+msgstr "Elimină din lista de contacte"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from group"
@@ -2290,19 +2384,19 @@ msgstr "Redenumește"
 
 #: gui/qt6ui/Menus.py
 msgid "Set as favorite"
-msgstr ""
+msgstr "Setează ca favorit"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _blocked contacts"
-msgstr ""
+msgstr "Arată contactele _blocate"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _empty groups"
-msgstr ""
+msgstr "Arată grupurile _goale"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _offline contacts"
-msgstr ""
+msgstr "Arată contactele _offline"
 
 #: gui/qt6ui/Menus.py
 msgid "Show..."
@@ -2310,11 +2404,11 @@ msgstr "Afişează..."
 
 #: gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
-msgstr ""
+msgstr "Sortează contactele după _nume"
 
 #: gui/qt6ui/Menus.py
 msgid "This cannot be undone."
-msgstr ""
+msgstr "Acțiunea nu poate fi anulată."
 
 #: gui/qt6ui/Menus.py
 msgid "Unblock"
@@ -2322,11 +2416,11 @@ msgstr "Deblocare"
 
 #: gui/qt6ui/Menus.py
 msgid "Unset as favorite"
-msgstr ""
+msgstr "Scoate din favorite"
 
 #: gui/qt6ui/Menus.py
 msgid "View information"
-msgstr ""
+msgstr "Vezi informațiile"
 
 #: gui/qt6ui/Menus.py
 msgid "_Actions"
@@ -2363,75 +2457,75 @@ msgstr "Site _web"
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
-msgstr ""
+msgstr "%d camere pe %s"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
-msgstr ""
+msgstr "%s nu are camere publice"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
+msgstr "Descoperă camere"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
-msgstr ""
+msgstr "Se caută camere pe %s..."
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
-msgstr ""
+msgstr "Scrie un server și apasă Caută"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
-msgstr ""
+msgstr "Scrie serverul de interogat"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
-msgstr ""
+msgstr "Server XMPP de interogat:"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
-msgstr ""
+msgstr "server.org sau conference.server.org"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Choose a photo for the group"
-msgstr ""
+msgstr "Alege o fotografie pentru grup"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Create"
-msgstr ""
+msgstr "Creează"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Creating the group..."
-msgstr ""
+msgstr "Se creează grupul..."
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Images"
-msgstr ""
+msgstr "Imagini"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "Members: %d chosen"
-msgstr ""
+msgstr "Membri: %d aleși"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Members: choose who to add"
-msgstr ""
+msgstr "Membri: alege pe cine adaugi"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "New group"
-msgstr ""
+msgstr "Grup nou"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "That file is not an image"
-msgstr ""
+msgstr "Acel fișier nu este o imagine"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "The group could not be created: %s"
-msgstr ""
+msgstr "Grupul nu a putut fi creat: %s"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
@@ -2439,23 +2533,28 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
+"Grupul a fost creat, dar aceste persoane nu au putut fi adăugate din cauza "
+"setărilor lor de confidențialitate: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (inactive)"
-msgstr ""
+msgstr "%s (inactiv)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (this device)"
-msgstr ""
+msgstr "%s (acest dispozitiv)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
+"Un mesaj nu a fost trimis: există un dispozitiv nou despre care nu ai decis "
+"încă. Verifică-i amprenta și marchează-l ca verificat (sau ca nesigur), apoi"
+" trimite din nou mesajul."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2465,104 +2564,113 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
+"Compară fiecare amprentă cu cea afișată de dispozitivul respectiv (în "
+"Conversations, Gajim, Dino sau Monal: în detaliile contactului sau în "
+"setările OMEMO). Dacă se potrivesc, marchează-l ca verificat. După ce "
+"verifici un dispozitiv al unui contact, dispozitivele noi ale acelui contact"
+" nu mai sunt considerate de încredere automat: vei fi întrebat mai întâi."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
-msgstr ""
+msgstr "Copiază această amprentă"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
 msgstr ""
+"Nu s-au putut obține dispozitivele. Verifică dacă ești conectat și încearcă "
+"din nou."
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Device %s"
-msgstr ""
+msgstr "Dispozitiv %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Devices of %s"
-msgstr ""
+msgstr "Dispozitivele lui %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Do not trust"
-msgstr ""
+msgstr "Nu avea încredere"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Loading devices..."
-msgstr ""
+msgstr "Se încarcă dispozitivele..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Mark as verified"
-msgstr ""
+msgstr "Marchează ca verificat"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
+"Marchează acest dispozitiv ca verificat: fă asta doar după ce ai verificat "
+"că amprenta este aceeași cu cea afișată de dispozitiv."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
-msgstr ""
+msgstr "Nou: așteaptă decizia ta"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Nobody else in this room has a device with OMEMO."
-msgstr ""
+msgstr "Nimeni altcineva din această cameră nu are un dispozitiv cu OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"
-msgstr ""
+msgstr "Nesigur"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "OMEMO fingerprints: %s"
-msgstr ""
+msgstr "Amprente OMEMO: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Saving..."
-msgstr ""
+msgstr "Se salvează..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Stop encrypting for this device and hide its messages."
-msgstr ""
+msgstr "Nu mai cripta pentru acest dispozitiv și ascunde-i mesajele."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
-msgstr ""
+msgstr "Acest contact nu are niciun dispozitiv cu OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This device"
-msgstr ""
+msgstr "Acest dispozitiv"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Trusted without verifying"
-msgstr ""
+msgstr "De încredere fără verificare"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Verified"
-msgstr ""
+msgstr "Verificat"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Your other devices"
-msgstr ""
+msgstr "Celelalte dispozitive ale tale"
 
 #: gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
-msgstr ""
+msgstr "%d mesaje salvate șterse"
 
 #: gui/qt6ui/Preferences.py
 msgid "API key:"
-msgstr ""
+msgstr "Cheie API:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
-msgstr ""
+msgstr "Permite derularea automată în conversație"
 
 #: gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
+msgstr "Trimite și cu Enter (Shift+Enter: rând nou)"
 
 #: gui/qt6ui/Preferences.py
 msgid "Appearance"
@@ -2578,7 +2686,7 @@ msgstr "Detectare automată"
 
 #: gui/qt6ui/Preferences.py
 msgid "Avatar on conversation left side"
-msgstr ""
+msgstr "Avatar în partea stângă a conversației"
 
 #: gui/qt6ui/Preferences.py
 msgid "Behavior"
@@ -2590,11 +2698,11 @@ msgstr "Jos"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom right"
-msgstr ""
+msgstr "Dreapta jos"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
-msgstr ""
+msgstr "Bulele primite:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Categories"
@@ -2602,7 +2710,7 @@ msgstr "Categorii"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
-msgstr ""
+msgstr "Schimbă-mi starea când sunt inactiv"
 
 #: gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
@@ -2610,11 +2718,11 @@ msgstr "Alege un director"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list avatar size"
-msgstr ""
+msgstr "Dimensiunea avatarului în lista de contacte"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list:"
-msgstr ""
+msgstr "Lista de contacte:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation Window"
@@ -2622,35 +2730,35 @@ msgstr "Fereastră de discuții"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation avatar size"
-msgstr ""
+msgstr "Dimensiunea avatarului în conversație"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation history"
-msgstr ""
+msgstr "Istoricul conversațiilor"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
-msgstr ""
+msgstr "Fereastra de conversație: sub mesaje"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
-msgstr ""
+msgstr "Fereastra de conversație: imagini"
 
 #: gui/qt6ui/Preferences.py
 msgid "Default"
-msgstr ""
+msgstr "Implicit"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
-msgstr ""
+msgstr "Ștergi toate conversațiile acestui cont salvate pe acest computer?"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
-msgstr ""
+msgstr "Șterge toate conversațiile salvate..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Deleting..."
-msgstr ""
+msgstr "Se șterge..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Description"
@@ -2658,11 +2766,11 @@ msgstr "Descripţie"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
+msgstr "Dezactivat"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
-msgstr ""
+msgstr "Activează tasta Esc pentru a închide filele"
 
 #: gui/qt6ui/Preferences.py
 msgid "Extensions"
@@ -2675,14 +2783,16 @@ msgstr "Transferuri de fișiere"
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
 msgstr ""
+"Din pictogramă poți deschide fereastra, îți poți schimba starea sau poți "
+"ieși."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
-msgstr ""
+msgstr "GIF-uri"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
+msgstr "GIPHY (necesită propria cheie API)"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"
@@ -2690,27 +2800,31 @@ msgstr "General:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
-msgstr ""
+msgstr "Pictogramă lângă ceas"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
 msgstr ""
+"Dacă textul ar fi greu de citit pe culoarea aleasă, este afișat alb sau "
+"negru."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
+"Dacă nu este bifat, Enter adaugă un rând nou, iar mesajele se trimit cu "
+"butonul Trimite sau cu Ctrl+Enter"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
-msgstr ""
+msgstr "Temă de imagini"
 
 #: gui/qt6ui/Preferences.py
 msgid "Integrated mode"
-msgstr ""
+msgstr "Mod integrat"
 
 #: gui/qt6ui/Preferences.py
 msgid "Language"
@@ -2722,7 +2836,7 @@ msgstr "Aspect"
 
 #: gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
-msgstr ""
+msgstr "Lasă gol pentru a folosi cheia inclusă"
 
 #: gui/qt6ui/Preferences.py
 msgid "Left"
@@ -2733,6 +2847,8 @@ msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
 msgstr ""
+"Luna dă ferestrelor culorile mesageriilor clasice: ferestre bej, selecție "
+"albastră și butoane rotunjite."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
@@ -2740,35 +2856,35 @@ msgstr "Fereastră principală"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
-msgstr ""
+msgstr "Fereastra principală: sub lista de contacte"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
-msgstr ""
+msgstr "Fereastra principală: sub meniu"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
-msgstr ""
+msgstr "Fereastra principală: sub imaginea și numele tău"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
-msgstr ""
+msgstr "Evenimente ale mesajelor:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
-msgstr ""
+msgstr "Conversații multiple"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute notifications"
-msgstr ""
+msgstr "Dezactivează notificările"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds"
-msgstr ""
+msgstr "Dezactivează sunetele"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
-msgstr ""
+msgstr "Dezactivează sunetele când conversația este activă"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notifications"
@@ -2776,27 +2892,27 @@ msgstr "Notificări"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify also when the conversation has focus"
-msgstr ""
+msgstr "Notifică și când conversația este activă"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact offline"
-msgstr ""
+msgstr "Notifică atunci când un contact se deconectează"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact online"
-msgstr ""
+msgstr "Notifică atunci când un contact se conectează"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on received message"
-msgstr ""
+msgstr "Notifică la primirea unui mesaj"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a contact is typing"
-msgstr ""
+msgstr "Notifică atunci când un contact scrie"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
+msgstr "Anunță când este disponibilă o versiune nouă"
 
 #: gui/qt6ui/Preferences.py
 msgid "Only when available"
@@ -2804,31 +2920,31 @@ msgstr "Doar când sunt disponibil"
 
 #: gui/qt6ui/Preferences.py
 msgid "Override incoming text color"
-msgstr ""
+msgstr "Înlocuiește culoarea textului primit"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact offline"
-msgstr ""
+msgstr "Sunet când un contact se deconectează"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact online"
-msgstr ""
+msgstr "Sunet când un contact se conectează"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on first received message"
-msgstr ""
+msgstr "Sunet la primul mesaj primit"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on nudge"
-msgstr ""
+msgstr "Sunet la bâzâit"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on received message"
-msgstr ""
+msgstr "Sunet la primirea unui mesaj"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on sent message"
-msgstr ""
+msgstr "Sunet la trimiterea unui mesaj"
 
 #: gui/qt6ui/Preferences.py
 msgid "Plugins"
@@ -2836,11 +2952,11 @@ msgstr "Module"
 
 #: gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
-msgstr ""
+msgstr "Ferestre pop-up:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
+msgstr "Poziție:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"
@@ -2848,31 +2964,31 @@ msgstr "Dreapta"
 
 #: gui/qt6ui/Preferences.py
 msgid "Same as the appearance"
-msgstr ""
+msgstr "La fel ca aspectul"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
-msgstr ""
+msgstr "Salvează istoricul conversațiilor pe acest computer"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save files to:"
-msgstr ""
+msgstr "Salvează fișierele în:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
-msgstr ""
+msgstr "Mesaje salvate de afișat la deschiderea unei conversații"
 
 #: gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
-msgstr ""
+msgstr "Caută GIF-uri cu:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Seconds:"
-msgstr ""
+msgstr "Secunde:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Select language:"
-msgstr ""
+msgstr "Alege limba:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Selected"
@@ -2880,19 +2996,20 @@ msgstr "Selectat"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sending messages"
-msgstr ""
+msgstr "Trimiterea mesajelor"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
+msgstr "Afișează în conversație GIF-urile și imaginile trimise ca link"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
-msgstr ""
+msgstr "Afișează un buton Trimite"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
 msgstr ""
+"Afișează avataruri în bara de activități în locul pictogramelor de stare"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show close button on tabs"
@@ -2900,53 +3017,55 @@ msgstr "Arată butonul de închidere pe file"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation header"
-msgstr ""
+msgstr "Afișează antetul conversației"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation toolbar"
-msgstr ""
+msgstr "Afișează bara de instrumente a conversației"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show emoticons"
-msgstr ""
+msgstr "Afișează emoticoanele"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show me as"
-msgstr ""
+msgstr "Arată-mă ca"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
-msgstr ""
+msgstr "Afișează mesajele în bule colorate"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show the Chac Mool icon next to the clock"
-msgstr ""
+msgstr "Afișează pictograma Chac Mool lângă ceas"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
-msgstr ""
+msgstr "Afișează panoul utilizatorului"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
-msgstr ""
+msgstr "Arată când contactul scrie"
 
 #: gui/qt6ui/Preferences.py
 msgid "Single Window"
-msgstr ""
+msgstr "Fereastră unică"
 
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
-msgstr ""
+msgstr "Bară de instrumente mică pentru conversație"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
+"Unele părți din Chac Mool au mai multe versiuni; aici alegi pe care să o "
+"folosești. Pluginurile pot adăuga mai multe opțiuni."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
-msgstr ""
+msgstr "Sortează fișierele primite după expeditor"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sound theme"
@@ -2958,7 +3077,7 @@ msgstr "Sunete"
 
 #: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
-msgstr ""
+msgstr "Pornește minimizat"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tab position"
@@ -2966,27 +3085,29 @@ msgstr "Poziție tab"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tabbed Conversations"
-msgstr ""
+msgstr "Conversații în file"
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
-msgstr ""
+msgstr "Limba se schimbă la următoarea deschidere a programului."
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
+msgstr "Temă și aspect"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
 msgstr ""
+"Acțiunea nu poate fi anulată. Schimbările de stare și de pseudonim se "
+"păstrează."
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
-msgstr ""
+msgstr "Acest desktop nu le spune programelor de cât timp ești inactiv."
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
-msgstr ""
+msgstr "Așa vor arăta mesajele."
 
 #: gui/qt6ui/Preferences.py
 msgid "Top"
@@ -2994,196 +3115,201 @@ msgstr "Sus"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top right"
-msgstr ""
+msgstr "Dreapta sus"
 
 #: gui/qt6ui/Preferences.py
 msgid "Try it"
-msgstr ""
+msgstr "Încearcă"
 
 #: gui/qt6ui/Preferences.py
 msgid "Updates:"
-msgstr ""
+msgstr "Actualizări:"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
+"Folosește ferestrele pop-up Chac Mool TL (stil clasic) în locul "
+"notificărilor sistemului"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
-msgstr ""
+msgstr "Panoul utilizatorului:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
-msgstr ""
+msgstr "Evenimente ale utilizatorilor:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
-msgstr ""
+msgstr "Culorile și stilul ferestrelor:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
-msgstr ""
+msgstr "Cheia ta API"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your bubbles:"
-msgstr ""
+msgstr "Bulele tale:"
 
 #: gui/qt6ui/Preferences.py
 msgid "after"
-msgstr ""
+msgstr "după"
 
 #: gui/qt6ui/Preferences.py
 msgid "minutes"
-msgstr ""
+msgstr "minute"
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
-msgstr ""
+msgstr "Un widget pentru afișarea mesajelor conversației"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
-msgstr ""
+msgstr "Adaugă la emoticoanele mele"
 
 #: gui/qt6ui/TextBox.py
 msgid "Clear selection"
-msgstr ""
+msgstr "Golește selecția"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
-msgstr ""
+msgstr "Fișierul criptat nu a putut fi salvat: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
 msgstr ""
+"Fișierul criptat nu a putut fi salvat: lipsește biblioteca de criptare"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
-msgstr ""
+msgstr "Fișierul nu a putut fi salvat: %s"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Delete %d selected..."
-msgstr ""
+msgstr "Șterge %d selectate..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
-msgstr ""
+msgstr "Șterge..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
-msgstr ""
+msgstr "Redirecționează..."
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
-msgstr ""
+msgstr "Redirecționat de la %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Monospace"
-msgstr ""
+msgstr "Monospațiat"
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
-msgstr ""
+msgstr "Mai multe reacții..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Quote"
-msgstr ""
+msgstr "Citat"
 
 #: gui/qt6ui/TextBox.py
 msgid "React"
-msgstr ""
+msgstr "Reacționează"
 
 #: gui/qt6ui/TextBox.py
 msgid "Remove my reaction"
-msgstr ""
+msgstr "Elimină reacția mea"
 
 #: gui/qt6ui/TextBox.py
 msgid "Reply"
-msgstr ""
+msgstr "Răspunde"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
-msgstr ""
+msgstr "Salvat în %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
-msgstr ""
+msgstr "Selectează"
 
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
-msgstr ""
+msgstr "Spoiler"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
-msgstr ""
+msgstr "Tăiat"
 
 #: gui/qt6ui/TextBox.py
 msgid "Underline"
-msgstr ""
+msgstr "Subliniat"
 
 #: gui/qt6ui/TextBox.py
 msgid "Unselect"
-msgstr ""
+msgstr "Deselectează"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
-msgstr ""
+msgstr "Arată/Ascunde"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows an icon next to the clock"
-msgstr ""
+msgstr "Afișează o pictogramă lângă ceas"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
-msgstr ""
+msgstr "Afișează notificările ca mesaje ale pictogramei de lângă ceas"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
-msgstr ""
+msgstr "Fă clic aici pentru a-ți seta mesajul"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
-msgstr ""
+msgstr "Fă clic aici pentru a-ți seta pseudonimul"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
-msgstr ""
+msgstr "(în pauză)"
 
 #: plugins/nowplaying/plugin.py
 msgid "Automatic (whatever is playing)"
-msgstr ""
+msgstr "Automat (orice se redă)"
 
 #: plugins/nowplaying/plugin.py
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
 msgstr ""
+"Nu s-a găsit niciun player acum. Deschide playerul și redă ceva sau scrie-i "
+"numele."
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"
-msgstr ""
+msgstr "Player de urmărit:"
 
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
-msgstr ""
+msgstr "Playere găsite acum:"
 
 #: plugins/nowplaying/plugin.py
 msgid "What I'm listening to"
-msgstr ""
+msgstr "Ce ascult"
 
 #: plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
-msgstr ""
+msgstr "Previzualizare Telegram"
 
 #: plugins/tiktok_preview/plugin.py
 msgid "TikTok preview"
-msgstr ""
+msgstr "Previzualizare TikTok"
 
 #: plugins/youtube_preview/plugin.py
 msgid "YouTube preview"
-msgstr ""
+msgstr "Previzualizare YouTube"

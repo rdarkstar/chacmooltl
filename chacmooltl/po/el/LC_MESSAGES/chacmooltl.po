@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
 "POT-Creation-Date: 2026-12-29 17:51-0600\n"
-"PO-Revision-Date: 2012-08-17 22:07+0000\n"
-"Last-Translator: George Stefanakis <Unknown>\n"
+"PO-Revision-Date: 2026-12-29 20:03-0600\n"
+"Last-Translator: George Stefanakis <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Greek <jonian_guveli@hotmail.com>\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
@@ -21,33 +21,39 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
+"Υπάρχει νέα έκδοση του %(name)s: %(new)s (έχετε την %(current)s).\n"
+"\n"
+"Άνοιγμα της σελίδας λήψης;"
 
 #: chacmooltl.py
 #, python-format
 msgid "Could not add %s: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η προσθήκη του %s: %s"
 
 #: chacmooltl.py
 msgid "Log in with a QR code"
-msgstr ""
+msgstr "Σύνδεση με κωδικό QR"
 
 #: chacmooltl.py
 msgid "Login code"
-msgstr ""
+msgstr "Κωδικός σύνδεσης"
 
 #: chacmooltl.py
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
+"Το Telegram δεν στέλνει τον κωδικό σύνδεσης σε αυτό το πρόγραμμα. Στο "
+"τηλέφωνό σας ανοίξτε το Telegram, μεταβείτε στις Ρυθμίσεις > Συσκευές > "
+"Σύνδεση συσκευής υπολογιστή και σαρώστε αυτόν τον κωδικό."
 
 #: chacmooltl.py
 msgid "Two-step verification"
-msgstr ""
+msgstr "Επαλήθευση δύο βημάτων"
 
 #: chacmooltl.py
 msgid "Use a QR code instead"
-msgstr ""
+msgstr "Χρήση κωδικού QR"
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
 #, python-format
@@ -56,7 +62,7 @@ msgstr "Ο/Η %s μόλις σου έστειλε μια δόνηση!"
 
 #: e3/base/Logger.py gui/base/Conversation.py
 msgid "You just sent a nudge!"
-msgstr ""
+msgstr "Μόλις στείλατε ένα σκούντημα!"
 
 #: e3/base/status.py
 msgid "Available"
@@ -80,11 +86,11 @@ msgstr "Αποσυνδεμένος"
 
 #: e3/common/gifsearch.py
 msgid "The GIF service rejected the API key"
-msgstr ""
+msgstr "Η υπηρεσία GIF απέρριψε το κλειδί API"
 
 #: e3/common/gifsearch.py
 msgid "Too many searches; try again later"
-msgstr ""
+msgstr "Πάρα πολλές αναζητήσεις· δοκιμάστε ξανά αργότερα"
 
 #: e3/common/notification.py
 msgid "File transfer canceled"
@@ -112,463 +118,489 @@ msgstr "πληκτρολογεί ένα μήνυμα"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
-msgstr ""
+msgstr "Γεια! Σε πρόσθεσα στις επαφές μου στο Telegram."
 
 #: e3/telegram/Session.py
 msgid "Password (optional)"
-msgstr ""
+msgstr "Κωδικός πρόσβασης (προαιρετικά)"
 
 #: e3/telegram/Session.py
 msgid "Phone (+52...) or @username"
-msgstr ""
+msgstr "Τηλέφωνο (+30...) ή @όνομα_χρήστη"
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
-msgstr ""
+msgstr "Αριθμός τηλεφώνου (+30...)"
 
 #: e3/telegram/Session.py e3/telegram/Worker.py
 msgid "Saved Messages"
-msgstr ""
+msgstr "Αποθηκευμένα μηνύματα"
 
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
+"Το Telegram δεν στέλνει προσκλήσεις: η επαφή αποθηκεύεται στο βιβλίο "
+"διευθύνσεών σας και λαμβάνει αυτό το μήνυμα, ώστε να μπορεί να σας προσθέσει"
+" στο δικό της."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
-msgstr ""
+msgstr "Κωδικός επαλήθευσης δύο βημάτων (αν υπάρχει)"
 
 #: e3/telegram/Session.py
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
 msgstr ""
+"Γράψτε έναν αριθμό τηλεφώνου με τον κωδικό χώρας (+306912345678) ή ένα "
+"@όνομα_χρήστη του Telegram"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
-msgstr ""
+msgstr "(το μήνυμα δεν είναι διαθέσιμο)"
 
 #: e3/telegram/Worker.py e3/telegram/calls.py
 msgid "Calls are not available"
-msgstr ""
+msgstr "Οι κλήσεις δεν είναι διαθέσιμες"
 
 #: e3/telegram/Worker.py
 msgid "Canceled call"
-msgstr ""
+msgstr "Ακυρωμένη κλήση"
 
 #: e3/telegram/Worker.py
 msgid "Canceled video call"
-msgstr ""
+msgstr "Ακυρωμένη βιντεοκλήση"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
-msgstr ""
+msgstr "Η σύνδεση χάθηκε"
 
 #: e3/telegram/Worker.py
 msgid "Could not connect to Telegram"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η σύνδεση στο Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η σύνδεση στο Telegram: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not react to the message: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αντίδραση στο μήνυμα: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not start Telegram: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η εκκίνηση του Telegram: %s"
 
 #: e3/telegram/Worker.py
 msgid "Declined call"
-msgstr ""
+msgstr "Απορριφθείσα κλήση"
 
 #: e3/telegram/Worker.py
 msgid "Declined video call"
-msgstr ""
+msgstr "Απορριφθείσα βιντεοκλήση"
 
 #: e3/telegram/Worker.py
 msgid "Deleted account"
-msgstr ""
+msgstr "Διαγραμμένος λογαριασμός"
 
 #: e3/telegram/Worker.py gui/qt6ui/Preferences.py
 msgid "General"
-msgstr ""
+msgstr "Γενικά"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
-msgstr ""
+msgstr "Ομάδες και κανάλια"
 
 #: e3/telegram/Worker.py
 msgid "Incoming call"
-msgstr ""
+msgstr "Εισερχόμενη κλήση"
 
 #: e3/telegram/Worker.py
 msgid "Incoming video call"
-msgstr ""
+msgstr "Εισερχόμενη βιντεοκλήση"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
-msgstr ""
+msgstr "Τελευταία εμφάνιση"
 
 #: e3/telegram/Worker.py
 msgid "Link"
-msgstr ""
+msgstr "Σύνδεσμος"
 
 #: e3/telegram/Worker.py
 msgid "Login canceled"
-msgstr ""
+msgstr "Η σύνδεση ακυρώθηκε"
 
 #: e3/telegram/Worker.py
 msgid "Members"
-msgstr ""
+msgstr "Μέλη"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
-msgstr ""
+msgstr "Το μήνυμα προωθήθηκε στο %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "Missed call"
-msgstr ""
+msgstr "Αναπάντητη κλήση"
 
 #: e3/telegram/Worker.py
 msgid "Missed video call"
-msgstr ""
+msgstr "Αναπάντητη βιντεοκλήση"
 
 #: e3/telegram/Worker.py
 msgid "Not visible"
-msgstr ""
+msgstr "Μη ορατό"
 
 #: e3/telegram/Worker.py
 msgid "Online now"
-msgstr ""
+msgstr "Συνδεδεμένος τώρα"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing call"
-msgstr ""
+msgstr "Εξερχόμενη κλήση"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing video call"
-msgstr ""
+msgstr "Εξερχόμενη βιντεοκλήση"
 
 #: e3/telegram/Worker.py
 msgid "Phone"
-msgstr ""
+msgstr "Τηλέφωνο"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr ""
+msgstr "Το Telegram ζητά να περιμένετε %d λεπτά πριν δοκιμάσετε ξανά."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
-msgstr ""
+msgstr "Το Telegram δεν δέχτηκε αυτόν τον αριθμό τηλεφώνου."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
-msgstr ""
+msgstr "Το Telegram δεν δέχτηκε τη σύνδεση. Δοκιμάστε ξανά."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not return the new group"
-msgstr ""
+msgstr "Το Telegram δεν επέστρεψε τη νέα ομάδα"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not send the file"
-msgstr ""
+msgstr "Το Telegram δεν έστειλε το αρχείο"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
+"Το Telegram χρειάζεται τα κλειδιά του προγράμματος (api_id και api_hash). "
+"Αποκτήστε τα στο my.telegram.org και αποθηκεύστε τα στο %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
-msgstr ""
+msgstr "Το Telegram σας έστειλε έναν κωδικό με SMS. Γράψτε τον εδώ:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
 msgstr ""
+"Το Telegram σας έστειλε έναν κωδικό στην εφαρμογή του (δείτε στο τηλέφωνο ή "
+"σε άλλη συσκευή). Γράψτε τον εδώ:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
-msgstr ""
+msgstr "Το Telegram σας έστειλε κωδικό σύνδεσης. Γράψτε τον εδώ:"
 
 #: e3/telegram/Worker.py
 msgid "That code is not right. Write it again:"
-msgstr ""
+msgstr "Ο κωδικός δεν είναι σωστός. Γράψτε τον ξανά:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
 msgstr ""
+"Αυτός ο αριθμός δεν έχει λογαριασμό Telegram. Δημιουργήστε τον πρώτα στην "
+"εφαρμογή Telegram."
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
-msgstr ""
+msgstr "Ο κωδικός πρόσβασης δεν είναι σωστός. Γράψτε τον ξανά:"
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
-msgstr ""
+msgstr "Ο κωδικός έληξε. Δοκιμάστε να συνδεθείτε ξανά."
 
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
-msgstr ""
+msgstr "Το αρχείο %s δεν στάλθηκε: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be forwarded to %s: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η προώθηση του μηνύματος στο %s: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be sent: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αποστολή του μηνύματος: %s"
 
 #: e3/telegram/Worker.py
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
+"Για να χρησιμοποιήσετε το Telegram, εγκαταστήστε τη βιβλιοθήκη Telethon "
+"(πακέτο python3-telethon ή: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
-msgstr ""
+msgstr "Θέμα"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
-msgstr ""
+msgstr "Άγνωστο"
 
 #: e3/telegram/Worker.py
 msgid "Username"
-msgstr ""
+msgstr "Όνομα χρήστη"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
 msgstr ""
+"Γράψτε τον αριθμό τηλεφώνου σας με τον κωδικό χώρας, για παράδειγμα "
+"+306912345678"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "You"
-msgstr ""
+msgstr "Εσείς"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
 msgstr ""
+"Ο λογαριασμός σας έχει επαλήθευση δύο βημάτων. Γράψτε τον κωδικό πρόσβασης:"
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
+msgstr "[Ήχος]"
 
 #: e3/telegram/Worker.py
 msgid "[Contact]"
-msgstr ""
+msgstr "[Επαφή]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[File: %s]"
-msgstr ""
+msgstr "[Αρχείο: %s]"
 
 #: e3/telegram/Worker.py
 msgid "[File]"
-msgstr ""
+msgstr "[Αρχείο]"
 
 #: e3/telegram/Worker.py
 msgid "[GIF]"
-msgstr ""
+msgstr "[GIF]"
 
 #: e3/telegram/Worker.py
 msgid "[Location]"
-msgstr ""
+msgstr "[Τοποθεσία]"
 
 #: e3/telegram/Worker.py
 msgid "[Photo]"
-msgstr ""
+msgstr "[Φωτογραφία]"
 
 #: e3/telegram/Worker.py
 msgid "[Poll]"
-msgstr ""
+msgstr "[Δημοσκόπηση]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[Sticker %s]"
-msgstr ""
+msgstr "[Αυτοκόλλητο %s]"
 
 #: e3/telegram/Worker.py
 msgid "[Sticker]"
-msgstr ""
+msgstr "[Αυτοκόλλητο]"
 
 #: e3/telegram/Worker.py
 msgid "[Video message]"
-msgstr ""
+msgstr "[Μήνυμα βίντεο]"
 
 #: e3/telegram/Worker.py
 msgid "[Video]"
-msgstr ""
+msgstr "[Βίντεο]"
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
-msgstr ""
+msgstr "[Φωνητικό μήνυμα]"
 
 #: e3/telegram/Worker.py
 msgid "a long time ago"
-msgstr ""
+msgstr "πριν από πολύ καιρό"
 
 #: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
-msgstr ""
+msgstr "δεν είναι αριθμός τηλεφώνου ούτε @όνομα_χρήστη"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
-msgstr ""
+msgstr "τελευταία εμφάνιση %s"
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
-msgstr ""
+msgstr "δεν υπάρχει σύνδεση στο Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "on %s at %s"
-msgstr ""
+msgstr "στις %s, ώρα %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
-msgstr ""
+msgstr "συνδεδεμένος"
 
 #: e3/telegram/Worker.py
 msgid "recently"
-msgstr ""
+msgstr "πρόσφατα"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
+msgstr "κάποιος"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
-msgstr ""
+msgstr "αυτό το όνομα είναι ομάδας ή καναλιού, όχι ατόμου"
 
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
 msgstr ""
+"αυτός ο αριθμός δεν χρησιμοποιεί Telegram (ή δεν επιτρέπει να βρεθεί μέσω "
+"αριθμού)"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the contact was saved, but the message was not sent: %s"
-msgstr ""
+msgstr "η επαφή αποθηκεύτηκε, αλλά το μήνυμα δεν στάλθηκε: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the file is too big (%s)"
-msgstr ""
+msgstr "το αρχείο είναι πολύ μεγάλο (%s)"
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
-msgstr ""
+msgstr "το μήνυμα δεν υπάρχει πια"
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
-msgstr ""
+msgstr "δεν υπάρχει χρήστης Telegram με αυτό το όνομα"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "today at %s"
-msgstr ""
+msgstr "σήμερα στις %s"
 
 #: e3/telegram/Worker.py
 msgid "within a month"
-msgstr ""
+msgstr "μέσα στον τελευταίο μήνα"
 
 #: e3/telegram/Worker.py
 msgid "within a week"
-msgstr ""
+msgstr "μέσα στην τελευταία εβδομάδα"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
-msgstr ""
+msgstr "χθες στις %s"
 
 #: e3/telegram/calls.py
 msgid "No microphone was found"
-msgstr ""
+msgstr "Δεν βρέθηκε μικρόφωνο"
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
-msgstr ""
+msgstr "Δεν βρέθηκαν ηχεία"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
 msgstr ""
+"Δεν υπάρχει βιντεοσυνομιλία σε αυτή την ομάδα. Μόνο οι διαχειριστές της "
+"μπορούν να ξεκινήσουν μία."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
 msgstr ""
+"Έφτασε μήνυμα από συσκευή που δεν εμπιστεύεστε· δεν εμφανίζεται. Μπορείτε να"
+" το αλλάξετε στο παράθυρο αποτυπωμάτων συσκευών."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
+"Έφτασε μήνυμα κρυπτογραφημένο με OMEMO· για να διαβάζετε κρυπτογραφημένα "
+"μηνύματα εγκαταστήστε το slixmpp-omemo."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
+"Έφτασε κρυπτογραφημένο μήνυμα που αυτή η συσκευή δεν μπορεί να διαβάσει (δεν"
+" κρυπτογραφήθηκε για αυτήν)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
+msgstr "Η πιστοποίηση απέτυχε"
 
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η σύνδεση στον διακομιστή"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
-msgstr ""
+msgstr "(μήνυμα κρυπτογραφημένο με OMEMO)"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
-msgstr ""
+msgstr "(κρυπτογραφημένο μήνυμα που αυτή η συσκευή δεν μπορεί να διαβάσει)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "%s answered with an error: %s"
-msgstr ""
+msgstr "Το %s απάντησε με σφάλμα: %s"
 
 #: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
-msgstr ""
+msgstr "Το %s δεν απάντησε"
 
 #: e3/xmpp/muc.py
 msgid "(message from a device you do not trust)"
-msgstr ""
+msgstr "(μήνυμα από συσκευή που δεν εμπιστεύεστε)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "No group chat service found on %s"
-msgstr ""
+msgstr "Δεν βρέθηκε υπηρεσία ομαδικής συνομιλίας στο %s"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
-msgstr ""
+msgstr "Ο διακομιστής %s δεν βρέθηκε"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -576,6 +608,9 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
+"Το μήνυμα δεν στάλθηκε: το %s δεν έχει συσκευή με κρυπτογράφηση OMEMO. "
+"Απενεργοποιήστε την κρυπτογράφηση για αυτή την επαφή για να το στείλετε "
+"χωρίς κρυπτογράφηση."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -583,58 +618,76 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Το μήνυμα δεν στάλθηκε: το %s δεν έχει συσκευή με κρυπτογράφηση OMEMO. "
+"Απενεργοποιήστε την κρυπτογράφηση για αυτό το δωμάτιο για να το στείλετε "
+"χωρίς κρυπτογράφηση."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
+"Το μήνυμα δεν στάλθηκε: η κρυπτογράφηση είναι ενεργή για αυτή την επαφή, "
+"αλλά το OMEMO δεν είναι διαθέσιμο (εγκαταστήστε το slixmpp-omemo ή "
+"απενεργοποιήστε την κρυπτογράφηση για αυτή την επαφή)."
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
+"Το μήνυμα δεν στάλθηκε: η κρυπτογράφηση είναι ενεργή για αυτό το δωμάτιο, "
+"αλλά το OMEMO δεν είναι διαθέσιμο (εγκαταστήστε το slixmpp-omemo ή "
+"απενεργοποιήστε την κρυπτογράφηση για αυτό το δωμάτιο)."
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
-msgstr ""
+msgstr "Το μήνυμα δεν στάλθηκε: δεν ήταν δυνατή η κρυπτογράφησή του (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
+"Το μήνυμα δεν στάλθηκε: υπάρχει νέα συσκευή για την οποία δεν έχετε "
+"αποφασίσει ακόμη (δείτε τα αποτυπώματα συσκευών, στο μενού της κλειδαριάς)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr ""
+"Το μήνυμα δεν στάλθηκε: δεν υπάρχει κανείς άλλος στο δωμάτιο για να "
+"κρυπτογραφηθεί."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Το μήνυμα δεν στάλθηκε: αυτό το δωμάτιο δεν επιτρέπει κρυπτογράφηση OMEMO "
+"(πρέπει να είναι μόνο για μέλη και να δείχνει τις πραγματικές διευθύνσεις "
+"των συμμετεχόντων). Απενεργοποιήστε την κρυπτογράφηση για αυτό το δωμάτιο "
+"για να το στείλετε χωρίς κρυπτογράφηση."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
-msgstr ""
+msgstr "λείπει η βιβλιοθήκη κρυπτογράφησης"
 
 #: e3/xmpp/upload.py
 #, python-format
 msgid "the file is too big for your server (the limit is %s)"
-msgstr ""
+msgstr "το αρχείο είναι πολύ μεγάλο για τον διακομιστή σας (το όριο είναι %s)"
 
 #: e3/xmpp/upload.py
 msgid "the server does not offer https uploads"
-msgstr ""
+msgstr "ο διακομιστής δεν προσφέρει μεταφορτώσεις https"
 
 #: e3/xmpp/upload.py
 msgid "your server does not offer file uploads"
-msgstr ""
+msgstr "ο διακομιστής σας δεν προσφέρει μεταφόρτωση αρχείων"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
@@ -681,23 +734,23 @@ msgstr "Διαγραφή"
 #: gui/base/Conversation.py
 #, python-format
 msgid "Delete %d messages?"
-msgstr ""
+msgstr "Διαγραφή %d μηνυμάτων;"
 
 #: gui/base/Conversation.py
 msgid "Delete for everyone"
-msgstr ""
+msgstr "Διαγραφή για όλους"
 
 #: gui/base/Conversation.py
 msgid "Delete for me"
-msgstr ""
+msgstr "Διαγραφή για μένα"
 
 #: gui/base/Conversation.py
 msgid "Delete messages"
-msgstr ""
+msgstr "Διαγραφή μηνυμάτων"
 
 #: gui/base/Conversation.py
 msgid "Delete this message?"
-msgstr ""
+msgstr "Διαγραφή αυτού του μηνύματος;"
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
@@ -705,7 +758,7 @@ msgstr "Πρόβλημα στην παράδοση του μηνύματος"
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
-msgstr ""
+msgstr "Προώθηση σε..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
@@ -713,69 +766,80 @@ msgstr "Ομαδική συνομιλία"
 
 #: gui/base/Conversation.py
 msgid "In this group you can only delete your own messages."
-msgstr ""
+msgstr "Σε αυτή την ομάδα μπορείτε να διαγράψετε μόνο τα δικά σας μηνύματα."
 
 #: gui/base/Conversation.py
 msgid "It will be deleted for everyone in the group."
-msgstr ""
+msgstr "Θα διαγραφεί για όλους στην ομάδα."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
 msgstr ""
+"Η κρυπτογράφηση OMEMO απενεργοποιήθηκε για αυτή την επαφή: τα μηνύματα θα "
+"στέλνονται χωρίς κρυπτογράφηση."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
 msgstr ""
+"Η κρυπτογράφηση OMEMO απενεργοποιήθηκε για αυτό το δωμάτιο: τα μηνύματα θα "
+"στέλνονται χωρίς κρυπτογράφηση."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
-msgstr ""
+msgstr "Η κρυπτογράφηση OMEMO ενεργοποιήθηκε για αυτή την επαφή."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this room."
-msgstr ""
+msgstr "Η κρυπτογράφηση OMEMO ενεργοποιήθηκε για αυτό το δωμάτιο."
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "The messages could not be deleted: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η διαγραφή των μηνυμάτων: %s"
 
 #: gui/base/Conversation.py
 msgid "They will be deleted for everyone in the group."
-msgstr ""
+msgstr "Θα διαγραφούν για όλους στην ομάδα."
 
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
+"Αυτό το δωμάτιο δεν μπορεί να κρυπτογραφηθεί με OMEMO. Το OMEMO κρυπτογραφεί"
+" για τις συσκευές κάθε ατόμου, οπότε το δωμάτιο πρέπει να είναι μόνο για "
+"μέλη και να δείχνει τις πραγματικές διευθύνσεις των συμμετεχόντων (μη "
+"ανώνυμο). Ο ιδιοκτήτης του δωματίου μπορεί να το αλλάξει στις ρυθμίσεις του "
+"δωματίου."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
+"Για να κρυπτογραφείτε τις συνομιλίες με OMEMO, εγκαταστήστε το slixmpp-omemo και επανεκκινήστε το Chac Mool TL:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Conversation.py
 msgid "You can delete it only for you, or for everyone in the chat."
-msgstr ""
+msgstr "Μπορείτε να το διαγράψετε μόνο για εσάς ή για όλους στη συνομιλία."
 
 #: gui/base/Conversation.py
 msgid "You can delete them only for you, or for everyone in the chat."
-msgstr ""
+msgstr "Μπορείτε να τα διαγράψετε μόνο για εσάς ή για όλους στη συνομιλία."
 
 #: gui/base/Handler.py
 #, python-format
 msgid "\"%s\" is not a valid contact address.\n"
-msgstr ""
+msgstr "Το «%s» δεν είναι έγκυρη διεύθυνση επαφής.\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
@@ -793,11 +857,11 @@ msgstr "Είστε σίγουροι ότι θέλετε να διαγράψετ�
 
 #: gui/base/Handler.py
 msgid "Could not check for updates. Try again later."
-msgstr ""
+msgstr "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Δοκιμάστε ξανά αργότερα."
 
 #: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
-msgstr ""
+msgstr "Συμμετοχή σε ομαδική συνομιλία"
 
 #: gui/base/Handler.py
 #, python-format
@@ -805,10 +869,12 @@ msgid ""
 "New version available: %(ver)s\n"
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
+"Υπάρχει νέα έκδοση: %(ver)s\n"
+"Κατεβάστε τη από τη <a href=\"%(web)s\">σελίδα εκδόσεων του Chac Mool</a>."
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
-msgstr ""
+msgstr "Ψευδώνυμο στο δωμάτιο"
 
 #: gui/base/Handler.py
 msgid "No contact selected"
@@ -816,7 +882,7 @@ msgstr "Δεν έχει επιλεγεί επαφή"
 
 #: gui/base/Handler.py
 msgid "No file selected"
-msgstr ""
+msgstr "Δεν επιλέχθηκε αρχείο"
 
 #: gui/base/Handler.py
 msgid "No group selected"
@@ -828,27 +894,26 @@ msgstr "Καμία αναβάθμιση διαθέσιμη"
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
-msgstr ""
+msgstr "Διεύθυνση δωματίου (π.χ. room@conference.server)"
 
 #: gui/base/Handler.py
 msgid "Write it like user@server.org"
-msgstr ""
+msgstr "Γράψτε τη όπως user@server.org"
 
 #: gui/base/Handler.py
 msgid "Write the message for the contact."
-msgstr ""
+msgstr "Γράψτε το μήνυμα για την επαφή."
 
 #: gui/base/Handler.py
 msgid "Write the name to save the contact with."
-msgstr ""
+msgstr "Γράψτε το όνομα με το οποίο θα αποθηκευτεί η επαφή."
 
 #: gui/base/Handler.py
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
 "  Alepou https://launchpad.net/~alepoy-l\n"
-"  Alex-P. Natsios https://launchpad.net/~drakevr-deactivatedaccount-"
-"deactivatedaccount\n"
+"  Alex-P. Natsios https://launchpad.net/~drakevr-deactivatedaccount-deactivatedaccount\n"
 "  AnotherFineMess https://launchpad.net/~nick+k.\n"
 "  Champas Antonis (dexter_ax) https://launchpad.net/~dexter-ax\n"
 "  Chriskin https://launchpad.net/~feral-wolf\n"
@@ -881,10 +946,13 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
+"Ισχύει για κάθε προεπισκόπηση συνδέσμου (YouTube, TikTok, X, Telegram). "
+"Χωρίς μικρογραφίες εμφανίζονται μόνο ο τίτλος και ο δημιουργός. Ισχύει για "
+"νέα μηνύματα."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
-msgstr ""
+msgstr "Εμφάνιση μικρογραφιών στις προεπισκοπήσεις συνδέσμων"
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
@@ -893,12 +961,12 @@ msgstr "Σφάλμα κατά τη διαγραφή χρήστη"
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Download %s"
-msgstr ""
+msgstr "Λήψη %s"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Encrypted file: %s"
-msgstr ""
+msgstr "Κρυπτογραφημένο αρχείο: %s"
 
 #: gui/base/MarkupParser.py
 msgid "view more"
@@ -910,27 +978,27 @@ msgstr "Το Sounds.plist δεν βρέθηκε"
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
-msgstr ""
+msgstr "Δεν εμφανίζει κανένα εικονίδιο δίπλα στο ρολόι."
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
-msgstr ""
+msgstr "Χωρίς εικονίδιο"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
-msgstr ""
+msgstr "Luna (κλασικό)"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna M"
-msgstr ""
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"
-msgstr ""
+msgstr "Σύστημα"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
-msgstr ""
+msgstr "Προσθήκη"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -967,12 +1035,12 @@ msgstr "Δεν επιλέχθηκε εικόνα"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
-msgstr ""
+msgstr "Αφαίρεση"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
@@ -980,11 +1048,11 @@ msgstr "Διαγραφή όλων"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
-msgstr ""
+msgstr "Επιλέξτε την περιοχή της εικόνας"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
-msgstr ""
+msgstr "Μέγεθος"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
@@ -992,7 +1060,7 @@ msgstr "Εικόνες συστήματος"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
-msgstr ""
+msgstr "Το αρχείο δεν είναι έγκυρη εικόνα"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
@@ -1001,130 +1069,130 @@ msgstr "Σε χρήση"
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d participants"
-msgstr ""
+msgstr "%d συμμετέχοντες"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
-msgstr ""
+msgstr "Ο/Η %s απέρριψε την κλήση"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
-msgstr ""
+msgstr "Ο/Η %s είναι απασχολημένος/η σε άλλη κλήση"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 msgid "1 participant"
-msgstr ""
+msgstr "1 συμμετέχων"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer"
-msgstr ""
+msgstr "Απάντηση"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer with video"
-msgstr ""
+msgstr "Απάντηση με βίντεο"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call - %s"
-msgstr ""
+msgstr "Κλήση - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Call ended"
-msgstr ""
+msgstr "Η κλήση τερματίστηκε"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call ended (%s)"
-msgstr ""
+msgstr "Η κλήση τερματίστηκε (%s)"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Calling..."
-msgstr ""
+msgstr "Γίνεται κλήση..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Connecting..."
-msgstr ""
+msgstr "Σύνδεση..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Could not join the video chat"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η συμμετοχή στη βιντεοσυνομιλία"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Decline"
-msgstr ""
+msgstr "Απόρριψη"
 
 #: gui/qt6ui/CallWindow.py
 msgid "End for everyone"
-msgstr ""
+msgstr "Τερματισμός για όλους"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "End the video chat for everyone in %s?"
-msgstr ""
+msgstr "Τερματισμός της βιντεοσυνομιλίας για όλους στο %s;"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Hang up"
-msgstr ""
+msgstr "Κλείσιμο"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Incoming call - %s"
-msgstr ""
+msgstr "Εισερχόμενη κλήση - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming call..."
-msgstr ""
+msgstr "Εισερχόμενη κλήση..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming video call..."
-msgstr ""
+msgstr "Εισερχόμενη βιντεοκλήση..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Leave"
-msgstr ""
+msgstr "Αποχώρηση"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Mute"
-msgstr ""
+msgstr "Σίγαση"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The call failed"
-msgstr ""
+msgstr "Η κλήση απέτυχε"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The video chat ended"
-msgstr ""
+msgstr "Η βιντεοσυνομιλία τερματίστηκε"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera off"
-msgstr ""
+msgstr "Απενεργοποίηση κάμερας"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera on"
-msgstr ""
+msgstr "Ενεργοποίηση κάμερας"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Unmute"
-msgstr ""
+msgstr "Κατάργηση σίγασης"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Video chat - %s"
-msgstr ""
+msgstr "Βιντεοσυνομιλία - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You left the video chat"
-msgstr ""
+msgstr "Αποχωρήσατε από τη βιντεοσυνομιλία"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You were removed from the video chat"
-msgstr ""
+msgstr "Αφαιρεθήκατε από τη βιντεοσυνομιλία"
 
 #: gui/qt6ui/CallWindow.py
 msgid "microphone muted"
-msgstr ""
+msgstr "μικρόφωνο σε σίγαση"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
@@ -1149,7 +1217,7 @@ msgstr "Πληροφορίες επαφής (%s)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
-msgstr ""
+msgstr "Αντιγραφή πληροφοριών επαφής"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "E-Mail"
@@ -1162,11 +1230,11 @@ msgstr "Πληροφορίες"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Loading chat history. Hang tight for a moment..."
-msgstr ""
+msgstr "Φόρτωση ιστορικού συνομιλιών. Περιμένετε λίγο..."
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Max lines:"
-msgstr ""
+msgstr "Μέγιστες γραμμές:"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py
@@ -1191,11 +1259,11 @@ msgstr "Όχι"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "No chat history found"
-msgstr ""
+msgstr "Δεν βρέθηκε ιστορικό συνομιλιών"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
-msgstr ""
+msgstr "Ανανέωση"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Save"
@@ -1203,20 +1271,20 @@ msgstr "Αποθήκευση"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
-msgstr ""
+msgstr "Αποθήκευση ιστορικού συνομιλίας"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
-msgstr ""
+msgstr "Αναζήτηση"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Search:"
-msgstr ""
+msgstr "Αναζήτηση:"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
-msgstr ""
+msgstr "Υπολογιστικό φύλλο (CSV)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
@@ -1230,7 +1298,7 @@ msgstr "Ιστορικό κατάστασης"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Text"
-msgstr ""
+msgstr "Κείμενο"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
@@ -1238,7 +1306,7 @@ msgstr "Υπερβολικά πολλά μηνύματα για να εμφαν�
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Web page"
-msgstr ""
+msgstr "Ιστοσελίδα"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
@@ -1246,7 +1314,7 @@ msgstr "Ναι"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "history"
-msgstr ""
+msgstr "ιστορικό"
 
 #: gui/qt6ui/ContactList.py
 msgid "No group"
@@ -1258,23 +1326,23 @@ msgstr "Συνδεδεμένος"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Account (@user or phone)"
-msgstr ""
+msgstr "Λογαριασμός (@χρήστης ή τηλέφωνο)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Add line"
-msgstr ""
+msgstr "Προσθήκη γραμμής"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Advanced: edit the format by hand"
-msgstr ""
+msgstr "Για προχωρημένους: χειροκίνητη επεξεργασία μορφής"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
-msgstr ""
+msgstr "Εφαρμογή"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "At work"
-msgstr ""
+msgstr "Στη δουλειά"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid ""
@@ -1283,67 +1351,71 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
+"Διαθέσιμα πεδία: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL] για ονόματα, [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT] για ομάδες· μορφοποίηση με [$b] [$i] [$small] "
+"[$COLOR=#rrggbb] και τις ετικέτες κλεισίματός τους ([$/b]...)."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
-msgstr ""
+msgstr "Έντονα"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color"
-msgstr ""
+msgstr "Επιλογή χρώματος"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color..."
-msgstr ""
+msgstr "Επιλογή χρώματος..."
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Classic"
-msgstr ""
+msgstr "Κλασικό"
 
 #: gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "Color: %s"
-msgstr ""
+msgstr "Χρώμα: %s"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Compact"
-msgstr ""
+msgstr "Συμπαγές"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Contacts: what each line shows"
-msgstr ""
+msgstr "Επαφές: τι δείχνει κάθε γραμμή"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Detailed"
-msgstr ""
+msgstr "Λεπτομερές"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Friends"
-msgstr ""
+msgstr "Φίλοι"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Group format"
-msgstr ""
+msgstr "Μορφή ομάδας"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Groups"
-msgstr ""
+msgstr "Ομάδες"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
-msgstr ""
+msgstr "Πλάγια"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Merry Christmas :)"
-msgstr ""
+msgstr "Καλά Χριστούγεννα :)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move down"
-msgstr ""
+msgstr "Μετακίνηση κάτω"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move up"
-msgstr ""
+msgstr "Μετακίνηση πάνω"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
@@ -1352,19 +1424,19 @@ msgstr "Όνομα"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online)"
-msgstr ""
+msgstr "Όνομα (συνδεδεμένοι)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online/total)"
-msgstr ""
+msgstr "Όνομα (συνδεδεμένοι/σύνολο)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name only"
-msgstr ""
+msgstr "Μόνο όνομα"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Nick format"
-msgstr ""
+msgstr "Μορφή ψευδωνύμου"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
 msgid "Personal message"
@@ -1372,11 +1444,11 @@ msgstr "Προσωπικό μήνυμα"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Preview"
-msgstr ""
+msgstr "Προεπισκόπηση"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Quick style:"
-msgstr ""
+msgstr "Γρήγορο στυλ:"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
@@ -1384,50 +1456,52 @@ msgstr "Επαναφορά"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Show it next to the previous one"
-msgstr ""
+msgstr "Εμφάνιση δίπλα στο προηγούμενο"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Small"
-msgstr ""
+msgstr "Μικρό"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Theme color"
-msgstr ""
+msgstr "Χρώμα θέματος"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "same line"
-msgstr ""
+msgstr "ίδια γραμμή"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
 msgstr ""
+"Φορτώθηκαν %d παλαιότερα μηνύματα· κάντε κύλιση προς τα πάνω για να τα "
+"διαβάσετε"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
-msgstr ""
+msgstr "Ο/Η %s πληκτρολογεί..."
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
-msgstr ""
+msgstr "Δεν είναι δυνατή η προσθήκη: προεπιλεγμένο emoticon"
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, own emoticon"
-msgstr ""
+msgstr "Δεν είναι δυνατή η προσθήκη: δικό σας emoticon"
 
 #: gui/qt6ui/Conversation.py
 msgid "Cancel the reply"
-msgstr ""
+msgstr "Ακύρωση απάντησης"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η φόρτωση παλαιότερων μηνυμάτων: %s"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
@@ -1437,7 +1511,7 @@ msgstr "Η μεταφορά του αρχείου έγινε αποδεκτή α
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer canceled by %s"
-msgstr ""
+msgstr "Ο/Η %s ακύρωσε τη μεταφορά αρχείου"
 
 #: gui/qt6ui/Conversation.py
 msgid "File transfer completed!"
@@ -1446,90 +1520,92 @@ msgstr "Η μεταφορά του αρχείου ολοκληρώθηκε!"
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer rejected by %s"
-msgstr ""
+msgstr "Ο/Η %s απέρριψε τη μεταφορά αρχείου"
 
 #: gui/qt6ui/Conversation.py
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
+"Η αναζήτηση GIF είναι απενεργοποιημένη ή δεν έχει κλειδί API. Μπορείτε να τη"
+" ρυθμίσετε στις Προτιμήσεις, Γενικά."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
-msgstr ""
+msgstr "Συμμετοχή"
 
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
-msgstr ""
+msgstr "Φόρτωση παλαιότερων μηνυμάτων"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
-msgstr ""
+msgstr "Φόρτωση..."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
 msgid "Open"
-msgstr ""
+msgstr "Άνοιγμα"
 
 #: gui/qt6ui/Conversation.py
 msgid "Replying to"
-msgstr ""
+msgstr "Απάντηση σε"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
-msgstr ""
+msgstr "Αποστολή"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send the message"
-msgstr ""
+msgstr "Αποστολή του μηνύματος"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Sending of %s canceled"
-msgstr ""
+msgstr "Η αποστολή του %s ακυρώθηκε"
 
 #: gui/qt6ui/Conversation.py
 msgid "There are no older messages"
-msgstr ""
+msgstr "Δεν υπάρχουν παλαιότερα μηνύματα"
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
-msgstr ""
+msgstr "Αυτό το δωμάτιο δεν κρατά μηνύματα στον διακομιστή"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topic:"
-msgstr ""
+msgstr "Θέμα:"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
-msgstr ""
+msgstr "Θέματα"
 
 #: gui/qt6ui/Conversation.py
 msgid "Video chat in progress"
-msgstr ""
+msgstr "Βιντεοσυνομιλία σε εξέλιξη"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
-msgstr ""
+msgstr "Σύνδεση"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
-msgstr ""
+msgstr "Σχετικά"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
-msgstr ""
+msgstr "Αποδοχή μεταφοράς"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
-msgstr ""
+msgstr "Διεύθυνση"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Administrator"
-msgstr ""
+msgstr "Διαχειριστής"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
-msgstr ""
+msgstr "Ιδιότητα"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
@@ -1537,15 +1613,15 @@ msgstr "Μέση ταχύτητα"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Banned"
-msgstr ""
+msgstr "Αποκλεισμένος"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Birthday"
-msgstr ""
+msgstr "Γενέθλια"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block contact"
-msgstr ""
+msgstr "Αποκλεισμός επαφής"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block/Unblock contact"
@@ -1553,19 +1629,19 @@ msgstr "Αποκλεισμός/Άρση αποκλεισμού επαφής"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Ακύρωση μεταφοράς"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
-msgstr ""
+msgstr "Ακυρώθηκε"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this contact has OMEMO encryption..."
-msgstr ""
+msgstr "Έλεγχος αν αυτή η επαφή έχει κρυπτογράφηση OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this room allows OMEMO encryption..."
-msgstr ""
+msgstr "Έλεγχος αν αυτό το δωμάτιο επιτρέπει κρυπτογράφηση OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
@@ -1587,78 +1663,87 @@ msgstr "Κλείσιμο"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Close transfer"
-msgstr ""
+msgstr "Κλείσιμο μεταφοράς"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
-msgstr ""
+msgstr "Ολοκληρώθηκε"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
-msgstr ""
+msgstr "Αντιγραφή email"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy nick"
-msgstr ""
+msgstr "Αντιγραφή ψευδωνύμου"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
-msgstr ""
+msgstr "Αντιγραφή προσωπικού μηνύματος"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Device fingerprints..."
-msgstr ""
+msgstr "Αποτυπώματα συσκευών..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
-msgstr ""
+msgstr "Κρυπτογράφηση"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
+"Η κρυπτογράφηση είναι ενεργή για αυτό το δωμάτιο, αλλά το δωμάτιο δεν την "
+"επιτρέπει πια: τα μηνύματα ΔΕΝ θα σταλούν. Κάντε κλικ για να "
+"απενεργοποιήσετε την κρυπτογράφηση για αυτό το δωμάτιο."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
+"Η κρυπτογράφηση απαιτείται, αλλά αυτή η επαφή δεν έχει κρυπτογράφηση OMEMO: "
+"τα μηνύματα ΔΕΝ θα σταλούν. Κάντε κλικ για να απενεργοποιήσετε την "
+"κρυπτογράφηση για αυτή την επαφή."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
+"Η κρυπτογράφηση απαιτείται για αυτή την επαφή, αλλά το OMEMO δεν είναι "
+"διαθέσιμο: τα μηνύματα ΔΕΝ θα σταλούν. Εγκαταστήστε το slixmpp-omemo ή κάντε"
+" κλικ για να απενεργοποιήσετε την κρυπτογράφηση."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
-msgstr ""
+msgstr "Απέτυχε"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Format the selected text (bold, italic, spoiler...)"
-msgstr ""
+msgstr "Μορφοποίηση του επιλεγμένου κειμένου (έντονα, πλάγια, spoiler...)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
-msgstr ""
+msgstr "Κρυμμένο από το δωμάτιο"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
-msgstr ""
+msgstr "Απόκρυψη εικόνας προφίλ"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide/Show avatar"
-msgstr ""
+msgstr "Απόκρυψη/εμφάνιση εικόνας προφίλ"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "How to enable OMEMO encryption..."
-msgstr ""
+msgstr "Πώς να ενεργοποιήσετε την κρυπτογράφηση OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
-msgstr ""
+msgstr "Πληροφορίες για %s"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
@@ -1666,22 +1751,26 @@ msgstr "Προσκαλέστε ένα φίλο"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Member"
-msgstr ""
+msgstr "Μέλος"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
 msgstr ""
+"Τα μηνύματα στέλνονται χωρίς κρυπτογράφηση. Κάντε κλικ για να ενεργοποιήσετε"
+" την κρυπτογράφηση OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
 msgstr ""
+"Τα μηνύματα προς αυτό το δωμάτιο στέλνονται χωρίς κρυπτογράφηση. Κάντε κλικ "
+"για να ενεργοποιήσετε την κρυπτογράφηση OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
-msgstr ""
+msgstr "Συντονιστής"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1689,19 +1778,24 @@ msgstr "Παρατσούκλι"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
-msgstr ""
+msgstr "Κανένα"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
 msgstr ""
+"Η κρυπτογράφηση OMEMO δεν είναι διαθέσιμη: εγκαταστήστε το slixmpp-omemo."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
 msgstr ""
+"Η κρυπτογράφηση OMEMO είναι ενεργή για αυτό το δωμάτιο. Κάντε κλικ για να "
+"την απενεργοποιήσετε."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
 msgstr ""
+"Η κρυπτογράφηση OMEMO είναι ενεργή. Κάντε κλικ για να την απενεργοποιήσετε "
+"για αυτή την επαφή."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1713,63 +1807,63 @@ msgstr "Άνοιγμα φακέλου"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Operating system"
-msgstr ""
+msgstr "Λειτουργικό σύστημα"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Owner"
-msgstr ""
+msgstr "Ιδιοκτήτης"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participant"
-msgstr ""
+msgstr "Συμμετέχων"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participants"
-msgstr ""
+msgstr "Συμμετέχοντες"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
-msgstr ""
+msgstr "Εικόνες και λίστα συμμετεχόντων"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Private chat"
-msgstr ""
+msgstr "Ιδιωτική συνομιλία"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Program"
-msgstr ""
+msgstr "Πρόγραμμα"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
-msgstr ""
+msgstr "Απόρριψη μεταφοράς"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Remove formatting"
-msgstr ""
+msgstr "Κατάργηση μορφοποίησης"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
-msgstr ""
+msgstr "Αίτημα προσοχής"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Resource"
-msgstr ""
+msgstr "Πόρος"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"
-msgstr ""
+msgstr "Ρόλος"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font (only for me)"
-msgstr ""
+msgstr "Επιλογή γραμματοσειράς (μόνο για μένα)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font color (only for me)"
-msgstr ""
+msgstr "Επιλογή χρώματος γραμματοσειράς (μόνο για μένα)"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
-msgstr ""
+msgstr "Αποστολή GIF"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send a file"
@@ -1781,13 +1875,15 @@ msgstr "Αποστολή εικονιδίου διάθεσης"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Show avatar"
-msgstr ""
+msgstr "Εμφάνιση εικόνας προφίλ"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
+"Πλευρικό πλαίσιο με την εικόνα της επαφής και τη δική σας. Στις ομαδικές "
+"συνομιλίες δείχνει τη λίστα συμμετεχόντων με την κατάστασή τους."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1795,63 +1891,69 @@ msgstr "Κατάσταση:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
+"Αυτή η επαφή δεν έχει κρυπτογράφηση OMEMO: τα μηνύματα στέλνονται χωρίς "
+"αυτήν. Κάντε κλικ για να απαιτήσετε κρυπτογράφηση ούτως ή άλλως."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
+"Αυτό το δωμάτιο δεν επιτρέπει κρυπτογράφηση OMEMO: πρέπει να είναι μόνο για "
+"μέλη και να δείχνει τις πραγματικές διευθύνσεις των συμμετεχόντων. Τα "
+"μηνύματα στέλνονται χωρίς κρυπτογράφηση."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
-msgstr ""
+msgstr "Μεταφορά σε εξέλιξη"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption off"
-msgstr ""
+msgstr "Απενεργοποίηση κρυπτογράφησης"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption on"
-msgstr ""
+msgstr "Ενεργοποίηση κρυπτογράφησης"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
-msgstr ""
+msgstr "Κατάργηση αποκλεισμού επαφής"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video call"
-msgstr ""
+msgstr "Βιντεοκλήση"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video chat"
-msgstr ""
+msgstr "Βιντεοσυνομιλία"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
-msgstr ""
+msgstr "Επισκέπτης"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Voice call"
-msgstr ""
+msgstr "Φωνητική κλήση"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
-msgstr ""
+msgstr "Σε αναμονή"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
-msgstr ""
+msgstr "Ιστότοπος"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Why this room is not encrypted..."
-msgstr ""
+msgstr "Γιατί αυτό το δωμάτιο δεν είναι κρυπτογραφημένο..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
-msgstr ""
+msgstr "Αντιγραφή"
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
 msgid "Debug"
@@ -1859,16 +1961,16 @@ msgstr "Αποσφαλμάτωση"
 
 #: gui/qt6ui/DebugWindow.py
 msgid "Filter"
-msgstr ""
+msgstr "Φίλτρο"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "About %s"
-msgstr ""
+msgstr "Σχετικά με το %s"
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
+msgstr "Αποδοχή επιλεγμένων"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Account"
@@ -1888,7 +1990,7 @@ msgstr "Αλλαγή προφίλ"
 
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
-msgstr ""
+msgstr "Εκκαθάριση"
 
 #: gui/qt6ui/Dialog.py
 msgid "Confirm"
@@ -1900,15 +2002,15 @@ msgstr "Αναγνωριστικό επαφής"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
-msgstr ""
+msgstr "Συντελεστές"
 
 #: gui/qt6ui/Dialog.py
 msgid "Decide later"
-msgstr ""
+msgstr "Απόφαση αργότερα"
 
 #: gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
-msgstr ""
+msgstr "Ανακάλυψη δωματίων..."
 
 #: gui/qt6ui/Dialog.py
 msgid "Error!"
@@ -1928,19 +2030,19 @@ msgstr "Όνομα ομάδας"
 
 #: gui/qt6ui/Dialog.py
 msgid "Host"
-msgstr ""
+msgstr "Κεντρικός υπολογιστής"
 
 #: gui/qt6ui/Dialog.py
 msgid "Invite friend"
-msgstr ""
+msgstr "Πρόσκληση φίλου"
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
+msgstr "Άδεια χρήσης"
 
 #: gui/qt6ui/Dialog.py
 msgid "Message:"
-msgstr ""
+msgstr "Μήνυμα:"
 
 #: gui/qt6ui/Dialog.py
 msgid "New group name"
@@ -1952,15 +2054,15 @@ msgstr "Ψευδώνυμο:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
-msgstr ""
+msgstr "Προαιρετικό"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"
-msgstr ""
+msgstr "Κωδικός πρόσβασης"
 
 #: gui/qt6ui/Dialog.py
 msgid "Port"
-msgstr ""
+msgstr "Θύρα"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
 #: gui/qt6ui/Preferences.py gui/qt6ui/TrayIcon.py
@@ -1969,11 +2071,11 @@ msgstr "Επιλογές"
 
 #: gui/qt6ui/Dialog.py
 msgid "Question"
-msgstr ""
+msgstr "Ερώτηση"
 
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
-msgstr ""
+msgstr "Απόρριψη όλων"
 
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
@@ -1981,15 +2083,15 @@ msgstr "Μετονομασία ομάδας"
 
 #: gui/qt6ui/Dialog.py
 msgid "Required"
-msgstr ""
+msgstr "Υποχρεωτικό"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
-msgstr ""
+msgstr "Δωμάτιο"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
-msgstr ""
+msgstr "Αναζήτηση (Ctrl+F)"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
@@ -2013,24 +2115,28 @@ msgstr "Ορισμός αναγνωριστικού"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
+"Αυτά τα άτομα σας πρόσθεσαν στη λίστα επαφών τους. Επιλέξτε όσα θέλετε να "
+"προσθέσετε στη δική σας:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
-msgstr ""
+msgstr "Αυτό το παράθυρο δεν είναι ακόμη διαθέσιμο στην έκδοση Qt του %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
+"Για να εμφανιστεί ο κωδικός, εγκαταστήστε τη βιβλιοθήκη qrcode (πακέτο "
+"python3-qrcode ή: pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
-msgstr ""
+msgstr "Μεταφραστές"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
@@ -2038,7 +2144,7 @@ msgstr "Χρήση μεθόδου HTTP"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use authentication"
-msgstr ""
+msgstr "Χρήση πιστοποίησης"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use proxy"
@@ -2046,7 +2152,7 @@ msgstr "Χρήση διαμεσολαβητή proxy"
 
 #: gui/qt6ui/Dialog.py
 msgid "User"
-msgstr ""
+msgstr "Χρήστης"
 
 #: gui/qt6ui/Dialog.py
 msgid "User invitation"
@@ -2058,23 +2164,23 @@ msgstr "Προσοχή"
 
 #: gui/qt6ui/Dialog.py
 msgid "room@conference.server"
-msgstr ""
+msgstr "room@conference.server"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Activities"
-msgstr ""
+msgstr "Δραστηριότητες"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
-msgstr ""
+msgstr "Προσθήκη emoticon"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Animals and nature"
-msgstr ""
+msgstr "Ζώα και φύση"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
-msgstr ""
+msgstr "Μεγάλο (50x50)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Change shortcut"
@@ -2083,11 +2189,12 @@ msgstr "Αλλαγή συντόμευσης"
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
 msgstr ""
+"Δεν ήταν δυνατή η προσθήκη του emoticon: το αρχείο δεν είναι έγκυρη εικόνα"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
-msgstr ""
+msgstr "Διαγραφή του προσαρμοσμένου emoticon %s;"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
@@ -2095,11 +2202,11 @@ msgstr "Κενή συντόμευση"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Flags"
-msgstr ""
+msgstr "Σημαίες"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Food and drink"
-msgstr ""
+msgstr "Φαγητό και ποτό"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Image"
@@ -2111,19 +2218,19 @@ msgstr "Νέα συντόμευση"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Objects"
-msgstr ""
+msgstr "Αντικείμενα"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "People"
-msgstr ""
+msgstr "Άνθρωποι"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Recently used"
-msgstr ""
+msgstr "Πρόσφατα"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Search emoji (in English)"
-msgstr ""
+msgstr "Αναζήτηση emoji (στα αγγλικά)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -2135,37 +2242,37 @@ msgstr "Η συντόμευση χρησιμοποιείται ήδη"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Small (16x16)"
-msgstr ""
+msgstr "Μικρό (16x16)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Smileys and emotions"
-msgstr ""
+msgstr "Φατσούλες και συναισθήματα"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Symbols"
-msgstr ""
+msgstr "Σύμβολα"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Travel and places"
-msgstr ""
+msgstr "Ταξίδια και μέρη"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η φόρτωση των GIF: %s"
 
 #: gui/qt6ui/GifPicker.py
 msgid "Load more"
-msgstr ""
+msgstr "Φόρτωση περισσότερων"
 
 #: gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
-msgstr ""
+msgstr "Δεν βρέθηκαν GIF"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
-msgstr ""
+msgstr "Η υπηρεσία %s δεν υποστηρίζεται στο σύστημά σας"
 
 #: gui/qt6ui/Login.py
 #, python-format
@@ -2174,44 +2281,44 @@ msgstr "Σίγουρα θέλετε να διαγράψετε το λογαρι�
 
 #: gui/qt6ui/Login.py
 msgid "Auto-login"
-msgstr ""
+msgstr "Αυτόματη σύνδεση"
 
 #: gui/qt6ui/Login.py
 msgid "Choose your network"
-msgstr ""
+msgstr "Επιλέξτε το δίκτυό σας"
 
 #: gui/qt6ui/Login.py
 msgid "Connect"
-msgstr ""
+msgstr "Σύνδεση"
 
 #: gui/qt6ui/Login.py
 msgid "Connect now"
-msgstr ""
+msgstr "Σύνδεση τώρα"
 
 #: gui/qt6ui/Login.py
 msgid "Delete user"
-msgstr ""
+msgstr "Διαγραφή χρήστη"
 
 #: gui/qt6ui/Login.py
 msgid "Error while reading user config"
-msgstr ""
+msgstr "Σφάλμα κατά την ανάγνωση των ρυθμίσεων χρήστη"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "Reconnecting in %d seconds"
-msgstr ""
+msgstr "Επανασύνδεση σε %d δευτερόλεπτα"
 
 #: gui/qt6ui/Login.py
 msgid "Remember me"
-msgstr ""
+msgstr "Να με θυμάσαι"
 
 #: gui/qt6ui/Login.py
 msgid "Remember password"
-msgstr ""
+msgstr "Απομνημόνευση κωδικού"
 
 #: gui/qt6ui/Login.py
 msgid "user or password fields are empty"
-msgstr ""
+msgstr "τα πεδία χρήστη ή κωδικού είναι κενά"
 
 #: gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Click here to change your status"
@@ -2223,7 +2330,7 @@ msgstr "Αφανής"
 
 #: gui/qt6ui/Menus.py
 msgid "Add contact..."
-msgstr ""
+msgstr "Προσθήκη επαφής..."
 
 #: gui/qt6ui/Menus.py
 msgid "Block"
@@ -2231,11 +2338,11 @@ msgstr "Αποκλεισμός"
 
 #: gui/qt6ui/Menus.py
 msgid "Check for updates"
-msgstr ""
+msgstr "Έλεγχος για ενημερώσεις"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy room address"
-msgstr ""
+msgstr "Αντιγραφή διεύθυνσης δωματίου"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy to group"
@@ -2243,40 +2350,42 @@ msgstr "Αντιγραφή σε ομάδα"
 
 #: gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
-msgstr ""
+msgstr "Διαγραφή αποθηκευμένων συνομιλιών"
 
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
 msgstr ""
+"Διαγραφή των συνομιλιών με %s που είναι αποθηκευμένες σε αυτόν τον "
+"υπολογιστή;"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
-msgstr ""
+msgstr "Αποσύνδεση"
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
-msgstr ""
+msgstr "Διεύθυνση email"
 
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
-msgstr ""
+msgstr "_Ομαδοποίηση εκτός σύνδεσης επαφών"
 
 #: gui/qt6ui/Menus.py
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
-msgstr ""
+msgstr "Συμμετοχή σε ομαδική συνομιλία..."
 
 #: gui/qt6ui/Menus.py
 msgid "Join room"
-msgstr ""
+msgstr "Συμμετοχή στο δωμάτιο"
 
 #: gui/qt6ui/Menus.py
 msgid "Keep in contact list"
-msgstr ""
+msgstr "Διατήρηση στη λίστα επαφών"
 
 #: gui/qt6ui/Menus.py
 msgid "Move to group"
@@ -2284,7 +2393,7 @@ msgstr "Μετακίνηση σε ομάδα"
 
 #: gui/qt6ui/Menus.py
 msgid "New group..."
-msgstr ""
+msgstr "Νέα ομάδα..."
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _group"
@@ -2296,11 +2405,11 @@ msgstr "Ταξινόμηση ανά _κατάσταση"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Quit"
-msgstr ""
+msgstr "Έξοδος"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from contact list"
-msgstr ""
+msgstr "Αφαίρεση από τη λίστα επαφών"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from group"
@@ -2308,15 +2417,15 @@ msgstr "Αφαίρεση από ομάδα"
 
 #: gui/qt6ui/Menus.py
 msgid "Rename"
-msgstr ""
+msgstr "Μετονομασία"
 
 #: gui/qt6ui/Menus.py
 msgid "Set as favorite"
-msgstr ""
+msgstr "Ορισμός ως αγαπημένου"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _blocked contacts"
-msgstr ""
+msgstr "Εμφάνιση _αποκλεισμένων επαφών"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _empty groups"
@@ -2324,7 +2433,7 @@ msgstr "Εμφάνιση _κενών ομάδων"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _offline contacts"
-msgstr ""
+msgstr "Εμφάνιση επαφών _εκτός σύνδεσης"
 
 #: gui/qt6ui/Menus.py
 msgid "Show..."
@@ -2332,11 +2441,11 @@ msgstr "Εμφάνιση..."
 
 #: gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
-msgstr ""
+msgstr "Ταξινόμηση επαφών κατά _όνομα"
 
 #: gui/qt6ui/Menus.py
 msgid "This cannot be undone."
-msgstr ""
+msgstr "Αυτή η ενέργεια δεν αναιρείται."
 
 #: gui/qt6ui/Menus.py
 msgid "Unblock"
@@ -2344,7 +2453,7 @@ msgstr "Άρση αποκλεισμού"
 
 #: gui/qt6ui/Menus.py
 msgid "Unset as favorite"
-msgstr ""
+msgstr "Αφαίρεση από τα αγαπημένα"
 
 #: gui/qt6ui/Menus.py
 msgid "View information"
@@ -2364,7 +2473,7 @@ msgstr "_Αρχείο"
 
 #: gui/qt6ui/Menus.py
 msgid "_Group"
-msgstr ""
+msgstr "_Ομάδα"
 
 #: gui/qt6ui/Menus.py
 msgid "_Help"
@@ -2376,84 +2485,84 @@ msgstr "_Επιλογές"
 
 #: gui/qt6ui/Menus.py
 msgid "_Profile"
-msgstr ""
+msgstr "_Προφίλ"
 
 #: gui/qt6ui/Menus.py
 msgid "_Website"
-msgstr ""
+msgstr "_Ιστότοπος"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
-msgstr ""
+msgstr "%d δωμάτια στο %s"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
-msgstr ""
+msgstr "Το %s δεν έχει δημόσια δωμάτια"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
+msgstr "Ανακάλυψη δωματίων"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
-msgstr ""
+msgstr "Αναζήτηση δωματίων στο %s..."
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
-msgstr ""
+msgstr "Γράψτε έναν διακομιστή και πατήστε Αναζήτηση"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
-msgstr ""
+msgstr "Γράψτε τον διακομιστή για ερώτημα"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
-msgstr ""
+msgstr "Διακομιστής XMPP για ερώτημα:"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
-msgstr ""
+msgstr "server.org ή conference.server.org"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Choose a photo for the group"
-msgstr ""
+msgstr "Επιλέξτε φωτογραφία για την ομάδα"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Create"
-msgstr ""
+msgstr "Δημιουργία"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Creating the group..."
-msgstr ""
+msgstr "Δημιουργία ομάδας..."
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Images"
-msgstr ""
+msgstr "Εικόνες"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "Members: %d chosen"
-msgstr ""
+msgstr "Μέλη: επιλέχθηκαν %d"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Members: choose who to add"
-msgstr ""
+msgstr "Μέλη: επιλέξτε ποιους θα προσθέσετε"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "New group"
-msgstr ""
+msgstr "Νέα ομάδα"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "That file is not an image"
-msgstr ""
+msgstr "Αυτό το αρχείο δεν είναι εικόνα"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "The group could not be created: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η δημιουργία της ομάδας: %s"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
@@ -2461,23 +2570,28 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
+"Η ομάδα δημιουργήθηκε, αλλά αυτά τα άτομα δεν ήταν δυνατό να προστεθούν λόγω"
+" των ρυθμίσεων απορρήτου τους: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (inactive)"
-msgstr ""
+msgstr "%s (ανενεργό)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (this device)"
-msgstr ""
+msgstr "%s (αυτή η συσκευή)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
+"Ένα μήνυμα δεν στάλθηκε: υπάρχει νέα συσκευή για την οποία δεν έχετε "
+"αποφασίσει ακόμη. Ελέγξτε το αποτύπωμά της και σημειώστε την ως επαληθευμένη"
+" (ή ως μη αξιόπιστη) και μετά στείλτε ξανά το μήνυμα."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2487,144 +2601,154 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
+"Συγκρίνετε κάθε αποτύπωμα με αυτό που δείχνει η ίδια η συσκευή (στα "
+"Conversations, Gajim, Dino ή Monal: στα στοιχεία της επαφής ή στις ρυθμίσεις"
+" OMEMO). Αν ταιριάζουν, σημειώστε τη ως επαληθευμένη. Αφού επαληθεύσετε μια "
+"συσκευή μιας επαφής, οι νέες συσκευές αυτής της επαφής δεν θεωρούνται πλέον "
+"αυτόματα αξιόπιστες: θα ερωτηθείτε πρώτα."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
-msgstr ""
+msgstr "Αντιγραφή αυτού του αποτυπώματος"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
 msgstr ""
+"Δεν ήταν δυνατή η λήψη των συσκευών. Ελέγξτε ότι είστε συνδεδεμένοι και "
+"δοκιμάστε ξανά."
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Device %s"
-msgstr ""
+msgstr "Συσκευή %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Devices of %s"
-msgstr ""
+msgstr "Συσκευές του %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Do not trust"
-msgstr ""
+msgstr "Να μη θεωρηθεί αξιόπιστη"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Loading devices..."
-msgstr ""
+msgstr "Φόρτωση συσκευών..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Mark as verified"
-msgstr ""
+msgstr "Σήμανση ως επαληθευμένης"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
+"Σημειώστε αυτή τη συσκευή ως επαληθευμένη: κάντε το μόνο αφού ελέγξετε ότι "
+"το αποτύπωμα είναι ίδιο με αυτό που δείχνει η συσκευή."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
-msgstr ""
+msgstr "Νέα: αναμένει την απόφασή σας"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Nobody else in this room has a device with OMEMO."
-msgstr ""
+msgstr "Κανείς άλλος σε αυτό το δωμάτιο δεν έχει συσκευή με OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"
-msgstr ""
+msgstr "Μη αξιόπιστη"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "OMEMO fingerprints: %s"
-msgstr ""
+msgstr "Αποτυπώματα OMEMO: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Saving..."
-msgstr ""
+msgstr "Αποθήκευση..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Stop encrypting for this device and hide its messages."
 msgstr ""
+"Διακοπή κρυπτογράφησης για αυτή τη συσκευή και απόκρυψη των μηνυμάτων της."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
-msgstr ""
+msgstr "Αυτή η επαφή δεν έχει συσκευή με OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This device"
-msgstr ""
+msgstr "Αυτή η συσκευή"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Trusted without verifying"
-msgstr ""
+msgstr "Αξιόπιστη χωρίς επαλήθευση"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Verified"
-msgstr ""
+msgstr "Επαληθευμένη"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Your other devices"
-msgstr ""
+msgstr "Οι άλλες συσκευές σας"
 
 #: gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
-msgstr ""
+msgstr "Διαγράφηκαν %d αποθηκευμένα μηνύματα"
 
 #: gui/qt6ui/Preferences.py
 msgid "API key:"
-msgstr ""
+msgstr "Κλειδί API:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
-msgstr ""
+msgstr "Αυτόματη κύλιση στη συνομιλία"
 
 #: gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
+msgstr "Αποστολή και με Enter (Shift+Enter: νέα γραμμή)"
 
 #: gui/qt6ui/Preferences.py
 msgid "Appearance"
-msgstr ""
+msgstr "Εμφάνιση"
 
 #: gui/qt6ui/Preferences.py
 msgid "Author"
-msgstr ""
+msgstr "Δημιουργός"
 
 #: gui/qt6ui/Preferences.py
 msgid "Automatic detection"
-msgstr ""
+msgstr "Αυτόματη ανίχνευση"
 
 #: gui/qt6ui/Preferences.py
 msgid "Avatar on conversation left side"
-msgstr ""
+msgstr "Εικόνα προφίλ αριστερά στη συνομιλία"
 
 #: gui/qt6ui/Preferences.py
 msgid "Behavior"
-msgstr ""
+msgstr "Συμπεριφορά"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom"
-msgstr ""
+msgstr "Κάτω"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom right"
-msgstr ""
+msgstr "Κάτω δεξιά"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
-msgstr ""
+msgstr "Φούσκες που λαμβάνετε:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Categories"
-msgstr ""
+msgstr "Κατηγορίες"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
-msgstr ""
+msgstr "Αλλαγή της κατάστασής μου όταν είμαι ανενεργός"
 
 #: gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
@@ -2632,11 +2756,11 @@ msgstr "Επιλογή λεξικού"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list avatar size"
-msgstr ""
+msgstr "Μέγεθος εικόνας προφίλ στη λίστα επαφών"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list:"
-msgstr ""
+msgstr "Λίστα επαφών:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation Window"
@@ -2644,35 +2768,37 @@ msgstr "Παράθυρο Συνομιλίας"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation avatar size"
-msgstr ""
+msgstr "Μέγεθος εικόνας προφίλ στη συνομιλία"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation history"
-msgstr ""
+msgstr "Ιστορικό συνομιλιών"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
-msgstr ""
+msgstr "Παράθυρο συνομιλίας: κάτω από τα μηνύματα"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
-msgstr ""
+msgstr "Παράθυρο συνομιλίας: εικόνες"
 
 #: gui/qt6ui/Preferences.py
 msgid "Default"
-msgstr ""
+msgstr "Προεπιλογή"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
 msgstr ""
+"Διαγραφή όλων των συνομιλιών αυτού του λογαριασμού που είναι αποθηκευμένες "
+"σε αυτόν τον υπολογιστή;"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
-msgstr ""
+msgstr "Διαγραφή όλων των αποθηκευμένων συνομιλιών..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Deleting..."
-msgstr ""
+msgstr "Διαγραφή..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Description"
@@ -2680,177 +2806,185 @@ msgstr "Περιγραφή"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
+msgstr "Απενεργοποιημένο"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
-msgstr ""
+msgstr "Κλείσιμο καρτελών με το πλήκτρο Esc"
 
 #: gui/qt6ui/Preferences.py
 msgid "Extensions"
-msgstr ""
+msgstr "Επεκτάσεις"
 
 #: gui/qt6ui/Preferences.py
 msgid "File transfers"
-msgstr ""
+msgstr "Μεταφορές αρχείων"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
 msgstr ""
+"Από το εικονίδιο μπορείτε να ανοίξετε το παράθυρο, να αλλάξετε την κατάστασή"
+" σας ή να βγείτε."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
-msgstr ""
+msgstr "GIF"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
+msgstr "GIPHY (χρειάζεται δικό σας κλειδί API)"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"
-msgstr ""
+msgstr "Γενικά:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
-msgstr ""
+msgstr "Εικονίδιο δίπλα στο ρολόι"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
 msgstr ""
+"Αν το κείμενο είναι δυσανάγνωστο πάνω στο χρώμα που επιλέγετε, εμφανίζεται "
+"λευκό ή μαύρο."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
+"Αν δεν είναι επιλεγμένο, το Enter προσθέτει νέα γραμμή και τα μηνύματα "
+"στέλνονται με το κουμπί Αποστολή ή με Ctrl+Enter"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
-msgstr ""
+msgstr "Θέμα εικόνων"
 
 #: gui/qt6ui/Preferences.py
 msgid "Integrated mode"
-msgstr ""
+msgstr "Ενσωματωμένη λειτουργία"
 
 #: gui/qt6ui/Preferences.py
 msgid "Language"
-msgstr ""
+msgstr "Γλώσσα"
 
 #: gui/qt6ui/Preferences.py
 msgid "Layout"
-msgstr ""
+msgstr "Διάταξη"
 
 #: gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
-msgstr ""
+msgstr "Αφήστε το κενό για να χρησιμοποιηθεί το ενσωματωμένο κλειδί"
 
 #: gui/qt6ui/Preferences.py
 msgid "Left"
-msgstr ""
+msgstr "Αριστερά"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
 msgstr ""
+"Το Luna δίνει στα παράθυρα τα χρώματα των κλασικών messenger: μπεζ παράθυρα,"
+" μπλε επιλογή και στρογγυλεμένα κουμπιά."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
-msgstr ""
+msgstr "Κύριο παράθυρο"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
-msgstr ""
+msgstr "Κύριο παράθυρο: κάτω από τη λίστα επαφών"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
-msgstr ""
+msgstr "Κύριο παράθυρο: κάτω από το μενού"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
-msgstr ""
+msgstr "Κύριο παράθυρο: κάτω από την εικόνα και το όνομά σας"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
-msgstr ""
+msgstr "Συμβάντα μηνυμάτων:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
-msgstr ""
+msgstr "Πολλαπλές συνομιλίες"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute notifications"
-msgstr ""
+msgstr "Σίγαση ειδοποιήσεων"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds"
-msgstr ""
+msgstr "Σίγαση ήχων"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
-msgstr ""
+msgstr "Σίγαση ήχων όταν η συνομιλία είναι ενεργή"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notifications"
-msgstr ""
+msgstr "Ειδοποιήσεις"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify also when the conversation has focus"
-msgstr ""
+msgstr "Ειδοποίηση και όταν η συνομιλία είναι ενεργή"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact offline"
-msgstr ""
+msgstr "Ειδοποίηση όταν μια επαφή αποσυνδέεται"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact online"
-msgstr ""
+msgstr "Ειδοποίηση όταν μια επαφή συνδέεται"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on received message"
-msgstr ""
+msgstr "Ειδοποίηση κατά τη λήψη μηνύματος"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a contact is typing"
-msgstr ""
+msgstr "Ειδοποίηση όταν μια επαφή πληκτρολογεί"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
+msgstr "Ειδοποίηση όταν υπάρχει νέα έκδοση"
 
 #: gui/qt6ui/Preferences.py
 msgid "Only when available"
-msgstr ""
+msgstr "Μόνο όταν είμαι διαθέσιμος"
 
 #: gui/qt6ui/Preferences.py
 msgid "Override incoming text color"
-msgstr ""
+msgstr "Παράκαμψη χρώματος εισερχόμενου κειμένου"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact offline"
-msgstr ""
+msgstr "Ήχος όταν μια επαφή αποσυνδέεται"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact online"
-msgstr ""
+msgstr "Ήχος όταν μια επαφή συνδέεται"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on first received message"
-msgstr ""
+msgstr "Ήχος στο πρώτο εισερχόμενο μήνυμα"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on nudge"
-msgstr ""
+msgstr "Ήχος στο σκούντημα"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on received message"
-msgstr ""
+msgstr "Ήχος κατά τη λήψη μηνύματος"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on sent message"
-msgstr ""
+msgstr "Ήχος κατά την αποστολή μηνύματος"
 
 #: gui/qt6ui/Preferences.py
 msgid "Plugins"
@@ -2858,121 +2992,126 @@ msgstr "Πρόσθετα"
 
 #: gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
-msgstr ""
+msgstr "Αναδυόμενα παράθυρα:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
+msgstr "Θέση:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"
-msgstr ""
+msgstr "Δεξιά"
 
 #: gui/qt6ui/Preferences.py
 msgid "Same as the appearance"
-msgstr ""
+msgstr "Ίδιο με την εμφάνιση"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
-msgstr ""
+msgstr "Αποθήκευση ιστορικού συνομιλιών σε αυτόν τον υπολογιστή"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save files to:"
-msgstr ""
+msgstr "Αποθήκευση αρχείων σε:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
-msgstr ""
+msgstr "Αποθηκευμένα μηνύματα που εμφανίζονται όταν ανοίγει μια συνομιλία"
 
 #: gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
-msgstr ""
+msgstr "Αναζήτηση GIF με:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Seconds:"
-msgstr ""
+msgstr "Δευτερόλεπτα:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Select language:"
-msgstr ""
+msgstr "Επιλογή γλώσσας:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Selected"
-msgstr ""
+msgstr "Επιλεγμένο"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sending messages"
-msgstr ""
+msgstr "Αποστολή μηνυμάτων"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
 msgstr ""
+"Εμφάνιση μέσα στη συνομιλία των GIF και εικόνων που στάλθηκαν ως σύνδεσμοι"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
-msgstr ""
+msgstr "Εμφάνιση κουμπιού Αποστολή"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
 msgstr ""
+"Εμφάνιση εικόνων προφίλ στη γραμμή εργασιών αντί για εικονίδια κατάστασης"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show close button on tabs"
-msgstr ""
+msgstr "Εμφάνιση κουμπιού κλεισίματος στις καρτέλες"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation header"
-msgstr ""
+msgstr "Εμφάνιση κεφαλίδας συνομιλίας"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation toolbar"
-msgstr ""
+msgstr "Εμφάνιση γραμμής εργαλείων συνομιλίας"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show emoticons"
-msgstr ""
+msgstr "Εμφάνιση emoticon"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show me as"
-msgstr ""
+msgstr "Εμφάνισή μου ως"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
-msgstr ""
+msgstr "Εμφάνιση μηνυμάτων σε χρωματιστές φούσκες"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show the Chac Mool icon next to the clock"
-msgstr ""
+msgstr "Εμφάνιση του εικονιδίου του Chac Mool δίπλα στο ρολόι"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
-msgstr ""
+msgstr "Εμφάνιση πλαισίου χρήστη"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
-msgstr ""
+msgstr "Εμφάνιση όταν η επαφή πληκτρολογεί"
 
 #: gui/qt6ui/Preferences.py
 msgid "Single Window"
-msgstr ""
+msgstr "Ένα παράθυρο"
 
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
-msgstr ""
+msgstr "Μικρή γραμμή εργαλείων συνομιλίας"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
+"Ορισμένα μέρη του Chac Mool έχουν περισσότερες από μία εκδόσεις· εδώ "
+"επιλέγετε ποια θα χρησιμοποιείται. Τα πρόσθετα μπορούν να προσθέσουν "
+"περισσότερες επιλογές."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
-msgstr ""
+msgstr "Ταξινόμηση ληφθέντων αρχείων κατά αποστολέα"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sound theme"
-msgstr ""
+msgstr "Θέμα ήχων"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sounds"
@@ -2980,193 +3119,201 @@ msgstr "Ήχοι"
 
 #: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
-msgstr ""
+msgstr "Εκκίνηση ελαχιστοποιημένο"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tab position"
-msgstr ""
+msgstr "Θέση καρτελών"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tabbed Conversations"
-msgstr ""
+msgstr "Συνομιλίες σε καρτέλες"
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
-msgstr ""
+msgstr "Η γλώσσα αλλάζει την επόμενη φορά που θα ανοίξετε το πρόγραμμα."
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
+msgstr "Θέμα και εμφάνιση"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
 msgstr ""
+"Αυτή η ενέργεια δεν αναιρείται. Οι αλλαγές κατάστασης και ψευδωνύμου "
+"διατηρούνται."
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
 msgstr ""
+"Αυτή η επιφάνεια εργασίας δεν ενημερώνει τα προγράμματα πόση ώρα είστε "
+"ανενεργοί."
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
-msgstr ""
+msgstr "Έτσι θα φαίνονται τα μηνύματα."
 
 #: gui/qt6ui/Preferences.py
 msgid "Top"
-msgstr ""
+msgstr "Πάνω"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top right"
-msgstr ""
+msgstr "Πάνω δεξιά"
 
 #: gui/qt6ui/Preferences.py
 msgid "Try it"
-msgstr ""
+msgstr "Δοκιμή"
 
 #: gui/qt6ui/Preferences.py
 msgid "Updates:"
-msgstr ""
+msgstr "Ενημερώσεις:"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
+"Χρήση των αναδυόμενων του Chac Mool TL (κλασικό στυλ) αντί για τις "
+"ειδοποιήσεις του συστήματος"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
-msgstr ""
+msgstr "Πλαίσιο χρήστη:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
-msgstr ""
+msgstr "Συμβάντα χρηστών:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
-msgstr ""
+msgstr "Χρώματα και στυλ παραθύρων:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
-msgstr ""
+msgstr "Το κλειδί API σας"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your bubbles:"
-msgstr ""
+msgstr "Οι φούσκες σας:"
 
 #: gui/qt6ui/Preferences.py
 msgid "after"
-msgstr ""
+msgstr "μετά από"
 
 #: gui/qt6ui/Preferences.py
 msgid "minutes"
-msgstr ""
+msgstr "λεπτά"
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
-msgstr ""
+msgstr "Στοιχείο για την εμφάνιση των μηνυμάτων της συνομιλίας"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
-msgstr ""
+msgstr "Προσθήκη στα emoticon μου"
 
 #: gui/qt6ui/TextBox.py
 msgid "Clear selection"
-msgstr ""
+msgstr "Εκκαθάριση επιλογής"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αποθήκευση του κρυπτογραφημένου αρχείου: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
 msgstr ""
+"Δεν ήταν δυνατή η αποθήκευση του κρυπτογραφημένου αρχείου: λείπει η "
+"βιβλιοθήκη κρυπτογράφησης"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αποθήκευση του αρχείου: %s"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Delete %d selected..."
-msgstr ""
+msgstr "Διαγραφή %d επιλεγμένων..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
-msgstr ""
+msgstr "Διαγραφή..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
-msgstr ""
+msgstr "Προώθηση..."
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
-msgstr ""
+msgstr "Προωθήθηκε από %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Monospace"
-msgstr ""
+msgstr "Σταθερού πλάτους"
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
-msgstr ""
+msgstr "Περισσότερες αντιδράσεις..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Quote"
-msgstr ""
+msgstr "Παράθεση"
 
 #: gui/qt6ui/TextBox.py
 msgid "React"
-msgstr ""
+msgstr "Αντίδραση"
 
 #: gui/qt6ui/TextBox.py
 msgid "Remove my reaction"
-msgstr ""
+msgstr "Αφαίρεση της αντίδρασής μου"
 
 #: gui/qt6ui/TextBox.py
 msgid "Reply"
-msgstr ""
+msgstr "Απάντηση"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
-msgstr ""
+msgstr "Αποθηκεύτηκε στο %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
-msgstr ""
+msgstr "Επιλογή"
 
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
-msgstr ""
+msgstr "Spoiler"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
-msgstr ""
+msgstr "Διακριτή διαγραφή"
 
 #: gui/qt6ui/TextBox.py
 msgid "Underline"
-msgstr ""
+msgstr "Υπογράμμιση"
 
 #: gui/qt6ui/TextBox.py
 msgid "Unselect"
-msgstr ""
+msgstr "Αποεπιλογή"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
-msgstr ""
+msgstr "Εμφάνιση/Απόκρυψη"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows an icon next to the clock"
-msgstr ""
+msgstr "Εμφανίζει ένα εικονίδιο δίπλα στο ρολόι"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
-msgstr ""
+msgstr "Εμφανίζει τις ειδοποιήσεις ως μηνύματα του εικονιδίου δίπλα στο ρολόι"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
-msgstr ""
+msgstr "Κάντε κλικ εδώ για να ορίσετε το μήνυμά σας"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
@@ -3174,38 +3321,40 @@ msgstr "Πατήστε εδώ για να ορίσετε το ψευδώνυμό
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
-msgstr ""
+msgstr "(σε παύση)"
 
 #: plugins/nowplaying/plugin.py
 msgid "Automatic (whatever is playing)"
-msgstr ""
+msgstr "Αυτόματα (ό,τι παίζει)"
 
 #: plugins/nowplaying/plugin.py
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
 msgstr ""
+"Δεν βρέθηκε πρόγραμμα αναπαραγωγής αυτή τη στιγμή. Ανοίξτε το πρόγραμμα "
+"αναπαραγωγής και βάλτε κάτι να παίξει ή γράψτε το όνομά του."
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"
-msgstr ""
+msgstr "Πρόγραμμα αναπαραγωγής προς παρακολούθηση:"
 
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
-msgstr ""
+msgstr "Προγράμματα αναπαραγωγής που βρέθηκαν τώρα:"
 
 #: plugins/nowplaying/plugin.py
 msgid "What I'm listening to"
-msgstr ""
+msgstr "Τι ακούω"
 
 #: plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
-msgstr ""
+msgstr "Προεπισκόπηση Telegram"
 
 #: plugins/tiktok_preview/plugin.py
 msgid "TikTok preview"
-msgstr ""
+msgstr "Προεπισκόπηση TikTok"
 
 #: plugins/youtube_preview/plugin.py
 msgid "YouTube preview"
-msgstr ""
+msgstr "Προεπισκόπηση YouTube"

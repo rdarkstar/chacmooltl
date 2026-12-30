@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
 "POT-Creation-Date: 2026-12-29 17:51-0600\n"
-"PO-Revision-Date: 2012-09-01 22:05+0000\n"
-"Last-Translator: Guybrush88 <Unknown>\n"
+"PO-Revision-Date: 2026-12-29 20:03-0600\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Korean <ko@li.org>\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
@@ -18,33 +18,38 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
+"%(name)s의 새 버전이 있습니다: %(new)s (현재 버전 %(current)s).\n"
+"\n"
+"다운로드 페이지를 열까요?"
 
 #: chacmooltl.py
 #, python-format
 msgid "Could not add %s: %s"
-msgstr ""
+msgstr "%s을(를) 추가할 수 없습니다: %s"
 
 #: chacmooltl.py
 msgid "Log in with a QR code"
-msgstr ""
+msgstr "QR 코드로 로그인"
 
 #: chacmooltl.py
 msgid "Login code"
-msgstr ""
+msgstr "로그인 코드"
 
 #: chacmooltl.py
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
+"Telegram은 이 프로그램으로 로그인 코드를 보내지 않습니다. 휴대폰에서 Telegram을 열고 설정 > 기기 > 데스크톱 기기 "
+"연결로 이동해 이 코드를 스캔하세요."
 
 #: chacmooltl.py
 msgid "Two-step verification"
-msgstr ""
+msgstr "2단계 인증"
 
 #: chacmooltl.py
 msgid "Use a QR code instead"
-msgstr ""
+msgstr "대신 QR 코드 사용"
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
 #, python-format
@@ -53,7 +58,7 @@ msgstr "%s님께서 대화창을 흔들었습니다!"
 
 #: e3/base/Logger.py gui/base/Conversation.py
 msgid "You just sent a nudge!"
-msgstr ""
+msgstr "방금 콕 찌르기를 보냈습니다!"
 
 #: e3/base/status.py
 msgid "Available"
@@ -77,23 +82,23 @@ msgstr "오프라인"
 
 #: e3/common/gifsearch.py
 msgid "The GIF service rejected the API key"
-msgstr ""
+msgstr "GIF 서비스가 API 키를 거부했습니다"
 
 #: e3/common/gifsearch.py
 msgid "Too many searches; try again later"
-msgstr ""
+msgstr "검색이 너무 많습니다. 나중에 다시 시도하세요"
 
 #: e3/common/notification.py
 msgid "File transfer canceled"
-msgstr ""
+msgstr "파일 전송이 취소되었습니다"
 
 #: e3/common/notification.py
 msgid "File transfer invitation"
-msgstr ""
+msgstr "파일 전송 초대"
 
 #: e3/common/notification.py
 msgid "File transfer successful"
-msgstr ""
+msgstr "파일 전송에 성공했습니다"
 
 #: e3/common/notification.py
 msgid "is offline"
@@ -105,94 +110,95 @@ msgstr "님이 접속했습니다"
 
 #: e3/common/notification.py
 msgid "is typing a message"
-msgstr ""
+msgstr "메시지 입력 중"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
-msgstr ""
+msgstr "안녕하세요! Telegram 연락처에 추가했어요."
 
 #: e3/telegram/Session.py
 msgid "Password (optional)"
-msgstr ""
+msgstr "비밀번호 (선택)"
 
 #: e3/telegram/Session.py
 msgid "Phone (+52...) or @username"
-msgstr ""
+msgstr "전화번호(+82...) 또는 @사용자이름"
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
-msgstr ""
+msgstr "전화번호 (+82...)"
 
 #: e3/telegram/Session.py e3/telegram/Worker.py
 msgid "Saved Messages"
-msgstr ""
+msgstr "저장된 메시지"
 
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
+"Telegram은 초대를 보내지 않습니다. 연락처가 주소록에 저장되고 이 메시지를 받으므로, 상대방도 당신을 추가할 수 있습니다."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
-msgstr ""
+msgstr "2단계 인증 비밀번호 (있는 경우)"
 
 #: e3/telegram/Session.py
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
-msgstr ""
+msgstr "국가 번호를 포함한 전화번호(+821012345678) 또는 Telegram @사용자이름을 입력하세요"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
-msgstr ""
+msgstr "(메시지를 볼 수 없음)"
 
 #: e3/telegram/Worker.py e3/telegram/calls.py
 msgid "Calls are not available"
-msgstr ""
+msgstr "통화를 사용할 수 없습니다"
 
 #: e3/telegram/Worker.py
 msgid "Canceled call"
-msgstr ""
+msgstr "취소된 통화"
 
 #: e3/telegram/Worker.py
 msgid "Canceled video call"
-msgstr ""
+msgstr "취소된 영상 통화"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
-msgstr ""
+msgstr "연결이 끊어졌습니다"
 
 #: e3/telegram/Worker.py
 msgid "Could not connect to Telegram"
-msgstr ""
+msgstr "Telegram에 연결할 수 없습니다"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
-msgstr ""
+msgstr "Telegram에 로그인할 수 없습니다: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not react to the message: %s"
-msgstr ""
+msgstr "메시지에 반응할 수 없습니다: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not start Telegram: %s"
-msgstr ""
+msgstr "Telegram을 시작할 수 없습니다: %s"
 
 #: e3/telegram/Worker.py
 msgid "Declined call"
-msgstr ""
+msgstr "거절된 통화"
 
 #: e3/telegram/Worker.py
 msgid "Declined video call"
-msgstr ""
+msgstr "거절된 영상 통화"
 
 #: e3/telegram/Worker.py
 msgid "Deleted account"
-msgstr ""
+msgstr "삭제된 계정"
 
 #: e3/telegram/Worker.py gui/qt6ui/Preferences.py
 msgid "General"
@@ -200,372 +206,375 @@ msgstr "일반"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
-msgstr ""
+msgstr "그룹 및 채널"
 
 #: e3/telegram/Worker.py
 msgid "Incoming call"
-msgstr ""
+msgstr "수신 통화"
 
 #: e3/telegram/Worker.py
 msgid "Incoming video call"
-msgstr ""
+msgstr "영상 통화 수신"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
-msgstr ""
+msgstr "마지막 접속"
 
 #: e3/telegram/Worker.py
 msgid "Link"
-msgstr ""
+msgstr "링크"
 
 #: e3/telegram/Worker.py
 msgid "Login canceled"
-msgstr ""
+msgstr "로그인이 취소되었습니다"
 
 #: e3/telegram/Worker.py
 msgid "Members"
-msgstr ""
+msgstr "멤버"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
-msgstr ""
+msgstr "메시지를 %s에게 전달했습니다"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "Missed call"
-msgstr ""
+msgstr "부재중 통화"
 
 #: e3/telegram/Worker.py
 msgid "Missed video call"
-msgstr ""
+msgstr "부재중 영상 통화"
 
 #: e3/telegram/Worker.py
 msgid "Not visible"
-msgstr ""
+msgstr "표시 안 함"
 
 #: e3/telegram/Worker.py
 msgid "Online now"
-msgstr ""
+msgstr "현재 온라인"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing call"
-msgstr ""
+msgstr "발신 통화"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing video call"
-msgstr ""
+msgstr "발신 영상 통화"
 
 #: e3/telegram/Worker.py
 msgid "Phone"
-msgstr ""
+msgstr "전화"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr ""
+msgstr "Telegram에서 %d분 후에 다시 시도하라고 합니다."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
-msgstr ""
+msgstr "Telegram에서 해당 전화번호를 허용하지 않았습니다."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
-msgstr ""
+msgstr "Telegram에서 로그인을 허용하지 않았습니다. 다시 시도하세요."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not return the new group"
-msgstr ""
+msgstr "Telegram에서 새 그룹을 반환하지 않았습니다"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not send the file"
-msgstr ""
+msgstr "Telegram에서 파일을 보내지 않았습니다"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
+"Telegram에는 프로그램 키(api_id 및 api_hash)가 필요합니다. my.telegram.org에서 받아 %s에 저장하세요"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
-msgstr ""
+msgstr "Telegram에서 SMS로 코드를 보냈습니다. 여기에 입력하세요:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
-msgstr ""
+msgstr "Telegram 앱으로 코드를 보냈습니다(휴대폰이나 다른 기기를 확인하세요). 여기에 입력하세요:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
-msgstr ""
+msgstr "Telegram에서 로그인 코드를 보냈습니다. 여기에 입력하세요:"
 
 #: e3/telegram/Worker.py
 msgid "That code is not right. Write it again:"
-msgstr ""
+msgstr "코드가 올바르지 않습니다. 다시 입력하세요:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
-msgstr ""
+msgstr "이 번호에는 Telegram 계정이 없습니다. 먼저 Telegram 앱에서 만드세요."
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
-msgstr ""
+msgstr "비밀번호가 올바르지 않습니다. 다시 입력하세요:"
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
-msgstr ""
+msgstr "코드가 만료되었습니다. 다시 로그인하세요."
 
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
-msgstr ""
+msgstr "파일 %s을(를) 보내지 못했습니다: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be forwarded to %s: %s"
-msgstr ""
+msgstr "메시지를 %s에게 전달할 수 없습니다: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be sent: %s"
-msgstr ""
+msgstr "메시지를 보낼 수 없습니다: %s"
 
 #: e3/telegram/Worker.py
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
+"Telegram을 사용하려면 Telethon 라이브러리를 설치하세요(패키지 python3-telethon 또는: pip install "
+"telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
-msgstr ""
+msgstr "주제"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
-msgstr ""
+msgstr "알 수 없음"
 
 #: e3/telegram/Worker.py
 msgid "Username"
-msgstr ""
+msgstr "사용자 이름"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
-msgstr ""
+msgstr "국가 번호를 포함해 전화번호를 입력하세요. 예: +821012345678"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "You"
-msgstr ""
+msgstr "나"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
-msgstr ""
+msgstr "계정에 2단계 인증이 설정되어 있습니다. 비밀번호를 입력하세요:"
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
+msgstr "[오디오]"
 
 #: e3/telegram/Worker.py
 msgid "[Contact]"
-msgstr ""
+msgstr "[연락처]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[File: %s]"
-msgstr ""
+msgstr "[파일: %s]"
 
 #: e3/telegram/Worker.py
 msgid "[File]"
-msgstr ""
+msgstr "[파일]"
 
 #: e3/telegram/Worker.py
 msgid "[GIF]"
-msgstr ""
+msgstr "[GIF]"
 
 #: e3/telegram/Worker.py
 msgid "[Location]"
-msgstr ""
+msgstr "[위치]"
 
 #: e3/telegram/Worker.py
 msgid "[Photo]"
-msgstr ""
+msgstr "[사진]"
 
 #: e3/telegram/Worker.py
 msgid "[Poll]"
-msgstr ""
+msgstr "[설문]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[Sticker %s]"
-msgstr ""
+msgstr "[스티커 %s]"
 
 #: e3/telegram/Worker.py
 msgid "[Sticker]"
-msgstr ""
+msgstr "[스티커]"
 
 #: e3/telegram/Worker.py
 msgid "[Video message]"
-msgstr ""
+msgstr "[영상 메시지]"
 
 #: e3/telegram/Worker.py
 msgid "[Video]"
-msgstr ""
+msgstr "[동영상]"
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
-msgstr ""
+msgstr "[음성 메시지]"
 
 #: e3/telegram/Worker.py
 msgid "a long time ago"
-msgstr ""
+msgstr "오래 전"
 
 #: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
-msgstr ""
+msgstr "전화번호나 @사용자이름이 아닙니다"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
-msgstr ""
+msgstr "마지막 접속 %s"
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
-msgstr ""
+msgstr "Telegram에 연결되지 않음"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "on %s at %s"
-msgstr ""
+msgstr "%s %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
-msgstr ""
+msgstr "온라인"
 
 #: e3/telegram/Worker.py
 msgid "recently"
-msgstr ""
+msgstr "최근"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
+msgstr "누군가"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
-msgstr ""
+msgstr "그 이름은 사람이 아니라 그룹이나 채널입니다"
 
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
-msgstr ""
+msgstr "해당 번호는 Telegram을 사용하지 않습니다(또는 번호로 찾지 못하게 설정했습니다)"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the contact was saved, but the message was not sent: %s"
-msgstr ""
+msgstr "연락처는 저장되었지만 메시지는 보내지 못했습니다: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the file is too big (%s)"
-msgstr ""
+msgstr "파일이 너무 큽니다 (%s)"
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
-msgstr ""
+msgstr "메시지가 더 이상 없습니다"
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
-msgstr ""
+msgstr "그 이름의 Telegram 사용자가 없습니다"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "today at %s"
-msgstr ""
+msgstr "오늘 %s"
 
 #: e3/telegram/Worker.py
 msgid "within a month"
-msgstr ""
+msgstr "한 달 이내"
 
 #: e3/telegram/Worker.py
 msgid "within a week"
-msgstr ""
+msgstr "일주일 이내"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
-msgstr ""
+msgstr "어제 %s"
 
 #: e3/telegram/calls.py
 msgid "No microphone was found"
-msgstr ""
+msgstr "마이크를 찾을 수 없습니다"
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
-msgstr ""
+msgstr "스피커를 찾을 수 없습니다"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
-msgstr ""
+msgstr "이 그룹에는 영상 채팅이 없습니다. 관리자만 시작할 수 있습니다."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
-msgstr ""
+msgstr "신뢰하지 않는 기기에서 메시지가 도착했습니다. 표시되지 않습니다. 기기 지문 창에서 바꿀 수 있습니다."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
-msgstr ""
+msgstr "OMEMO로 암호화된 메시지가 도착했습니다. 암호화된 메시지를 읽으려면 slixmpp-omemo를 설치하세요."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
-msgstr ""
+msgstr "이 기기에서 읽을 수 없는 암호화된 메시지가 도착했습니다(이 기기용으로 암호화되지 않았습니다)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
+msgstr "인증에 실패했습니다"
 
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
-msgstr ""
+msgstr "서버에 연결할 수 없습니다"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
-msgstr ""
+msgstr "(OMEMO로 암호화된 메시지)"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
-msgstr ""
+msgstr "(이 기기에서 읽을 수 없는 암호화된 메시지)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "%s answered with an error: %s"
-msgstr ""
+msgstr "%s에서 오류로 응답했습니다: %s"
 
 #: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
-msgstr ""
+msgstr "%s에서 응답하지 않았습니다"
 
 #: e3/xmpp/muc.py
 msgid "(message from a device you do not trust)"
-msgstr ""
+msgstr "(신뢰하지 않는 기기의 메시지)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "No group chat service found on %s"
-msgstr ""
+msgstr "%s에서 그룹 채팅 서비스를 찾을 수 없습니다"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
-msgstr ""
+msgstr "서버 %s을(를) 찾을 수 없습니다"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -573,6 +582,7 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
+"메시지를 보내지 못했습니다: %s에게 OMEMO 암호화를 지원하는 기기가 없습니다. 암호화 없이 보내려면 이 연락처의 암호화를 끄세요."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -580,72 +590,80 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"메시지를 보내지 못했습니다: %s에게 OMEMO 암호화를 지원하는 기기가 없습니다. 암호화 없이 보내려면 이 대화방의 암호화를 끄세요."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
+"메시지를 보내지 못했습니다: 이 연락처는 암호화가 켜져 있지만 OMEMO를 사용할 수 없습니다(slixmpp-omemo를 설치하거나 이 "
+"연락처의 암호화를 끄세요)."
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
+"메시지를 보내지 못했습니다: 이 대화방은 암호화가 켜져 있지만 OMEMO를 사용할 수 없습니다(slixmpp-omemo를 설치하거나 이 "
+"대화방의 암호화를 끄세요)."
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
-msgstr ""
+msgstr "메시지를 보내지 못했습니다: 암호화할 수 없었습니다 (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
-msgstr ""
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
+msgstr "메시지를 보내지 못했습니다: 아직 결정하지 않은 새 기기가 있습니다(자물쇠 메뉴의 기기 지문을 확인하세요)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
-msgstr ""
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
+msgstr "메시지를 보내지 못했습니다: 대화방에 암호화할 대상이 없습니다."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"메시지를 보내지 못했습니다: 이 대화방은 OMEMO 암호화를 허용하지 않습니다(멤버 전용이어야 하며 참가자의 실제 주소를 표시해야 "
+"합니다). 암호화 없이 보내려면 이 대화방의 암호화를 끄세요."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
-msgstr ""
+msgstr "암호화 라이브러리가 없습니다"
 
 #: e3/xmpp/upload.py
 #, python-format
 msgid "the file is too big for your server (the limit is %s)"
-msgstr ""
+msgstr "파일이 서버 한도를 초과합니다 (한도 %s)"
 
 #: e3/xmpp/upload.py
 msgid "the server does not offer https uploads"
-msgstr ""
+msgstr "서버가 https 업로드를 지원하지 않습니다"
 
 #: e3/xmpp/upload.py
 msgid "your server does not offer file uploads"
-msgstr ""
+msgstr "서버가 파일 업로드를 지원하지 않습니다"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
 #, python-format
 msgid "%s is not a directory"
-msgstr ""
+msgstr "%s은(는) 폴더가 아닙니다"
 
 #: gui/base/AdiumEmoteThemes.py
 msgid "Emoticons.plist not found"
-msgstr ""
+msgstr "Emoticons.plist를 찾을 수 없습니다"
 
 #: gui/base/AvatarManager.py
 msgid "could not remove"
-msgstr ""
+msgstr "제거할 수 없음"
 
 #: gui/base/ContactList.py gui/qt6ui/ContactInformation.py
 #: gui/qt6ui/ContactList.py
@@ -655,7 +673,7 @@ msgstr "차단됨"
 #: gui/base/Conversation.py
 #, python-format
 msgid "%d members"
-msgstr ""
+msgstr "멤버 %d명"
 
 #: gui/base/Conversation.py
 #, python-format
@@ -669,7 +687,7 @@ msgstr "%s님께서 대화를 종료했습니다."
 
 #: gui/base/Conversation.py gui/base/Handler.py
 msgid "Are you sure you want to block this contact?"
-msgstr ""
+msgstr "이 연락처를 차단할까요?"
 
 #: gui/base/Conversation.py gui/qt6ui/EmotesWindow.py
 msgid "Delete"
@@ -678,31 +696,31 @@ msgstr "삭제"
 #: gui/base/Conversation.py
 #, python-format
 msgid "Delete %d messages?"
-msgstr ""
+msgstr "메시지 %d개를 삭제할까요?"
 
 #: gui/base/Conversation.py
 msgid "Delete for everyone"
-msgstr ""
+msgstr "모두에게서 삭제"
 
 #: gui/base/Conversation.py
 msgid "Delete for me"
-msgstr ""
+msgstr "나에게서 삭제"
 
 #: gui/base/Conversation.py
 msgid "Delete messages"
-msgstr ""
+msgstr "메시지 삭제"
 
 #: gui/base/Conversation.py
 msgid "Delete this message?"
-msgstr ""
+msgstr "이 메시지를 삭제할까요?"
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
-msgstr ""
+msgstr "메시지 전달 오류"
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
-msgstr ""
+msgstr "전달 대상..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
@@ -710,73 +728,77 @@ msgstr "그룹 채팅"
 
 #: gui/base/Conversation.py
 msgid "In this group you can only delete your own messages."
-msgstr ""
+msgstr "이 그룹에서는 내 메시지만 삭제할 수 있습니다."
 
 #: gui/base/Conversation.py
 msgid "It will be deleted for everyone in the group."
-msgstr ""
+msgstr "그룹의 모든 사람에게서 삭제됩니다."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
-msgstr ""
+msgstr "이 연락처의 OMEMO 암호화를 껐습니다. 메시지가 암호화 없이 전송됩니다."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
-msgstr ""
+msgstr "이 대화방의 OMEMO 암호화를 껐습니다. 메시지가 암호화 없이 전송됩니다."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
-msgstr ""
+msgstr "이 연락처의 OMEMO 암호화를 켰습니다."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this room."
-msgstr ""
+msgstr "이 대화방의 OMEMO 암호화를 켰습니다."
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "The messages could not be deleted: %s"
-msgstr ""
+msgstr "메시지를 삭제할 수 없습니다: %s"
 
 #: gui/base/Conversation.py
 msgid "They will be deleted for everyone in the group."
-msgstr ""
+msgstr "그룹의 모든 사람에게서 삭제됩니다."
 
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
+"이 대화방은 OMEMO로 암호화할 수 없습니다. OMEMO는 각 사람의 기기별로 암호화하므로 대화방은 멤버 전용이어야 하며 참가자의 실제"
+" 주소를 표시해야 합니다(비익명). 대화방 소유자가 대화방 설정에서 바꿀 수 있습니다."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
+"대화를 OMEMO로 암호화하려면 slixmpp-omemo를 설치하고 Chac Mool TL을 다시 시작하세요:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Conversation.py
 msgid "You can delete it only for you, or for everyone in the chat."
-msgstr ""
+msgstr "나에게서만 또는 채팅의 모든 사람에게서 삭제할 수 있습니다."
 
 #: gui/base/Conversation.py
 msgid "You can delete them only for you, or for everyone in the chat."
-msgstr ""
+msgstr "나에게서만 또는 채팅의 모든 사람에게서 삭제할 수 있습니다."
 
 #: gui/base/Handler.py
 #, python-format
 msgid "\"%s\" is not a valid contact address.\n"
-msgstr ""
+msgstr "\"%s\"은(는) 올바른 연락처 주소가 아닙니다.\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
-msgstr ""
+msgstr "간단하지만 강력한 메신저"
 
 #: gui/base/Handler.py
 #, python-format
@@ -790,11 +812,11 @@ msgstr "정말 %s 그룹을 삭제하길 원하십니까?"
 
 #: gui/base/Handler.py
 msgid "Could not check for updates. Try again later."
-msgstr ""
+msgstr "업데이트를 확인할 수 없습니다. 나중에 다시 시도하세요."
 
 #: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
-msgstr ""
+msgstr "그룹 채팅 참가"
 
 #: gui/base/Handler.py
 #, python-format
@@ -802,10 +824,12 @@ msgid ""
 "New version available: %(ver)s\n"
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
+"새 버전이 있습니다: %(ver)s\n"
+"<a href=\"%(web)s\">Chac Mool 릴리스 페이지</a>에서 다운로드하세요."
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
-msgstr ""
+msgstr "대화방 닉네임"
 
 #: gui/base/Handler.py
 msgid "No contact selected"
@@ -825,19 +849,19 @@ msgstr "업데이트가 없습니다"
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
-msgstr ""
+msgstr "대화방 주소 (예: room@conference.server)"
 
 #: gui/base/Handler.py
 msgid "Write it like user@server.org"
-msgstr ""
+msgstr "user@server.org 형식으로 입력하세요"
 
 #: gui/base/Handler.py
 msgid "Write the message for the contact."
-msgstr ""
+msgstr "연락처에 보낼 메시지를 입력하세요."
 
 #: gui/base/Handler.py
 msgid "Write the name to save the contact with."
-msgstr ""
+msgstr "연락처를 저장할 이름을 입력하세요."
 
 #: gui/base/Handler.py
 msgid "translator-credits"
@@ -852,7 +876,7 @@ msgstr ""
 
 #: gui/base/ImagesThemes.py
 msgid "image theme incomplete"
-msgstr ""
+msgstr "이미지 테마가 불완전합니다"
 
 #: gui/base/LinkPreview.py
 msgid ""
@@ -860,56 +884,58 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
+"모든 링크 미리보기(YouTube, TikTok, X, Telegram)에 적용됩니다. 미리보기 이미지가 없으면 제목과 작성자만 "
+"표시됩니다. 새 메시지에 적용됩니다."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
-msgstr ""
+msgstr "링크 미리보기에 미리보기 이미지 표시"
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
-msgstr ""
+msgstr "사용자 삭제 중 오류"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Download %s"
-msgstr ""
+msgstr "%s 다운로드"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Encrypted file: %s"
-msgstr ""
+msgstr "암호화된 파일: %s"
 
 #: gui/base/MarkupParser.py
 msgid "view more"
-msgstr ""
+msgstr "더 보기"
 
 #: gui/base/SoundThemes.py
 msgid "Sounds.plist not found"
-msgstr ""
+msgstr "Sounds.plist를 찾을 수 없습니다"
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
-msgstr ""
+msgstr "시계 옆에 아이콘을 표시하지 않습니다."
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
-msgstr ""
+msgstr "아이콘 없음"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
-msgstr ""
+msgstr "Luna (클래식)"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna M"
-msgstr ""
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"
-msgstr ""
+msgstr "시스템"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
-msgstr ""
+msgstr "추가"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -930,7 +956,7 @@ msgstr "파일 선택"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Contact pictures"
-msgstr ""
+msgstr "연락처 사진"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Current"
@@ -946,12 +972,12 @@ msgstr "선택된 이미지가 없습니다."
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
-msgstr ""
+msgstr "확인"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
-msgstr ""
+msgstr "제거"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
@@ -959,11 +985,11 @@ msgstr "모두 제거"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
-msgstr ""
+msgstr "이미지 영역 선택"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
-msgstr ""
+msgstr "크기"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
@@ -971,7 +997,7 @@ msgstr "시스템 사진들"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
-msgstr ""
+msgstr "파일이 올바른 이미지가 아닙니다"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
@@ -980,130 +1006,130 @@ msgstr "사용 중"
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d participants"
-msgstr ""
+msgstr "참가자 %d명"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
-msgstr ""
+msgstr "%s님이 통화를 거절했습니다"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
-msgstr ""
+msgstr "%s님은 다른 통화 중입니다"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 msgid "1 participant"
-msgstr ""
+msgstr "참가자 1명"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer"
-msgstr ""
+msgstr "받기"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer with video"
-msgstr ""
+msgstr "영상으로 받기"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call - %s"
-msgstr ""
+msgstr "통화 - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Call ended"
-msgstr ""
+msgstr "통화가 종료되었습니다"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call ended (%s)"
-msgstr ""
+msgstr "통화가 종료되었습니다 (%s)"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Calling..."
-msgstr ""
+msgstr "전화 거는 중..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Connecting..."
-msgstr ""
+msgstr "연결 중..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Could not join the video chat"
-msgstr ""
+msgstr "영상 채팅에 참가할 수 없습니다"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Decline"
-msgstr ""
+msgstr "거절"
 
 #: gui/qt6ui/CallWindow.py
 msgid "End for everyone"
-msgstr ""
+msgstr "모두에게 종료"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "End the video chat for everyone in %s?"
-msgstr ""
+msgstr "%s의 모든 사람에게 영상 채팅을 종료할까요?"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Hang up"
-msgstr ""
+msgstr "끊기"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Incoming call - %s"
-msgstr ""
+msgstr "수신 통화 - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming call..."
-msgstr ""
+msgstr "전화가 왔습니다..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming video call..."
-msgstr ""
+msgstr "영상 통화가 왔습니다..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Leave"
-msgstr ""
+msgstr "나가기"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Mute"
-msgstr ""
+msgstr "음소거"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The call failed"
-msgstr ""
+msgstr "통화에 실패했습니다"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The video chat ended"
-msgstr ""
+msgstr "영상 채팅이 종료되었습니다"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera off"
-msgstr ""
+msgstr "카메라 끄기"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera on"
-msgstr ""
+msgstr "카메라 켜기"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Unmute"
-msgstr ""
+msgstr "음소거 해제"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Video chat - %s"
-msgstr ""
+msgstr "영상 채팅 - %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You left the video chat"
-msgstr ""
+msgstr "영상 채팅에서 나갔습니다"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You were removed from the video chat"
-msgstr ""
+msgstr "영상 채팅에서 내보내졌습니다"
 
 #: gui/qt6ui/CallWindow.py
 msgid "microphone muted"
-msgstr ""
+msgstr "마이크 음소거됨"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
@@ -1111,24 +1137,24 @@ msgstr "아바타 기록"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chat history"
-msgstr ""
+msgstr "대화 기록"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chats from"
-msgstr ""
+msgstr "대화 시작일"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Chats to"
-msgstr ""
+msgstr "대화 종료일"
 
 #: gui/qt6ui/ContactInformation.py
 #, python-format
 msgid "Contact information (%s)"
-msgstr ""
+msgstr "연락처 정보 (%s)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
-msgstr ""
+msgstr "연락처 정보 복사"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "E-Mail"
@@ -1141,11 +1167,11 @@ msgstr "정보"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Loading chat history. Hang tight for a moment..."
-msgstr ""
+msgstr "대화 기록을 불러오는 중입니다. 잠시 기다려 주세요..."
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Max lines:"
-msgstr ""
+msgstr "최대 줄 수:"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py
@@ -1154,7 +1180,7 @@ msgstr "메시지"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Message history"
-msgstr ""
+msgstr "메시지 기록"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 msgid "Nick"
@@ -1162,7 +1188,7 @@ msgstr "대화명"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Nick history"
-msgstr ""
+msgstr "닉네임 기록"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "No"
@@ -1170,11 +1196,11 @@ msgstr "아니오"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "No chat history found"
-msgstr ""
+msgstr "대화 기록이 없습니다"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
-msgstr ""
+msgstr "새로 고침"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Save"
@@ -1182,12 +1208,12 @@ msgstr "저장"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
-msgstr ""
+msgstr "대화 기록 저장"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
-msgstr ""
+msgstr "검색"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Search:"
@@ -1195,7 +1221,7 @@ msgstr "찾기:"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
-msgstr ""
+msgstr "스프레드시트 (CSV)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
@@ -1205,19 +1231,19 @@ msgstr "상태"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Status history"
-msgstr ""
+msgstr "상태 기록"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Text"
-msgstr ""
+msgstr "텍스트"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
-msgstr ""
+msgstr "표시할 메시지가 너무 많습니다"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Web page"
-msgstr ""
+msgstr "웹 페이지"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
@@ -1225,7 +1251,7 @@ msgstr "예"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "history"
-msgstr ""
+msgstr "기록"
 
 #: gui/qt6ui/ContactList.py
 msgid "No group"
@@ -1237,15 +1263,15 @@ msgstr "온라인"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Account (@user or phone)"
-msgstr ""
+msgstr "계정 (@사용자 또는 전화번호)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Add line"
-msgstr ""
+msgstr "줄 추가"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Advanced: edit the format by hand"
-msgstr ""
+msgstr "고급: 형식 직접 편집"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
@@ -1253,7 +1279,7 @@ msgstr "적용하기"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "At work"
-msgstr ""
+msgstr "근무 중"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid ""
@@ -1262,67 +1288,70 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
+"사용 가능한 필드: 이름에는 [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL], 그룹에는 [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT]; "
+"[$b] [$i] [$small] [$COLOR=#rrggbb] 및 닫는 태그([$/b]...)로 서식을 지정합니다."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
-msgstr ""
+msgstr "굵게"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color"
-msgstr ""
+msgstr "색 선택"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color..."
-msgstr ""
+msgstr "색 선택..."
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Classic"
-msgstr ""
+msgstr "클래식"
 
 #: gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "Color: %s"
-msgstr ""
+msgstr "색: %s"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Compact"
-msgstr ""
+msgstr "간단히"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Contacts: what each line shows"
-msgstr ""
+msgstr "연락처: 각 줄에 표시할 내용"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Detailed"
-msgstr ""
+msgstr "자세히"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Friends"
-msgstr ""
+msgstr "친구"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Group format"
-msgstr ""
+msgstr "그룹 형식"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Groups"
-msgstr ""
+msgstr "그룹"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
-msgstr ""
+msgstr "기울임꼴"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Merry Christmas :)"
-msgstr ""
+msgstr "메리 크리스마스 :)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move down"
-msgstr ""
+msgstr "아래로 이동"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move up"
-msgstr ""
+msgstr "위로 이동"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
@@ -1331,31 +1360,31 @@ msgstr "이름"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online)"
-msgstr ""
+msgstr "이름 (온라인)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online/total)"
-msgstr ""
+msgstr "이름 (온라인/전체)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name only"
-msgstr ""
+msgstr "이름만"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Nick format"
-msgstr ""
+msgstr "닉네임 형식"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
 msgid "Personal message"
-msgstr ""
+msgstr "상태 메시지"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Preview"
-msgstr ""
+msgstr "미리보기"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Quick style:"
-msgstr ""
+msgstr "빠른 스타일:"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
@@ -1363,152 +1392,152 @@ msgstr "초기화"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Show it next to the previous one"
-msgstr ""
+msgstr "이전 항목 옆에 표시"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Small"
-msgstr ""
+msgstr "작게"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Theme color"
-msgstr ""
+msgstr "테마 색"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "same line"
-msgstr ""
+msgstr "같은 줄"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
+msgstr "이전 메시지 %d개를 불러왔습니다. 위로 스크롤해 읽으세요"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
-msgstr ""
+msgstr "%s님이 입력 중..."
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
-msgstr ""
+msgstr "추가할 수 없음: 기본 이모티콘"
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, own emoticon"
-msgstr ""
+msgstr "추가할 수 없음: 내 이모티콘"
 
 #: gui/qt6ui/Conversation.py
 msgid "Cancel the reply"
-msgstr ""
+msgstr "답장 취소"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
-msgstr ""
+msgstr "이전 메시지를 불러올 수 없습니다: %s"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer accepted by %s"
-msgstr ""
+msgstr "%s님이 파일 전송을 수락했습니다"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer canceled by %s"
-msgstr ""
+msgstr "%s님이 파일 전송을 취소했습니다"
 
 #: gui/qt6ui/Conversation.py
 msgid "File transfer completed!"
-msgstr ""
+msgstr "파일 전송이 완료되었습니다!"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "File transfer rejected by %s"
-msgstr ""
+msgstr "%s님이 파일 전송을 거절했습니다"
 
 #: gui/qt6ui/Conversation.py
 msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
-msgstr ""
+msgstr "GIF 검색이 꺼져 있거나 API 키가 없습니다. 환경설정 > 일반에서 설정할 수 있습니다."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
-msgstr ""
+msgstr "참가"
 
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
-msgstr ""
+msgstr "이전 메시지 불러오기"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
-msgstr ""
+msgstr "불러오는 중..."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
 msgid "Open"
-msgstr ""
+msgstr "열기"
 
 #: gui/qt6ui/Conversation.py
 msgid "Replying to"
-msgstr ""
+msgstr "답장 대상"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
-msgstr ""
+msgstr "보내기"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send the message"
-msgstr ""
+msgstr "메시지 보내기"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Sending of %s canceled"
-msgstr ""
+msgstr "%s 보내기를 취소했습니다"
 
 #: gui/qt6ui/Conversation.py
 msgid "There are no older messages"
-msgstr ""
+msgstr "이전 메시지가 없습니다"
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
-msgstr ""
+msgstr "이 대화방은 서버에 메시지를 보관하지 않습니다"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topic:"
-msgstr ""
+msgstr "주제:"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
-msgstr ""
+msgstr "주제"
 
 #: gui/qt6ui/Conversation.py
 msgid "Video chat in progress"
-msgstr ""
+msgstr "영상 채팅 진행 중"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
-msgstr ""
+msgstr "연결 중"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
-msgstr ""
+msgstr "정보"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
-msgstr ""
+msgstr "전송 수락"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
-msgstr ""
+msgstr "주소"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Administrator"
-msgstr ""
+msgstr "관리자"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
-msgstr ""
+msgstr "소속"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
@@ -1516,11 +1545,11 @@ msgstr "평균 속도 :"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Banned"
-msgstr ""
+msgstr "차단됨"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Birthday"
-msgstr ""
+msgstr "생일"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block contact"
@@ -1528,27 +1557,27 @@ msgstr "대화 상대 차단"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block/Unblock contact"
-msgstr ""
+msgstr "연락처 차단/해제"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Cancel transfer"
-msgstr ""
+msgstr "전송 취소"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
-msgstr ""
+msgstr "취소됨"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this contact has OMEMO encryption..."
-msgstr ""
+msgstr "이 연락처가 OMEMO 암호화를 지원하는지 확인하는 중..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this room allows OMEMO encryption..."
-msgstr ""
+msgstr "이 대화방이 OMEMO 암호화를 허용하는지 확인하는 중..."
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
-msgstr ""
+msgstr "대화 지우기"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/UserPanel.py
 msgid "Click here to set your avatar"
@@ -1556,7 +1585,7 @@ msgstr "아바타 설정을 위해 여기를 누르세요"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Click to see informations"
-msgstr ""
+msgstr "클릭해 정보 보기"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/DebugWindow.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/NiceBar.py gui/qt6ui/OmemoFingerprints.py gui/qt6ui/Popups.py
@@ -1566,101 +1595,107 @@ msgstr "닫기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Close transfer"
-msgstr ""
+msgstr "전송 닫기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
-msgstr ""
+msgstr "완료됨"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
-msgstr ""
+msgstr "메일 복사"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy nick"
-msgstr ""
+msgstr "닉네임 복사"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
-msgstr ""
+msgstr "상태 메시지 복사"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Device fingerprints..."
-msgstr ""
+msgstr "기기 지문..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
-msgstr ""
+msgstr "암호화"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
+"이 대화방은 암호화가 켜져 있지만 대화방이 더 이상 허용하지 않습니다. 메시지가 전송되지 않습니다. 클릭하면 이 대화방의 암호화를 "
+"끕니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
+"암호화가 필요하지만 이 연락처는 OMEMO 암호화를 지원하지 않습니다. 메시지가 전송되지 않습니다. 클릭하면 이 연락처의 암호화를 "
+"끕니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
+"이 연락처는 암호화가 필요하지만 OMEMO를 사용할 수 없습니다. 메시지가 전송되지 않습니다. slixmpp-omemo를 설치하거나 "
+"클릭해 암호화를 끄세요."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
-msgstr ""
+msgstr "실패"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Format the selected text (bold, italic, spoiler...)"
-msgstr ""
+msgstr "선택한 텍스트 서식 지정 (굵게, 기울임꼴, 스포일러...)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
-msgstr ""
+msgstr "대화방에서 숨김"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
-msgstr ""
+msgstr "아바타 숨기기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide/Show avatar"
-msgstr ""
+msgstr "아바타 숨기기/표시"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "How to enable OMEMO encryption..."
-msgstr ""
+msgstr "OMEMO 암호화를 켜는 방법..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
-msgstr ""
+msgstr "%s 정보"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
-msgstr ""
+msgstr "친구 초대"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Member"
-msgstr ""
+msgstr "멤버"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
-msgstr ""
+msgstr "메시지가 암호화 없이 전송됩니다. 클릭하면 OMEMO 암호화를 켭니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
-msgstr ""
+msgstr "이 대화방으로 보내는 메시지는 암호화되지 않습니다. 클릭하면 OMEMO 암호화를 켭니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
-msgstr ""
+msgstr "진행자"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1668,19 +1703,19 @@ msgstr "애칭"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
-msgstr ""
+msgstr "없음"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
-msgstr ""
+msgstr "OMEMO 암호화를 사용할 수 없습니다: slixmpp-omemo를 설치하세요."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
-msgstr ""
+msgstr "이 대화방은 OMEMO 암호화가 켜져 있습니다. 클릭하면 끕니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
-msgstr ""
+msgstr "OMEMO 암호화가 켜져 있습니다. 클릭하면 이 연락처의 암호화를 끕니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1692,63 +1727,63 @@ msgstr "폴더 열기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Operating system"
-msgstr ""
+msgstr "운영체제"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Owner"
-msgstr ""
+msgstr "소유자"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participant"
-msgstr ""
+msgstr "참가자"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participants"
-msgstr ""
+msgstr "참가자"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
-msgstr ""
+msgstr "사진 및 참가자 목록"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Private chat"
-msgstr ""
+msgstr "개인 채팅"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Program"
-msgstr ""
+msgstr "프로그램"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
-msgstr ""
+msgstr "전송 거절"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Remove formatting"
-msgstr ""
+msgstr "서식 지우기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
-msgstr ""
+msgstr "주의 끌기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Resource"
-msgstr ""
+msgstr "리소스"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"
-msgstr ""
+msgstr "역할"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font (only for me)"
-msgstr ""
+msgstr "글꼴 선택 (나에게만)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font color (only for me)"
-msgstr ""
+msgstr "글꼴 색 선택 (나에게만)"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
-msgstr ""
+msgstr "GIF 보내기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send a file"
@@ -1756,17 +1791,17 @@ msgstr "파일 전송"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send an emoticon"
-msgstr ""
+msgstr "이모티콘 보내기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Show avatar"
-msgstr ""
+msgstr "아바타 표시"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
-msgstr ""
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
+msgstr "연락처와 내 사진이 표시되는 사이드 패널. 그룹 대화에서는 참가자 목록과 상태를 보여 줍니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1774,51 +1809,54 @@ msgstr "상태:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
-msgstr ""
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
+msgstr "이 연락처는 OMEMO 암호화를 지원하지 않아 메시지가 암호화 없이 전송됩니다. 그래도 암호화를 요구하려면 클릭하세요."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
+"이 대화방은 OMEMO 암호화를 허용하지 않습니다. 멤버 전용이어야 하며 참가자의 실제 주소를 표시해야 합니다. 메시지가 암호화 없이 "
+"전송됩니다."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
-msgstr ""
+msgstr "전송 중"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption off"
-msgstr ""
+msgstr "암호화 끄기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption on"
-msgstr ""
+msgstr "암호화 켜기"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
-msgstr ""
+msgstr "연락처 차단 해제"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video call"
-msgstr ""
+msgstr "영상 통화"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video chat"
-msgstr ""
+msgstr "영상 채팅"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
-msgstr ""
+msgstr "방문자"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Voice call"
-msgstr ""
+msgstr "음성 통화"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
-msgstr ""
+msgstr "대기 중"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
@@ -1826,11 +1864,11 @@ msgstr "웹사이트"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Why this room is not encrypted..."
-msgstr ""
+msgstr "이 대화방이 암호화되지 않은 이유..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
-msgstr ""
+msgstr "복사"
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
 msgid "Debug"
@@ -1843,11 +1881,11 @@ msgstr "필터"
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "About %s"
-msgstr ""
+msgstr "%s 정보"
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
+msgstr "선택한 항목 수락"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Account"
@@ -1863,11 +1901,11 @@ msgstr "사용자 추가"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Change profile"
-msgstr ""
+msgstr "프로필 변경"
 
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
-msgstr ""
+msgstr "지우기"
 
 #: gui/qt6ui/Dialog.py
 msgid "Confirm"
@@ -1879,15 +1917,15 @@ msgstr "상대의 별명"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
-msgstr ""
+msgstr "만든 사람"
 
 #: gui/qt6ui/Dialog.py
 msgid "Decide later"
-msgstr ""
+msgstr "나중에 결정"
 
 #: gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
-msgstr ""
+msgstr "대화방 찾기..."
 
 #: gui/qt6ui/Dialog.py
 msgid "Error!"
@@ -1911,11 +1949,11 @@ msgstr "호스트"
 
 #: gui/qt6ui/Dialog.py
 msgid "Invite friend"
-msgstr ""
+msgstr "친구 초대"
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
+msgstr "라이선스"
 
 #: gui/qt6ui/Dialog.py
 msgid "Message:"
@@ -1931,7 +1969,7 @@ msgstr "별명:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
-msgstr ""
+msgstr "선택"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"
@@ -1948,11 +1986,11 @@ msgstr "환경설정"
 
 #: gui/qt6ui/Dialog.py
 msgid "Question"
-msgstr ""
+msgstr "질문"
 
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
-msgstr ""
+msgstr "모두 거절"
 
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
@@ -1960,15 +1998,15 @@ msgstr "그룹 이름 바꾸기"
 
 #: gui/qt6ui/Dialog.py
 msgid "Required"
-msgstr ""
+msgstr "필수"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
-msgstr ""
+msgstr "대화방"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
-msgstr ""
+msgstr "검색 (Ctrl+F)"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
 msgid "Select color"
@@ -1984,7 +2022,7 @@ msgstr "서버"
 
 #: gui/qt6ui/Dialog.py
 msgid "Session:"
-msgstr ""
+msgstr "세션:"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Set alias"
@@ -1992,28 +2030,29 @@ msgstr "별명 설정하기"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
-msgstr ""
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
+msgstr "이 사람들이 당신을 연락처 목록에 추가했습니다. 내 목록에 추가할 사람을 선택하세요:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
-msgstr ""
+msgstr "이 창은 아직 %s의 Qt 버전에서 사용할 수 없습니다."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
+"코드를 표시하려면 qrcode 라이브러리를 설치하세요(패키지 python3-qrcode 또는: pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
-msgstr ""
+msgstr "번역자"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
-msgstr ""
+msgstr "HTTP 방식 사용"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use authentication"
@@ -2037,11 +2076,11 @@ msgstr "경고"
 
 #: gui/qt6ui/Dialog.py
 msgid "room@conference.server"
-msgstr ""
+msgstr "room@conference.server"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Activities"
-msgstr ""
+msgstr "활동"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
@@ -2049,11 +2088,11 @@ msgstr "이모티콘 추가"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Animals and nature"
-msgstr ""
+msgstr "동물 및 자연"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
-msgstr ""
+msgstr "크게 (50x50)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Change shortcut"
@@ -2061,12 +2100,12 @@ msgstr "바로가기 바꾸기"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
-msgstr ""
+msgstr "이모티콘을 추가할 수 없습니다: 파일이 올바른 이미지가 아닙니다"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
-msgstr ""
+msgstr "사용자 지정 이모티콘 %s을(를) 삭제할까요?"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
@@ -2074,11 +2113,11 @@ msgstr "바로가기가 존재하기 않습니다."
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Flags"
-msgstr ""
+msgstr "깃발"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Food and drink"
-msgstr ""
+msgstr "음식 및 음료"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Image"
@@ -2090,19 +2129,19 @@ msgstr "새로운 바로가기"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Objects"
-msgstr ""
+msgstr "사물"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "People"
-msgstr ""
+msgstr "사람"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Recently used"
-msgstr ""
+msgstr "최근 사용"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Search emoji (in English)"
-msgstr ""
+msgstr "이모지 검색 (영어로)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -2118,33 +2157,33 @@ msgstr "작게 (16x16)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Smileys and emotions"
-msgstr ""
+msgstr "스마일 및 감정"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Symbols"
-msgstr ""
+msgstr "기호"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Travel and places"
-msgstr ""
+msgstr "여행 및 장소"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
-msgstr ""
+msgstr "GIF를 불러올 수 없습니다: %s"
 
 #: gui/qt6ui/GifPicker.py
 msgid "Load more"
-msgstr ""
+msgstr "더 불러오기"
 
 #: gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
-msgstr ""
+msgstr "GIF를 찾을 수 없습니다"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
-msgstr ""
+msgstr "%s 서비스는 이 시스템에서 지원되지 않습니다"
 
 #: gui/qt6ui/Login.py
 #, python-format
@@ -2157,15 +2196,15 @@ msgstr "자동 로그인"
 
 #: gui/qt6ui/Login.py
 msgid "Choose your network"
-msgstr ""
+msgstr "네트워크 선택"
 
 #: gui/qt6ui/Login.py
 msgid "Connect"
-msgstr ""
+msgstr "연결"
 
 #: gui/qt6ui/Login.py
 msgid "Connect now"
-msgstr ""
+msgstr "지금 연결"
 
 #: gui/qt6ui/Login.py
 msgid "Delete user"
@@ -2173,12 +2212,12 @@ msgstr "사용자 지우기"
 
 #: gui/qt6ui/Login.py
 msgid "Error while reading user config"
-msgstr ""
+msgstr "사용자 설정을 읽는 중 오류"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "Reconnecting in %d seconds"
-msgstr ""
+msgstr "%d초 후 다시 연결합니다"
 
 #: gui/qt6ui/Login.py
 msgid "Remember me"
@@ -2190,7 +2229,7 @@ msgstr "비밀번호 기억하기"
 
 #: gui/qt6ui/Login.py
 msgid "user or password fields are empty"
-msgstr ""
+msgstr "사용자 또는 비밀번호 칸이 비어 있습니다"
 
 #: gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Click here to change your status"
@@ -2202,7 +2241,7 @@ msgstr "오프라인으로 표시"
 
 #: gui/qt6ui/Menus.py
 msgid "Add contact..."
-msgstr ""
+msgstr "연락처 추가..."
 
 #: gui/qt6ui/Menus.py
 msgid "Block"
@@ -2214,24 +2253,24 @@ msgstr "업데이트 확인"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy room address"
-msgstr ""
+msgstr "대화방 주소 복사"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy to group"
-msgstr ""
+msgstr "그룹에 복사"
 
 #: gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
-msgstr ""
+msgstr "저장된 대화 삭제"
 
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
-msgstr ""
+msgstr "이 컴퓨터에 저장된 %s와(과)의 대화를 삭제할까요?"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
-msgstr ""
+msgstr "연결 끊기"
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
@@ -2239,31 +2278,31 @@ msgstr "이메일 주소"
 
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
-msgstr ""
+msgstr "오프라인 연락처 묶기(_R)"
 
 #: gui/qt6ui/Menus.py
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
-msgstr ""
+msgstr "그룹 채팅 참가..."
 
 #: gui/qt6ui/Menus.py
 msgid "Join room"
-msgstr ""
+msgstr "대화방 참가"
 
 #: gui/qt6ui/Menus.py
 msgid "Keep in contact list"
-msgstr ""
+msgstr "연락처 목록에 유지"
 
 #: gui/qt6ui/Menus.py
 msgid "Move to group"
-msgstr ""
+msgstr "그룹으로 이동"
 
 #: gui/qt6ui/Menus.py
 msgid "New group..."
-msgstr ""
+msgstr "새 그룹..."
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _group"
@@ -2279,7 +2318,7 @@ msgstr "종료"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from contact list"
-msgstr ""
+msgstr "연락처 목록에서 제거"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from group"
@@ -2291,11 +2330,11 @@ msgstr "이름 변경"
 
 #: gui/qt6ui/Menus.py
 msgid "Set as favorite"
-msgstr ""
+msgstr "즐겨찾기로 설정"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _blocked contacts"
-msgstr ""
+msgstr "차단한 연락처 표시(_B)"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _empty groups"
@@ -2303,7 +2342,7 @@ msgstr "빈 그룹 보여주기(_E)"
 
 #: gui/qt6ui/Menus.py
 msgid "Show _offline contacts"
-msgstr ""
+msgstr "오프라인 연락처 표시(_O)"
 
 #: gui/qt6ui/Menus.py
 msgid "Show..."
@@ -2311,11 +2350,11 @@ msgstr "보기..."
 
 #: gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
-msgstr ""
+msgstr "연락처를 이름순으로 정렬(_N)"
 
 #: gui/qt6ui/Menus.py
 msgid "This cannot be undone."
-msgstr ""
+msgstr "이 작업은 되돌릴 수 없습니다."
 
 #: gui/qt6ui/Menus.py
 msgid "Unblock"
@@ -2323,11 +2362,11 @@ msgstr "거부 안 함"
 
 #: gui/qt6ui/Menus.py
 msgid "Unset as favorite"
-msgstr ""
+msgstr "즐겨찾기 해제"
 
 #: gui/qt6ui/Menus.py
 msgid "View information"
-msgstr ""
+msgstr "정보 보기"
 
 #: gui/qt6ui/Menus.py
 msgid "_Actions"
@@ -2364,99 +2403,101 @@ msgstr "웹사이트(_W)"
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
-msgstr ""
+msgstr "%d개 대화방 (%s)"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
-msgstr ""
+msgstr "%s에 공개 대화방이 없습니다"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
+msgstr "대화방 찾기"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
-msgstr ""
+msgstr "%s에서 대화방을 찾는 중..."
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
-msgstr ""
+msgstr "서버를 입력하고 검색을 누르세요"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
-msgstr ""
+msgstr "조회할 서버를 입력하세요"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
-msgstr ""
+msgstr "조회할 XMPP 서버:"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
-msgstr ""
+msgstr "server.org 또는 conference.server.org"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Choose a photo for the group"
-msgstr ""
+msgstr "그룹 사진 선택"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Create"
-msgstr ""
+msgstr "만들기"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Creating the group..."
-msgstr ""
+msgstr "그룹을 만드는 중..."
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Images"
-msgstr ""
+msgstr "이미지"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "Members: %d chosen"
-msgstr ""
+msgstr "멤버: %d명 선택"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Members: choose who to add"
-msgstr ""
+msgstr "멤버: 추가할 사람 선택"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "New group"
-msgstr ""
+msgstr "새 그룹"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "That file is not an image"
-msgstr ""
+msgstr "이 파일은 이미지가 아닙니다"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "The group could not be created: %s"
-msgstr ""
+msgstr "그룹을 만들 수 없습니다: %s"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
-msgstr ""
+msgstr "그룹은 만들었지만 다음 사람들은 개인정보 설정 때문에 추가할 수 없었습니다: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (inactive)"
-msgstr ""
+msgstr "%s (비활성)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (this device)"
-msgstr ""
+msgstr "%s (이 기기)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
+"메시지를 보내지 못했습니다: 아직 결정하지 않은 새 기기가 있습니다. 지문을 확인하고 확인됨(또는 신뢰하지 않음)으로 표시한 다음 다시 "
+"보내세요."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2466,104 +2507,107 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
+"각 지문을 해당 기기에 표시되는 지문과 비교하세요(Conversations, Gajim, Dino, Monal에서는 연락처 세부 정보나 "
+"OMEMO 설정에 있습니다). 일치하면 확인됨으로 표시하세요. 연락처의 기기를 하나 확인하면 그 연락처의 새 기기는 더 이상 자동으로 "
+"신뢰되지 않으며 먼저 물어봅니다."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
-msgstr ""
+msgstr "이 지문 복사"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
-msgstr ""
+msgstr "기기를 가져올 수 없습니다. 연결 상태를 확인하고 다시 시도하세요."
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Device %s"
-msgstr ""
+msgstr "기기 %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Devices of %s"
-msgstr ""
+msgstr "%s의 기기"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Do not trust"
-msgstr ""
+msgstr "신뢰 안 함"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Loading devices..."
-msgstr ""
+msgstr "기기를 불러오는 중..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Mark as verified"
-msgstr ""
+msgstr "확인됨으로 표시"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
-msgstr ""
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
+msgstr "이 기기를 확인됨으로 표시합니다. 지문이 기기에 표시된 것과 같은지 확인한 후에만 하세요."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
-msgstr ""
+msgstr "새 기기: 결정 대기 중"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Nobody else in this room has a device with OMEMO."
-msgstr ""
+msgstr "이 대화방에 OMEMO 기기를 가진 다른 사람이 없습니다."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"
-msgstr ""
+msgstr "신뢰하지 않음"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "OMEMO fingerprints: %s"
-msgstr ""
+msgstr "OMEMO 지문: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Saving..."
-msgstr ""
+msgstr "저장 중..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Stop encrypting for this device and hide its messages."
-msgstr ""
+msgstr "이 기기에 대한 암호화를 중지하고 메시지를 숨깁니다."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
-msgstr ""
+msgstr "이 연락처에는 OMEMO 기기가 없습니다."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This device"
-msgstr ""
+msgstr "이 기기"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Trusted without verifying"
-msgstr ""
+msgstr "확인 없이 신뢰"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Verified"
-msgstr ""
+msgstr "확인됨"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Your other devices"
-msgstr ""
+msgstr "내 다른 기기"
 
 #: gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
-msgstr ""
+msgstr "저장된 메시지 %d개를 삭제했습니다"
 
 #: gui/qt6ui/Preferences.py
 msgid "API key:"
-msgstr ""
+msgstr "API 키:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
-msgstr ""
+msgstr "대화 자동 스크롤 허용"
 
 #: gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
+msgstr "Enter로도 보내기 (Shift+Enter: 줄 바꿈)"
 
 #: gui/qt6ui/Preferences.py
 msgid "Appearance"
@@ -2579,7 +2623,7 @@ msgstr "자동 인식"
 
 #: gui/qt6ui/Preferences.py
 msgid "Avatar on conversation left side"
-msgstr ""
+msgstr "대화 왼쪽에 아바타"
 
 #: gui/qt6ui/Preferences.py
 msgid "Behavior"
@@ -2591,11 +2635,11 @@ msgstr "아래쪽"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom right"
-msgstr ""
+msgstr "오른쪽 아래"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
-msgstr ""
+msgstr "받은 말풍선:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Categories"
@@ -2603,7 +2647,7 @@ msgstr "분류"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
-msgstr ""
+msgstr "자리 비움일 때 상태 변경"
 
 #: gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
@@ -2611,11 +2655,11 @@ msgstr "디렉토리 선택"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list avatar size"
-msgstr ""
+msgstr "연락처 목록 아바타 크기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Contact list:"
-msgstr ""
+msgstr "연락처 목록:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation Window"
@@ -2623,35 +2667,35 @@ msgstr "대화 창"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation avatar size"
-msgstr ""
+msgstr "대화 아바타 크기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation history"
-msgstr ""
+msgstr "대화 기록"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
-msgstr ""
+msgstr "대화 창: 메시지 아래"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
-msgstr ""
+msgstr "대화 창: 사진"
 
 #: gui/qt6ui/Preferences.py
 msgid "Default"
-msgstr ""
+msgstr "기본값"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
-msgstr ""
+msgstr "이 컴퓨터에 저장된 이 계정의 모든 대화를 삭제할까요?"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
-msgstr ""
+msgstr "저장된 모든 대화 삭제..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Deleting..."
-msgstr ""
+msgstr "삭제 중..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Description"
@@ -2659,11 +2703,11 @@ msgstr "설명"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
+msgstr "사용 안 함"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
-msgstr ""
+msgstr "Esc 키로 탭 닫기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Extensions"
@@ -2675,15 +2719,15 @@ msgstr "파일 전송"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
-msgstr ""
+msgstr "아이콘에서 창을 열거나 상태를 바꾸거나 종료할 수 있습니다."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
-msgstr ""
+msgstr "GIF"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
+msgstr "GIPHY (본인 API 키 필요)"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"
@@ -2691,27 +2735,27 @@ msgstr "일반:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
-msgstr ""
+msgstr "시계 옆 아이콘"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
-msgstr ""
+msgstr "선택한 색에서 글자가 잘 보이지 않으면 흰색이나 검은색으로 표시됩니다."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
-msgstr ""
+msgstr "선택하지 않으면 Enter는 줄을 바꾸고, 메시지는 보내기 버튼이나 Ctrl+Enter로 보냅니다"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
-msgstr ""
+msgstr "이미지 테마"
 
 #: gui/qt6ui/Preferences.py
 msgid "Integrated mode"
-msgstr ""
+msgstr "통합 모드"
 
 #: gui/qt6ui/Preferences.py
 msgid "Language"
@@ -2723,7 +2767,7 @@ msgstr "배치"
 
 #: gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
-msgstr ""
+msgstr "비워 두면 포함된 키를 사용합니다"
 
 #: gui/qt6ui/Preferences.py
 msgid "Left"
@@ -2733,7 +2777,7 @@ msgstr "왼쪽"
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
-msgstr ""
+msgstr "Luna는 창에 클래식 메신저의 색을 입힙니다: 베이지색 창, 파란색 선택, 둥근 버튼."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
@@ -2741,35 +2785,35 @@ msgstr "메인 창"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
-msgstr ""
+msgstr "기본 창: 연락처 목록 아래"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
-msgstr ""
+msgstr "기본 창: 메뉴 아래"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
-msgstr ""
+msgstr "기본 창: 내 사진과 이름 아래"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
-msgstr ""
+msgstr "메시지 이벤트:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Multiple Conversations"
-msgstr ""
+msgstr "여러 대화"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute notifications"
-msgstr ""
+msgstr "알림 끄기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds"
-msgstr ""
+msgstr "소리 끄기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds when the conversation has focus"
-msgstr ""
+msgstr "대화 창이 활성일 때 소리 끄기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notifications"
@@ -2777,27 +2821,27 @@ msgstr "알림"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify also when the conversation has focus"
-msgstr ""
+msgstr "대화 창이 활성일 때도 알림"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact offline"
-msgstr ""
+msgstr "연락처가 오프라인이 되면 알림"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on contact online"
-msgstr ""
+msgstr "연락처가 온라인이 되면 알림"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify on received message"
-msgstr ""
+msgstr "메시지를 받으면 알림"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a contact is typing"
-msgstr ""
+msgstr "연락처가 입력 중일 때 알림"
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
+msgstr "새 버전이 나오면 알림"
 
 #: gui/qt6ui/Preferences.py
 msgid "Only when available"
@@ -2805,31 +2849,31 @@ msgstr "자리에 있을 때에만"
 
 #: gui/qt6ui/Preferences.py
 msgid "Override incoming text color"
-msgstr ""
+msgstr "받은 텍스트 색 덮어쓰기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact offline"
-msgstr ""
+msgstr "연락처가 오프라인이 되면 소리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on contact online"
-msgstr ""
+msgstr "연락처가 온라인이 되면 소리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on first received message"
-msgstr ""
+msgstr "첫 메시지를 받으면 소리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on nudge"
-msgstr ""
+msgstr "콕 찌르기 소리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on received message"
-msgstr ""
+msgstr "메시지를 받으면 소리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Play sound on sent message"
-msgstr ""
+msgstr "메시지를 보내면 소리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Plugins"
@@ -2837,11 +2881,11 @@ msgstr "플러그인"
 
 #: gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
-msgstr ""
+msgstr "팝업 창:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
+msgstr "위치:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"
@@ -2849,31 +2893,31 @@ msgstr "오른쪽"
 
 #: gui/qt6ui/Preferences.py
 msgid "Same as the appearance"
-msgstr ""
+msgstr "모양과 같게"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
-msgstr ""
+msgstr "이 컴퓨터에 대화 기록 저장"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save files to:"
-msgstr ""
+msgstr "파일 저장 위치:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
-msgstr ""
+msgstr "대화를 열 때 표시할 저장된 메시지"
 
 #: gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
-msgstr ""
+msgstr "GIF 검색:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Seconds:"
-msgstr ""
+msgstr "초:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Select language:"
-msgstr ""
+msgstr "언어 선택:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Selected"
@@ -2881,19 +2925,19 @@ msgstr "선택됨"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sending messages"
-msgstr ""
+msgstr "메시지 보내기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
+msgstr "링크로 보낸 GIF와 이미지를 대화 안에 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
-msgstr ""
+msgstr "보내기 버튼 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
-msgstr ""
+msgstr "작업 표시줄에 상태 아이콘 대신 아바타 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show close button on tabs"
@@ -2901,53 +2945,54 @@ msgstr "탭에 닫기 단추 보이기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation header"
-msgstr ""
+msgstr "대화 머리글 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show conversation toolbar"
-msgstr ""
+msgstr "대화 도구 모음 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show emoticons"
-msgstr ""
+msgstr "이모티콘 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show me as"
-msgstr ""
+msgstr "내 상태 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
-msgstr ""
+msgstr "메시지를 색 말풍선으로 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show the Chac Mool icon next to the clock"
-msgstr ""
+msgstr "시계 옆에 Chac Mool 아이콘 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
-msgstr ""
+msgstr "사용자 패널 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
-msgstr ""
+msgstr "상대가 입력 중일 때 표시"
 
 #: gui/qt6ui/Preferences.py
 msgid "Single Window"
-msgstr ""
+msgstr "단일 창"
 
 #: gui/qt6ui/Preferences.py
 msgid "Small conversation toolbar"
-msgstr ""
+msgstr "작은 대화 도구 모음"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
+"Chac Mool의 일부 기능에는 여러 버전이 있으며 여기서 사용할 버전을 고릅니다. 플러그인이 선택지를 더 추가할 수 있습니다."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
-msgstr ""
+msgstr "받은 파일을 보낸 사람별로 정리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sound theme"
@@ -2959,35 +3004,35 @@ msgstr "소리"
 
 #: gui/qt6ui/Preferences.py
 msgid "Start minimized/iconified"
-msgstr ""
+msgstr "최소화 상태로 시작"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tab position"
-msgstr ""
+msgstr "탭 위치"
 
 #: gui/qt6ui/Preferences.py
 msgid "Tabbed Conversations"
-msgstr ""
+msgstr "탭 대화"
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
-msgstr ""
+msgstr "언어는 다음에 프로그램을 열 때 바뀝니다."
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
+msgstr "테마 및 모양"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
-msgstr ""
+msgstr "이 작업은 되돌릴 수 없습니다. 상태 및 닉네임 변경 기록은 유지됩니다."
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
-msgstr ""
+msgstr "이 데스크톱은 자리를 비운 시간을 프로그램에 알려 주지 않습니다."
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
-msgstr ""
+msgstr "메시지는 이렇게 보입니다."
 
 #: gui/qt6ui/Preferences.py
 msgid "Top"
@@ -2995,157 +3040,157 @@ msgstr "위"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top right"
-msgstr ""
+msgstr "오른쪽 위"
 
 #: gui/qt6ui/Preferences.py
 msgid "Try it"
-msgstr ""
+msgstr "미리 보기"
 
 #: gui/qt6ui/Preferences.py
 msgid "Updates:"
-msgstr ""
+msgstr "업데이트:"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
-msgstr ""
+msgstr "시스템 알림 대신 Chac Mool TL 팝업(클래식 스타일) 사용"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
-msgstr ""
+msgstr "사용자 패널:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Users events:"
-msgstr ""
+msgstr "사용자 이벤트:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
-msgstr ""
+msgstr "창 색상 및 스타일:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
-msgstr ""
+msgstr "내 API 키"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your bubbles:"
-msgstr ""
+msgstr "내 말풍선:"
 
 #: gui/qt6ui/Preferences.py
 msgid "after"
-msgstr ""
+msgstr "후"
 
 #: gui/qt6ui/Preferences.py
 msgid "minutes"
-msgstr ""
+msgstr "분"
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
-msgstr ""
+msgstr "대화 메시지를 표시하는 위젯"
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
-msgstr ""
+msgstr "내 이모티콘에 추가"
 
 #: gui/qt6ui/TextBox.py
 msgid "Clear selection"
-msgstr ""
+msgstr "선택 해제"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
-msgstr ""
+msgstr "암호화된 파일을 저장할 수 없습니다: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
-msgstr ""
+msgstr "암호화된 파일을 저장할 수 없습니다: 암호화 라이브러리가 없습니다"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
-msgstr ""
+msgstr "파일을 저장할 수 없습니다: %s"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Delete %d selected..."
-msgstr ""
+msgstr "선택한 %d개 삭제..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
-msgstr ""
+msgstr "삭제..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
-msgstr ""
+msgstr "전달..."
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
-msgstr ""
+msgstr "%s에게서 전달됨"
 
 #: gui/qt6ui/TextBox.py
 msgid "Monospace"
-msgstr ""
+msgstr "고정폭"
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
-msgstr ""
+msgstr "다른 반응..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Quote"
-msgstr ""
+msgstr "인용"
 
 #: gui/qt6ui/TextBox.py
 msgid "React"
-msgstr ""
+msgstr "반응"
 
 #: gui/qt6ui/TextBox.py
 msgid "Remove my reaction"
-msgstr ""
+msgstr "내 반응 제거"
 
 #: gui/qt6ui/TextBox.py
 msgid "Reply"
-msgstr ""
+msgstr "답장"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
-msgstr ""
+msgstr "%s에 저장했습니다"
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
-msgstr ""
+msgstr "선택"
 
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
-msgstr ""
+msgstr "스포일러"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
-msgstr ""
+msgstr "취소선"
 
 #: gui/qt6ui/TextBox.py
 msgid "Underline"
-msgstr ""
+msgstr "밑줄"
 
 #: gui/qt6ui/TextBox.py
 msgid "Unselect"
-msgstr ""
+msgstr "선택 취소"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
-msgstr ""
+msgstr "표시/숨기기"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows an icon next to the clock"
-msgstr ""
+msgstr "시계 옆에 아이콘을 표시합니다"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
-msgstr ""
+msgstr "알림을 시계 옆 아이콘의 메시지로 표시합니다"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
-msgstr ""
+msgstr "여기를 클릭해 상태 메시지 설정"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
@@ -3153,38 +3198,38 @@ msgstr "별명 설정을 위해 여기를 누르세요"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
-msgstr ""
+msgstr "(일시 정지)"
 
 #: plugins/nowplaying/plugin.py
 msgid "Automatic (whatever is playing)"
-msgstr ""
+msgstr "자동 (재생 중인 것)"
 
 #: plugins/nowplaying/plugin.py
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
-msgstr ""
+msgstr "지금은 플레이어를 찾을 수 없습니다. 플레이어를 열고 무언가를 재생하거나 이름을 입력하세요."
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"
-msgstr ""
+msgstr "확인할 플레이어:"
 
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
-msgstr ""
+msgstr "지금 찾은 플레이어:"
 
 #: plugins/nowplaying/plugin.py
 msgid "What I'm listening to"
-msgstr ""
+msgstr "지금 듣는 음악"
 
 #: plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
-msgstr ""
+msgstr "Telegram 미리보기"
 
 #: plugins/tiktok_preview/plugin.py
 msgid "TikTok preview"
-msgstr ""
+msgstr "TikTok 미리보기"
 
 #: plugins/youtube_preview/plugin.py
 msgid "YouTube preview"
-msgstr ""
+msgstr "YouTube 미리보기"
