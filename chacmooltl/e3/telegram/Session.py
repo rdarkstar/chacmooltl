@@ -131,6 +131,9 @@ class Session(e3.Session):
     # la cuenta de un contacto es su ID de Telegram (no un correo), y no
     # hay mensaje personal que copiar
     account_is_id = True
+    # la información del contacto no muestra «Historial de mensajes»
+    # (mensajes personales): ya está el historial de conversaciones
+    personal_message_history = False
 
     def formatted_html(self, text, ranges):
         '''el HTML de un mensaje con formatos [(formato, inicio, fin)]'''

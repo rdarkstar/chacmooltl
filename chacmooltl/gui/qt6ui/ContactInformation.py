@@ -362,7 +362,8 @@ class ContactInformation(gui.base.ContactInformation, QWidget):
         manager = gui.base.AvatarManager(session)
         self.avatars = PictureList([manager.get_contact_avatars_dir(account)])
         self.tabs.addTab(self.avatars, _('Avatar history'))
-        if session.session_has_service(e3.Session.SERVICE_CONTACT_PM):
+        if session.session_has_service(e3.Session.SERVICE_CONTACT_PM) and \
+                getattr(session, 'personal_message_history', True):
             self.messages = ListWidget()
             self.tabs.addTab(self.messages, _('Message history'))
         self.status = ListWidget()
