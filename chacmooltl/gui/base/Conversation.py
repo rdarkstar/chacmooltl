@@ -577,14 +577,17 @@ class Conversation(object):
         """
         # Telegram: el número de usuario no dice nada; se muestra su
         # @usuario o su teléfono
+        # (mensaje, nombre, estado): el encabezado pone el nombre más grande
+        # y en negrita, y el estado junto, en letra normal
+        status = ''
         display = getattr(self.session, 'display_account', None)
         if callable(display):
             seen = getattr(self.session, 'last_seen_text', None)
-            parts = [display(account) or '',
-                     seen(account) if callable(seen) else '']
-            account = MarkupParser.escape(
-                ' - '.join(part for part in parts if part))
-        self.header.information = (message, account)
+            status = MarkupParser.escape(
+                (seen(account) if callable(seen) else '') or '')
+            # sin @usuario ni teléfono: su nombre
+            account = MarkupParser.escape(display(account) or '') or nick
+        self.header.information = (message, account, status)
         self.info.update_single(self.members)
         self.update_tab()
 

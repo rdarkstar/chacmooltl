@@ -18,7 +18,7 @@
 
 EMESENE_NAME = "Chac Mool TL"
 # Use the -dev suffix for development releases, it will enable the dummy backend
-EMESENE_VERSION = "0.14.1"
+EMESENE_VERSION = "0.14.2"
 EMESENE_LAST_STABLE = "2.12.9"
 EMESENE_WEBSITE = "https://github.com/rdarkstar/chacmooltl/"
 EMESENE_AUTHORS = "c10ud, pepeleproso, sbte, marianoguerra & rdarkstar"

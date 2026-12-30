@@ -50,7 +50,25 @@ class Header(QLabel):
 
     def _set_information(self, lines):
         self._lines = lines
-        self.setText(utils.markup_to_html(Header.INFO_TPL % lines))
+        if len(lines) == 3:
+            self.setText(self._contact_html(*lines))
+        else:
+            self.setText(utils.markup_to_html(Header.INFO_TPL % lines))
+
+    def _contact_html(self, message, name, status):
+        '''conversación con una persona: su nombre un par de puntos más
+        grande y en negrita, junto el estado (en letra normal) y debajo su
+        mensaje personal, en chico'''
+        size = self.font().pointSizeF()
+        size = '%gpt' % (size + 2) if size > 0 else 'large'
+        html = '<span style="font-size: %s; font-weight: bold">%s</span>' % (
+            size, utils.markup_to_html(name))
+        if status:
+            html += '&nbsp;&nbsp;<span style="font-weight: normal">' \
+                '%s</span>' % utils.markup_to_html(status, False)
+        if message:
+            html += '<br><small>%s</small>' % utils.markup_to_html(message)
+        return html
 
     def _get_information(self):
         return self._lines
