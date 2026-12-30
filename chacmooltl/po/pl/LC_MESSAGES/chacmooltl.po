@@ -2,10 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
-"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
-"translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Polish <pl@li.org>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -147,16 +146,16 @@ msgid ""
 "Shows the thumbnail, description and author below TikTok links; clicking "
 "opens it in the browser."
 msgstr ""
-"Pokazuje miniaturę, opis i autora pod linkami TikToka; kliknięcie otwiera je "
-"w przeglądarce."
+"Pokazuje miniaturę, opis i autora pod linkami TikToka; kliknięcie otwiera je"
+" w przeglądarce."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the thumbnail, title and channel below YouTube links; clicking opens "
 "it in the browser. Linux and Windows."
 msgstr ""
-"Pokazuje miniaturę, tytuł i kanał pod linkami YouTube; kliknięcie otwiera je "
-"w przeglądarce. Linux i Windows."
+"Pokazuje miniaturę, tytuł i kanał pod linkami YouTube; kliknięcie otwiera je"
+" w przeglądarce. Linux i Windows."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
@@ -367,11 +366,11 @@ msgstr "Telegram nie wysłał pliku"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
-"Telegram potrzebuje kluczy programu (api_id i api_hash). Uzyskaj je na my."
-"telegram.org i zapisz w %s"
+"Telegram potrzebuje kluczy programu (api_id i api_hash). Uzyskaj je na "
+"my.telegram.org i zapisz w %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -427,8 +426,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"Aby korzystać z Telegramu, zainstaluj bibliotekę Telethon (pakiet python3-"
-"telethon lub: pip install telethon)."
+"Aby korzystać z Telegramu, zainstaluj bibliotekę Telethon (pakiet "
+"python3-telethon lub: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -623,8 +622,8 @@ msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
-"Nadeszła zaszyfrowana wiadomość, której to urządzenie nie może odczytać (nie "
-"była dla niego zaszyfrowana)."
+"Nadeszła zaszyfrowana wiadomość, której to urządzenie nie może odczytać (nie"
+" była dla niego zaszyfrowana)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -686,8 +685,8 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "Wiadomość nie została wysłana: szyfrowanie jest włączone dla tego kontaktu, "
 "ale OMEMO jest niedostępne (zainstaluj slixmpp-omemo lub wyłącz szyfrowanie "
@@ -709,23 +708,24 @@ msgstr "Wiadomość nie została wysłana: nie można jej zaszyfrować (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
 "Wiadomość nie została wysłana: jest nowe urządzenie, w sprawie którego "
 "jeszcze nie zdecydowałeś (zobacz odciski urządzeń w menu kłódki)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr ""
-"Wiadomość nie została wysłana: w pokoju nie ma nikogo innego, dla kogo można "
-"ją zaszyfrować."
+"Wiadomość nie została wysłana: w pokoju nie ma nikogo innego, dla kogo można"
+" ją zaszyfrować."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
 "Wiadomość nie została wysłana: ten pokój nie pozwala na szyfrowanie OMEMO "
@@ -868,24 +868,22 @@ msgstr "Zostaną usunięte dla wszystkich w grupie."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
 "Tego pokoju nie można zaszyfrować OMEMO. OMEMO szyfruje dla urządzeń każdej "
 "osoby, więc pokój musi być tylko dla członków i pokazywać prawdziwe adresy "
-"uczestników (nieanonimowy). Właściciel pokoju może to zmienić w ustawieniach "
-"pokoju."
+"uczestników (nieanonimowy). Właściciel pokoju może to zmienić w ustawieniach"
+" pokoju."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"Aby szyfrować rozmowy OMEMO, zainstaluj slixmpp-omemo i uruchom ponownie "
-"Chac Mool TL:\n"
+"Aby szyfrować rozmowy OMEMO, zainstaluj slixmpp-omemo i uruchom ponownie Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -1086,8 +1084,8 @@ msgstr "Nie wybrano obrazka"
 msgid "OK"
 msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "Usuń"
 
@@ -1585,7 +1583,7 @@ msgstr "Dołącz"
 msgid "Load older messages"
 msgstr "Wczytaj starsze wiadomości"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "Wczytywanie..."
 
@@ -1741,8 +1739,8 @@ msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
-"Szyfrowanie jest włączone dla tego pokoju, ale pokój już na nie nie pozwala: "
-"wiadomości NIE zostaną wysłane. Kliknij, aby wyłączyć szyfrowanie dla tego "
+"Szyfrowanie jest włączone dla tego pokoju, ale pokój już na nie nie pozwala:"
+" wiadomości NIE zostaną wysłane. Kliknij, aby wyłączyć szyfrowanie dla tego "
 "pokoju."
 
 #: gui/qt6ui/ConversationParts.py
@@ -1756,8 +1754,8 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "Szyfrowanie jest wymagane dla tego kontaktu, ale OMEMO jest niedostępne: "
 "wiadomości NIE zostaną wysłane. Zainstaluj slixmpp-omemo lub kliknij, aby "
@@ -1923,8 +1921,8 @@ msgstr "Pokaż awatar"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
 "Panel boczny z obrazem kontaktu i twoim. W rozmowach grupowych pokazuje "
 "listę uczestników z ich statusem."
@@ -1935,8 +1933,8 @@ msgstr "Stan:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
 "Ten kontakt nie ma szyfrowania OMEMO: wiadomości są wysyłane bez niego. "
 "Kliknij, aby mimo to wymagać szyfrowania."
@@ -1944,7 +1942,8 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
 "Ten pokój nie pozwala na szyfrowanie OMEMO: musi być tylko dla członków i "
 "pokazywać prawdziwe adresy uczestników. Wiadomości są wysyłane bez "
@@ -2158,8 +2157,8 @@ msgstr "Ustaw alias"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
 "Te osoby dodały cię do swojej listy kontaktów. Zaznacz te, które chcesz "
 "dodać do swojej:"
@@ -2171,11 +2170,11 @@ msgstr "To okno nie jest jeszcze dostępne w wersji Qt programu %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
-"Aby wyświetlić kod, zainstaluj bibliotekę qrcode (pakiet python3-qrcode lub: "
-"pip install qrcode)."
+"Aby wyświetlić kod, zainstaluj bibliotekę qrcode (pakiet python3-qrcode lub:"
+" pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
@@ -2626,12 +2625,12 @@ msgstr "%s (to urządzenie)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
 "Wiadomość nie została wysłana: jest nowe urządzenie, w sprawie którego "
-"jeszcze nie zdecydowałeś. Sprawdź jego odcisk i oznacz je jako zweryfikowane "
-"(lub niezaufane), a potem wyślij wiadomość ponownie."
+"jeszcze nie zdecydowałeś. Sprawdź jego odcisk i oznacz je jako zweryfikowane"
+" (lub niezaufane), a potem wyślij wiadomość ponownie."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2644,8 +2643,9 @@ msgstr ""
 "Porównaj każdy odcisk z tym, który pokazuje samo urządzenie (w "
 "Conversations, Gajim, Dino lub Monal: w szczegółach kontaktu lub "
 "ustawieniach OMEMO). Jeśli się zgadzają, oznacz urządzenie jako "
-"zweryfikowane. Po zweryfikowaniu jednego urządzenia kontaktu nowe urządzenia "
-"tego kontaktu nie są już automatycznie zaufane: najpierw zostaniesz zapytany."
+"zweryfikowane. Po zweryfikowaniu jednego urządzenia kontaktu nowe urządzenia"
+" tego kontaktu nie są już automatycznie zaufane: najpierw zostaniesz "
+"zapytany."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2679,8 +2679,8 @@ msgstr "Oznacz jako zweryfikowane"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
 "Oznacz to urządzenie jako zweryfikowane: zrób to dopiero po sprawdzeniu, że "
 "odcisk jest taki sam jak ten, który pokazuje urządzenie."
@@ -3122,7 +3122,8 @@ msgstr "Motyw i wygląd"
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
 msgstr ""
-"Tej operacji nie można cofnąć. Zmiany statusu i pseudonimu zostaną zachowane."
+"Tej operacji nie można cofnąć. Zmiany statusu i pseudonimu zostaną "
+"zachowane."
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
@@ -3196,6 +3197,11 @@ msgstr "Wyczyść zaznaczenie"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "Nie można odtworzyć dźwięku: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "Nie można zapisać zaszyfrowanego pliku: %s"
 
@@ -3235,6 +3241,10 @@ msgid "More reactions..."
 msgstr "Więcej reakcji..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "Odtwórz"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "Cytat"
 
@@ -3262,6 +3272,10 @@ msgstr "Zaznacz"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "Spoiler"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "Zatrzymaj"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3294,6 +3308,14 @@ msgstr "Kliknij tutaj, aby ustawić opis"
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Kliknij aby ustawić Twój nick"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg nie mógł go odtworzyć"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "Do odtwarzania dźwięku potrzebny jest ffmpeg"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

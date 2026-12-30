@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: Anthony Harrington <untaintableangel@ubuntu.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: German <ln@nells.eu>\n"
@@ -1626,7 +1626,7 @@ msgstr "Beitreten"
 msgid "Load older messages"
 msgstr "Ältere Nachrichten laden"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "Wird geladen..."
 
@@ -3256,6 +3256,11 @@ msgstr "Auswahl aufheben"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "Die Audiodatei konnte nicht abgespielt werden: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "Die verschlüsselte Datei konnte nicht gespeichert werden: %s"
 
@@ -3297,6 +3302,10 @@ msgid "More reactions..."
 msgstr "Weitere Reaktionen..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "Abspielen"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "Zitat"
 
@@ -3324,6 +3333,10 @@ msgstr "Auswählen"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "Spoiler"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "Stopp"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3356,6 +3369,14 @@ msgstr "Status hier setzen"
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Hier klicken, um Ihren Namen (Alias) zu ändern"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg konnte sie nicht abspielen"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "Zum Abspielen von Audio wird ffmpeg benötigt"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

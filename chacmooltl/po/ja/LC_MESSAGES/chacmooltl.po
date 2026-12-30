@@ -2,10 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
-"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
-"translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: en_US <kde-i18n-doc@kde.org>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
@@ -19,8 +18,7 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
-"%(name)s の新しいバージョンがあります: %(new)s（現在のバージョンは "
-"%(current)s）。\n"
+"%(name)s の新しいバージョンがあります: %(new)s（現在のバージョンは %(current)s）。\n"
 "\n"
 "ダウンロードページを開きますか？"
 
@@ -42,9 +40,8 @@ msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
-"Telegram はこのプログラムにログインコードを送りません。スマートフォンで "
-"Telegram を開き、設定 > デバイス > デスクトップ端末をリンク に進んで、この"
-"コードをスキャンしてください。"
+"Telegram はこのプログラムにログインコードを送りません。スマートフォンで Telegram を開き、設定 > デバイス > "
+"デスクトップ端末をリンク に進んで、このコードをスキャンしてください。"
 
 #: chacmooltl.py
 msgid "Two-step verification"
@@ -123,49 +120,41 @@ msgstr "先頭を大文字に"
 msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
-msgstr ""
-"送信するメッセージの最初の文字を大文字にします（¿ や ¡ の後も）。リンク、"
-"GIF、コマンドは変更しません。"
+msgstr "送信するメッセージの最初の文字を大文字にします（¿ や ¡ の後も）。リンク、GIF、コマンドは変更しません。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the name, picture and text of public t.me links (channels, groups, "
 "users and posts); clicking opens it in the browser."
 msgstr ""
-"公開されている t.me のリンク（チャンネル、グループ、ユーザー、投稿）の名前、"
-"画像、テキストを表示します。クリックするとブラウザーで開きます。"
+"公開されている t.me のリンク（チャンネル、グループ、ユーザー、投稿）の名前、画像、テキストを表示します。クリックするとブラウザーで開きます。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the text and author of X (formerly Twitter) posts below their links; "
 "clicking opens it in the browser."
-msgstr ""
-"X（旧 Twitter）の投稿のテキストと投稿者をリンクの下に表示します。クリックする"
-"とブラウザーで開きます。"
+msgstr "X（旧 Twitter）の投稿のテキストと投稿者をリンクの下に表示します。クリックするとブラウザーで開きます。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the thumbnail, description and author below TikTok links; clicking "
 "opens it in the browser."
-msgstr ""
-"TikTok のリンクの下にサムネイル、説明、投稿者を表示します。クリックするとブラ"
-"ウザーで開きます。"
+msgstr "TikTok のリンクの下にサムネイル、説明、投稿者を表示します。クリックするとブラウザーで開きます。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the thumbnail, title and channel below YouTube links; clicking opens "
 "it in the browser. Linux and Windows."
 msgstr ""
-"YouTube のリンクの下にサムネイル、タイトル、チャンネルを表示します。クリック"
-"するとブラウザーで開きます。Linux と Windows。"
+"YouTube のリンクの下にサムネイル、タイトル、チャンネルを表示します。クリックするとブラウザーで開きます。Linux と Windows。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
 "VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 msgstr ""
-"音楽の再生中、連絡先に ♫ アーティスト - 曲名 を表示します（Spotify、ブラウ"
-"ザー、VLC、Audacious、Rhythmbox、foobar2000、MusicBee、Winamp...）。XMPP。"
+"音楽の再生中、連絡先に ♫ アーティスト - 曲名 "
+"を表示します（Spotify、ブラウザー、VLC、Audacious、Rhythmbox、foobar2000、MusicBee、Winamp...）。XMPP。"
 
 #: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
@@ -211,9 +200,7 @@ msgstr "保存したメッセージ"
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
-msgstr ""
-"Telegram は招待を送りません。連絡先はあなたのアドレス帳に保存され、このメッ"
-"セージが届くので、相手もあなたを追加できます。"
+msgstr "Telegram は招待を送りません。連絡先はあなたのアドレス帳に保存され、このメッセージが届くので、相手もあなたを追加できます。"
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
@@ -223,9 +210,7 @@ msgstr "2段階認証のパスワード（設定している場合）"
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
-msgstr ""
-"国番号付きの電話番号（+819012345678）または Telegram の @ユーザー名 を入力し"
-"てください"
+msgstr "国番号付きの電話番号（+819012345678）または Telegram の @ユーザー名 を入力してください"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
@@ -367,11 +352,11 @@ msgstr "Telegram がファイルを送信しませんでした"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
-"Telegram にはプログラムのキー（api_id と api_hash）が必要です。my.telegram."
-"org で取得して %s に保存してください"
+"Telegram にはプログラムのキー（api_id と api_hash）が必要です。my.telegram.org で取得して %s "
+"に保存してください"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -381,9 +366,7 @@ msgstr "Telegram から SMS でコードが送られました。ここに入力�
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
-msgstr ""
-"Telegram からアプリ内にコードが送られました（スマートフォンや他の端末を確認し"
-"てください）。ここに入力してください:"
+msgstr "Telegram からアプリ内にコードが送られました（スマートフォンや他の端末を確認してください）。ここに入力してください:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
@@ -396,9 +379,7 @@ msgstr "そのコードは正しくありません。もう一度入力してく
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
-msgstr ""
-"その番号には Telegram アカウントがありません。先に Telegram アプリで作成して"
-"ください。"
+msgstr "その番号には Telegram アカウントがありません。先に Telegram アプリで作成してください。"
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
@@ -428,8 +409,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"Telegram を使うには Telethon ライブラリをインストールしてください（パッケー"
-"ジ python3-telethon、または: pip install telethon）。"
+"Telegram を使うには Telethon ライブラリをインストールしてください（パッケージ python3-telethon、または: pip "
+"install telethon）。"
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -454,8 +435,7 @@ msgstr "あなた"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
-msgstr ""
-"アカウントで2段階認証が有効になっています。パスワードを入力してください:"
+msgstr "アカウントで2段階認証が有効になっています。パスワードを入力してください:"
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
@@ -552,8 +532,7 @@ msgstr "その名前は個人ではなく、グループかチャンネルのも
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
-msgstr ""
-"その番号は Telegram を使っていません（または番号での検索を許可していません）"
+msgstr "その番号は Telegram を使っていません（または番号での検索を許可していません）"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -601,32 +580,25 @@ msgstr "スピーカーが見つかりません"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
-msgstr ""
-"このグループにはビデオチャットがありません。開始できるのは管理者だけです。"
+msgstr "このグループにはビデオチャットがありません。開始できるのは管理者だけです。"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
-msgstr ""
-"信頼していない端末からメッセージが届きました。表示されません。端末の指紋ウィ"
-"ンドウで変更できます。"
+msgstr "信頼していない端末からメッセージが届きました。表示されません。端末の指紋ウィンドウで変更できます。"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
-msgstr ""
-"OMEMO で暗号化されたメッセージが届きました。暗号化メッセージを読むには "
-"slixmpp-omemo をインストールしてください。"
+msgstr "OMEMO で暗号化されたメッセージが届きました。暗号化メッセージを読むには slixmpp-omemo をインストールしてください。"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
-msgstr ""
-"この端末では読めない暗号化メッセージが届きました（この端末向けに暗号化されて"
-"いません）。"
+msgstr "この端末では読めない暗号化メッセージが届きました（この端末向けに暗号化されていません）。"
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -674,8 +646,8 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
-"メッセージは送信されませんでした: %s には OMEMO 暗号化に対応した端末がありま"
-"せん。暗号化せずに送るには、この連絡先の暗号化をオフにしてください。"
+"メッセージは送信されませんでした: %s には OMEMO "
+"暗号化に対応した端末がありません。暗号化せずに送るには、この連絡先の暗号化をオフにしてください。"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -683,26 +655,24 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"メッセージは送信されませんでした: %s には OMEMO 暗号化に対応した端末がありま"
-"せん。暗号化せずに送るには、このルームの暗号化をオフにしてください。"
+"メッセージは送信されませんでした: %s には OMEMO "
+"暗号化に対応した端末がありません。暗号化せずに送るには、このルームの暗号化をオフにしてください。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
-"メッセージは送信されませんでした: この連絡先は暗号化がオンですが OMEMO を利用"
-"できません（slixmpp-omemo をインストールするか、この連絡先の暗号化をオフにし"
-"てください）。"
+"メッセージは送信されませんでした: この連絡先は暗号化がオンですが OMEMO を利用できません（slixmpp-omemo "
+"をインストールするか、この連絡先の暗号化をオフにしてください）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
-"メッセージは送信されませんでした: このルームは暗号化がオンですが OMEMO を利用"
-"できません（slixmpp-omemo をインストールするか、このルームの暗号化をオフにし"
-"てください）。"
+"メッセージは送信されませんでした: このルームは暗号化がオンですが OMEMO を利用できません（slixmpp-omemo "
+"をインストールするか、このルームの暗号化をオフにしてください）。"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -711,28 +681,24 @@ msgstr "メッセージは送信されませんでした: 暗号化できませ�
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
-msgstr ""
-"メッセージは送信されませんでした: まだ判断していない新しい端末があります（鍵"
-"のメニューにある端末の指紋を確認してください）。"
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
+msgstr "メッセージは送信されませんでした: まだ判断していない新しい端末があります（鍵のメニューにある端末の指紋を確認してください）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
-msgstr ""
-"メッセージは送信されませんでした: ルームに暗号化の宛先となる他の人がいませ"
-"ん。"
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
+msgstr "メッセージは送信されませんでした: ルームに暗号化の宛先となる他の人がいません。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"メッセージは送信されませんでした: このルームは OMEMO 暗号化を許可していません"
-"（メンバー限定で、参加者の実アドレスを表示する必要があります）。暗号化せずに"
-"送るには、このルームの暗号化をオフにしてください。"
+"メッセージは送信されませんでした: このルームは OMEMO "
+"暗号化を許可していません（メンバー限定で、参加者の実アドレスを表示する必要があります）。暗号化せずに送るには、このルームの暗号化をオフにしてください。"
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
@@ -838,17 +804,13 @@ msgstr "グループの全員から削除されます。"
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
-msgstr ""
-"この連絡先の OMEMO 暗号化をオフにしました。メッセージは暗号化されずに送信され"
-"ます。"
+msgstr "この連絡先の OMEMO 暗号化をオフにしました。メッセージは暗号化されずに送信されます。"
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
-msgstr ""
-"このルームの OMEMO 暗号化をオフにしました。メッセージは暗号化されずに送信され"
-"ます。"
+msgstr "このルームの OMEMO 暗号化をオフにしました。メッセージは暗号化されずに送信されます。"
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
@@ -870,23 +832,20 @@ msgstr "グループの全員から削除されます。"
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
-"このルームは OMEMO で暗号化できません。OMEMO は各人の端末ごとに暗号化するた"
-"め、ルームはメンバー限定で、参加者の実アドレスを表示する（匿名でない）必要が"
-"あります。ルームの所有者はルームの設定で変更できます。"
+"このルームは OMEMO で暗号化できません。OMEMO "
+"は各人の端末ごとに暗号化するため、ルームはメンバー限定で、参加者の実アドレスを表示する（匿名でない）必要があります。ルームの所有者はルームの設定で変更できます。"
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"会話を OMEMO で暗号化するには、slixmpp-omemo をインストールして Chac Mool TL "
-"を再起動してください:\n"
+"会話を OMEMO で暗号化するには、slixmpp-omemo をインストールして Chac Mool TL を再起動してください:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -932,8 +891,7 @@ msgid ""
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
 "新しいバージョンがあります: %(ver)s\n"
-"<a href=\"%(web)s\">Chac Mool のリリースページ</a>からダウンロードしてくださ"
-"い。"
+"<a href=\"%(web)s\">Chac Mool のリリースページ</a>からダウンロードしてください。"
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
@@ -994,9 +952,7 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
-"すべてのリンクプレビュー（YouTube、TikTok、X、Telegram）に適用されます。サム"
-"ネイルなしではタイトルと作者だけが表示されます。新しいメッセージに適用されま"
-"す。"
+"すべてのリンクプレビュー（YouTube、TikTok、X、Telegram）に適用されます。サムネイルなしではタイトルと作者だけが表示されます。新しいメッセージに適用されます。"
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
@@ -1085,8 +1041,8 @@ msgstr "画像が選択されていません"
 msgid "OK"
 msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "削除"
 
@@ -1399,9 +1355,9 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
-"使用できる項目: 名前には [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] "
-"[$STATUS] [$LAST_SEEN] [$BLOCKED] [$NL]、グループには [$NAME] "
-"[$ONLINE_COUNT] [$TOTAL_COUNT]。書式は [$b] [$i] [$small] [$COLOR=#rrggbb] "
+"使用できる項目: 名前には [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL]、グループには [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT]。書式は [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "と、その終了タグ（[$/b]...）で指定します。"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
@@ -1525,8 +1481,7 @@ msgstr "同じ行"
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
-"以前のメッセージを %d 件読み込みました。上にスクロールして読んでください"
+msgstr "以前のメッセージを %d 件読み込みました。上にスクロールして読んでください"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
@@ -1583,7 +1538,7 @@ msgstr "参加"
 msgid "Load older messages"
 msgstr "以前のメッセージを読み込む"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "読み込み中..."
 
@@ -1739,25 +1694,22 @@ msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
-"このルームは暗号化がオンですが、ルームが暗号化を許可しなくなりました。メッ"
-"セージは送信されません。クリックするとこのルームの暗号化をオフにします。"
+"このルームは暗号化がオンですが、ルームが暗号化を許可しなくなりました。メッセージは送信されません。クリックするとこのルームの暗号化をオフにします。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
-"暗号化が必須ですが、この連絡先は OMEMO 暗号化に対応していません。メッセージは"
-"送信されません。クリックするとこの連絡先の暗号化をオフにします。"
+"暗号化が必須ですが、この連絡先は OMEMO 暗号化に対応していません。メッセージは送信されません。クリックするとこの連絡先の暗号化をオフにします。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
-"この連絡先は暗号化が必須ですが OMEMO を利用できません。メッセージは送信されま"
-"せん。slixmpp-omemo をインストールするか、クリックして暗号化をオフにしてくだ"
-"さい。"
+"この連絡先は暗号化が必須ですが OMEMO を利用できません。メッセージは送信されません。slixmpp-omemo "
+"をインストールするか、クリックして暗号化をオフにしてください。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
@@ -1799,17 +1751,13 @@ msgstr "メンバー"
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
-msgstr ""
-"メッセージは暗号化されずに送信されています。クリックすると OMEMO 暗号化をオン"
-"にします。"
+msgstr "メッセージは暗号化されずに送信されています。クリックすると OMEMO 暗号化をオンにします。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
-msgstr ""
-"このルームへのメッセージは暗号化されずに送信されています。クリックすると "
-"OMEMO 暗号化をオンにします。"
+msgstr "このルームへのメッセージは暗号化されずに送信されています。クリックすると OMEMO 暗号化をオンにします。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
@@ -1825,8 +1773,7 @@ msgstr "なし"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
-msgstr ""
-"OMEMO 暗号化は利用できません: slixmpp-omemo をインストールしてください。"
+msgstr "OMEMO 暗号化は利用できません: slixmpp-omemo をインストールしてください。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
@@ -1834,8 +1781,7 @@ msgstr "このルームは OMEMO 暗号化がオンです。クリックする�
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
-msgstr ""
-"OMEMO 暗号化はオンです。クリックするとこの連絡先の暗号化をオフにします。"
+msgstr "OMEMO 暗号化はオンです。クリックするとこの連絡先の暗号化をオフにします。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1919,11 +1865,9 @@ msgstr "アバターを表示"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
-msgstr ""
-"連絡先とあなたの画像を表示するサイドパネル。グループ会話では参加者の一覧と状"
-"態を表示します。"
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
+msgstr "連絡先とあなたの画像を表示するサイドパネル。グループ会話では参加者の一覧と状態を表示します。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1931,19 +1875,18 @@ msgstr "状態:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
-"この連絡先は OMEMO 暗号化に対応していません。メッセージは暗号化なしで送信され"
-"ます。それでも暗号化を必須にするにはクリックしてください。"
+"この連絡先は OMEMO 暗号化に対応していません。メッセージは暗号化なしで送信されます。それでも暗号化を必須にするにはクリックしてください。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
-"このルームは OMEMO 暗号化を許可していません。メンバー限定で、参加者の実アドレ"
-"スを表示する必要があります。メッセージは暗号化なしで送信されます。"
+"このルームは OMEMO 暗号化を許可していません。メンバー限定で、参加者の実アドレスを表示する必要があります。メッセージは暗号化なしで送信されます。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
@@ -2153,11 +2096,9 @@ msgstr "別名を設定"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
-msgstr ""
-"次の人があなたを連絡先リストに追加しました。自分のリストに追加したい人に"
-"チェックを入れてください:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
+msgstr "次の人があなたを連絡先リストに追加しました。自分のリストに追加したい人にチェックを入れてください:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
@@ -2166,11 +2107,11 @@ msgstr "このウィンドウは %s の Qt 版ではまだ使えません。"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
-"コードを表示するには qrcode ライブラリをインストールしてください（パッケージ "
-"python3-qrcode、または: pip install qrcode）。"
+"コードを表示するには qrcode ライブラリをインストールしてください（パッケージ python3-qrcode、または: pip install "
+"qrcode）。"
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
@@ -2604,9 +2545,7 @@ msgstr "グループを作成できませんでした: %s"
 msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
-msgstr ""
-"グループは作成されましたが、次の人はプライバシー設定のため追加できませんでし"
-"た: %s"
+msgstr "グループは作成されましたが、次の人はプライバシー設定のため追加できませんでした: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
@@ -2621,12 +2560,11 @@ msgstr "%s（この端末）"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
-"メッセージが送信されませんでした: まだ判断していない新しい端末があります。指"
-"紋を確認して「確認済み」（または「信頼しない」）にしてから、もう一度送信して"
-"ください。"
+"メッセージが送信されませんでした: "
+"まだ判断していない新しい端末があります。指紋を確認して「確認済み」（または「信頼しない」）にしてから、もう一度送信してください。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2636,10 +2574,9 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
-"各指紋を、その端末自体に表示される指紋と比べてください（Conversations、"
-"Gajim、Dino、Monal では連絡先の詳細または OMEMO の設定にあります）。一致した"
-"ら「確認済み」にします。ある連絡先の端末を確認すると、その連絡先の新しい端末"
-"は自動的には信頼されなくなり、先に確認を求められます。"
+"各指紋を、その端末自体に表示される指紋と比べてください（Conversations、Gajim、Dino、Monal では連絡先の詳細または OMEMO"
+" "
+"の設定にあります）。一致したら「確認済み」にします。ある連絡先の端末を確認すると、その連絡先の新しい端末は自動的には信頼されなくなり、先に確認を求められます。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2673,11 +2610,9 @@ msgstr "確認済みにする"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
-msgstr ""
-"この端末を確認済みにします。指紋が端末に表示されるものと同じであることを確認"
-"してから行ってください。"
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
+msgstr "この端末を確認済みにします。指紋が端末に表示されるものと同じであることを確認してから行ってください。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
@@ -2803,8 +2738,7 @@ msgstr "既定"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
-msgstr ""
-"このコンピューターに保存されたこのアカウントのすべての会話を削除しますか？"
+msgstr "このコンピューターに保存されたこのアカウントのすべての会話を削除しますか？"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
@@ -2828,8 +2762,7 @@ msgstr "ファイル転送"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
-msgstr ""
-"アイコンからウィンドウを開いたり、状態を変更したり、終了したりできます。"
+msgstr "アイコンからウィンドウを開いたり、状態を変更したり、終了したりできます。"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
@@ -2857,8 +2790,7 @@ msgstr "選んだ色の上で文字が読みにくい場合は、白または黒
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
-msgstr ""
-"オフの場合、Enter で改行し、メッセージは送信ボタンか Ctrl+Enter で送信します"
+msgstr "オフの場合、Enter で改行し、メッセージは送信ボタンか Ctrl+Enter で送信します"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
@@ -2888,9 +2820,7 @@ msgstr "左"
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
-msgstr ""
-"Luna はウィンドウにクラシックなメッセンジャーの色を付けます。ベージュのウィン"
-"ドウ、青い選択、角の丸いボタンです。"
+msgstr "Luna はウィンドウにクラシックなメッセンジャーの色を付けます。ベージュのウィンドウ、青い選択、角の丸いボタンです。"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
@@ -3143,8 +3073,7 @@ msgstr "更新:"
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
-msgstr ""
-"システム通知の代わりに Chac Mool TL のポップアップ（クラシック風）を使う"
+msgstr "システム通知の代わりに Chac Mool TL のポップアップ（クラシック風）を使う"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
@@ -3188,6 +3117,11 @@ msgstr "選択を解除"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "音声を再生できませんでした: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "暗号化ファイルを保存できませんでした: %s"
 
@@ -3227,6 +3161,10 @@ msgid "More reactions..."
 msgstr "その他のリアクション..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "再生"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "引用"
 
@@ -3254,6 +3192,10 @@ msgstr "選択"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "ネタバレ"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "停止"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3287,6 +3229,14 @@ msgstr "ここをクリックしてひとことを設定"
 msgid "Click here to set your nick name"
 msgstr "ここをクリックして表示する名前を入力します"
 
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg で再生できませんでした"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "音声の再生には ffmpeg が必要です"
+
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
 msgstr "（一時停止中）"
@@ -3299,9 +3249,7 @@ msgstr "自動（再生中のもの）"
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
-msgstr ""
-"現在プレーヤーが見つかりません。プレーヤーを開いて何か再生するか、名前を入力"
-"してください。"
+msgstr "現在プレーヤーが見つかりません。プレーヤーを開いて何か再生するか、名前を入力してください。"
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"

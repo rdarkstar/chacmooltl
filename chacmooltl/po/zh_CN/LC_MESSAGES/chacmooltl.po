@@ -2,10 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
-"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine "
-"translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
@@ -44,9 +43,7 @@ msgstr "登录码"
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
-msgstr ""
-"Telegram 不会把登录码发送到此程序。请在手机上打开 Telegram，进入“设置 > 设备 "
-"> 关联桌面设备”，然后扫描此二维码。"
+msgstr "Telegram 不会把登录码发送到此程序。请在手机上打开 Telegram，进入“设置 > 设备 > 关联桌面设备”，然后扫描此二维码。"
 
 #: chacmooltl.py
 msgid "Two-step verification"
@@ -125,23 +122,19 @@ msgstr "首字母大写"
 msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
-msgstr ""
-"将你发送的消息的首字母改为大写（¿ 或 ¡ 之后也会）。不会改动链接、GIF 或命令。"
+msgstr "将你发送的消息的首字母改为大写（¿ 或 ¡ 之后也会）。不会改动链接、GIF 或命令。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the name, picture and text of public t.me links (channels, groups, "
 "users and posts); clicking opens it in the browser."
-msgstr ""
-"显示公开 t.me 链接（频道、群组、用户和帖子）的名称、图片和文字；点击后在浏览"
-"器中打开。"
+msgstr "显示公开 t.me 链接（频道、群组、用户和帖子）的名称、图片和文字；点击后在浏览器中打开。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the text and author of X (formerly Twitter) posts below their links; "
 "clicking opens it in the browser."
-msgstr ""
-"在 X（原 Twitter）帖子的链接下方显示其文字和作者；点击后在浏览器中打开。"
+msgstr "在 X（原 Twitter）帖子的链接下方显示其文字和作者；点击后在浏览器中打开。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
@@ -153,17 +146,15 @@ msgstr "在 TikTok 链接下方显示缩略图、描述和作者；点击后在�
 msgid ""
 "Shows the thumbnail, title and channel below YouTube links; clicking opens "
 "it in the browser. Linux and Windows."
-msgstr ""
-"在 YouTube 链接下方显示缩略图、标题和频道；点击后在浏览器中打开。支持 Linux "
-"和 Windows。"
+msgstr "在 YouTube 链接下方显示缩略图、标题和频道；点击后在浏览器中打开。支持 Linux 和 Windows。"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
 "VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 msgstr ""
-"播放音乐时向联系人显示 ♫ 艺人 - 歌曲（Spotify、浏览器、VLC、Audacious、"
-"Rhythmbox、foobar2000、MusicBee、Winamp...）。XMPP。"
+"播放音乐时向联系人显示 ♫ 艺人 - "
+"歌曲（Spotify、浏览器、VLC、Audacious、Rhythmbox、foobar2000、MusicBee、Winamp...）。XMPP。"
 
 #: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
@@ -209,9 +200,7 @@ msgstr "收藏夹"
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
-msgstr ""
-"Telegram 不发送邀请：联系人会保存到你的通讯录并收到这条消息，这样对方就能把你"
-"加到他的通讯录中。"
+msgstr "Telegram 不发送邀请：联系人会保存到你的通讯录并收到这条消息，这样对方就能把你加到他的通讯录中。"
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
@@ -363,11 +352,9 @@ msgstr "Telegram 没有发送文件"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
-msgstr ""
-"Telegram 需要程序密钥（api_id 和 api_hash）。请在 my.telegram.org 获取并保存"
-"到 %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
+msgstr "Telegram 需要程序密钥（api_id 和 api_hash）。请在 my.telegram.org 获取并保存到 %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -377,8 +364,7 @@ msgstr "Telegram 已通过短信向你发送验证码。请在此输入："
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
-msgstr ""
-"Telegram 已在其应用中向你发送验证码（请查看手机或其他设备）。请在此输入："
+msgstr "Telegram 已在其应用中向你发送验证码（请查看手机或其他设备）。请在此输入："
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
@@ -421,8 +407,7 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"要使用 Telegram，请安装 Telethon 库（软件包 python3-telethon，或：pip "
-"install telethon）。"
+"要使用 Telegram，请安装 Telethon 库（软件包 python3-telethon，或：pip install telethon）。"
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -598,9 +583,7 @@ msgstr "此群组中没有视频聊天。只有管理员可以发起。"
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
-msgstr ""
-"收到一条来自你不信任的设备的消息；该消息未显示。你可以在设备指纹窗口中更改此"
-"设置。"
+msgstr "收到一条来自你不信任的设备的消息；该消息未显示。你可以在设备指纹窗口中更改此设置。"
 
 #: e3/xmpp/Worker.py
 msgid ""
@@ -659,32 +642,26 @@ msgstr "未找到服务器 %s"
 msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
-msgstr ""
-"消息未发送：%s 没有支持 OMEMO 加密的设备。对此联系人关闭加密即可不加密发送。"
+msgstr "消息未发送：%s 没有支持 OMEMO 加密的设备。对此联系人关闭加密即可不加密发送。"
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
-msgstr ""
-"消息未发送：%s 没有支持 OMEMO 加密的设备。对此聊天室关闭加密即可不加密发送。"
+msgstr "消息未发送：%s 没有支持 OMEMO 加密的设备。对此聊天室关闭加密即可不加密发送。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
-msgstr ""
-"消息未发送：此联系人已开启加密，但 OMEMO 不可用（请安装 slixmpp-omemo，或对此"
-"联系人关闭加密）。"
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
+msgstr "消息未发送：此联系人已开启加密，但 OMEMO 不可用（请安装 slixmpp-omemo，或对此联系人关闭加密）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
-msgstr ""
-"消息未发送：此聊天室已开启加密，但 OMEMO 不可用（请安装 slixmpp-omemo，或对此"
-"聊天室关闭加密）。"
+msgstr "消息未发送：此聊天室已开启加密，但 OMEMO 不可用（请安装 slixmpp-omemo，或对此聊天室关闭加密）。"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -693,23 +670,22 @@ msgstr "消息未发送：无法加密（%s）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr "消息未发送：有一台新设备你尚未做出决定（请在锁形菜单中查看设备指纹）。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr "消息未发送：聊天室里没有其他可加密的对象。"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
-msgstr ""
-"消息未发送：此聊天室不允许 OMEMO 加密（必须仅限成员并显示参与者的真实地址）。"
-"对此聊天室关闭加密即可不加密发送。"
+msgstr "消息未发送：此聊天室不允许 OMEMO 加密（必须仅限成员并显示参与者的真实地址）。对此聊天室关闭加密即可不加密发送。"
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
@@ -843,17 +819,16 @@ msgstr "它们将为群组中的所有人删除。"
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
-"此聊天室无法使用 OMEMO 加密。OMEMO 会为每个人的设备加密，因此聊天室必须仅限成"
-"员并显示参与者的真实地址（非匿名）。聊天室所有者可以在聊天室设置中更改。"
+"此聊天室无法使用 OMEMO 加密。OMEMO "
+"会为每个人的设备加密，因此聊天室必须仅限成员并显示参与者的真实地址（非匿名）。聊天室所有者可以在聊天室设置中更改。"
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
@@ -974,9 +949,7 @@ msgid ""
 "Applies to every link preview (YouTube, TikTok, X, Telegram). Without "
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
-msgstr ""
-"适用于所有链接预览（YouTube、TikTok、X、Telegram）。不显示缩略图时只显示标题"
-"和作者。仅对新消息生效。"
+msgstr "适用于所有链接预览（YouTube、TikTok、X、Telegram）。不显示缩略图时只显示标题和作者。仅对新消息生效。"
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
@@ -1065,8 +1038,8 @@ msgstr "没有选中图片"
 msgid "OK"
 msgstr "确定"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "移除"
 
@@ -1380,9 +1353,8 @@ msgid ""
 "and their closing tags ([$/b]...)."
 msgstr ""
 "可用字段：名称可用 [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
-"[$LAST_SEEN] [$BLOCKED] [$NL]，群组可用 [$NAME] [$ONLINE_COUNT] "
-"[$TOTAL_COUNT]；可用 [$b] [$i] [$small] [$COLOR=#rrggbb] 及其结束标记（[$/"
-"b]...）设置格式。"
+"[$LAST_SEEN] [$BLOCKED] [$NL]，群组可用 [$NAME] [$ONLINE_COUNT] [$TOTAL_COUNT]；可用"
+" [$b] [$i] [$small] [$COLOR=#rrggbb] 及其结束标记（[$/b]...）设置格式。"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
@@ -1562,7 +1534,7 @@ msgstr "加入"
 msgid "Load older messages"
 msgstr "加载较早的消息"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "正在加载..."
 
@@ -1717,25 +1689,19 @@ msgstr "加密"
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
-msgstr ""
-"此聊天室已开启加密，但聊天室已不再允许加密：消息将不会发送。点击可对此聊天室"
-"关闭加密。"
+msgstr "此聊天室已开启加密，但聊天室已不再允许加密：消息将不会发送。点击可对此聊天室关闭加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
-msgstr ""
-"要求加密，但此联系人不支持 OMEMO 加密：消息将不会发送。点击可对此联系人关闭加"
-"密。"
+msgstr "要求加密，但此联系人不支持 OMEMO 加密：消息将不会发送。点击可对此联系人关闭加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
-msgstr ""
-"此联系人要求加密，但 OMEMO 不可用：消息将不会发送。请安装 slixmpp-omemo 或点"
-"击以关闭加密。"
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+msgstr "此联系人要求加密，但 OMEMO 不可用：消息将不会发送。请安装 slixmpp-omemo 或点击以关闭加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
@@ -1891,10 +1857,9 @@ msgstr "显示头像"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
-msgstr ""
-"显示联系人和你的图片的侧边栏。在群组对话中，它会显示参与者列表及其状态。"
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
+msgstr "显示联系人和你的图片的侧边栏。在群组对话中，它会显示参与者列表及其状态。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1902,17 +1867,16 @@ msgstr "状态："
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr "此联系人不支持 OMEMO 加密：消息以不加密方式发送。点击可仍然要求加密。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
-msgstr ""
-"此聊天室不允许 OMEMO 加密：必须仅限成员并显示参与者的真实地址。消息以不加密方"
-"式发送。"
+"the real addresses of its participants. Messages are sent without "
+"encryption."
+msgstr "此聊天室不允许 OMEMO 加密：必须仅限成员并显示参与者的真实地址。消息以不加密方式发送。"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
@@ -2122,8 +2086,8 @@ msgstr "设置别名"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr "这些人把你加到了他们的联系人列表。勾选你想加到自己列表中的人："
 
 #: gui/qt6ui/Dialog.py
@@ -2133,11 +2097,9 @@ msgstr "此窗口在 %s 的 Qt 版本中尚不可用。"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
-msgstr ""
-"要显示二维码，请安装 qrcode 库（软件包 python3-qrcode，或：pip install "
-"qrcode）。"
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
+msgstr "要显示二维码，请安装 qrcode 库（软件包 python3-qrcode，或：pip install qrcode）。"
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
@@ -2586,11 +2548,9 @@ msgstr "%s（此设备）"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
-msgstr ""
-"有一条消息未发送：有一台新设备你尚未做出决定。请核对其指纹并将其标记为已验证"
-"（或不信任），然后重新发送消息。"
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
+msgstr "有一条消息未发送：有一台新设备你尚未做出决定。请核对其指纹并将其标记为已验证（或不信任），然后重新发送消息。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2600,9 +2560,8 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
-"将每个指纹与该设备自身显示的指纹进行比较（在 Conversations、Gajim、Dino 或 "
-"Monal 中：位于联系人详情或 OMEMO 设置）。如果一致，请将其标记为已验证。验证某"
-"个联系人的一台设备后，该联系人的新设备将不再自动受信任：系统会先询问你。"
+"将每个指纹与该设备自身显示的指纹进行比较（在 Conversations、Gajim、Dino 或 Monal 中：位于联系人详情或 OMEMO "
+"设置）。如果一致，请将其标记为已验证。验证某个联系人的一台设备后，该联系人的新设备将不再自动受信任：系统会先询问你。"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2636,8 +2595,8 @@ msgstr "标记为已验证"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr "将此设备标记为已验证：请仅在确认指纹与设备显示的一致后再这样做。"
 
 #: gui/qt6ui/OmemoFingerprints.py
@@ -3143,6 +3102,11 @@ msgstr "清除选择"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "无法播放音频：%s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "无法保存加密文件：%s"
 
@@ -3182,6 +3146,10 @@ msgid "More reactions..."
 msgstr "更多回应..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "播放"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "引用"
 
@@ -3209,6 +3177,10 @@ msgstr "选择"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "剧透"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "停止"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3241,6 +3213,14 @@ msgstr "点击此处以设置您的个人消息"
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "点击此处设置你的昵称"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg 无法播放"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "播放音频需要 ffmpeg"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

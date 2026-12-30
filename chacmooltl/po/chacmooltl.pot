@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1523,7 +1523,7 @@ msgstr ""
 msgid "Load older messages"
 msgstr ""
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr ""
 
@@ -3056,6 +3056,14 @@ msgid "A widget to display the conversation messages"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
 msgstr ""
@@ -3070,6 +3078,11 @@ msgstr ""
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
+msgstr ""
+
+#: gui/qt6ui/TextBox.py
+#, python-format
+msgid "Could not play the audio: %s"
 msgstr ""
 
 #: gui/qt6ui/TextBox.py
@@ -3162,6 +3175,14 @@ msgstr ""
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
+msgstr ""
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr ""
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
 msgstr ""
 
 #: plugins/nowplaying/plugin.py

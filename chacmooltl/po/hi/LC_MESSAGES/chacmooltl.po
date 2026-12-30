@@ -2,10 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 19:32-0600\n"
-"Last-Translator: Claude (Anthropic) - machine translation, needs review by a "
-"native speaker\n"
+"Last-Translator: Claude (Anthropic) - machine translation, needs review by a native speaker\n"
 "Language-Team: Hindi\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
@@ -42,8 +41,8 @@ msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
-"Telegram इस प्रोग्राम को लॉगिन कोड नहीं भेजता। अपने फ़ोन पर Telegram खोलें, सेटिंग्स > "
-"डिवाइस > डेस्कटॉप डिवाइस लिंक करें पर जाएँ और यह कोड स्कैन करें।"
+"Telegram इस प्रोग्राम को लॉगिन कोड नहीं भेजता। अपने फ़ोन पर Telegram खोलें, "
+"सेटिंग्स > डिवाइस > डेस्कटॉप डिवाइस लिंक करें पर जाएँ और यह कोड स्कैन करें।"
 
 #: chacmooltl.py
 msgid "Two-step verification"
@@ -123,47 +122,48 @@ msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
 msgstr ""
-"आपके भेजे संदेशों का पहला अक्षर बड़ा कर देता है (¿ या ¡ के बाद भी)। लिंक, GIF और कमांड को "
-"नहीं छूता।"
+"आपके भेजे संदेशों का पहला अक्षर बड़ा कर देता है (¿ या ¡ के बाद भी)। लिंक, "
+"GIF और कमांड को नहीं छूता।"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the name, picture and text of public t.me links (channels, groups, "
 "users and posts); clicking opens it in the browser."
 msgstr ""
-"सार्वजनिक t.me लिंक (चैनल, समूह, उपयोगकर्ता और पोस्ट) का नाम, चित्र और पाठ दिखाता "
-"है; क्लिक करने पर ब्राउज़र में खुलता है।"
+"सार्वजनिक t.me लिंक (चैनल, समूह, उपयोगकर्ता और पोस्ट) का नाम, चित्र और पाठ "
+"दिखाता है; क्लिक करने पर ब्राउज़र में खुलता है।"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the text and author of X (formerly Twitter) posts below their links; "
 "clicking opens it in the browser."
 msgstr ""
-"X (पहले Twitter) पोस्ट का पाठ और लेखक उनके लिंक के नीचे दिखाता है; क्लिक करने पर "
-"ब्राउज़र में खुलता है।"
+"X (पहले Twitter) पोस्ट का पाठ और लेखक उनके लिंक के नीचे दिखाता है; क्लिक "
+"करने पर ब्राउज़र में खुलता है।"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the thumbnail, description and author below TikTok links; clicking "
 "opens it in the browser."
 msgstr ""
-"TikTok लिंक के नीचे थंबनेल, विवरण और लेखक दिखाता है; क्लिक करने पर ब्राउज़र में खुलता है।"
+"TikTok लिंक के नीचे थंबनेल, विवरण और लेखक दिखाता है; क्लिक करने पर ब्राउज़र "
+"में खुलता है।"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows the thumbnail, title and channel below YouTube links; clicking opens "
 "it in the browser. Linux and Windows."
 msgstr ""
-"YouTube लिंक के नीचे थंबनेल, शीर्षक और चैनल दिखाता है; क्लिक करने पर ब्राउज़र में खुलता है। "
-"Linux और Windows।"
+"YouTube लिंक के नीचे थंबनेल, शीर्षक और चैनल दिखाता है; क्लिक करने पर "
+"ब्राउज़र में खुलता है। Linux और Windows।"
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
 "Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
 "VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 msgstr ""
-"संगीत चलते समय आपके संपर्कों को ♫ कलाकार - गाना दिखाता है (Spotify, ब्राउज़र, VLC, "
-"Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...)। XMPP।"
+"संगीत चलते समय आपके संपर्कों को ♫ कलाकार - गाना दिखाता है (Spotify, "
+"ब्राउज़र, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...)। XMPP।"
 
 #: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
@@ -210,8 +210,8 @@ msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
-"Telegram आमंत्रण नहीं भेजता: संपर्क आपकी पता पुस्तिका में सहेजा जाता है और उसे यह संदेश "
-"मिलता है, ताकि वह आपको अपनी पुस्तिका में जोड़ सके।"
+"Telegram आमंत्रण नहीं भेजता: संपर्क आपकी पता पुस्तिका में सहेजा जाता है और "
+"उसे यह संदेश मिलता है, ताकि वह आपको अपनी पुस्तिका में जोड़ सके।"
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
@@ -221,7 +221,8 @@ msgstr "दो-चरणीय सत्यापन पासवर्ड (य�
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
-msgstr "देश कोड के साथ फ़ोन नंबर (+919812345678) या Telegram @उपयोगकर्ता-नाम लिखें"
+msgstr ""
+"देश कोड के साथ फ़ोन नंबर (+919812345678) या Telegram @उपयोगकर्ता-नाम लिखें"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
@@ -342,7 +343,8 @@ msgstr "फ़ोन"
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr "Telegram फिर से प्रयास करने से पहले %d मिनट प्रतीक्षा करने को कहता है।"
+msgstr ""
+"Telegram फिर से प्रयास करने से पहले %d मिनट प्रतीक्षा करने को कहता है।"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
@@ -363,11 +365,11 @@ msgstr "Telegram ने फ़ाइल नहीं भेजी"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
-"Telegram को प्रोग्राम की कुंजियाँ (api_id और api_hash) चाहिए। उन्हें my.telegram.org "
-"से प्राप्त करें और %s में सहेजें"
+"Telegram को प्रोग्राम की कुंजियाँ (api_id और api_hash) चाहिए। उन्हें "
+"my.telegram.org से प्राप्त करें और %s में सहेजें"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -378,8 +380,8 @@ msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
 msgstr ""
-"Telegram ने अपने ऐप में आपको एक कोड भेजा है (अपना फ़ोन या दूसरा डिवाइस देखें)। उसे यहाँ "
-"लिखें:"
+"Telegram ने अपने ऐप में आपको एक कोड भेजा है (अपना फ़ोन या दूसरा डिवाइस "
+"देखें)। उसे यहाँ लिखें:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
@@ -422,8 +424,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"Telegram का उपयोग करने के लिए Telethon लाइब्रेरी स्थापित करें (पैकेज python3-"
-"telethon, या: pip install telethon)।"
+"Telegram का उपयोग करने के लिए Telethon लाइब्रेरी स्थापित करें (पैकेज "
+"python3-telethon, या: pip install telethon)।"
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -545,7 +547,8 @@ msgstr "वह नाम एक समूह या चैनल है, को�
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
-msgstr "वह नंबर Telegram का उपयोग नहीं करता (या दूसरों को नंबर से खोजने नहीं देता)"
+msgstr ""
+"वह नंबर Telegram का उपयोग नहीं करता (या दूसरों को नंबर से खोजने नहीं देता)"
 
 #: e3/telegram/Worker.py
 #, python-format
@@ -593,30 +596,33 @@ msgstr "कोई स्पीकर नहीं मिला"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
-msgstr "इस समूह में कोई वीडियो चैट नहीं है। केवल इसके व्यवस्थापक ही इसे शुरू कर सकते हैं।"
+msgstr ""
+"इस समूह में कोई वीडियो चैट नहीं है। केवल इसके व्यवस्थापक ही इसे शुरू कर सकते"
+" हैं।"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
 msgstr ""
-"एक ऐसे डिवाइस से संदेश आया जिस पर आप भरोसा नहीं करते; उसे नहीं दिखाया गया। आप इसे "
-"डिवाइस फ़िंगरप्रिंट विंडो में बदल सकते हैं।"
+"एक ऐसे डिवाइस से संदेश आया जिस पर आप भरोसा नहीं करते; उसे नहीं दिखाया गया। "
+"आप इसे डिवाइस फ़िंगरप्रिंट विंडो में बदल सकते हैं।"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
-"एक OMEMO एन्क्रिप्टेड संदेश आया; एन्क्रिप्टेड संदेश पढ़ने के लिए slixmpp-omemo स्थापित करें।"
+"एक OMEMO एन्क्रिप्टेड संदेश आया; एन्क्रिप्टेड संदेश पढ़ने के लिए slixmpp-"
+"omemo स्थापित करें।"
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
-"एक एन्क्रिप्टेड संदेश आया जिसे यह डिवाइस नहीं पढ़ सकता (यह इसके लिए एन्क्रिप्ट नहीं किया "
-"गया था)।"
+"एक एन्क्रिप्टेड संदेश आया जिसे यह डिवाइस नहीं पढ़ सकता (यह इसके लिए "
+"एन्क्रिप्ट नहीं किया गया था)।"
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
@@ -664,8 +670,8 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
-"संदेश नहीं भेजा गया: %s के पास OMEMO एन्क्रिप्शन वाला कोई डिवाइस नहीं है। बिना "
-"एन्क्रिप्शन के भेजने के लिए इस संपर्क के लिए एन्क्रिप्शन बंद करें।"
+"संदेश नहीं भेजा गया: %s के पास OMEMO एन्क्रिप्शन वाला कोई डिवाइस नहीं है। "
+"बिना एन्क्रिप्शन के भेजने के लिए इस संपर्क के लिए एन्क्रिप्शन बंद करें।"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -673,24 +679,25 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"संदेश नहीं भेजा गया: %s के पास OMEMO एन्क्रिप्शन वाला कोई डिवाइस नहीं है। बिना "
-"एन्क्रिप्शन के भेजने के लिए इस रूम के लिए एन्क्रिप्शन बंद करें।"
+"संदेश नहीं भेजा गया: %s के पास OMEMO एन्क्रिप्शन वाला कोई डिवाइस नहीं है। "
+"बिना एन्क्रिप्शन के भेजने के लिए इस रूम के लिए एन्क्रिप्शन बंद करें।"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
-"संदेश नहीं भेजा गया: इस संपर्क के लिए एन्क्रिप्शन चालू है लेकिन OMEMO उपलब्ध नहीं है "
-"(slixmpp-omemo स्थापित करें, या इस संपर्क के लिए एन्क्रिप्शन बंद करें)।"
+"संदेश नहीं भेजा गया: इस संपर्क के लिए एन्क्रिप्शन चालू है लेकिन OMEMO उपलब्ध"
+" नहीं है (slixmpp-omemo स्थापित करें, या इस संपर्क के लिए एन्क्रिप्शन बंद "
+"करें)।"
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
-"संदेश नहीं भेजा गया: इस रूम के लिए एन्क्रिप्शन चालू है लेकिन OMEMO उपलब्ध नहीं है (slixmpp-"
-"omemo स्थापित करें, या इस रूम के लिए एन्क्रिप्शन बंद करें)।"
+"संदेश नहीं भेजा गया: इस रूम के लिए एन्क्रिप्शन चालू है लेकिन OMEMO उपलब्ध "
+"नहीं है (slixmpp-omemo स्थापित करें, या इस रूम के लिए एन्क्रिप्शन बंद करें)।"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -699,26 +706,29 @@ msgstr "संदेश नहीं भेजा गया: इसे एन्
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
-"संदेश नहीं भेजा गया: एक नया डिवाइस है जिसके बारे में आपने अभी तक निर्णय नहीं लिया है (ताले "
-"के मेनू में डिवाइस फ़िंगरप्रिंट देखें)।"
+"संदेश नहीं भेजा गया: एक नया डिवाइस है जिसके बारे में आपने अभी तक निर्णय नहीं"
+" लिया है (ताले के मेनू में डिवाइस फ़िंगरप्रिंट देखें)।"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
-msgstr "संदेश नहीं भेजा गया: रूम में कोई और नहीं है जिसके लिए इसे एन्क्रिप्ट किया जा सके।"
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
+msgstr ""
+"संदेश नहीं भेजा गया: रूम में कोई और नहीं है जिसके लिए इसे एन्क्रिप्ट किया जा"
+" सके।"
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
-"संदेश नहीं भेजा गया: यह रूम OMEMO एन्क्रिप्शन की अनुमति नहीं देता (इसे केवल-सदस्य होना "
-"चाहिए और प्रतिभागियों के वास्तविक पते दिखाने चाहिए)। बिना एन्क्रिप्शन के भेजने के लिए इस "
-"रूम के लिए एन्क्रिप्शन बंद करें।"
+"संदेश नहीं भेजा गया: यह रूम OMEMO एन्क्रिप्शन की अनुमति नहीं देता (इसे केवल-"
+"सदस्य होना चाहिए और प्रतिभागियों के वास्तविक पते दिखाने चाहिए)। बिना "
+"एन्क्रिप्शन के भेजने के लिए इस रूम के लिए एन्क्रिप्शन बंद करें।"
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
@@ -824,13 +834,17 @@ msgstr "इसे समूह में सभी के लिए हटा �
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
-msgstr "इस संपर्क के लिए OMEMO एन्क्रिप्शन बंद किया गया: संदेश बिना एन्क्रिप्शन के भेजे जाएँगे।"
+msgstr ""
+"इस संपर्क के लिए OMEMO एन्क्रिप्शन बंद किया गया: संदेश बिना एन्क्रिप्शन के "
+"भेजे जाएँगे।"
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
-msgstr "इस रूम के लिए OMEMO एन्क्रिप्शन बंद किया गया: संदेश बिना एन्क्रिप्शन के भेजे जाएँगे।"
+msgstr ""
+"इस रूम के लिए OMEMO एन्क्रिप्शन बंद किया गया: संदेश बिना एन्क्रिप्शन के भेजे"
+" जाएँगे।"
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
@@ -852,23 +866,22 @@ msgstr "उन्हें समूह में सभी के लिए ह
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
-"इस रूम को OMEMO से एन्क्रिप्ट नहीं किया जा सकता। OMEMO हर व्यक्ति के डिवाइसों के लिए "
-"एन्क्रिप्ट करता है, इसलिए रूम केवल-सदस्य होना चाहिए और प्रतिभागियों के वास्तविक पते "
-"दिखाने चाहिए (गैर-अनाम)। रूम का स्वामी इसे रूम सेटिंग्स में बदल सकता है।"
+"इस रूम को OMEMO से एन्क्रिप्ट नहीं किया जा सकता। OMEMO हर व्यक्ति के "
+"डिवाइसों के लिए एन्क्रिप्ट करता है, इसलिए रूम केवल-सदस्य होना चाहिए और "
+"प्रतिभागियों के वास्तविक पते दिखाने चाहिए (गैर-अनाम)। रूम का स्वामी इसे रूम "
+"सेटिंग्स में बदल सकता है।"
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"बातचीत को OMEMO से एन्क्रिप्ट करने के लिए slixmpp-omemo स्थापित करें और Chac Mool TL "
-"को फिर से शुरू करें:\n"
+"बातचीत को OMEMO से एन्क्रिप्ट करने के लिए slixmpp-omemo स्थापित करें और Chac Mool TL को फिर से शुरू करें:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -966,8 +979,8 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
-"हर लिंक पूर्वावलोकन (YouTube, TikTok, X, Telegram) पर लागू होता है। थंबनेल के बिना "
-"केवल शीर्षक और लेखक दिखाए जाते हैं। यह नए संदेशों पर लागू होता है।"
+"हर लिंक पूर्वावलोकन (YouTube, TikTok, X, Telegram) पर लागू होता है। थंबनेल "
+"के बिना केवल शीर्षक और लेखक दिखाए जाते हैं। यह नए संदेशों पर लागू होता है।"
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
@@ -1056,8 +1069,8 @@ msgstr "कोई चित्र चयनित नहीं"
 msgid "OK"
 msgstr "ठीक है"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "हटाएँ"
 
@@ -1371,9 +1384,9 @@ msgid ""
 "and their closing tags ([$/b]...)."
 msgstr ""
 "उपलब्ध फ़ील्ड: नामों के लिए [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] "
-"[$STATUS] [$LAST_SEEN] [$BLOCKED] [$NL], समूहों के लिए [$NAME] [$ONLINE_COUNT] "
-"[$TOTAL_COUNT]; प्रारूपण [$b] [$i] [$small] [$COLOR=#rrggbb] और उनके समापन टैग "
-"([$/b]...) से करें।"
+"[$STATUS] [$LAST_SEEN] [$BLOCKED] [$NL], समूहों के लिए [$NAME] "
+"[$ONLINE_COUNT] [$TOTAL_COUNT]; प्रारूपण [$b] [$i] [$small] [$COLOR=#rrggbb]"
+" और उनके समापन टैग ([$/b]...) से करें।"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
@@ -1544,8 +1557,8 @@ msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
-"GIF खोज अक्षम है या उसकी कोई API कुंजी नहीं है। आप इसे प्राथमिकताएँ, सामान्य में सेट कर "
-"सकते हैं।"
+"GIF खोज अक्षम है या उसकी कोई API कुंजी नहीं है। आप इसे प्राथमिकताएँ, सामान्य"
+" में सेट कर सकते हैं।"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
@@ -1555,7 +1568,7 @@ msgstr "शामिल हों"
 msgid "Load older messages"
 msgstr "पुराने संदेश लोड करें"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "लोड हो रहा है..."
 
@@ -1711,24 +1724,26 @@ msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
-"इस रूम के लिए एन्क्रिप्शन चालू है लेकिन रूम अब इसकी अनुमति नहीं देता: संदेश नहीं भेजे जाएँगे। "
-"इस रूम के लिए एन्क्रिप्शन बंद करने के लिए क्लिक करें।"
+"इस रूम के लिए एन्क्रिप्शन चालू है लेकिन रूम अब इसकी अनुमति नहीं देता: संदेश "
+"नहीं भेजे जाएँगे। इस रूम के लिए एन्क्रिप्शन बंद करने के लिए क्लिक करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
-"एन्क्रिप्शन आवश्यक है लेकिन इस संपर्क के पास OMEMO एन्क्रिप्शन नहीं है: संदेश नहीं भेजे जाएँगे। "
-"इस संपर्क के लिए एन्क्रिप्शन बंद करने के लिए क्लिक करें।"
+"एन्क्रिप्शन आवश्यक है लेकिन इस संपर्क के पास OMEMO एन्क्रिप्शन नहीं है: "
+"संदेश नहीं भेजे जाएँगे। इस संपर्क के लिए एन्क्रिप्शन बंद करने के लिए क्लिक "
+"करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
-"इस संपर्क के लिए एन्क्रिप्शन आवश्यक है लेकिन OMEMO उपलब्ध नहीं है: संदेश नहीं भेजे जाएँगे। "
-"slixmpp-omemo स्थापित करें या एन्क्रिप्शन बंद करने के लिए क्लिक करें।"
+"इस संपर्क के लिए एन्क्रिप्शन आवश्यक है लेकिन OMEMO उपलब्ध नहीं है: संदेश "
+"नहीं भेजे जाएँगे। slixmpp-omemo स्थापित करें या एन्क्रिप्शन बंद करने के लिए "
+"क्लिक करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
@@ -1770,14 +1785,17 @@ msgstr "सदस्य"
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
-msgstr "संदेश बिना एन्क्रिप्शन के भेजे जाते हैं। OMEMO एन्क्रिप्शन चालू करने के लिए क्लिक करें।"
+msgstr ""
+"संदेश बिना एन्क्रिप्शन के भेजे जाते हैं। OMEMO एन्क्रिप्शन चालू करने के लिए "
+"क्लिक करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
 msgstr ""
-"इस रूम के संदेश बिना एन्क्रिप्शन के भेजे जाते हैं। OMEMO एन्क्रिप्शन चालू करने के लिए क्लिक करें।"
+"इस रूम के संदेश बिना एन्क्रिप्शन के भेजे जाते हैं। OMEMO एन्क्रिप्शन चालू "
+"करने के लिए क्लिक करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
@@ -1797,11 +1815,13 @@ msgstr "OMEMO एन्क्रिप्शन उपलब्ध नहीं 
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
-msgstr "इस रूम के लिए OMEMO एन्क्रिप्शन चालू है। इसे बंद करने के लिए क्लिक करें।"
+msgstr ""
+"इस रूम के लिए OMEMO एन्क्रिप्शन चालू है। इसे बंद करने के लिए क्लिक करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
-msgstr "OMEMO एन्क्रिप्शन चालू है। इस संपर्क के लिए इसे बंद करने के लिए क्लिक करें।"
+msgstr ""
+"OMEMO एन्क्रिप्शन चालू है। इस संपर्क के लिए इसे बंद करने के लिए क्लिक करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1885,11 +1905,11 @@ msgstr "अवतार दिखाएँ"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
-"संपर्क और आपके चित्र वाला साइड पैनल। समूह बातचीत में यह प्रतिभागियों की सूची उनकी स्थिति "
-"के साथ दिखाता है।"
+"संपर्क और आपके चित्र वाला साइड पैनल। समूह बातचीत में यह प्रतिभागियों की सूची"
+" उनकी स्थिति के साथ दिखाता है।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1897,19 +1917,21 @@ msgstr "स्थिति:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
-"इस संपर्क के पास OMEMO एन्क्रिप्शन नहीं है: संदेश उसके बिना भेजे जाते हैं। फिर भी एन्क्रिप्शन "
-"आवश्यक करने के लिए क्लिक करें।"
+"इस संपर्क के पास OMEMO एन्क्रिप्शन नहीं है: संदेश उसके बिना भेजे जाते हैं। "
+"फिर भी एन्क्रिप्शन आवश्यक करने के लिए क्लिक करें।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
-"यह रूम OMEMO एन्क्रिप्शन की अनुमति नहीं देता: इसे केवल-सदस्य होना चाहिए और प्रतिभागियों "
-"के वास्तविक पते दिखाने चाहिए। संदेश बिना एन्क्रिप्शन के भेजे जाते हैं।"
+"यह रूम OMEMO एन्क्रिप्शन की अनुमति नहीं देता: इसे केवल-सदस्य होना चाहिए और "
+"प्रतिभागियों के वास्तविक पते दिखाने चाहिए। संदेश बिना एन्क्रिप्शन के भेजे "
+"जाते हैं।"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
@@ -2119,11 +2141,11 @@ msgstr "उपनाम सेट करें"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
-"इन लोगों ने आपको अपनी संपर्क सूची में जोड़ा है। उन्हें चिह्नित करें जिन्हें आप अपनी सूची में "
-"जोड़ना चाहते हैं:"
+"इन लोगों ने आपको अपनी संपर्क सूची में जोड़ा है। उन्हें चिह्नित करें जिन्हें "
+"आप अपनी सूची में जोड़ना चाहते हैं:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
@@ -2132,11 +2154,11 @@ msgstr "यह विंडो अभी %s के Qt संस्करण म�
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
-"कोड दिखाने के लिए qrcode लाइब्रेरी स्थापित करें (पैकेज python3-qrcode, या: pip "
-"install qrcode)।"
+"कोड दिखाने के लिए qrcode लाइब्रेरी स्थापित करें (पैकेज python3-qrcode, या: "
+"pip install qrcode)।"
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
@@ -2571,7 +2593,8 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
-"समूह बन गया, लेकिन इन लोगों को उनकी गोपनीयता सेटिंग्स के कारण नहीं जोड़ा जा सका: %s"
+"समूह बन गया, लेकिन इन लोगों को उनकी गोपनीयता सेटिंग्स के कारण नहीं जोड़ा जा "
+"सका: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
@@ -2586,12 +2609,12 @@ msgstr "%s (यह डिवाइस)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
-"एक संदेश नहीं भेजा गया: एक नया डिवाइस है जिसके बारे में आपने अभी तक निर्णय नहीं लिया है। "
-"उसका फ़िंगरप्रिंट जाँचें और उसे सत्यापित (या अविश्वसनीय) के रूप में चिह्नित करें, फिर संदेश फिर "
-"से भेजें।"
+"एक संदेश नहीं भेजा गया: एक नया डिवाइस है जिसके बारे में आपने अभी तक निर्णय "
+"नहीं लिया है। उसका फ़िंगरप्रिंट जाँचें और उसे सत्यापित (या अविश्वसनीय) के "
+"रूप में चिह्नित करें, फिर संदेश फिर से भेजें।"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2601,10 +2624,11 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
-"हर फ़िंगरप्रिंट की तुलना उस डिवाइस द्वारा दिखाए गए फ़िंगरप्रिंट से करें (Conversations, "
-"Gajim, Dino या Monal में: संपर्क विवरण या OMEMO सेटिंग्स में)। यदि वे मेल खाते हैं, तो उसे "
-"सत्यापित के रूप में चिह्नित करें। किसी संपर्क का एक डिवाइस सत्यापित करने के बाद, उस संपर्क "
-"के नए डिवाइसों पर अपने आप भरोसा नहीं किया जाता: पहले आपसे पूछा जाएगा।"
+"हर फ़िंगरप्रिंट की तुलना उस डिवाइस द्वारा दिखाए गए फ़िंगरप्रिंट से करें "
+"(Conversations, Gajim, Dino या Monal में: संपर्क विवरण या OMEMO सेटिंग्स "
+"में)। यदि वे मेल खाते हैं, तो उसे सत्यापित के रूप में चिह्नित करें। किसी "
+"संपर्क का एक डिवाइस सत्यापित करने के बाद, उस संपर्क के नए डिवाइसों पर अपने "
+"आप भरोसा नहीं किया जाता: पहले आपसे पूछा जाएगा।"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2612,7 +2636,8 @@ msgstr "यह फ़िंगरप्रिंट कॉपी करें"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
-msgstr "डिवाइस प्राप्त नहीं हो सके। जाँचें कि आप कनेक्ट हैं और फिर से प्रयास करें।"
+msgstr ""
+"डिवाइस प्राप्त नहीं हो सके। जाँचें कि आप कनेक्ट हैं और फिर से प्रयास करें।"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
@@ -2638,11 +2663,11 @@ msgstr "सत्यापित के रूप में चिह्नि�
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
-"इस डिवाइस को सत्यापित के रूप में चिह्नित करें: ऐसा केवल यह जाँचने के बाद करें कि फ़िंगरप्रिंट "
-"वही है जो डिवाइस दिखाता है।"
+"इस डिवाइस को सत्यापित के रूप में चिह्नित करें: ऐसा केवल यह जाँचने के बाद "
+"करें कि फ़िंगरप्रिंट वही है जो डिवाइस दिखाता है।"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
@@ -2792,7 +2817,9 @@ msgstr "फ़ाइल स्थानांतरण"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
-msgstr "आइकन से आप विंडो खोल सकते हैं, अपनी स्थिति बदल सकते हैं या बाहर निकल सकते हैं।"
+msgstr ""
+"आइकन से आप विंडो खोल सकते हैं, अपनी स्थिति बदल सकते हैं या बाहर निकल सकते "
+"हैं।"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
@@ -2815,15 +2842,16 @@ msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
 msgstr ""
-"यदि आपके चुने गए रंग पर पाठ पढ़ना कठिन हो, तो उसे सफ़ेद या काले रंग में दिखाया जाता है।"
+"यदि आपके चुने गए रंग पर पाठ पढ़ना कठिन हो, तो उसे सफ़ेद या काले रंग में "
+"दिखाया जाता है।"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
-"यदि चिह्नित नहीं है, तो Enter नई पंक्ति जोड़ता है और संदेश भेजें बटन से या Ctrl+Enter से "
-"भेजे जाते हैं"
+"यदि चिह्नित नहीं है, तो Enter नई पंक्ति जोड़ता है और संदेश भेजें बटन से या "
+"Ctrl+Enter से भेजे जाते हैं"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
@@ -2853,7 +2881,9 @@ msgstr "बाएँ"
 msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
-msgstr "Luna विंडो को क्लासिक मैसेंजर के रंग देता है: बेज विंडो, नीला चयन और गोल बटन।"
+msgstr ""
+"Luna विंडो को क्लासिक मैसेंजर के रंग देता है: बेज विंडो, नीला चयन और गोल "
+"बटन।"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
@@ -3081,7 +3111,8 @@ msgstr "इसे पूर्ववत नहीं किया जा सक�
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
-msgstr "यह डेस्कटॉप प्रोग्रामों को नहीं बताता कि आप कितनी देर से निष्क्रिय हैं।"
+msgstr ""
+"यह डेस्कटॉप प्रोग्रामों को नहीं बताता कि आप कितनी देर से निष्क्रिय हैं।"
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
@@ -3106,7 +3137,8 @@ msgstr "अपडेट:"
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
-msgstr "सिस्टम सूचनाओं के बजाय Chac Mool TL के पॉप-अप (क्लासिक शैली) का उपयोग करें"
+msgstr ""
+"सिस्टम सूचनाओं के बजाय Chac Mool TL के पॉप-अप (क्लासिक शैली) का उपयोग करें"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
@@ -3150,12 +3182,18 @@ msgstr "चयन साफ़ करें"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "ऑडियो नहीं चलाया जा सका: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "एन्क्रिप्टेड फ़ाइल सहेजी नहीं जा सकी: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
-msgstr "एन्क्रिप्टेड फ़ाइल सहेजी नहीं जा सकी: एन्क्रिप्शन लाइब्रेरी मौजूद नहीं है"
+msgstr ""
+"एन्क्रिप्टेड फ़ाइल सहेजी नहीं जा सकी: एन्क्रिप्शन लाइब्रेरी मौजूद नहीं है"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
@@ -3189,6 +3227,10 @@ msgid "More reactions..."
 msgstr "और प्रतिक्रियाएँ..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "चलाएँ"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "उद्धरण"
 
@@ -3216,6 +3258,10 @@ msgstr "चुनें"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "स्पॉइलर"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "रोकें"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3249,6 +3295,14 @@ msgstr "अपना संदेश सेट करने के लिए य
 msgid "Click here to set your nick name"
 msgstr "अपना उपनाम सेट करने के लिए यहाँ क्लिक करें"
 
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg इसे नहीं चला सका"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "ऑडियो चलाने के लिए ffmpeg आवश्यक है"
+
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
 msgstr "(रुका हुआ)"
@@ -3261,7 +3315,8 @@ msgstr "स्वचालित (जो भी चल रहा हो)"
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
-msgstr "अभी कोई प्लेयर नहीं मिला। अपना प्लेयर खोलें और कुछ चलाएँ, या उसका नाम लिखें।"
+msgstr ""
+"अभी कोई प्लेयर नहीं मिला। अपना प्लेयर खोलें और कुछ चलाएँ, या उसका नाम लिखें।"
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"

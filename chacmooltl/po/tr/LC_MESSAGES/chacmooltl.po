@@ -2,11 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
-"Last-Translator: İbrahim Çelik <ibrahimcelik89@gmail.com>; Claude "
-"(Anthropic) - machine translation of the new strings, needs review by a "
-"native speaker\n"
+"Last-Translator: İbrahim Çelik <ibrahimcelik89@gmail.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -132,7 +130,8 @@ msgid ""
 "users and posts); clicking opens it in the browser."
 msgstr ""
 "Herkese açık t.me bağlantılarının (kanallar, gruplar, kullanıcılar ve "
-"gönderiler) adını, resmini ve metnini gösterir; tıklayınca tarayıcıda açılır."
+"gönderiler) adını, resmini ve metnini gösterir; tıklayınca tarayıcıda "
+"açılır."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
@@ -223,8 +222,8 @@ msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
 msgstr ""
-"Ülke koduyla birlikte bir telefon numarası (+905321234567) veya bir Telegram "
-"@kullanıcıadı yazın"
+"Ülke koduyla birlikte bir telefon numarası (+905321234567) veya bir Telegram"
+" @kullanıcıadı yazın"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
@@ -366,11 +365,11 @@ msgstr "Telegram dosyayı göndermedi"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
-"Telegram'ın program anahtarlarına (api_id ve api_hash) ihtiyacı var. Bunları "
-"my.telegram.org adresinden alın ve şuraya kaydedin: %s"
+"Telegram'ın program anahtarlarına (api_id ve api_hash) ihtiyacı var. Bunları"
+" my.telegram.org adresinden alın ve şuraya kaydedin: %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
@@ -613,8 +612,8 @@ msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
-"OMEMO ile şifrelenmiş bir mesaj geldi; şifreli mesajları okumak için slixmpp-"
-"omemo kurun."
+"OMEMO ile şifrelenmiş bir mesaj geldi; şifreli mesajları okumak için "
+"slixmpp-omemo kurun."
 
 #: e3/xmpp/Worker.py
 msgid ""
@@ -684,8 +683,8 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "Mesaj gönderilmedi: bu kişi için şifreleme açık ama OMEMO kullanılamıyor "
 "(slixmpp-omemo kurun veya bu kişi için şifrelemeyi kapatın)."
@@ -705,21 +704,22 @@ msgstr "Mesaj gönderilmedi: şifrelenemedi (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
 "Mesaj gönderilmedi: henüz karar vermediğiniz yeni bir cihaz var (kilit "
 "menüsündeki cihaz parmak izlerine bakın)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr "Mesaj gönderilmedi: odada şifrelenecek başka kimse yok."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
 "Mesaj gönderilmedi: bu oda OMEMO şifrelemesine izin vermiyor (yalnızca "
@@ -860,23 +860,22 @@ msgstr "Gruptaki herkes için silinecekler."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
-"Bu oda OMEMO ile şifrelenemez. OMEMO her kişinin cihazları için şifreler; bu "
-"yüzden oda yalnızca üyelere açık olmalı ve katılımcıların gerçek adreslerini "
-"göstermeli (anonim olmayan). Oda sahibi bunu oda ayarlarından değiştirebilir."
+"Bu oda OMEMO ile şifrelenemez. OMEMO her kişinin cihazları için şifreler; bu"
+" yüzden oda yalnızca üyelere açık olmalı ve katılımcıların gerçek "
+"adreslerini göstermeli (anonim olmayan). Oda sahibi bunu oda ayarlarından "
+"değiştirebilir."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"Konuşmaları OMEMO ile şifrelemek için slixmpp-omemo kurun ve Chac Mool TL'yi "
-"yeniden başlatın:\n"
+"Konuşmaları OMEMO ile şifrelemek için slixmpp-omemo kurun ve Chac Mool TL'yi yeniden başlatın:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -1103,8 +1102,8 @@ msgstr "Hiçbir resim seçilmedi"
 msgid "OK"
 msgstr "Tamam"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -1602,7 +1601,7 @@ msgstr "Katıl"
 msgid "Load older messages"
 msgstr "Eski mesajları yükle"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
@@ -1771,11 +1770,12 @@ msgstr ""
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "Bu kişi için şifreleme gerekli ama OMEMO kullanılamıyor: mesajlar "
-"GÖNDERİLMEYECEK. slixmpp-omemo kurun veya şifrelemeyi kapatmak için tıklayın."
+"GÖNDERİLMEYECEK. slixmpp-omemo kurun veya şifrelemeyi kapatmak için "
+"tıklayın."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
@@ -1934,8 +1934,8 @@ msgstr "Avatarı göster"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
 "Kişinin ve sizin resminizin bulunduğu yan panel. Grup konuşmalarında "
 "katılımcı listesini durumlarıyla birlikte gösterir."
@@ -1946,8 +1946,8 @@ msgstr "Durum:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
 "Bu kişinin OMEMO şifrelemesi yok: mesajlar şifresiz gönderiliyor. Yine de "
 "şifreleme istemek için tıklayın."
@@ -1955,10 +1955,12 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
 "Bu oda OMEMO şifrelemesine izin vermiyor: yalnızca üyelere açık olmalı ve "
-"katılımcıların gerçek adreslerini göstermeli. Mesajlar şifresiz gönderiliyor."
+"katılımcıların gerçek adreslerini göstermeli. Mesajlar şifresiz "
+"gönderiliyor."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
@@ -2168,8 +2170,8 @@ msgstr "Takma ad ekle"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
 "Bu kişiler sizi kişi listelerine ekledi. Kendi listenize eklemek "
 "istediklerinizi işaretleyin:"
@@ -2181,8 +2183,8 @@ msgstr "Bu pencere %s programının Qt sürümünde henüz yok."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
 "Kodu göstermek için qrcode kütüphanesini kurun (python3-qrcode paketi veya: "
 "pip install qrcode)."
@@ -2635,8 +2637,8 @@ msgstr "%s (bu cihaz)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
 "Bir mesaj gönderilmedi: henüz karar vermediğiniz yeni bir cihaz var. Parmak "
 "izini kontrol edip doğrulanmış (veya güvenilmez) olarak işaretleyin, "
@@ -2688,8 +2690,8 @@ msgstr "Doğrulanmış olarak işaretle"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
 "Bu cihazı doğrulanmış olarak işaretleyin: bunu yalnızca parmak izinin "
 "cihazın gösterdiğiyle aynı olduğunu kontrol ettikten sonra yapın."
@@ -3207,6 +3209,11 @@ msgstr "Seçimi temizle"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "Ses oynatılamadı: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "Şifreli dosya kaydedilemedi: %s"
 
@@ -3246,6 +3253,10 @@ msgid "More reactions..."
 msgstr "Daha fazla tepki..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "Oynat"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "Alıntı"
 
@@ -3273,6 +3284,10 @@ msgstr "Seç"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "Spoiler"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "Durdur"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3305,6 +3320,14 @@ msgstr "İletinizi ayarlamak için buraya tıklayın"
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Görüntü adınızı değiştirmek için tıklayın"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg bunu oynatamadı"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "Ses oynatmak için ffmpeg gerekli"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

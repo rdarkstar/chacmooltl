@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 19:26-0600\n"
 "Last-Translator: Claude (Anthropic) - machine translation, needs review by a native speaker\n"
 "Language-Team: hebrew <LL@li.org>\n"
@@ -1563,7 +1563,7 @@ msgstr "הצטרפות"
 msgid "Load older messages"
 msgstr "טעינת הודעות ישנות יותר"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "טוען..."
 
@@ -3160,6 +3160,11 @@ msgstr "ניקוי הבחירה"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "לא ניתן היה להשמיע את השמע: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "לא ניתן היה לשמור את הקובץ המוצפן: %s"
 
@@ -3199,6 +3204,10 @@ msgid "More reactions..."
 msgstr "תגובות נוספות..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "השמעה"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "ציטוט"
 
@@ -3226,6 +3235,10 @@ msgstr "בחירה"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "ספוילר"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "עצירה"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3258,6 +3271,14 @@ msgstr "יש ללחוץ כאן כדי להגדיר את ההודעה שלך"
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "יש ללחוץ כאן כדי לשנות את הכינוי שלך"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg לא הצליח להשמיע אותו"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "נדרש ffmpeg כדי להשמיע שמע"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"

@@ -40,6 +40,7 @@ PREVIEW_TEXT_W = 240
 
 
 SPOILER = '#9aa0a6'     # el color del bloque que tapa un spoiler
+VOICE_RE = re.compile(r'<a href="(tgfile://[^"]+)"')
 SPOILER_RE = re.compile(r'<a href="(tgspoiler:[^"]+)"[^>]*>(.*?)</a>', re.S)
 
 
@@ -199,6 +200,10 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         self._bubbles = []        # cómo pintar cada tabla de la conversación
         self._side = BUBBLE_SIDE
 
+        self._has_audio = False   # hay audios que se tocan aquí
+        from . import voice
+        voice.player().changed.connect(self._on_voice_changed)
+
         self._render_timer = QTimer(self)
         self._render_timer.setSingleShot(True)
         self._render_timer.setInterval(20)
@@ -277,6 +282,35 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                 'background-color: %s">%s</a>' % (href, SPOILER, SPOILER,
                                                   inner)
         return SPOILER_RE.sub(replace, html)
+
+    def _voice(self, html):
+        '''antes del enlace para bajar un mensaje de voz (o audio), el
+        botón para oírlo aquí mismo: «▶ Reproducir», o «■ Detener» si es
+        el que suena'''
+        if 'tgfile://' not in html:
+            return html
+        from . import voice
+        player = voice.player()
+
+        def replace(match):
+            url = match.group(1)
+            if not voice.is_audio_link(url):
+                return match.group(0)
+            self._has_audio = True
+            if not player.is_current(url):
+                label = '&#9654; ' + utils.escape(_('Play'))
+            elif player.loading:
+                label = '&#8987; ' + utils.escape(_('Loading...'))
+            else:
+                label = '&#9632; ' + utils.escape(_('Stop'))
+            return '<a href="%s%s" style="text-decoration: none"><b>%s</b>' \
+                '</a>&nbsp;&nbsp;%s' % (voice.PREFIX, url, label,
+                                         match.group(0))
+        return VOICE_RE.sub(replace, html)
+
+    def _on_voice_changed(self, _url):
+        if self._has_audio:
+            self._schedule_render(False)
 
     def _with_reply_header(self, html, msg):
         '''el mensaje al que responde (o «Reenviado de ...»), dentro de la
@@ -886,7 +920,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             for index, entry in enumerate(self._entries):
                 parts.append(self._bubble_entry(index, entry, dim, group))
         for entry in self._entries if not bubbles else ():
-            html = self._spoilers(entry.html)
+            html = self._voice(self._spoilers(entry.html))
             if entry.receipt_key is not None:
                 mark = self._receipt_html(entry)
                 if mark:
@@ -973,12 +1007,12 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             # texto en un color que sí, sin los colores del mensaje (ni la
             # negrita de la letra elegida, en las tuyas)
             dim = forced['dim']
-            source = entry.html
+            source = self._voice(entry.html)
             if entry.kind == 'out':
                 source = _unstyle(source)
             source = _recolor(source, forced['link'])
         else:
-            source = entry.html
+            source = self._voice(entry.html)
         source = self._spoilers(source)
         html = self._bubble_html(entry, source, dim, group)
         content = anchor + html + ''.join(entry.extra) + \
@@ -1165,6 +1199,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         if link.startswith('tgreact:'):
             self._on_reaction_clicked(link)
             return
+        if link.startswith('tgplay:'):
+            self._play_voice(link[len('tgplay:'):])
+            return
         if link.startswith('tgspoiler:'):
             # destapar (como en Telegram: un clic y queda visible)
             self._revealed.add(link)
@@ -1174,6 +1211,17 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             self._save_protocol_file(link)
             return
         gui.base.Desktop.open(link)
+
+    def _play_voice(self, url):
+        '''toca (o detiene) un mensaje de voz aquí mismo'''
+        from . import voice
+        player = voice.player()
+        if not getattr(player, '_error_hooked', False):
+            import extension
+            player.failed.connect(lambda error: extension.get_default(
+                'dialog').error(_('Could not play the audio: %s') % error))
+            player._error_hooked = True
+        player.toggle(url)
 
     def _save_protocol_file(self, link):
         '''imagen o archivo de Telegram: se baja completo a la carpeta de

@@ -2,10 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 20:20-0600\n"
+"POT-Creation-Date: 2026-12-30 12:37-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
-"Last-Translator: Bas Duineveld <basduineveld@gmail.com>; Claude (Anthropic) "
-"- machine translation of the new strings, needs review by a native speaker\n"
+"Last-Translator: Bas Duineveld <basduineveld@gmail.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Dutch <LL@li.org>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
@@ -20,8 +19,7 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
-"Er is een nieuwe versie van %(name)s beschikbaar: %(new)s (je hebt "
-"%(current)s).\n"
+"Er is een nieuwe versie van %(name)s beschikbaar: %(new)s (je hebt %(current)s).\n"
 "\n"
 "Downloadpagina openen?"
 
@@ -125,8 +123,8 @@ msgid ""
 "Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
 "It does not touch links, GIFs or commands."
 msgstr ""
-"Maakt de eerste letter van je verzonden berichten een hoofdletter (ook na "
-"¿ of ¡). Links, GIF's en opdrachten blijven ongewijzigd."
+"Maakt de eerste letter van je verzonden berichten een hoofdletter (ook na ¿ "
+"of ¡). Links, GIF's en opdrachten blijven ongewijzigd."
 
 #: e3/common/plugin_meta_strings.py
 msgid ""
@@ -165,8 +163,8 @@ msgid ""
 "Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
 "VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 msgstr ""
-"Toont ♫ Artiest - Nummer aan je contacten terwijl er muziek speelt (Spotify, "
-"browser, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+"Toont ♫ Artiest - Nummer aan je contacten terwijl er muziek speelt (Spotify,"
+" browser, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
 
 #: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
@@ -225,8 +223,8 @@ msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
 msgstr ""
-"Typ een telefoonnummer met landcode (+31612345678) of een Telegram-"
-"@gebruikersnaam"
+"Typ een telefoonnummer met landcode (+31612345678) of een "
+"Telegram-@gebruikersnaam"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
@@ -347,7 +345,8 @@ msgstr "Telefoon"
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr "Telegram vraagt %d minuten te wachten voordat je het opnieuw probeert."
+msgstr ""
+"Telegram vraagt %d minuten te wachten voordat je het opnieuw probeert."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
@@ -368,8 +367,8 @@ msgstr "Telegram heeft het bestand niet verzonden"
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
 "Telegram heeft de programmasleutels nodig (api_id en api_hash). Haal ze op "
 "via my.telegram.org en sla ze op in %s"
@@ -429,8 +428,8 @@ msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
-"Installeer de bibliotheek Telethon om Telegram te gebruiken (pakket python3-"
-"telethon, of: pip install telethon)."
+"Installeer de bibliotheek Telethon om Telegram te gebruiken (pakket "
+"python3-telethon, of: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
@@ -692,8 +691,8 @@ msgstr ""
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
 "Het bericht is niet verzonden: versleuteling staat aan voor dit contact, "
 "maar OMEMO is niet beschikbaar (installeer slixmpp-omemo of schakel "
@@ -715,23 +714,24 @@ msgstr "Het bericht is niet verzonden: het kon niet worden versleuteld (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
-"Het bericht is niet verzonden: er is een nieuw apparaat waarover je nog niet "
-"hebt beslist (zie de apparaatvingerafdrukken in het menu van het slot)."
+"Het bericht is niet verzonden: er is een nieuw apparaat waarover je nog niet"
+" hebt beslist (zie de apparaatvingerafdrukken in het menu van het slot)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr ""
-"Het bericht is niet verzonden: er is niemand anders in de ruimte om het voor "
-"te versleutelen."
+"Het bericht is niet verzonden: er is niemand anders in de ruimte om het voor"
+" te versleutelen."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
 "Het bericht is niet verzonden: deze ruimte staat geen OMEMO-versleuteling "
@@ -875,24 +875,22 @@ msgstr "Ze worden voor iedereen in de groep verwijderd."
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
-"Deze ruimte kan niet met OMEMO worden versleuteld. OMEMO versleutelt voor de "
-"apparaten van iedere persoon, dus de ruimte moet alleen voor leden zijn en "
-"de echte adressen van de deelnemers tonen (niet anoniem). De eigenaar van de "
-"ruimte kan dat in de ruimte-instellingen wijzigen."
+"Deze ruimte kan niet met OMEMO worden versleuteld. OMEMO versleutelt voor de"
+" apparaten van iedere persoon, dus de ruimte moet alleen voor leden zijn en "
+"de echte adressen van de deelnemers tonen (niet anoniem). De eigenaar van de"
+" ruimte kan dat in de ruimte-instellingen wijzigen."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
-"Installeer slixmpp-omemo en start Chac Mool TL opnieuw om gesprekken met "
-"OMEMO te versleutelen:\n"
+"Installeer slixmpp-omemo en start Chac Mool TL opnieuw om gesprekken met OMEMO te versleutelen:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 
@@ -1114,8 +1112,8 @@ msgstr "Geen afbeelding geselecteerd"
 msgid "OK"
 msgstr "OK"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -1613,7 +1611,7 @@ msgstr "Deelnemen"
 msgid "Load older messages"
 msgstr "Oudere berichten laden"
 
-#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
+#: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py gui/qt6ui/TextBox.py
 msgid "Loading..."
 msgstr "Laden..."
 
@@ -1769,9 +1767,9 @@ msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
-"Versleuteling staat aan voor deze ruimte, maar de ruimte staat het niet meer "
-"toe: berichten worden NIET verzonden. Klik om versleuteling uit te schakelen "
-"voor deze ruimte."
+"Versleuteling staat aan voor deze ruimte, maar de ruimte staat het niet meer"
+" toe: berichten worden NIET verzonden. Klik om versleuteling uit te "
+"schakelen voor deze ruimte."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
@@ -1779,13 +1777,13 @@ msgid ""
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
 "Versleuteling is vereist, maar dit contact heeft geen OMEMO-versleuteling: "
-"berichten worden NIET verzonden. Klik om versleuteling uit te schakelen voor "
-"dit contact."
+"berichten worden NIET verzonden. Klik om versleuteling uit te schakelen voor"
+" dit contact."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
 "Versleuteling is vereist voor dit contact, maar OMEMO is niet beschikbaar: "
 "berichten worden NIET verzonden. Installeer slixmpp-omemo of klik om "
@@ -1951,8 +1949,8 @@ msgstr "Toon schermafbeelding"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
 "Zijpaneel met de afbeelding van het contact en die van jou. In "
 "groepsgesprekken toont het de deelnemerslijst met hun status."
@@ -1963,8 +1961,8 @@ msgstr "Status:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
 "Dit contact heeft geen OMEMO-versleuteling: berichten worden zonder "
 "verzonden. Klik om toch versleuteling te vereisen."
@@ -1972,7 +1970,8 @@ msgstr ""
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
 "Deze ruimte staat geen OMEMO-versleuteling toe: ze moet alleen voor leden "
 "zijn en de echte adressen van de deelnemers tonen. Berichten worden "
@@ -2186,11 +2185,11 @@ msgstr "Weergavenaam instellen"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
-"Deze mensen hebben je aan hun contactenlijst toegevoegd. Vink aan wie je aan "
-"de jouwe wilt toevoegen:"
+"Deze mensen hebben je aan hun contactenlijst toegevoegd. Vink aan wie je aan"
+" de jouwe wilt toevoegen:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
@@ -2199,11 +2198,11 @@ msgstr "Dit venster is nog niet beschikbaar in de Qt-versie van %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
-"Installeer de bibliotheek qrcode om de code te tonen (pakket python3-qrcode, "
-"of: pip install qrcode)."
+"Installeer de bibliotheek qrcode om de code te tonen (pakket python3-qrcode,"
+" of: pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
@@ -2259,7 +2258,8 @@ msgstr "Wijzig sneltoets"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
-msgstr "Kan de emoticon niet toevoegen: het bestand is geen geldige afbeelding"
+msgstr ""
+"Kan de emoticon niet toevoegen: het bestand is geen geldige afbeelding"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
@@ -2425,7 +2425,8 @@ msgstr "Opgeslagen gesprekken verwijderen"
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
-msgstr "De gesprekken met %s die op deze computer zijn opgeslagen verwijderen?"
+msgstr ""
+"De gesprekken met %s die op deze computer zijn opgeslagen verwijderen?"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
@@ -2654,12 +2655,12 @@ msgstr "%s (dit apparaat)"
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
-"Een bericht is niet verzonden: er is een nieuw apparaat waarover je nog niet "
-"hebt beslist. Controleer de vingerafdruk en markeer het als geverifieerd (of "
-"als niet vertrouwd), en verzend het bericht dan opnieuw."
+"Een bericht is niet verzonden: er is een nieuw apparaat waarover je nog niet"
+" hebt beslist. Controleer de vingerafdruk en markeer het als geverifieerd "
+"(of als niet vertrouwd), en verzend het bericht dan opnieuw."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2671,9 +2672,9 @@ msgid ""
 msgstr ""
 "Vergelijk elke vingerafdruk met die op het apparaat zelf (in Conversations, "
 "Gajim, Dino of Monal: in de contactgegevens of de OMEMO-instellingen). Als "
-"ze overeenkomen, markeer het dan als geverifieerd. Nadat je een apparaat van "
-"een contact hebt geverifieerd, worden nieuwe apparaten van dat contact niet "
-"meer automatisch vertrouwd: er wordt je eerst gevraagd."
+"ze overeenkomen, markeer het dan als geverifieerd. Nadat je een apparaat van"
+" een contact hebt geverifieerd, worden nieuwe apparaten van dat contact niet"
+" meer automatisch vertrouwd: er wordt je eerst gevraagd."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
@@ -2709,8 +2710,8 @@ msgstr "Als geverifieerd markeren"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
 "Markeer dit apparaat als geverifieerd: doe dit alleen nadat je hebt "
 "gecontroleerd dat de vingerafdruk dezelfde is als die het apparaat toont."
@@ -2867,7 +2868,8 @@ msgstr "Bestandsoverdrachten"
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
 msgstr ""
-"Via het pictogram kun je het venster openen, je status wijzigen of afsluiten."
+"Via het pictogram kun je het venster openen, je status wijzigen of "
+"afsluiten."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
@@ -3067,7 +3069,8 @@ msgstr "Berichten verzenden"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr "GIF's en afbeeldingen die als link zijn verzonden in het gesprek tonen"
+msgstr ""
+"GIF's en afbeeldingen die als link zijn verzonden in het gesprek tonen"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
@@ -3232,6 +3235,11 @@ msgstr "Selectie wissen"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
+msgid "Could not play the audio: %s"
+msgstr "Kan de audio niet afspelen: %s"
+
+#: gui/qt6ui/TextBox.py
+#, python-format
 msgid "Could not save the encrypted file: %s"
 msgstr "Kan het versleutelde bestand niet opslaan: %s"
 
@@ -3273,6 +3281,10 @@ msgid "More reactions..."
 msgstr "Meer reacties..."
 
 #: gui/qt6ui/TextBox.py
+msgid "Play"
+msgstr "Afspelen"
+
+#: gui/qt6ui/TextBox.py
 msgid "Quote"
 msgstr "Citaat"
 
@@ -3300,6 +3312,10 @@ msgstr "Selecteren"
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
 msgstr "Spoiler"
+
+#: gui/qt6ui/TextBox.py
+msgid "Stop"
+msgstr "Stoppen"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
@@ -3332,6 +3348,14 @@ msgstr "Klik hier om uw persoonlijk bericht in te stellen"
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your nick name"
 msgstr "Klik hier om uw schermnaam in te stellen"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg could not play it"
+msgstr "ffmpeg kon het niet afspelen"
+
+#: gui/qt6ui/voice.py
+msgid "ffmpeg is needed to play audio"
+msgstr "ffmpeg is nodig om audio af te spelen"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
