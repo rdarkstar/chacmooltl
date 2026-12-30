@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
 "POT-Creation-Date: 2026-12-29 17:51-0600\n"
-"PO-Revision-Date: 2012-06-09 11:09+0000\n"
-"Last-Translator: Eugene Marshal <Unknown>\n"
+"PO-Revision-Date: 2026-12-29 19:48-0600\n"
+"Last-Translator: Eugene Marshal <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Russian <ru@li.org>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -18,33 +18,39 @@ msgid ""
 "\n"
 "Open the download page?"
 msgstr ""
+"Доступна новая версия %(name)s: %(new)s (у вас %(current)s).\n"
+"\n"
+"Открыть страницу загрузки?"
 
 #: chacmooltl.py
 #, python-format
 msgid "Could not add %s: %s"
-msgstr ""
+msgstr "Не удалось добавить %s: %s"
 
 #: chacmooltl.py
 msgid "Log in with a QR code"
-msgstr ""
+msgstr "Войти по QR-коду"
 
 #: chacmooltl.py
 msgid "Login code"
-msgstr ""
+msgstr "Код входа"
 
 #: chacmooltl.py
 msgid ""
 "Telegram does not send the login code to this program. On your phone, open "
 "Telegram, go to Settings > Devices > Link Desktop Device and scan this code."
 msgstr ""
+"Telegram не отправляет код входа этой программе. На телефоне откройте "
+"Telegram, перейдите в Настройки > Устройства > Подключить устройство и "
+"отсканируйте этот код."
 
 #: chacmooltl.py
 msgid "Two-step verification"
-msgstr ""
+msgstr "Двухэтапная проверка"
 
 #: chacmooltl.py
 msgid "Use a QR code instead"
-msgstr ""
+msgstr "Использовать QR-код"
 
 #: e3/base/Logger.py e3/common/notification.py gui/base/Conversation.py
 #, python-format
@@ -77,11 +83,11 @@ msgstr "Не в сети"
 
 #: e3/common/gifsearch.py
 msgid "The GIF service rejected the API key"
-msgstr ""
+msgstr "Сервис GIF отклонил ключ API"
 
 #: e3/common/gifsearch.py
 msgid "Too many searches; try again later"
-msgstr ""
+msgstr "Слишком много поисков; попробуйте позже"
 
 #: e3/common/notification.py
 msgid "File transfer canceled"
@@ -109,90 +115,94 @@ msgstr "пишет сообщение"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
-msgstr ""
+msgstr "Привет! Я добавил тебя в контакты Telegram."
 
 #: e3/telegram/Session.py
 msgid "Password (optional)"
-msgstr ""
+msgstr "Пароль (необязательно)"
 
 #: e3/telegram/Session.py
 msgid "Phone (+52...) or @username"
-msgstr ""
+msgstr "Телефон (+7...) или @имя_пользователя"
 
 #: e3/telegram/Session.py
 msgid "Phone number (+52...)"
-msgstr ""
+msgstr "Номер телефона (+7...)"
 
 #: e3/telegram/Session.py e3/telegram/Worker.py
 msgid "Saved Messages"
-msgstr ""
+msgstr "Избранное"
 
 #: e3/telegram/Session.py
 msgid ""
 "Telegram does not send invitations: the contact is saved in your address "
 "book and gets this message, so they can add you to theirs."
 msgstr ""
+"Telegram не отправляет приглашения: контакт сохраняется в вашей адресной "
+"книге и получает это сообщение, чтобы он мог добавить вас в свою."
 
 #: e3/telegram/Session.py
 msgid "Two-step verification password (if any)"
-msgstr ""
+msgstr "Пароль двухэтапной проверки (если есть)"
 
 #: e3/telegram/Session.py
 msgid ""
 "Write a phone number with its country code (+5215512345678) or a Telegram "
 "@username"
 msgstr ""
+"Введите номер телефона с кодом страны (+79161234567) или @имя_пользователя в"
+" Telegram"
 
 #: e3/telegram/Worker.py
 msgid "(message not available)"
-msgstr ""
+msgstr "(сообщение недоступно)"
 
 #: e3/telegram/Worker.py e3/telegram/calls.py
 msgid "Calls are not available"
-msgstr ""
+msgstr "Звонки недоступны"
 
 #: e3/telegram/Worker.py
 msgid "Canceled call"
-msgstr ""
+msgstr "Отменённый звонок"
 
 #: e3/telegram/Worker.py
 msgid "Canceled video call"
-msgstr ""
+msgstr "Отменённый видеозвонок"
 
 #: e3/telegram/Worker.py e3/xmpp/Worker.py
 msgid "Connection lost"
-msgstr ""
+msgstr "Соединение потеряно"
 
 #: e3/telegram/Worker.py
 msgid "Could not connect to Telegram"
-msgstr ""
+msgstr "Не удалось подключиться к Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not log in to Telegram: %s"
-msgstr ""
+msgstr "Не удалось войти в Telegram: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not react to the message: %s"
-msgstr ""
+msgstr "Не удалось отреагировать на сообщение: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Could not start Telegram: %s"
-msgstr ""
+msgstr "Не удалось запустить Telegram: %s"
 
 #: e3/telegram/Worker.py
 msgid "Declined call"
-msgstr ""
+msgstr "Отклонённый звонок"
 
 #: e3/telegram/Worker.py
 msgid "Declined video call"
-msgstr ""
+msgstr "Отклонённый видеозвонок"
 
 #: e3/telegram/Worker.py
 msgid "Deleted account"
-msgstr ""
+msgstr "Удалённый аккаунт"
 
 #: e3/telegram/Worker.py gui/qt6ui/Preferences.py
 msgid "General"
@@ -200,372 +210,387 @@ msgstr "Общие"
 
 #: e3/telegram/Worker.py
 msgid "Groups and channels"
-msgstr ""
+msgstr "Группы и каналы"
 
 #: e3/telegram/Worker.py
 msgid "Incoming call"
-msgstr ""
+msgstr "Входящий звонок"
 
 #: e3/telegram/Worker.py
 msgid "Incoming video call"
-msgstr ""
+msgstr "Входящий видеозвонок"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "Last seen"
-msgstr ""
+msgstr "Был(а) в сети"
 
 #: e3/telegram/Worker.py
 msgid "Link"
-msgstr ""
+msgstr "Ссылка"
 
 #: e3/telegram/Worker.py
 msgid "Login canceled"
-msgstr ""
+msgstr "Вход отменён"
 
 #: e3/telegram/Worker.py
 msgid "Members"
-msgstr ""
+msgstr "Участники"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Message forwarded to %s"
-msgstr ""
+msgstr "Сообщение переслано: %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "Missed call"
-msgstr ""
+msgstr "Пропущенный звонок"
 
 #: e3/telegram/Worker.py
 msgid "Missed video call"
-msgstr ""
+msgstr "Пропущенный видеозвонок"
 
 #: e3/telegram/Worker.py
 msgid "Not visible"
-msgstr ""
+msgstr "Не виден"
 
 #: e3/telegram/Worker.py
 msgid "Online now"
-msgstr ""
+msgstr "Сейчас в сети"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing call"
-msgstr ""
+msgstr "Исходящий звонок"
 
 #: e3/telegram/Worker.py
 msgid "Outgoing video call"
-msgstr ""
+msgstr "Исходящий видеозвонок"
 
 #: e3/telegram/Worker.py
 msgid "Phone"
-msgstr ""
+msgstr "Телефон"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "Telegram asks to wait %d minutes before trying again."
-msgstr ""
+msgstr "Telegram просит подождать %d мин., прежде чем пробовать снова."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept that phone number."
-msgstr ""
+msgstr "Telegram не принял этот номер телефона."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not accept the login. Try again."
-msgstr ""
+msgstr "Telegram не принял вход. Попробуйте снова."
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not return the new group"
-msgstr ""
+msgstr "Telegram не вернул новую группу"
 
 #: e3/telegram/Worker.py
 msgid "Telegram did not send the file"
-msgstr ""
+msgstr "Telegram не отправил файл"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid ""
-"Telegram needs the program keys (api_id and api_hash). Get them at my."
-"telegram.org and save them in %s"
+"Telegram needs the program keys (api_id and api_hash). Get them at "
+"my.telegram.org and save them in %s"
 msgstr ""
+"Telegram нужны ключи программы (api_id и api_hash). Получите их на "
+"my.telegram.org и сохраните в %s"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a code by SMS. Write it here:"
-msgstr ""
+msgstr "Telegram отправил вам код по SMS. Введите его здесь:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Telegram sent you a code in its app (look at your phone or other device). "
 "Write it here:"
 msgstr ""
+"Telegram отправил вам код в приложении (посмотрите на телефоне или другом "
+"устройстве). Введите его здесь:"
 
 #: e3/telegram/Worker.py
 msgid "Telegram sent you a login code. Write it here:"
-msgstr ""
+msgstr "Telegram отправил вам код входа. Введите его здесь:"
 
 #: e3/telegram/Worker.py
 msgid "That code is not right. Write it again:"
-msgstr ""
+msgstr "Неверный код. Введите его снова:"
 
 #: e3/telegram/Worker.py
 msgid ""
 "That number has no Telegram account. Create it first in the Telegram app."
 msgstr ""
+"С этим номером нет аккаунта Telegram. Сначала создайте его в приложении "
+"Telegram."
 
 #: e3/telegram/Worker.py
 msgid "That password is not right. Write it again:"
-msgstr ""
+msgstr "Неверный пароль. Введите его снова:"
 
 #: e3/telegram/Worker.py
 msgid "The code expired. Try to log in again."
-msgstr ""
+msgstr "Срок действия кода истёк. Попробуйте войти снова."
 
 #: e3/telegram/Worker.py e3/xmpp/upload.py
 #, python-format
 msgid "The file %s was not sent: %s"
-msgstr ""
+msgstr "Файл %s не отправлен: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be forwarded to %s: %s"
-msgstr ""
+msgstr "Не удалось переслать сообщение (%s): %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "The message could not be sent: %s"
-msgstr ""
+msgstr "Не удалось отправить сообщение: %s"
 
 #: e3/telegram/Worker.py
 msgid ""
 "To use Telegram install the Telethon library (package python3-telethon, or: "
 "pip install telethon)."
 msgstr ""
+"Чтобы пользоваться Telegram, установите библиотеку Telethon (пакет "
+"python3-telethon или: pip install telethon)."
 
 #: e3/telegram/Worker.py
 msgid "Topic"
-msgstr ""
+msgstr "Тема"
 
 #: e3/telegram/Worker.py
 msgid "Unknown"
-msgstr ""
+msgstr "Неизвестно"
 
 #: e3/telegram/Worker.py
 msgid "Username"
-msgstr ""
+msgstr "Имя пользователя"
 
 #: e3/telegram/Worker.py
 msgid ""
 "Write your phone number with the country code, for example +5215512345678"
-msgstr ""
+msgstr "Введите номер телефона с кодом страны, например +79161234567"
 
 #: e3/telegram/Worker.py gui/qt6ui/CallWindow.py
 msgid "You"
-msgstr ""
+msgstr "Вы"
 
 #: e3/telegram/Worker.py
 msgid "Your account has two-step verification. Write its password:"
-msgstr ""
+msgstr "В вашем аккаунте включена двухэтапная проверка. Введите её пароль:"
 
 #: e3/telegram/Worker.py
 msgid "[Audio]"
-msgstr ""
+msgstr "[Аудио]"
 
 #: e3/telegram/Worker.py
 msgid "[Contact]"
-msgstr ""
+msgstr "[Контакт]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[File: %s]"
-msgstr ""
+msgstr "[Файл: %s]"
 
 #: e3/telegram/Worker.py
 msgid "[File]"
-msgstr ""
+msgstr "[Файл]"
 
 #: e3/telegram/Worker.py
 msgid "[GIF]"
-msgstr ""
+msgstr "[GIF]"
 
 #: e3/telegram/Worker.py
 msgid "[Location]"
-msgstr ""
+msgstr "[Геопозиция]"
 
 #: e3/telegram/Worker.py
 msgid "[Photo]"
-msgstr ""
+msgstr "[Фото]"
 
 #: e3/telegram/Worker.py
 msgid "[Poll]"
-msgstr ""
+msgstr "[Опрос]"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "[Sticker %s]"
-msgstr ""
+msgstr "[Стикер %s]"
 
 #: e3/telegram/Worker.py
 msgid "[Sticker]"
-msgstr ""
+msgstr "[Стикер]"
 
 #: e3/telegram/Worker.py
 msgid "[Video message]"
-msgstr ""
+msgstr "[Видеосообщение]"
 
 #: e3/telegram/Worker.py
 msgid "[Video]"
-msgstr ""
+msgstr "[Видео]"
 
 #: e3/telegram/Worker.py
 msgid "[Voice message]"
-msgstr ""
+msgstr "[Голосовое сообщение]"
 
 #: e3/telegram/Worker.py
 msgid "a long time ago"
-msgstr ""
+msgstr "давно"
 
 #: e3/telegram/Worker.py
 msgid "it is not a phone number or a @username"
-msgstr ""
+msgstr "это не номер телефона и не @имя_пользователя"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "last seen %s"
-msgstr ""
+msgstr "был(а) %s"
 
 #: e3/telegram/Worker.py
 msgid "not connected to Telegram"
-msgstr ""
+msgstr "нет подключения к Telegram"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "on %s at %s"
-msgstr ""
+msgstr "%s в %s"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 msgid "online"
-msgstr ""
+msgstr "в сети"
 
 #: e3/telegram/Worker.py
 msgid "recently"
-msgstr ""
+msgstr "недавно"
 
 #: e3/telegram/Worker.py e3/xmpp/omemo.py
 msgid "someone"
-msgstr ""
+msgstr "кто-то"
 
 #: e3/telegram/Worker.py
 msgid "that name is a group or a channel, not a person"
-msgstr ""
+msgstr "это имя группы или канала, а не человека"
 
 #: e3/telegram/Worker.py
 msgid ""
 "that number does not use Telegram (or does not let others find it by number)"
 msgstr ""
+"этот номер не пользуется Telegram (или не разрешает находить себя по номеру)"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the contact was saved, but the message was not sent: %s"
-msgstr ""
+msgstr "контакт сохранён, но сообщение не отправлено: %s"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "the file is too big (%s)"
-msgstr ""
+msgstr "файл слишком большой (%s)"
 
 #: e3/telegram/Worker.py
 msgid "the message is no longer there"
-msgstr ""
+msgstr "сообщения больше нет"
 
 #: e3/telegram/Worker.py
 msgid "there is no Telegram user with that name"
-msgstr ""
+msgstr "пользователя Telegram с таким именем нет"
 
 #: e3/telegram/Worker.py
 #, python-format
 msgid "today at %s"
-msgstr ""
+msgstr "сегодня в %s"
 
 #: e3/telegram/Worker.py
 msgid "within a month"
-msgstr ""
+msgstr "в этом месяце"
 
 #: e3/telegram/Worker.py
 msgid "within a week"
-msgstr ""
+msgstr "на этой неделе"
 
 #: e3/telegram/Worker.py gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "yesterday at %s"
-msgstr ""
+msgstr "вчера в %s"
 
 #: e3/telegram/calls.py
 msgid "No microphone was found"
-msgstr ""
+msgstr "Микрофон не найден"
 
 #: e3/telegram/calls.py
 msgid "No speakers were found"
-msgstr ""
+msgstr "Динамики не найдены"
 
 #: e3/telegram/calls.py gui/qt6ui/Conversation.py
 msgid "There is no video chat in this group. Only its admins can start one."
-msgstr ""
+msgstr "В этой группе нет видеочата. Начать его могут только администраторы."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "A message arrived from a device you do not trust; it is not shown. You can "
 "change this in the device fingerprints window."
 msgstr ""
+"Пришло сообщение с устройства, которому вы не доверяете; оно не показано. "
+"Это можно изменить в окне отпечатков устройств."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An OMEMO encrypted message arrived; to read encrypted messages install "
 "slixmpp-omemo."
 msgstr ""
+"Пришло сообщение, зашифрованное OMEMO; чтобы читать зашифрованные сообщения,"
+" установите slixmpp-omemo."
 
 #: e3/xmpp/Worker.py
 msgid ""
 "An encrypted message arrived that this device cannot read (it was not "
 "encrypted for it)."
 msgstr ""
+"Пришло зашифрованное сообщение, которое это устройство не может прочитать "
+"(оно не было зашифровано для него)."
 
 #: e3/xmpp/Worker.py
 msgid "Authentication failed"
-msgstr ""
+msgstr "Ошибка аутентификации"
 
 #: e3/xmpp/Worker.py
 msgid "Could not connect to the server"
-msgstr ""
+msgstr "Не удалось подключиться к серверу"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(OMEMO encrypted message)"
-msgstr ""
+msgstr "(сообщение, зашифрованное OMEMO)"
 
 #: e3/xmpp/history.py e3/xmpp/muc.py
 msgid "(encrypted message that this device cannot read)"
-msgstr ""
+msgstr "(зашифрованное сообщение, которое это устройство не может прочитать)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "%s answered with an error: %s"
-msgstr ""
+msgstr "%s ответил ошибкой: %s"
 
 #: e3/xmpp/muc.py gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s did not answer"
-msgstr ""
+msgstr "%s не ответил"
 
 #: e3/xmpp/muc.py
 msgid "(message from a device you do not trust)"
-msgstr ""
+msgstr "(сообщение с устройства, которому вы не доверяете)"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "No group chat service found on %s"
-msgstr ""
+msgstr "На %s не найден сервис групповых чатов"
 
 #: e3/xmpp/muc.py
 #, python-format
 msgid "Server %s not found"
-msgstr ""
+msgstr "Сервер %s не найден"
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -573,6 +598,8 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this contact to send it without encryption."
 msgstr ""
+"Сообщение не отправлено: у %s нет устройства с шифрованием OMEMO. Отключите "
+"шифрование для этого контакта, чтобы отправить без шифрования."
 
 #: e3/xmpp/omemo.py
 #, python-format
@@ -580,58 +607,74 @@ msgid ""
 "The message was not sent: %s has no device with OMEMO encryption. Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Сообщение не отправлено: у %s нет устройства с шифрованием OMEMO. Отключите "
+"шифрование для этой комнаты, чтобы отправить без шифрования."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: encryption is on for this contact but OMEMO is not "
-"available (install slixmpp-omemo, or turn encryption off for this contact)."
+"The message was not sent: encryption is on for this contact but OMEMO is not"
+" available (install slixmpp-omemo, or turn encryption off for this contact)."
 msgstr ""
+"Сообщение не отправлено: для этого контакта включено шифрование, но OMEMO "
+"недоступно (установите slixmpp-omemo или отключите шифрование для этого "
+"контакта)."
 
 #: e3/xmpp/omemo.py
 msgid ""
 "The message was not sent: encryption is on for this room but OMEMO is not "
 "available (install slixmpp-omemo, or turn encryption off for this room)."
 msgstr ""
+"Сообщение не отправлено: для этой комнаты включено шифрование, но OMEMO "
+"недоступно (установите slixmpp-omemo или отключите шифрование для этой "
+"комнаты)."
 
 #: e3/xmpp/omemo.py
 #, python-format
 msgid "The message was not sent: it could not be encrypted (%s)."
-msgstr ""
+msgstr "Сообщение не отправлено: его не удалось зашифровать (%s)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is a new device that you have not decided on "
-"yet (see the device fingerprints, in the menu of the lock)."
+"The message was not sent: there is a new device that you have not decided on"
+" yet (see the device fingerprints, in the menu of the lock)."
 msgstr ""
+"Сообщение не отправлено: есть новое устройство, по которому вы ещё не "
+"приняли решение (см. отпечатки устройств в меню замка)."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: there is nobody else in the room to encrypt it for."
+"The message was not sent: there is nobody else in the room to encrypt it "
+"for."
 msgstr ""
+"Сообщение не отправлено: в комнате нет никого, для кого его можно "
+"зашифровать."
 
 #: e3/xmpp/omemo.py
 msgid ""
-"The message was not sent: this room does not allow OMEMO encryption (it must "
-"be members-only and show the real addresses of its participants). Turn "
+"The message was not sent: this room does not allow OMEMO encryption (it must"
+" be members-only and show the real addresses of its participants). Turn "
 "encryption off for this room to send it without encryption."
 msgstr ""
+"Сообщение не отправлено: эта комната не допускает шифрование OMEMO (она "
+"должна быть только для участников и показывать настоящие адреса участников)."
+" Отключите шифрование для этой комнаты, чтобы отправить без шифрования."
 
 #: e3/xmpp/upload.py
 msgid "the encryption library is missing"
-msgstr ""
+msgstr "отсутствует библиотека шифрования"
 
 #: e3/xmpp/upload.py
 #, python-format
 msgid "the file is too big for your server (the limit is %s)"
-msgstr ""
+msgstr "файл слишком большой для вашего сервера (предел — %s)"
 
 #: e3/xmpp/upload.py
 msgid "the server does not offer https uploads"
-msgstr ""
+msgstr "сервер не поддерживает загрузку по https"
 
 #: e3/xmpp/upload.py
 msgid "your server does not offer file uploads"
-msgstr ""
+msgstr "ваш сервер не поддерживает загрузку файлов"
 
 #: gui/base/AdiumEmoteThemes.py gui/base/ImagesThemes.py
 #: gui/base/SoundThemes.py
@@ -678,23 +721,23 @@ msgstr "Удалить"
 #: gui/base/Conversation.py
 #, python-format
 msgid "Delete %d messages?"
-msgstr ""
+msgstr "Удалить сообщения (%d)?"
 
 #: gui/base/Conversation.py
 msgid "Delete for everyone"
-msgstr ""
+msgstr "Удалить у всех"
 
 #: gui/base/Conversation.py
 msgid "Delete for me"
-msgstr ""
+msgstr "Удалить у меня"
 
 #: gui/base/Conversation.py
 msgid "Delete messages"
-msgstr ""
+msgstr "Удалить сообщения"
 
 #: gui/base/Conversation.py
 msgid "Delete this message?"
-msgstr ""
+msgstr "Удалить это сообщение?"
 
 #: gui/base/Conversation.py
 msgid "Error delivering message"
@@ -702,7 +745,7 @@ msgstr "Ошибка доставки сообщения"
 
 #: gui/base/Conversation.py
 msgid "Forward to..."
-msgstr ""
+msgstr "Переслать..."
 
 #: gui/base/Conversation.py
 msgid "Group chat"
@@ -710,69 +753,79 @@ msgstr "Групповая беседа"
 
 #: gui/base/Conversation.py
 msgid "In this group you can only delete your own messages."
-msgstr ""
+msgstr "В этой группе вы можете удалять только свои сообщения."
 
 #: gui/base/Conversation.py
 msgid "It will be deleted for everyone in the group."
-msgstr ""
+msgstr "Оно будет удалено у всех в группе."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this contact: messages will be sent without "
 "encryption."
 msgstr ""
+"Шифрование OMEMO для этого контакта отключено: сообщения будут отправляться "
+"без шифрования."
 
 #: gui/base/Conversation.py
 msgid ""
 "OMEMO encryption turned off for this room: messages will be sent without "
 "encryption."
 msgstr ""
+"Шифрование OMEMO для этой комнаты отключено: сообщения будут отправляться "
+"без шифрования."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this contact."
-msgstr ""
+msgstr "Шифрование OMEMO для этого контакта включено."
 
 #: gui/base/Conversation.py
 msgid "OMEMO encryption turned on for this room."
-msgstr ""
+msgstr "Шифрование OMEMO для этой комнаты включено."
 
 #: gui/base/Conversation.py
 #, python-format
 msgid "The messages could not be deleted: %s"
-msgstr ""
+msgstr "Не удалось удалить сообщения: %s"
 
 #: gui/base/Conversation.py
 msgid "They will be deleted for everyone in the group."
-msgstr ""
+msgstr "Они будут удалены у всех в группе."
 
 #: gui/base/Conversation.py
 msgid ""
 "This room cannot be encrypted with OMEMO. OMEMO encrypts for the devices of "
-"each person, so the room must be members-only and show the real addresses of "
-"its participants (non-anonymous). The room owner can change that in the room "
-"settings."
+"each person, so the room must be members-only and show the real addresses of"
+" its participants (non-anonymous). The room owner can change that in the "
+"room settings."
 msgstr ""
+"Эту комнату нельзя зашифровать с помощью OMEMO. OMEMO шифрует для устройств "
+"каждого человека, поэтому комната должна быть только для участников и "
+"показывать настоящие адреса участников (не анонимная). Владелец комнаты "
+"может изменить это в настройках комнаты."
 
 #: gui/base/Conversation.py
 msgid ""
-"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac "
-"Mool TL:\n"
+"To encrypt conversations with OMEMO, install slixmpp-omemo and restart Chac Mool TL:\n"
 "\n"
 "pip install --user --break-system-packages slixmpp-omemo"
 msgstr ""
+"Чтобы шифровать разговоры с помощью OMEMO, установите slixmpp-omemo и перезапустите Chac Mool TL:\n"
+"\n"
+"pip install --user --break-system-packages slixmpp-omemo"
 
 #: gui/base/Conversation.py
 msgid "You can delete it only for you, or for everyone in the chat."
-msgstr ""
+msgstr "Его можно удалить только у себя или у всех в чате."
 
 #: gui/base/Conversation.py
 msgid "You can delete them only for you, or for everyone in the chat."
-msgstr ""
+msgstr "Их можно удалить только у себя или у всех в чате."
 
 #: gui/base/Handler.py
 #, python-format
 msgid "\"%s\" is not a valid contact address.\n"
-msgstr ""
+msgstr "«%s» — недопустимый адрес контакта.\n"
 
 #: gui/base/Handler.py
 msgid "A simple yet powerful instant messaging client"
@@ -790,11 +843,11 @@ msgstr "Вы уверены в том, что хотите удалить гру
 
 #: gui/base/Handler.py
 msgid "Could not check for updates. Try again later."
-msgstr ""
+msgstr "Не удалось проверить обновления. Попробуйте позже."
 
 #: gui/base/Handler.py gui/qt6ui/Dialog.py
 msgid "Join group chat"
-msgstr ""
+msgstr "Войти в групповой чат"
 
 #: gui/base/Handler.py
 #, python-format
@@ -802,10 +855,12 @@ msgid ""
 "New version available: %(ver)s\n"
 "Download it from <a href=\"%(web)s\">the Chac Mool releases page</a>."
 msgstr ""
+"Доступна новая версия: %(ver)s\n"
+"Скачайте её на <a href=\"%(web)s\">странице выпусков Chac Mool</a>."
 
 #: gui/base/Handler.py gui/qt6ui/ConversationParts.py
 msgid "Nickname in the room"
-msgstr ""
+msgstr "Ник в комнате"
 
 #: gui/base/Handler.py
 msgid "No contact selected"
@@ -825,19 +880,19 @@ msgstr "Обновления отсутствуют"
 
 #: gui/base/Handler.py
 msgid "Room address (e.g. room@conference.server)"
-msgstr ""
+msgstr "Адрес комнаты (напр. room@conference.server)"
 
 #: gui/base/Handler.py
 msgid "Write it like user@server.org"
-msgstr ""
+msgstr "Пишите так: user@server.org"
 
 #: gui/base/Handler.py
 msgid "Write the message for the contact."
-msgstr ""
+msgstr "Напишите сообщение для контакта."
 
 #: gui/base/Handler.py
 msgid "Write the name to save the contact with."
-msgstr ""
+msgstr "Напишите имя, под которым сохранить контакт."
 
 #: gui/base/Handler.py
 msgid "translator-credits"
@@ -870,10 +925,13 @@ msgid ""
 "thumbnails only the title and the author are shown. It applies to new "
 "messages."
 msgstr ""
+"Относится ко всем предпросмотрам ссылок (YouTube, TikTok, X, Telegram). Без "
+"миниатюр показываются только название и автор. Действует для новых "
+"сообщений."
 
 #: gui/base/LinkPreview.py
 msgid "Show thumbnails in link previews"
-msgstr ""
+msgstr "Показывать миниатюры в предпросмотре ссылок"
 
 #: gui/base/LoginBase.py
 msgid "Error while deleting user"
@@ -882,12 +940,12 @@ msgstr "Ошибка при удалении пользователя"
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Download %s"
-msgstr ""
+msgstr "Скачать %s"
 
 #: gui/base/MarkupParser.py
 #, python-format
 msgid "Encrypted file: %s"
-msgstr ""
+msgstr "Зашифрованный файл: %s"
 
 #: gui/base/MarkupParser.py
 msgid "view more"
@@ -899,27 +957,27 @@ msgstr "Файл «Sounds.plist» не найден"
 
 #: gui/common/NoTrayIcon.py
 msgid "Does not show any icon next to the clock."
-msgstr ""
+msgstr "Не показывать значок рядом с часами."
 
 #: gui/common/NoTrayIcon.py
 msgid "No icon"
-msgstr ""
+msgstr "Без значка"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna (classic)"
-msgstr ""
+msgstr "Luna (классическая)"
 
 #: gui/qt6ui/Appearance.py
 msgid "Luna M"
-msgstr ""
+msgstr "Luna M"
 
 #: gui/qt6ui/Appearance.py
 msgid "System"
-msgstr ""
+msgstr "Системная"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Add"
-msgstr ""
+msgstr "Добавить"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Are you sure you want to remove all items?"
@@ -956,12 +1014,12 @@ msgstr "Изображение не выбрано"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/Dialog.py gui/qt6ui/EmotesWindow.py
 msgid "OK"
-msgstr ""
+msgstr "ОК"
 
-#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py gui/qt6ui/Menus.py
-#: gui/qt6ui/Preferences.py
+#: gui/qt6ui/AvatarChooser.py gui/qt6ui/ContactListEditor.py
+#: gui/qt6ui/Menus.py gui/qt6ui/Preferences.py
 msgid "Remove"
-msgstr ""
+msgstr "Удалить"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Remove all"
@@ -969,11 +1027,11 @@ msgstr "Удалить все"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Select the area of the picture"
-msgstr ""
+msgstr "Выберите область изображения"
 
 #: gui/qt6ui/AvatarChooser.py gui/qt6ui/EmotesWindow.py
 msgid "Size"
-msgstr ""
+msgstr "Размер"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "System pictures"
@@ -981,7 +1039,7 @@ msgstr "Системные изображения"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "The file is not a valid image"
-msgstr ""
+msgstr "Файл не является допустимым изображением"
 
 #: gui/qt6ui/AvatarChooser.py
 msgid "Used"
@@ -990,130 +1048,130 @@ msgstr "Используется"
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d participants"
-msgstr ""
+msgstr "Участников: %d"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s declined the call"
-msgstr ""
+msgstr "%s отклонил звонок"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "%s is busy on another call"
-msgstr ""
+msgstr "%s занят другим звонком"
 
 #: gui/qt6ui/CallWindow.py gui/qt6ui/Conversation.py
 msgid "1 participant"
-msgstr ""
+msgstr "1 участник"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer"
-msgstr ""
+msgstr "Ответить"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Answer with video"
-msgstr ""
+msgstr "Ответить с видео"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call - %s"
-msgstr ""
+msgstr "Звонок — %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Call ended"
-msgstr ""
+msgstr "Звонок завершён"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Call ended (%s)"
-msgstr ""
+msgstr "Звонок завершён (%s)"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Calling..."
-msgstr ""
+msgstr "Вызов..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Connecting..."
-msgstr ""
+msgstr "Подключение..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Could not join the video chat"
-msgstr ""
+msgstr "Не удалось присоединиться к видеочату"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Decline"
-msgstr ""
+msgstr "Отклонить"
 
 #: gui/qt6ui/CallWindow.py
 msgid "End for everyone"
-msgstr ""
+msgstr "Завершить для всех"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "End the video chat for everyone in %s?"
-msgstr ""
+msgstr "Завершить видеочат для всех в %s?"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Hang up"
-msgstr ""
+msgstr "Положить трубку"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Incoming call - %s"
-msgstr ""
+msgstr "Входящий звонок — %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming call..."
-msgstr ""
+msgstr "Входящий звонок..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Incoming video call..."
-msgstr ""
+msgstr "Входящий видеозвонок..."
 
 #: gui/qt6ui/CallWindow.py
 msgid "Leave"
-msgstr ""
+msgstr "Выйти"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Mute"
-msgstr ""
+msgstr "Выключить микрофон"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The call failed"
-msgstr ""
+msgstr "Звонок не удался"
 
 #: gui/qt6ui/CallWindow.py
 msgid "The video chat ended"
-msgstr ""
+msgstr "Видеочат завершён"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera off"
-msgstr ""
+msgstr "Выключить камеру"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Turn camera on"
-msgstr ""
+msgstr "Включить камеру"
 
 #: gui/qt6ui/CallWindow.py
 msgid "Unmute"
-msgstr ""
+msgstr "Включить микрофон"
 
 #: gui/qt6ui/CallWindow.py
 #, python-format
 msgid "Video chat - %s"
-msgstr ""
+msgstr "Видеочат — %s"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You left the video chat"
-msgstr ""
+msgstr "Вы покинули видеочат"
 
 #: gui/qt6ui/CallWindow.py
 msgid "You were removed from the video chat"
-msgstr ""
+msgstr "Вас удалили из видеочата"
 
 #: gui/qt6ui/CallWindow.py
 msgid "microphone muted"
-msgstr ""
+msgstr "микрофон выключен"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Avatar history"
@@ -1138,7 +1196,7 @@ msgstr "Информация о контакте (%s)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Menus.py
 msgid "Copy contact information"
-msgstr ""
+msgstr "Копировать сведения о контакте"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "E-Mail"
@@ -1151,11 +1209,11 @@ msgstr "Информация"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Loading chat history. Hang tight for a moment..."
-msgstr ""
+msgstr "Загрузка истории разговоров. Подождите немного..."
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Max lines:"
-msgstr ""
+msgstr "Макс. строк:"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py
@@ -1180,11 +1238,11 @@ msgstr "Нет"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "No chat history found"
-msgstr ""
+msgstr "История разговоров не найдена"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/OmemoFingerprints.py
 msgid "Refresh"
-msgstr ""
+msgstr "Обновить"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Save"
@@ -1192,12 +1250,12 @@ msgstr "Сохранить"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Save conversation history"
-msgstr ""
+msgstr "Сохранить историю разговора"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 #: gui/qt6ui/MucRoomBrowser.py gui/qt6ui/NewGroupDialog.py
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Search:"
@@ -1205,7 +1263,7 @@ msgstr "Найти:"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Spreadsheet (CSV)"
-msgstr ""
+msgstr "Таблица (CSV)"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/ContactListEditor.py
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Login.py gui/qt6ui/Menus.py
@@ -1219,7 +1277,7 @@ msgstr "История статуса"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Text"
-msgstr ""
+msgstr "Текст"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Too many messages to display"
@@ -1227,7 +1285,7 @@ msgstr "Слишком много сообщений для отображени
 
 #: gui/qt6ui/ContactInformation.py
 msgid "Web page"
-msgstr ""
+msgstr "Веб-страница"
 
 #: gui/qt6ui/ContactInformation.py gui/qt6ui/Dialog.py
 msgid "Yes"
@@ -1235,7 +1293,7 @@ msgstr "Да"
 
 #: gui/qt6ui/ContactInformation.py
 msgid "history"
-msgstr ""
+msgstr "история"
 
 #: gui/qt6ui/ContactList.py
 msgid "No group"
@@ -1247,23 +1305,23 @@ msgstr "В сети"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Account (@user or phone)"
-msgstr ""
+msgstr "Аккаунт (@пользователь или телефон)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Add line"
-msgstr ""
+msgstr "Добавить строку"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Advanced: edit the format by hand"
-msgstr ""
+msgstr "Дополнительно: изменить формат вручную"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Apply"
-msgstr ""
+msgstr "Применить"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "At work"
-msgstr ""
+msgstr "На работе"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid ""
@@ -1272,43 +1330,47 @@ msgid ""
 "[$TOTAL_COUNT] for groups; format with [$b] [$i] [$small] [$COLOR=#rrggbb] "
 "and their closing tags ([$/b]...)."
 msgstr ""
+"Доступные поля: [$DISPLAY_NAME] [$NICK] [$ACCOUNT] [$MESSAGE] [$STATUS] "
+"[$LAST_SEEN] [$BLOCKED] [$NL] для имён, [$NAME] [$ONLINE_COUNT] "
+"[$TOTAL_COUNT] для групп; форматирование с помощью [$b] [$i] [$small] "
+"[$COLOR=#rrggbb] и их закрывающих тегов ([$/b]...)."
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Bold"
-msgstr ""
+msgstr "Жирный"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color"
-msgstr ""
+msgstr "Выбрать цвет"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Choose color..."
-msgstr ""
+msgstr "Выбрать цвет..."
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Classic"
-msgstr ""
+msgstr "Классический"
 
 #: gui/qt6ui/ContactListEditor.py
 #, python-format
 msgid "Color: %s"
-msgstr ""
+msgstr "Цвет: %s"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Compact"
-msgstr ""
+msgstr "Компактный"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Contacts: what each line shows"
-msgstr ""
+msgstr "Контакты: что показывает каждая строка"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Detailed"
-msgstr ""
+msgstr "Подробный"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Friends"
-msgstr ""
+msgstr "Друзья"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Group format"
@@ -1316,23 +1378,23 @@ msgstr "Составление группы"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Groups"
-msgstr ""
+msgstr "Группы"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/TextBox.py
 msgid "Italic"
-msgstr ""
+msgstr "Курсив"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Merry Christmas :)"
-msgstr ""
+msgstr "С Рождеством :)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move down"
-msgstr ""
+msgstr "Переместить вниз"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Move up"
-msgstr ""
+msgstr "Переместить вверх"
 
 #: gui/qt6ui/ContactListEditor.py gui/qt6ui/ConversationParts.py
 #: gui/qt6ui/Dialog.py gui/qt6ui/Preferences.py
@@ -1341,15 +1403,15 @@ msgstr "Имя"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online)"
-msgstr ""
+msgstr "Имя (в сети)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name (online/total)"
-msgstr ""
+msgstr "Имя (в сети/всего)"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Name only"
-msgstr ""
+msgstr "Только имя"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Nick format"
@@ -1361,11 +1423,11 @@ msgstr "Персональное сообщение"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Preview"
-msgstr ""
+msgstr "Предпросмотр"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Quick style:"
-msgstr ""
+msgstr "Быстрый стиль:"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Reset"
@@ -1373,33 +1435,33 @@ msgstr "Сбросить"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Show it next to the previous one"
-msgstr ""
+msgstr "Показывать рядом с предыдущим"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Small"
-msgstr ""
+msgstr "Мелкий"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "Theme color"
-msgstr ""
+msgstr "Цвет темы"
 
 #: gui/qt6ui/ContactListEditor.py
 msgid "same line"
-msgstr ""
+msgstr "та же строка"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%d older messages loaded; scroll up to read them"
-msgstr ""
+msgstr "Загружено старых сообщений: %d; прокрутите вверх, чтобы прочитать их"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "%s is typing..."
-msgstr ""
+msgstr "%s печатает..."
 
 #: gui/qt6ui/Conversation.py
 msgid "Can't add, default emoticon"
@@ -1411,12 +1473,12 @@ msgstr "Не удалось добавить, используется смай�
 
 #: gui/qt6ui/Conversation.py
 msgid "Cancel the reply"
-msgstr ""
+msgstr "Отменить ответ"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Could not load older messages: %s"
-msgstr ""
+msgstr "Не удалось загрузить старые сообщения: %s"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
@@ -1442,67 +1504,69 @@ msgid ""
 "GIF search is disabled or has no API key. You can set it up in Preferences, "
 "General."
 msgstr ""
+"Поиск GIF отключён или не имеет ключа API. Его можно настроить в Параметры, "
+"Общие."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/MucRoomBrowser.py
 msgid "Join"
-msgstr ""
+msgstr "Войти"
 
 #: gui/qt6ui/Conversation.py
 msgid "Load older messages"
-msgstr ""
+msgstr "Загрузить старые сообщения"
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/GifPicker.py
 msgid "Loading..."
-msgstr ""
+msgstr "Загрузка..."
 
 #: gui/qt6ui/Conversation.py gui/qt6ui/Dialog.py
 msgid "Open"
-msgstr ""
+msgstr "Открыть"
 
 #: gui/qt6ui/Conversation.py
 msgid "Replying to"
-msgstr ""
+msgstr "Ответ на"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send"
-msgstr ""
+msgstr "Отправить"
 
 #: gui/qt6ui/Conversation.py
 msgid "Send the message"
-msgstr ""
+msgstr "Отправить сообщение"
 
 #: gui/qt6ui/Conversation.py
 #, python-format
 msgid "Sending of %s canceled"
-msgstr ""
+msgstr "Отправка %s отменена"
 
 #: gui/qt6ui/Conversation.py
 msgid "There are no older messages"
-msgstr ""
+msgstr "Более старых сообщений нет"
 
 #: gui/qt6ui/Conversation.py
 msgid "This room does not keep messages on the server"
-msgstr ""
+msgstr "Эта комната не хранит сообщения на сервере"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topic:"
-msgstr ""
+msgstr "Тема:"
 
 #: gui/qt6ui/Conversation.py
 msgid "Topics"
-msgstr ""
+msgstr "Темы"
 
 #: gui/qt6ui/Conversation.py
 msgid "Video chat in progress"
-msgstr ""
+msgstr "Идёт видеочат"
 
 #: gui/qt6ui/ConversationManager.py
 msgid "Connecting"
-msgstr ""
+msgstr "Подключение"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Menus.py
 msgid "About"
-msgstr ""
+msgstr "О программе"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Accept transfer"
@@ -1510,15 +1574,15 @@ msgstr "Подтвердить передачу"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/MucRoomBrowser.py
 msgid "Address"
-msgstr ""
+msgstr "Адрес"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Administrator"
-msgstr ""
+msgstr "Администратор"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Affiliation"
-msgstr ""
+msgstr "Принадлежность"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Average speed:"
@@ -1526,11 +1590,11 @@ msgstr "Средняя скорость:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Banned"
-msgstr ""
+msgstr "Заблокирован"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Birthday"
-msgstr ""
+msgstr "День рождения"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Block contact"
@@ -1546,15 +1610,15 @@ msgstr "Отменить передачу"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Canceled"
-msgstr ""
+msgstr "Отменено"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this contact has OMEMO encryption..."
-msgstr ""
+msgstr "Проверка, есть ли у этого контакта шифрование OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Checking whether this room allows OMEMO encryption..."
-msgstr ""
+msgstr "Проверка, допускает ли эта комната шифрование OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/TextBox.py
 msgid "Clean the conversation"
@@ -1580,57 +1644,66 @@ msgstr "Закрыть передачу"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Completed"
-msgstr ""
+msgstr "Завершено"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy mail"
-msgstr ""
+msgstr "Копировать почту"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy nick"
-msgstr ""
+msgstr "Копировать ник"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Copy personal message"
-msgstr ""
+msgstr "Копировать личное сообщение"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Device fingerprints..."
-msgstr ""
+msgstr "Отпечатки устройств..."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Encryption"
-msgstr ""
+msgstr "Шифрование"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is on for this room but the room no longer allows it: messages "
 "will NOT be sent. Click to turn encryption off for this room."
 msgstr ""
+"Для этой комнаты включено шифрование, но комната больше его не допускает: "
+"сообщения НЕ будут отправляться. Нажмите, чтобы отключить шифрование для "
+"этой комнаты."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Encryption is required but this contact has no OMEMO encryption: messages "
 "will NOT be sent. Click to turn encryption off for this contact."
 msgstr ""
+"Шифрование обязательно, но у этого контакта нет шифрования OMEMO: сообщения "
+"НЕ будут отправляться. Нажмите, чтобы отключить шифрование для этого "
+"контакта."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Encryption is required for this contact but OMEMO is not available: messages "
-"will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
+"Encryption is required for this contact but OMEMO is not available: messages"
+" will NOT be sent. Install slixmpp-omemo or click to turn encryption off."
 msgstr ""
+"Для этого контакта требуется шифрование, но OMEMO недоступно: сообщения НЕ "
+"будут отправляться. Установите slixmpp-omemo или нажмите, чтобы отключить "
+"шифрование."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Failed"
-msgstr ""
+msgstr "Ошибка"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Format the selected text (bold, italic, spoiler...)"
-msgstr ""
+msgstr "Форматировать выделенный текст (жирный, курсив, спойлер...)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hidden by the room"
-msgstr ""
+msgstr "Скрыто комнатой"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Hide avatar"
@@ -1642,12 +1715,12 @@ msgstr "Показать/скрыть аватар"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "How to enable OMEMO encryption..."
-msgstr ""
+msgstr "Как включить шифрование OMEMO..."
 
 #: gui/qt6ui/ConversationParts.py
 #, python-format
 msgid "Information about %s"
-msgstr ""
+msgstr "Сведения о %s"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Invite a buddy"
@@ -1655,22 +1728,26 @@ msgstr "Пригласить приятеля"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Member"
-msgstr ""
+msgstr "Участник"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages are sent without encryption. Click to turn OMEMO encryption on."
 msgstr ""
+"Сообщения отправляются без шифрования. Нажмите, чтобы включить шифрование "
+"OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "Messages to this room are sent without encryption. Click to turn OMEMO "
 "encryption on."
 msgstr ""
+"Сообщения в эту комнату отправляются без шифрования. Нажмите, чтобы включить"
+" шифрование OMEMO."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Moderator"
-msgstr ""
+msgstr "Модератор"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Dialog.py gui/qt6ui/Menus.py
 msgid "Nickname"
@@ -1678,19 +1755,20 @@ msgstr "Псевдоним"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "None"
-msgstr ""
+msgstr "Нет"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is not available: install slixmpp-omemo."
-msgstr ""
+msgstr "Шифрование OMEMO недоступно: установите slixmpp-omemo."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on for this room. Click to turn it off."
-msgstr ""
+msgstr "Шифрование OMEMO для этой комнаты включено. Нажмите, чтобы отключить."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "OMEMO encryption is on. Click to turn it off for this contact."
 msgstr ""
+"Шифрование OMEMO включено. Нажмите, чтобы отключить его для этого контакта."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Open file"
@@ -1702,31 +1780,31 @@ msgstr "Открыть каталог"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Operating system"
-msgstr ""
+msgstr "Операционная система"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Owner"
-msgstr ""
+msgstr "Владелец"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participant"
-msgstr ""
+msgstr "Участник"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Participants"
-msgstr ""
+msgstr "Участники"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Pictures and list of participants"
-msgstr ""
+msgstr "Изображения и список участников"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Private chat"
-msgstr ""
+msgstr "Личный чат"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Program"
-msgstr ""
+msgstr "Программа"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Reject transfer"
@@ -1734,7 +1812,7 @@ msgstr "Отклонить передачу"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Remove formatting"
-msgstr ""
+msgstr "Убрать форматирование"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Request attention"
@@ -1742,23 +1820,23 @@ msgstr "Привлечь внимание"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Resource"
-msgstr ""
+msgstr "Ресурс"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Role"
-msgstr ""
+msgstr "Роль"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font (only for me)"
-msgstr ""
+msgstr "Выбрать шрифт (только для меня)"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Select font color (only for me)"
-msgstr ""
+msgstr "Выбрать цвет шрифта (только для меня)"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/GifPicker.py
 msgid "Send a GIF"
-msgstr ""
+msgstr "Отправить GIF"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Send a file"
@@ -1774,9 +1852,11 @@ msgstr "Показать значок пользователя"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"Side panel with the picture of the contact and yours. In group conversations "
-"it shows the list of participants with their status."
+"Side panel with the picture of the contact and yours. In group conversations"
+" it shows the list of participants with their status."
 msgstr ""
+"Боковая панель с изображением контакта и вашим. В групповых разговорах "
+"показывает список участников с их статусом."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Status:"
@@ -1784,27 +1864,33 @@ msgstr "Статус:"
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
-"This contact has no OMEMO encryption: messages are sent without it. Click to "
-"require encryption anyway."
+"This contact has no OMEMO encryption: messages are sent without it. Click to"
+" require encryption anyway."
 msgstr ""
+"У этого контакта нет шифрования OMEMO: сообщения отправляются без него. "
+"Нажмите, чтобы всё равно требовать шифрование."
 
 #: gui/qt6ui/ConversationParts.py
 msgid ""
 "This room does not allow OMEMO encryption: it must be members-only and show "
-"the real addresses of its participants. Messages are sent without encryption."
+"the real addresses of its participants. Messages are sent without "
+"encryption."
 msgstr ""
+"Эта комната не допускает шифрование OMEMO: она должна быть только для "
+"участников и показывать настоящие адреса участников. Сообщения отправляются "
+"без шифрования."
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Transferring"
-msgstr ""
+msgstr "Передача"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption off"
-msgstr ""
+msgstr "Отключить шифрование"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Turn encryption on"
-msgstr ""
+msgstr "Включить шифрование"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Unblock contact"
@@ -1812,23 +1898,23 @@ msgstr "Разблокировать контакт"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video call"
-msgstr ""
+msgstr "Видеозвонок"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Video chat"
-msgstr ""
+msgstr "Видеочат"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Visitor"
-msgstr ""
+msgstr "Посетитель"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Voice call"
-msgstr ""
+msgstr "Голосовой звонок"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Waiting"
-msgstr ""
+msgstr "Ожидание"
 
 #: gui/qt6ui/ConversationParts.py gui/qt6ui/Preferences.py
 msgid "Website"
@@ -1836,11 +1922,11 @@ msgstr "Сайт"
 
 #: gui/qt6ui/ConversationParts.py
 msgid "Why this room is not encrypted..."
-msgstr ""
+msgstr "Почему эта комната не зашифрована..."
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/OmemoFingerprints.py
 msgid "Copy"
-msgstr ""
+msgstr "Копировать"
 
 #: gui/qt6ui/DebugWindow.py gui/qt6ui/Menus.py
 msgid "Debug"
@@ -1853,11 +1939,11 @@ msgstr "Фильтр"
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "About %s"
-msgstr ""
+msgstr "О программе %s"
 
 #: gui/qt6ui/Dialog.py
 msgid "Accept checked"
-msgstr ""
+msgstr "Принять отмеченных"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Account"
@@ -1877,7 +1963,7 @@ msgstr "Изменить профиль"
 
 #: gui/qt6ui/Dialog.py
 msgid "Clear"
-msgstr ""
+msgstr "Очистить"
 
 #: gui/qt6ui/Dialog.py
 msgid "Confirm"
@@ -1889,15 +1975,15 @@ msgstr "Псевдоним контакта"
 
 #: gui/qt6ui/Dialog.py
 msgid "Credits"
-msgstr ""
+msgstr "Благодарности"
 
 #: gui/qt6ui/Dialog.py
 msgid "Decide later"
-msgstr ""
+msgstr "Решить позже"
 
 #: gui/qt6ui/Dialog.py
 msgid "Discover rooms..."
-msgstr ""
+msgstr "Найти комнаты..."
 
 #: gui/qt6ui/Dialog.py
 msgid "Error!"
@@ -1925,7 +2011,7 @@ msgstr "Пригласить друга"
 
 #: gui/qt6ui/Dialog.py
 msgid "License"
-msgstr ""
+msgstr "Лицензия"
 
 #: gui/qt6ui/Dialog.py
 msgid "Message:"
@@ -1941,7 +2027,7 @@ msgstr "Псевдоним:"
 
 #: gui/qt6ui/Dialog.py
 msgid "Optional"
-msgstr ""
+msgstr "Необязательно"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/Login.py
 msgid "Password"
@@ -1958,11 +2044,11 @@ msgstr "Параметры"
 
 #: gui/qt6ui/Dialog.py
 msgid "Question"
-msgstr ""
+msgstr "Вопрос"
 
 #: gui/qt6ui/Dialog.py
 msgid "Reject all"
-msgstr ""
+msgstr "Отклонить всех"
 
 #: gui/qt6ui/Dialog.py
 msgid "Rename group"
@@ -1970,11 +2056,11 @@ msgstr "Переименовать группу"
 
 #: gui/qt6ui/Dialog.py
 msgid "Required"
-msgstr ""
+msgstr "Обязательно"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MucRoomBrowser.py
 msgid "Room"
-msgstr ""
+msgstr "Комната"
 
 #: gui/qt6ui/Dialog.py gui/qt6ui/MainWindow.py gui/qt6ui/UserPanel.py
 msgid "Search (Ctrl+F)"
@@ -2002,24 +2088,28 @@ msgstr "Назначить псевдоним"
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"These people added you to their contact list. Check the ones you want to add "
-"to yours:"
+"These people added you to their contact list. Check the ones you want to add"
+" to yours:"
 msgstr ""
+"Эти люди добавили вас в свой список контактов. Отметьте тех, кого хотите "
+"добавить в свой:"
 
 #: gui/qt6ui/Dialog.py
 #, python-format
 msgid "This window is not available yet in the Qt version of %s."
-msgstr ""
+msgstr "Это окно пока недоступно в Qt-версии %s."
 
 #: gui/qt6ui/Dialog.py
 msgid ""
-"To show the code install the qrcode library (package python3-qrcode, or: pip "
-"install qrcode)."
+"To show the code install the qrcode library (package python3-qrcode, or: pip"
+" install qrcode)."
 msgstr ""
+"Чтобы показать код, установите библиотеку qrcode (пакет python3-qrcode или: "
+"pip install qrcode)."
 
 #: gui/qt6ui/Dialog.py
 msgid "Translators"
-msgstr ""
+msgstr "Переводчики"
 
 #: gui/qt6ui/Dialog.py
 msgid "Use HTTP method"
@@ -2047,11 +2137,11 @@ msgstr "Предупреждение"
 
 #: gui/qt6ui/Dialog.py
 msgid "room@conference.server"
-msgstr ""
+msgstr "room@conference.server"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Activities"
-msgstr ""
+msgstr "Занятия"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Add emoticon"
@@ -2059,7 +2149,7 @@ msgstr "Добавить смайлик"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Animals and nature"
-msgstr ""
+msgstr "Животные и природа"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Big (50x50)"
@@ -2071,12 +2161,12 @@ msgstr "Изменить ярлык"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Could not add the emoticon: the file is not a valid image"
-msgstr ""
+msgstr "Не удалось добавить смайлик: файл не является допустимым изображением"
 
 #: gui/qt6ui/EmotesWindow.py
 #, python-format
 msgid "Delete the custom emoticon %s?"
-msgstr ""
+msgstr "Удалить пользовательский смайлик %s?"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Empty shortcut"
@@ -2084,11 +2174,11 @@ msgstr "Пустой ярлык"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Flags"
-msgstr ""
+msgstr "Флаги"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Food and drink"
-msgstr ""
+msgstr "Еда и напитки"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Image"
@@ -2100,19 +2190,19 @@ msgstr "Новый ярык"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Objects"
-msgstr ""
+msgstr "Предметы"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "People"
-msgstr ""
+msgstr "Люди"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Recently used"
-msgstr ""
+msgstr "Недавние"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Search emoji (in English)"
-msgstr ""
+msgstr "Поиск эмодзи (на английском)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Shortcut"
@@ -2128,33 +2218,33 @@ msgstr "Маленькие (16x16)"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Smileys and emotions"
-msgstr ""
+msgstr "Смайлики и эмоции"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Symbols"
-msgstr ""
+msgstr "Символы"
 
 #: gui/qt6ui/EmotesWindow.py
 msgid "Travel and places"
-msgstr ""
+msgstr "Путешествия и места"
 
 #: gui/qt6ui/GifPicker.py
 #, python-format
 msgid "Could not load GIFs: %s"
-msgstr ""
+msgstr "Не удалось загрузить GIF: %s"
 
 #: gui/qt6ui/GifPicker.py
 msgid "Load more"
-msgstr ""
+msgstr "Загрузить ещё"
 
 #: gui/qt6ui/GifPicker.py
 msgid "No GIFs found"
-msgstr ""
+msgstr "GIF не найдены"
 
 #: gui/qt6ui/Login.py
 #, python-format
 msgid "%s service is not supported on your system"
-msgstr ""
+msgstr "Служба %s не поддерживается в вашей системе"
 
 #: gui/qt6ui/Login.py
 #, python-format
@@ -2171,7 +2261,7 @@ msgstr "Выберите вашу сеть"
 
 #: gui/qt6ui/Login.py
 msgid "Connect"
-msgstr ""
+msgstr "Подключиться"
 
 #: gui/qt6ui/Login.py
 msgid "Connect now"
@@ -2212,7 +2302,7 @@ msgstr "Невидимый"
 
 #: gui/qt6ui/Menus.py
 msgid "Add contact..."
-msgstr ""
+msgstr "Добавить контакт..."
 
 #: gui/qt6ui/Menus.py
 msgid "Block"
@@ -2224,7 +2314,7 @@ msgstr "Проверить наличие обовлений"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy room address"
-msgstr ""
+msgstr "Копировать адрес комнаты"
 
 #: gui/qt6ui/Menus.py
 msgid "Copy to group"
@@ -2232,20 +2322,20 @@ msgstr "Копировать в группу"
 
 #: gui/qt6ui/Menus.py
 msgid "Delete saved conversations"
-msgstr ""
+msgstr "Удалить сохранённые разговоры"
 
 #: gui/qt6ui/Menus.py
 #, python-format
 msgid "Delete the conversations with %s saved on this computer?"
-msgstr ""
+msgstr "Удалить разговоры с %s, сохранённые на этом компьютере?"
 
 #: gui/qt6ui/Menus.py gui/qt6ui/TrayIcon.py
 msgid "Disconnect"
-msgstr ""
+msgstr "Отключиться"
 
 #: gui/qt6ui/Menus.py
 msgid "Email address"
-msgstr ""
+msgstr "Адрес электронной почты"
 
 #: gui/qt6ui/Menus.py
 msgid "G_roup offline contacts"
@@ -2253,19 +2343,19 @@ msgstr "_Сгруппировать контакты не в сети"
 
 #: gui/qt6ui/Menus.py
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: gui/qt6ui/Menus.py
 msgid "Join group chat..."
-msgstr ""
+msgstr "Войти в групповой чат..."
 
 #: gui/qt6ui/Menus.py
 msgid "Join room"
-msgstr ""
+msgstr "Войти в комнату"
 
 #: gui/qt6ui/Menus.py
 msgid "Keep in contact list"
-msgstr ""
+msgstr "Оставить в списке контактов"
 
 #: gui/qt6ui/Menus.py
 msgid "Move to group"
@@ -2273,7 +2363,7 @@ msgstr "Переместить в группу"
 
 #: gui/qt6ui/Menus.py
 msgid "New group..."
-msgstr ""
+msgstr "Новая группа..."
 
 #: gui/qt6ui/Menus.py
 msgid "Order by _group"
@@ -2289,7 +2379,7 @@ msgstr "Выйти"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from contact list"
-msgstr ""
+msgstr "Удалить из списка контактов"
 
 #: gui/qt6ui/Menus.py
 msgid "Remove from group"
@@ -2321,11 +2411,11 @@ msgstr "Показать..."
 
 #: gui/qt6ui/Menus.py
 msgid "Sort contacts by _name"
-msgstr ""
+msgstr "Сортировать контакты по _имени"
 
 #: gui/qt6ui/Menus.py
 msgid "This cannot be undone."
-msgstr ""
+msgstr "Это действие нельзя отменить."
 
 #: gui/qt6ui/Menus.py
 msgid "Unblock"
@@ -2374,75 +2464,75 @@ msgstr "_Вебсайт"
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%d rooms on %s"
-msgstr ""
+msgstr "Комнат: %d на %s"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "%s has no public rooms"
-msgstr ""
+msgstr "На %s нет публичных комнат"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Discover rooms"
-msgstr ""
+msgstr "Найти комнаты"
 
 #: gui/qt6ui/MucRoomBrowser.py
 #, python-format
 msgid "Searching rooms on %s..."
-msgstr ""
+msgstr "Поиск комнат на %s..."
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write a server and press Search"
-msgstr ""
+msgstr "Введите сервер и нажмите «Поиск»"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "Write the server to query"
-msgstr ""
+msgstr "Введите сервер для запроса"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "XMPP server to query:"
-msgstr ""
+msgstr "XMPP-сервер для запроса:"
 
 #: gui/qt6ui/MucRoomBrowser.py
 msgid "server.org or conference.server.org"
-msgstr ""
+msgstr "server.org или conference.server.org"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Choose a photo for the group"
-msgstr ""
+msgstr "Выберите фото для группы"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Create"
-msgstr ""
+msgstr "Создать"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Creating the group..."
-msgstr ""
+msgstr "Создание группы..."
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Images"
-msgstr ""
+msgstr "Изображения"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "Members: %d chosen"
-msgstr ""
+msgstr "Участники: выбрано %d"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "Members: choose who to add"
-msgstr ""
+msgstr "Участники: выберите, кого добавить"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "New group"
-msgstr ""
+msgstr "Новая группа"
 
 #: gui/qt6ui/NewGroupDialog.py
 msgid "That file is not an image"
-msgstr ""
+msgstr "Этот файл не является изображением"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
 msgid "The group could not be created: %s"
-msgstr ""
+msgstr "Не удалось создать группу: %s"
 
 #: gui/qt6ui/NewGroupDialog.py
 #, python-format
@@ -2450,23 +2540,28 @@ msgid ""
 "The group was created, but these people could not be added because of their "
 "privacy settings: %s"
 msgstr ""
+"Группа создана, но этих людей не удалось добавить из-за их настроек "
+"конфиденциальности: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (inactive)"
-msgstr ""
+msgstr "%s (неактивно)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "%s (this device)"
-msgstr ""
+msgstr "%s (это устройство)"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
 "A message was not sent: there is a new device that you have not decided on "
-"yet. Check its fingerprint and mark it as verified (or as not trusted), then "
-"send the message again."
+"yet. Check its fingerprint and mark it as verified (or as not trusted), then"
+" send the message again."
 msgstr ""
+"Сообщение не отправлено: есть новое устройство, по которому вы ещё не "
+"приняли решение. Проверьте его отпечаток и отметьте его как проверенное (или"
+" как недоверенное), затем отправьте сообщение снова."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
@@ -2476,96 +2571,104 @@ msgid ""
 "a contact, new devices of that contact are no longer trusted automatically: "
 "you will be asked first."
 msgstr ""
+"Сравните каждый отпечаток с тем, что показывает само устройство (в "
+"Conversations, Gajim, Dino или Monal: в сведениях о контакте или настройках "
+"OMEMO). Если они совпадают, отметьте устройство как проверенное. После "
+"проверки одного устройства контакта новые устройства этого контакта больше "
+"не получают доверие автоматически: сначала вас спросят."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Copy this fingerprint"
-msgstr ""
+msgstr "Копировать этот отпечаток"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Could not get the devices. Check that you are connected and try again."
 msgstr ""
+"Не удалось получить устройства. Проверьте подключение и попробуйте снова."
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Device %s"
-msgstr ""
+msgstr "Устройство %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "Devices of %s"
-msgstr ""
+msgstr "Устройства %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Do not trust"
-msgstr ""
+msgstr "Не доверять"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Loading devices..."
-msgstr ""
+msgstr "Загрузка устройств..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Mark as verified"
-msgstr ""
+msgstr "Отметить как проверенное"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid ""
-"Mark this device as verified: do it only after checking that the fingerprint "
-"is the same one the device shows."
+"Mark this device as verified: do it only after checking that the fingerprint"
+" is the same one the device shows."
 msgstr ""
+"Отметить это устройство как проверенное: делайте это только убедившись, что "
+"отпечаток совпадает с тем, что показывает устройство."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "New: waiting for your decision"
-msgstr ""
+msgstr "Новое: ждёт вашего решения"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Nobody else in this room has a device with OMEMO."
-msgstr ""
+msgstr "Ни у кого больше в этой комнате нет устройства с OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Not trusted"
-msgstr ""
+msgstr "Не доверено"
 
 #: gui/qt6ui/OmemoFingerprints.py
 #, python-format
 msgid "OMEMO fingerprints: %s"
-msgstr ""
+msgstr "Отпечатки OMEMO: %s"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Saving..."
-msgstr ""
+msgstr "Сохранение..."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Stop encrypting for this device and hide its messages."
-msgstr ""
+msgstr "Перестать шифровать для этого устройства и скрывать его сообщения."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This contact has no device with OMEMO."
-msgstr ""
+msgstr "У этого контакта нет устройства с OMEMO."
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "This device"
-msgstr ""
+msgstr "Это устройство"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Trusted without verifying"
-msgstr ""
+msgstr "Доверено без проверки"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Verified"
-msgstr ""
+msgstr "Проверено"
 
 #: gui/qt6ui/OmemoFingerprints.py
 msgid "Your other devices"
-msgstr ""
+msgstr "Ваши другие устройства"
 
 #: gui/qt6ui/Preferences.py
 #, python-format
 msgid "%d saved messages deleted"
-msgstr ""
+msgstr "Удалено сохранённых сообщений: %d"
 
 #: gui/qt6ui/Preferences.py
 msgid "API key:"
-msgstr ""
+msgstr "Ключ API:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Allow auto scroll in conversation"
@@ -2573,11 +2676,11 @@ msgstr "Разрешить автоматическую прокрутку в о
 
 #: gui/qt6ui/Preferences.py
 msgid "Also send with Enter (Shift+Enter: new line)"
-msgstr ""
+msgstr "Также отправлять по Enter (Shift+Enter: новая строка)"
 
 #: gui/qt6ui/Preferences.py
 msgid "Appearance"
-msgstr ""
+msgstr "Оформление"
 
 #: gui/qt6ui/Preferences.py
 msgid "Author"
@@ -2593,7 +2696,7 @@ msgstr "Аватар с левой стороны окна разговора"
 
 #: gui/qt6ui/Preferences.py
 msgid "Behavior"
-msgstr ""
+msgstr "Поведение"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom"
@@ -2601,11 +2704,11 @@ msgstr "Снизу"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bottom right"
-msgstr ""
+msgstr "Внизу справа"
 
 #: gui/qt6ui/Preferences.py
 msgid "Bubbles you receive:"
-msgstr ""
+msgstr "Полученные пузыри:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Categories"
@@ -2613,7 +2716,7 @@ msgstr "Категории"
 
 #: gui/qt6ui/Preferences.py
 msgid "Change my status when I am inactive"
-msgstr ""
+msgstr "Менять мой статус, когда я неактивен"
 
 #: gui/qt6ui/Preferences.py
 msgid "Choose a Directory"
@@ -2637,31 +2740,32 @@ msgstr "Размер аватара в окне разговора"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation history"
-msgstr ""
+msgstr "История разговоров"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: below the messages"
-msgstr ""
+msgstr "Окно разговора: под сообщениями"
 
 #: gui/qt6ui/Preferences.py
 msgid "Conversation window: pictures"
-msgstr ""
+msgstr "Окно разговора: изображения"
 
 #: gui/qt6ui/Preferences.py
 msgid "Default"
-msgstr ""
+msgstr "По умолчанию"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all conversations saved on this computer for this account?"
 msgstr ""
+"Удалить все разговоры этой учётной записи, сохранённые на этом компьютере?"
 
 #: gui/qt6ui/Preferences.py
 msgid "Delete all saved conversations..."
-msgstr ""
+msgstr "Удалить все сохранённые разговоры..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Deleting..."
-msgstr ""
+msgstr "Удаление..."
 
 #: gui/qt6ui/Preferences.py
 msgid "Description"
@@ -2669,7 +2773,7 @@ msgstr "Описание"
 
 #: gui/qt6ui/Preferences.py
 msgid "Disabled"
-msgstr ""
+msgstr "Отключено"
 
 #: gui/qt6ui/Preferences.py
 msgid "Enable escape hotkey to close tabs"
@@ -2685,15 +2789,15 @@ msgstr "Передача файла"
 
 #: gui/qt6ui/Preferences.py
 msgid "From the icon you can open the window, change your status or quit."
-msgstr ""
+msgstr "Через значок можно открыть окно, сменить статус или выйти."
 
 #: gui/qt6ui/Preferences.py
 msgid "GIFs"
-msgstr ""
+msgstr "GIF"
 
 #: gui/qt6ui/Preferences.py
 msgid "GIPHY (needs your own API key)"
-msgstr ""
+msgstr "GIPHY (нужен собственный ключ API)"
 
 #: gui/qt6ui/Preferences.py
 msgid "General:"
@@ -2701,19 +2805,23 @@ msgstr "Общие:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Icon next to the clock"
-msgstr ""
+msgstr "Значок рядом с часами"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If the text would be hard to read on the color you choose, it is shown in "
 "white or black."
 msgstr ""
+"Если текст будет трудно читать на выбранном цвете, он показывается белым или"
+" чёрным."
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "If unchecked, Enter adds a new line and messages are sent with the Send "
 "button or with Ctrl+Enter"
 msgstr ""
+"Если флажок снят, Enter добавляет новую строку, а сообщения отправляются "
+"кнопкой «Отправить» или по Ctrl+Enter"
 
 #: gui/qt6ui/Preferences.py
 msgid "Image theme"
@@ -2729,11 +2837,11 @@ msgstr "Язык"
 
 #: gui/qt6ui/Preferences.py
 msgid "Layout"
-msgstr ""
+msgstr "Расположение"
 
 #: gui/qt6ui/Preferences.py
 msgid "Leave empty to use the included key"
-msgstr ""
+msgstr "Оставьте пустым, чтобы использовать встроенный ключ"
 
 #: gui/qt6ui/Preferences.py
 msgid "Left"
@@ -2744,6 +2852,8 @@ msgid ""
 "Luna gives the windows the colors of the classic messengers: beige windows, "
 "blue selection and rounded buttons."
 msgstr ""
+"Luna придаёт окнам цвета классических мессенджеров: бежевые окна, синее "
+"выделение и скруглённые кнопки."
 
 #: gui/qt6ui/Preferences.py
 msgid "Main Window"
@@ -2751,15 +2861,15 @@ msgstr "Главное окно"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the contact list"
-msgstr ""
+msgstr "Главное окно: под списком контактов"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below the menu"
-msgstr ""
+msgstr "Главное окно: под меню"
 
 #: gui/qt6ui/Preferences.py
 msgid "Main window: below your picture and name"
-msgstr ""
+msgstr "Главное окно: под вашим изображением и именем"
 
 #: gui/qt6ui/Preferences.py
 msgid "Messages events:"
@@ -2771,7 +2881,7 @@ msgstr "Несколько диалогов"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute notifications"
-msgstr ""
+msgstr "Отключить уведомления"
 
 #: gui/qt6ui/Preferences.py
 msgid "Mute sounds"
@@ -2807,7 +2917,7 @@ msgstr "Уведомлять о том, что контакт пишет соо�
 
 #: gui/qt6ui/Preferences.py
 msgid "Notify when a new version is available"
-msgstr ""
+msgstr "Уведомлять о выходе новой версии"
 
 #: gui/qt6ui/Preferences.py
 msgid "Only when available"
@@ -2847,11 +2957,11 @@ msgstr "Дополнения"
 
 #: gui/qt6ui/Preferences.py
 msgid "Pop-up windows:"
-msgstr ""
+msgstr "Всплывающие окна:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Position:"
-msgstr ""
+msgstr "Положение:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Right"
@@ -2859,11 +2969,11 @@ msgstr "Справа"
 
 #: gui/qt6ui/Preferences.py
 msgid "Same as the appearance"
-msgstr ""
+msgstr "Как в оформлении"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save conversation history on this computer"
-msgstr ""
+msgstr "Сохранять историю разговоров на этом компьютере"
 
 #: gui/qt6ui/Preferences.py
 msgid "Save files to:"
@@ -2871,15 +2981,15 @@ msgstr "Сохранять файлы в:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Saved messages to show when opening a conversation"
-msgstr ""
+msgstr "Сохранённые сообщения, показываемые при открытии разговора"
 
 #: gui/qt6ui/Preferences.py
 msgid "Search GIFs with:"
-msgstr ""
+msgstr "Искать GIF через:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Seconds:"
-msgstr ""
+msgstr "Секунды:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Select language:"
@@ -2891,15 +3001,15 @@ msgstr "Выбрано"
 
 #: gui/qt6ui/Preferences.py
 msgid "Sending messages"
-msgstr ""
+msgstr "Отправка сообщений"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show GIFs and images sent as links inside the conversation"
-msgstr ""
+msgstr "Показывать GIF и изображения, отправленные ссылками, внутри разговора"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show a Send button"
-msgstr ""
+msgstr "Показывать кнопку «Отправить»"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show avatars in taskbar instead of status icons"
@@ -2923,15 +3033,15 @@ msgstr "Показывать смайлы"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show me as"
-msgstr ""
+msgstr "Показывать меня как"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show messages in colored bubbles"
-msgstr ""
+msgstr "Показывать сообщения в цветных пузырях"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show the Chac Mool icon next to the clock"
-msgstr ""
+msgstr "Показывать значок Chac Mool рядом с часами"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show user panel"
@@ -2939,7 +3049,7 @@ msgstr "Показывать панель пользователя"
 
 #: gui/qt6ui/Preferences.py
 msgid "Show when the contact is typing"
-msgstr ""
+msgstr "Показывать, когда контакт печатает"
 
 #: gui/qt6ui/Preferences.py
 msgid "Single Window"
@@ -2954,6 +3064,8 @@ msgid ""
 "Some parts of Chac Mool have more than one version; here you choose which "
 "one to use. Plugins can add more options."
 msgstr ""
+"У некоторых частей Chac Mool есть несколько вариантов; здесь вы выбираете, "
+"какой использовать. Модули могут добавлять другие варианты."
 
 #: gui/qt6ui/Preferences.py
 msgid "Sort received files by sender"
@@ -2981,23 +3093,24 @@ msgstr "Разговоры во вкладках"
 
 #: gui/qt6ui/Preferences.py
 msgid "The language changes the next time you open the program."
-msgstr ""
+msgstr "Язык изменится при следующем запуске программы."
 
 #: gui/qt6ui/Preferences.py
 msgid "Theme and appearance"
-msgstr ""
+msgstr "Тема и оформление"
 
 #: gui/qt6ui/Preferences.py
 msgid "This cannot be undone. Status and nick changes are kept."
-msgstr ""
+msgstr "Это действие нельзя отменить. Изменения статуса и ника сохраняются."
 
 #: gui/qt6ui/Preferences.py
 msgid "This desktop does not tell programs how long you have been inactive."
 msgstr ""
+"Это окружение рабочего стола не сообщает программам, как долго вы неактивны."
 
 #: gui/qt6ui/Preferences.py
 msgid "This is how messages will look."
-msgstr ""
+msgstr "Так будут выглядеть сообщения."
 
 #: gui/qt6ui/Preferences.py
 msgid "Top"
@@ -3005,20 +3118,22 @@ msgstr "Сверху"
 
 #: gui/qt6ui/Preferences.py
 msgid "Top right"
-msgstr ""
+msgstr "Вверху справа"
 
 #: gui/qt6ui/Preferences.py
 msgid "Try it"
-msgstr ""
+msgstr "Проверить"
 
 #: gui/qt6ui/Preferences.py
 msgid "Updates:"
-msgstr ""
+msgstr "Обновления:"
 
 #: gui/qt6ui/Preferences.py
 msgid ""
 "Use Chac Mool TL pop-ups (classic style) instead of the system notifications"
 msgstr ""
+"Использовать всплывающие окна Chac Mool TL (классический стиль) вместо "
+"системных уведомлений"
 
 #: gui/qt6ui/Preferences.py
 msgid "User panel:"
@@ -3030,23 +3145,23 @@ msgstr "События пользователей:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Window colors and style:"
-msgstr ""
+msgstr "Цвета и стиль окон:"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your API key"
-msgstr ""
+msgstr "Ваш ключ API"
 
 #: gui/qt6ui/Preferences.py
 msgid "Your bubbles:"
-msgstr ""
+msgstr "Ваши пузыри:"
 
 #: gui/qt6ui/Preferences.py
 msgid "after"
-msgstr ""
+msgstr "через"
 
 #: gui/qt6ui/Preferences.py
 msgid "minutes"
-msgstr ""
+msgstr "минут"
 
 #: gui/qt6ui/TextBox.py
 msgid "A widget to display the conversation messages"
@@ -3054,104 +3169,105 @@ msgstr "Виджет для отображения сообщений в окн�
 
 #: gui/qt6ui/TextBox.py
 msgid "Add to my emoticons"
-msgstr ""
+msgstr "Добавить в мои смайлики"
 
 #: gui/qt6ui/TextBox.py
 msgid "Clear selection"
-msgstr ""
+msgstr "Снять выделение"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the encrypted file: %s"
-msgstr ""
+msgstr "Не удалось сохранить зашифрованный файл: %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Could not save the encrypted file: the encryption library is missing"
 msgstr ""
+"Не удалось сохранить зашифрованный файл: отсутствует библиотека шифрования"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Could not save the file: %s"
-msgstr ""
+msgstr "Не удалось сохранить файл: %s"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Delete %d selected..."
-msgstr ""
+msgstr "Удалить выбранные (%d)..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Delete..."
-msgstr ""
+msgstr "Удалить..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Forward..."
-msgstr ""
+msgstr "Переслать..."
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Forwarded from %s"
-msgstr ""
+msgstr "Переслано от %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Monospace"
-msgstr ""
+msgstr "Моноширинный"
 
 #: gui/qt6ui/TextBox.py
 msgid "More reactions..."
-msgstr ""
+msgstr "Другие реакции..."
 
 #: gui/qt6ui/TextBox.py
 msgid "Quote"
-msgstr ""
+msgstr "Цитата"
 
 #: gui/qt6ui/TextBox.py
 msgid "React"
-msgstr ""
+msgstr "Реакция"
 
 #: gui/qt6ui/TextBox.py
 msgid "Remove my reaction"
-msgstr ""
+msgstr "Убрать мою реакцию"
 
 #: gui/qt6ui/TextBox.py
 msgid "Reply"
-msgstr ""
+msgstr "Ответить"
 
 #: gui/qt6ui/TextBox.py
 #, python-format
 msgid "Saved in %s"
-msgstr ""
+msgstr "Сохранено в %s"
 
 #: gui/qt6ui/TextBox.py
 msgid "Select"
-msgstr ""
+msgstr "Выбрать"
 
 #: gui/qt6ui/TextBox.py
 msgid "Spoiler"
-msgstr ""
+msgstr "Спойлер"
 
 #: gui/qt6ui/TextBox.py
 msgid "Strikethrough"
-msgstr ""
+msgstr "Зачёркнутый"
 
 #: gui/qt6ui/TextBox.py
 msgid "Underline"
-msgstr ""
+msgstr "Подчёркнутый"
 
 #: gui/qt6ui/TextBox.py
 msgid "Unselect"
-msgstr ""
+msgstr "Снять выбор"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Show/Hide"
-msgstr ""
+msgstr "Показать/скрыть"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows an icon next to the clock"
-msgstr ""
+msgstr "Показывает значок рядом с часами"
 
 #: gui/qt6ui/TrayIcon.py
 msgid "Shows notifications as messages of the icon next to the clock"
-msgstr ""
+msgstr "Показывает уведомления как сообщения значка рядом с часами"
 
 #: gui/qt6ui/UserPanel.py
 msgid "Click here to set your message"
@@ -3163,38 +3279,40 @@ msgstr "Нажмите здесь для ввода своего ника"
 
 #: plugins/nowplaying/plugin.py
 msgid "(paused)"
-msgstr ""
+msgstr "(пауза)"
 
 #: plugins/nowplaying/plugin.py
 msgid "Automatic (whatever is playing)"
-msgstr ""
+msgstr "Автоматически (что сейчас играет)"
 
 #: plugins/nowplaying/plugin.py
 msgid ""
 "No player found right now. Open your player and play something, or type its "
 "name."
 msgstr ""
+"Сейчас плеер не найден. Откройте плеер и включите что-нибудь или введите его"
+" название."
 
 #: plugins/nowplaying/plugin.py
 msgid "Player to watch:"
-msgstr ""
+msgstr "Отслеживаемый плеер:"
 
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
-msgstr ""
+msgstr "Найденные сейчас плееры:"
 
 #: plugins/nowplaying/plugin.py
 msgid "What I'm listening to"
-msgstr ""
+msgstr "Что я слушаю"
 
 #: plugins/telegram_preview/plugin.py
 msgid "Telegram preview"
-msgstr ""
+msgstr "Предпросмотр Telegram"
 
 #: plugins/tiktok_preview/plugin.py
 msgid "TikTok preview"
-msgstr ""
+msgstr "Предпросмотр TikTok"
 
 #: plugins/youtube_preview/plugin.py
 msgid "YouTube preview"
-msgstr ""
+msgstr "Предпросмотр YouTube"
