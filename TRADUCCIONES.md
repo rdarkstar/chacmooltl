@@ -23,6 +23,15 @@ Para agregar un idioma nuevo: crea su carpeta en `chacmooltl/po/` con un
 `chacmooltl.po` hecho a partir de la plantilla, agrégalo a `LANGUAGES_DICT`
 en `chacmooltl/Language.py` (con su nombre en ese idioma) y a esta lista.
 
+## Complementos
+
+El nombre y la descripción de cada complemento están en su
+`chacmooltl/plugins/<complemento>/meta.json` (campos `title` y
+`description`, en inglés). `./traducciones.sh` los copia a
+`chacmooltl/e3/common/plugin_meta_strings.py` para que entren a la
+plantilla y se traducen como cualquier otra frase; ese archivo se genera
+solo y no se edita a mano.
+
 ## Archivos
 
 | Archivo | Qué es |

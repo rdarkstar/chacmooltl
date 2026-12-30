@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 17:51-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Korean <ko@li.org>\n"
@@ -111,6 +111,79 @@ msgstr "님이 접속했습니다"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "메시지 입력 중"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr "각 연락처의 접속 및 접속 해제 기록과 그 시각을 보여 주는 목록"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "첫 글자 대문자"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr "보내는 메시지의 첫 글자를 대문자로 바꿉니다(¿ 또는 ¡ 뒤에서도). 링크, GIF, 명령은 건드리지 않습니다."
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "연락처 상태 기록"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr "공개 t.me 링크(채널, 그룹, 사용자, 게시물)의 이름, 사진, 텍스트를 표시합니다. 클릭하면 브라우저에서 열립니다."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr "X(구 Twitter) 게시물의 텍스트와 작성자를 링크 아래에 표시합니다. 클릭하면 브라우저에서 열립니다."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr "TikTok 링크 아래에 미리보기 이미지, 설명, 작성자를 표시합니다. 클릭하면 브라우저에서 열립니다."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr ""
+"YouTube 링크 아래에 미리보기 이미지, 제목, 채널을 표시합니다. 클릭하면 브라우저에서 열립니다. Linux 및 Windows."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"음악이 재생되는 동안 연락처에 ♫ 아티스트 - 노래를 표시합니다(Spotify, 브라우저, VLC, Audacious, "
+"Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "Telegram 미리보기"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "TikTok 미리보기"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "지금 듣는 음악"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "X 미리보기"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "YouTube 미리보기"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3217,19 +3290,3 @@ msgstr "확인할 플레이어:"
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "지금 찾은 플레이어:"
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "지금 듣는 음악"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "Telegram 미리보기"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "TikTok 미리보기"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "YouTube 미리보기"

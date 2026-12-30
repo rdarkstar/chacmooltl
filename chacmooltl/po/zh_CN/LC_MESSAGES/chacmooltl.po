@@ -2,13 +2,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 17:51-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Keng-Yu Lin <lexical@lexical.tw>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-Bookmarks: 541,-1,-1,-1,-1,-1,-1,-1,-1,-1\n"
 "X-Poedit-Country: China\n"
@@ -113,6 +113,78 @@ msgstr "已上线"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "正在输入信息"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr "列出每位联系人的上线和下线记录及其发生时间"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "首字母大写"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr "将你发送的消息的首字母改为大写（¿ 或 ¡ 之后也会）。不会改动链接、GIF 或命令。"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "联系人状态记录"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr "显示公开 t.me 链接（频道、群组、用户和帖子）的名称、图片和文字；点击后在浏览器中打开。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr "在 X（原 Twitter）帖子的链接下方显示其文字和作者；点击后在浏览器中打开。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr "在 TikTok 链接下方显示缩略图、描述和作者；点击后在浏览器中打开。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr "在 YouTube 链接下方显示缩略图、标题和频道；点击后在浏览器中打开。支持 Linux 和 Windows。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"播放音乐时向联系人显示 ♫ 艺人 - "
+"歌曲（Spotify、浏览器、VLC、Audacious、Rhythmbox、foobar2000、MusicBee、Winamp...）。XMPP。"
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "Telegram 预览"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "TikTok 预览"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "我正在听"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "X 预览"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "YouTube 预览"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3206,19 +3278,3 @@ msgstr "要关注的播放器："
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "当前找到的播放器："
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "我正在听"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "Telegram 预览"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "TikTok 预览"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "YouTube 预览"

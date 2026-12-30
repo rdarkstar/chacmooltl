@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 17:51-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: Anthony Harrington <untaintableangel@ubuntu.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: German <ln@nells.eu>\n"
@@ -113,6 +113,90 @@ msgstr "ist online"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "schreibt..."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr ""
+"Eine Liste mit den An- und Abmeldungen jedes Kontakts und der Uhrzeit, zu "
+"der sie stattfanden"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "Großschreibung"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr ""
+"Schreibt den ersten Buchstaben Ihrer gesendeten Nachrichten groß (auch nach "
+"¿ oder ¡). Links, GIFs und Befehle bleiben unverändert."
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "Statusverlauf der Kontakte"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr ""
+"Zeigt Name, Bild und Text öffentlicher t.me-Links (Kanäle, Gruppen, Nutzer "
+"und Beiträge); ein Klick öffnet sie im Browser."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr ""
+"Zeigt Text und Autor von Beiträgen auf X (früher Twitter) unter ihren Links;"
+" ein Klick öffnet sie im Browser."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr ""
+"Zeigt Vorschaubild, Beschreibung und Autor unter TikTok-Links; ein Klick "
+"öffnet sie im Browser."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr ""
+"Zeigt Vorschaubild, Titel und Kanal unter YouTube-Links; ein Klick öffnet "
+"sie im Browser. Linux und Windows."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"Zeigt Ihren Kontakten ♫ Künstler - Titel, während Musik läuft (Spotify, "
+"Browser, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "Telegram-Vorschau"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "TikTok-Vorschau"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "Was ich gerade höre"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "X-Vorschau"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "YouTube-Vorschau"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3356,19 +3440,3 @@ msgstr "Zu beobachtender Player:"
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "Jetzt gefundene Player:"
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "Was ich gerade höre"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "Telegram-Vorschau"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "TikTok-Vorschau"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "YouTube-Vorschau"

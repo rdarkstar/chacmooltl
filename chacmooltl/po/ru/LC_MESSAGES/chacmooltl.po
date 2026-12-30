@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 17:51-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: Eugene Marshal <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -112,6 +112,88 @@ msgstr "онлайн"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "пишет сообщение"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr "Список подключений и отключений каждого контакта с указанием времени"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "Заглавная буква"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr ""
+"Делает заглавной первую букву отправляемых сообщений (также после ¿ или ¡). "
+"Не трогает ссылки, GIF и команды."
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "История статусов"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr ""
+"Показывает название, изображение и текст публичных ссылок t.me (каналы, "
+"группы, пользователи и публикации); по щелчку открывается в браузере."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr ""
+"Показывает текст и автора публикаций X (бывший Twitter) под их ссылками; по "
+"щелчку открывается в браузере."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr ""
+"Показывает миниатюру, описание и автора под ссылками TikTok; по щелчку "
+"открывается в браузере."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr ""
+"Показывает миниатюру, название и канал под ссылками YouTube; по щелчку "
+"открывается в браузере. Linux и Windows."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"Показывает контактам ♫ Исполнитель - Песня, пока играет музыка (Spotify, "
+"браузер, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "Предпросмотр Telegram"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "Предпросмотр TikTok"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "Что я слушаю"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "Предпросмотр X"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "Предпросмотр YouTube"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3300,19 +3382,3 @@ msgstr "Отслеживаемый плеер:"
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "Найденные сейчас плееры:"
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "Что я слушаю"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "Предпросмотр Telegram"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "Предпросмотр TikTok"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "Предпросмотр YouTube"

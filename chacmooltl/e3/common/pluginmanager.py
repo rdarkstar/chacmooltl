@@ -155,8 +155,28 @@ class PluginHandler(MetaData):
         return self._instance.active
 
     def get_description(self):
-        '''@return plugin description from Plugin class'''
-        return self.meta.get('description', '')
+        '''@return plugin description from Plugin class (traducida si el
+        texto está en las traducciones del programa: los complementos que
+        trae Chac Mool TL sí lo están; ver e3/common/plugin_meta_strings.py)'''
+        return _translate(self.meta.get('description', ''))
+
+    def get_title(self):
+        '''nombre para mostrar del complemento (meta.json: title), traducido;
+        sin title, el nombre de su carpeta'''
+        title = self.meta.get('title')
+        if title:
+            return _translate(title)
+        return self.name.replace('_', ' ').capitalize()
+
+
+def _translate(text):
+    '''texto de meta.json en el idioma del programa, si está traducido'''
+    if not text:
+        return text
+    try:
+        return _(text)
+    except NameError:     # sin gettext instalado (pruebas)
+        return text
 
 
 class PluginManager(object):
@@ -267,6 +287,12 @@ class PluginManager(object):
         if name not in self._plugins:
             return False
         return self._plugins[name].get_description()
+
+    def plugin_title(self, name):
+        '''nombre para mostrar del complemento, traducido'''
+        if name not in self._plugins:
+            return name
+        return self._plugins[name].get_title()
 
     def plugin_configurable(self, name):
         # return self._plugins[name].configurable() if name in self._plugins else False

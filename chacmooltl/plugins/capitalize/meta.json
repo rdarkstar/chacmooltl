@@ -1,8 +1,9 @@
 {
     "name": "Capitalization",
+    "title": "Capitalization",
     "version": 2,
     "configurable": false,
-    "description": "Mayúscula inicial / Capitalization: pone en mayúscula la primera letra de los mensajes que envías (también después de ¿ o ¡). No toca enlaces, GIF ni comandos.",
+    "description": "Capitalizes the first letter of the messages you send (also after ¿ or ¡). It does not touch links, GIFs or commands.",
     "authors": [
         [
             "c10ud",

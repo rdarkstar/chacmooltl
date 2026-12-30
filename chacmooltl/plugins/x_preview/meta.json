@@ -1,6 +1,7 @@
 {
     "name": "x_preview",
-    "description": "Vista previa de X (antes Twitter) / X preview: muestra el texto y el autor de las publicaciones de X debajo de sus enlaces; al hacer clic se abre en el navegador.",
+    "title": "X preview",
+    "description": "Shows the text and author of X (formerly Twitter) posts below their links; clicking opens it in the browser.",
     "configurable": false,
     "version": "1.0",
     "authors": [

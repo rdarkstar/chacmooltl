@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 19:16-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 19:32-0600\n"
 "Last-Translator: Claude (Anthropic) - machine translation, needs review by a native speaker\n"
 "Language-Team: Hindi\n"
@@ -112,6 +112,88 @@ msgstr "ऑनलाइन है"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "संदेश लिख रहा है"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr "हर संपर्क के कनेक्ट और डिस्कनेक्ट होने तथा उनके समय की सूची"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "बड़ा अक्षर"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr ""
+"आपके भेजे संदेशों का पहला अक्षर बड़ा कर देता है (¿ या ¡ के बाद भी)। लिंक, "
+"GIF और कमांड को नहीं छूता।"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "संपर्क स्थिति इतिहास"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr ""
+"सार्वजनिक t.me लिंक (चैनल, समूह, उपयोगकर्ता और पोस्ट) का नाम, चित्र और पाठ "
+"दिखाता है; क्लिक करने पर ब्राउज़र में खुलता है।"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr ""
+"X (पहले Twitter) पोस्ट का पाठ और लेखक उनके लिंक के नीचे दिखाता है; क्लिक "
+"करने पर ब्राउज़र में खुलता है।"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr ""
+"TikTok लिंक के नीचे थंबनेल, विवरण और लेखक दिखाता है; क्लिक करने पर ब्राउज़र "
+"में खुलता है।"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr ""
+"YouTube लिंक के नीचे थंबनेल, शीर्षक और चैनल दिखाता है; क्लिक करने पर "
+"ब्राउज़र में खुलता है। Linux और Windows।"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"संगीत चलते समय आपके संपर्कों को ♫ कलाकार - गाना दिखाता है (Spotify, "
+"ब्राउज़र, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...)। XMPP।"
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "Telegram पूर्वावलोकन"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "TikTok पूर्वावलोकन"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "मैं क्या सुन रहा हूँ"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "X पूर्वावलोकन"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "YouTube पूर्वावलोकन"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3280,19 +3362,3 @@ msgstr "देखने के लिए प्लेयर:"
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "अभी मिले प्लेयर:"
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "मैं क्या सुन रहा हूँ"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "Telegram पूर्वावलोकन"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "TikTok पूर्वावलोकन"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "YouTube पूर्वावलोकन"

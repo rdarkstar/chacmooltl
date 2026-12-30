@@ -2,13 +2,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 17:51-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 19:48-0600\n"
 "Last-Translator: Helder <heldercro@gmail.com>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: \n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-Country: BRAZIL\n"
 "X-Poedit-Language: Portuguese\n"
@@ -114,6 +114,91 @@ msgstr "está disponível"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "está digitando uma mensagem"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr ""
+"Uma lista com as conexões e desconexões de cada contato e a hora em que "
+"aconteceram"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "Maiúscula inicial"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr ""
+"Coloca em maiúscula a primeira letra das mensagens que você envia (também "
+"depois de ¿ ou ¡). Não mexe em links, GIFs nem comandos."
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "Histórico de status"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr ""
+"Mostra nome, imagem e texto dos links públicos do t.me (canais, grupos, "
+"usuários e publicações); ao clicar, abre no navegador."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr ""
+"Mostra o texto e o autor das publicações do X (antigo Twitter) abaixo dos "
+"links; ao clicar, abre no navegador."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr ""
+"Mostra miniatura, descrição e autor abaixo dos links do TikTok; ao clicar, "
+"abre no navegador."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr ""
+"Mostra miniatura, título e canal abaixo dos links do YouTube; ao clicar, "
+"abre no navegador. Linux e Windows."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"Mostra ♫ Artista - Música aos seus contatos enquanto a música toca (Spotify,"
+" navegador, VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). "
+"XMPP."
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "Prévia do Telegram"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "Prévia do TikTok"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "O que estou ouvindo"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "Prévia do X"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "Prévia do YouTube"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3344,19 +3429,3 @@ msgstr "Player a acompanhar:"
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "Players encontrados agora:"
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "O que estou ouvindo"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "Prévia do Telegram"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "Prévia do TikTok"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "Prévia do YouTube"

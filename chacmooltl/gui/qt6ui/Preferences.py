@@ -988,7 +988,7 @@ class PluginPage(Page):
         self.tree.clear()
         for name, plugin in sorted(manager.get_plugins()):
             description = manager.plugin_description(name) or ''
-            label = name.replace('_', ' ').capitalize()
+            label = manager.plugin_title(name)
             item = QTreeWidgetItem(['%s\n%s' % (label, description)
                                     if description else label])
             item.setData(0, Qt.UserRole, (name, plugin.path))

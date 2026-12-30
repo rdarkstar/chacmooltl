@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool TL\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 19:16-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 19:26-0600\n"
 "Last-Translator: Claude (Anthropic) - machine translation, needs review by a native speaker\n"
 "Language-Team: Persian\n"
@@ -112,6 +112,88 @@ msgstr "آنلاین است"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "در حال نوشتن پیام است"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr "فهرستی از اتصال‌ها و قطع اتصال‌های هر مخاطب و زمان رخ دادن آن‌ها"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "حرف بزرگ"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr ""
+"حرف اول پیام‌هایی را که می‌فرستید بزرگ می‌کند (بعد از ¿ یا ¡ هم). به "
+"پیوندها، GIFها و فرمان‌ها دست نمی‌زند."
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "تاریخچه وضعیت مخاطبان"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr ""
+"نام، تصویر و متن پیوندهای عمومی t.me (کانال‌ها، گروه‌ها، کاربران و پست‌ها) "
+"را نشان می‌دهد؛ با کلیک در مرورگر باز می‌شود."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr ""
+"متن و نویسنده پست‌های X (توییتر سابق) را زیر پیوندهایشان نشان می‌دهد؛ با "
+"کلیک در مرورگر باز می‌شود."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr ""
+"تصویر کوچک، توضیح و سازنده را زیر پیوندهای TikTok نشان می‌دهد؛ با کلیک در "
+"مرورگر باز می‌شود."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr ""
+"تصویر کوچک، عنوان و کانال را زیر پیوندهای YouTube نشان می‌دهد؛ با کلیک در "
+"مرورگر باز می‌شود. Linux و Windows."
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"هنگام پخش موسیقی، ♫ هنرمند - آهنگ را به مخاطبانتان نشان می‌دهد (Spotify، "
+"مرورگر، VLC، Audacious، Rhythmbox، foobar2000، MusicBee، Winamp...). XMPP."
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "پیش‌نمایش تلگرام"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "پیش‌نمایش TikTok"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "آنچه گوش می‌دهم"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "پیش‌نمایش X"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "پیش‌نمایش YouTube"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3272,19 +3354,3 @@ msgstr "پخش‌کننده‌ای که دنبال شود:"
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "پخش‌کننده‌هایی که اکنون پیدا شدند:"
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "آنچه گوش می‌دهم"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "پیش‌نمایش تلگرام"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "پیش‌نمایش TikTok"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "پیش‌نمایش YouTube"

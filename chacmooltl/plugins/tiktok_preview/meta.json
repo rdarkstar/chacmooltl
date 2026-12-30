@@ -1,6 +1,7 @@
 {
     "name": "tiktok_preview",
-    "description": "Vista previa de TikTok / TikTok preview: muestra miniatura, descripción y autor debajo de los enlaces de TikTok; al hacer clic se abre en el navegador.",
+    "title": "TikTok preview",
+    "description": "Shows the thumbnail, description and author below TikTok links; clicking opens it in the browser.",
     "configurable": true,
     "version": "1.0",
     "authors": [

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chac Mool\n"
 "Report-Msgid-Bugs-To: https://github.com/rdarkstar/chacmooltl/issues\n"
-"POT-Creation-Date: 2026-12-29 17:51-0600\n"
+"POT-Creation-Date: 2026-12-29 20:08-0600\n"
 "PO-Revision-Date: 2026-12-29 20:03-0600\n"
 "Last-Translator: Guybrush88 <Unknown>; Claude (Anthropic) - machine translation of the new strings, needs review by a native speaker\n"
 "Language-Team: en_US <kde-i18n-doc@kde.org>\n"
@@ -111,6 +111,80 @@ msgstr "はオンラインです"
 #: e3/common/notification.py
 msgid "is typing a message"
 msgstr "メッセージを入力中"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"A list with the connections and disconnections of each contact and the time "
+"they happened"
+msgstr "各連絡先の接続と切断、およびその時刻の一覧"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Capitalization"
+msgstr "先頭を大文字に"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Capitalizes the first letter of the messages you send (also after ¿ or ¡). "
+"It does not touch links, GIFs or commands."
+msgstr "送信するメッセージの最初の文字を大文字にします（¿ や ¡ の後も）。リンク、GIF、コマンドは変更しません。"
+
+#: e3/common/plugin_meta_strings.py
+msgid "Contact status history"
+msgstr "連絡先の状態の履歴"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the name, picture and text of public t.me links (channels, groups, "
+"users and posts); clicking opens it in the browser."
+msgstr ""
+"公開されている t.me のリンク（チャンネル、グループ、ユーザー、投稿）の名前、画像、テキストを表示します。クリックするとブラウザーで開きます。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the text and author of X (formerly Twitter) posts below their links; "
+"clicking opens it in the browser."
+msgstr "X（旧 Twitter）の投稿のテキストと投稿者をリンクの下に表示します。クリックするとブラウザーで開きます。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, description and author below TikTok links; clicking "
+"opens it in the browser."
+msgstr "TikTok のリンクの下にサムネイル、説明、投稿者を表示します。クリックするとブラウザーで開きます。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows the thumbnail, title and channel below YouTube links; clicking opens "
+"it in the browser. Linux and Windows."
+msgstr ""
+"YouTube のリンクの下にサムネイル、タイトル、チャンネルを表示します。クリックするとブラウザーで開きます。Linux と Windows。"
+
+#: e3/common/plugin_meta_strings.py
+msgid ""
+"Shows ♫ Artist - Song to your contacts while music plays (Spotify, browser, "
+"VLC, Audacious, Rhythmbox, foobar2000, MusicBee, Winamp...). XMPP."
+msgstr ""
+"音楽の再生中、連絡先に ♫ アーティスト - 曲名 "
+"を表示します（Spotify、ブラウザー、VLC、Audacious、Rhythmbox、foobar2000、MusicBee、Winamp...）。XMPP。"
+
+#: e3/common/plugin_meta_strings.py plugins/telegram_preview/plugin.py
+msgid "Telegram preview"
+msgstr "Telegram のプレビュー"
+
+#: e3/common/plugin_meta_strings.py plugins/tiktok_preview/plugin.py
+msgid "TikTok preview"
+msgstr "TikTok のプレビュー"
+
+#: e3/common/plugin_meta_strings.py plugins/nowplaying/plugin.py
+msgid "What I'm listening to"
+msgstr "いま聴いている曲"
+
+#: e3/common/plugin_meta_strings.py
+msgid "X preview"
+msgstr "X のプレビュー"
+
+#: e3/common/plugin_meta_strings.py plugins/youtube_preview/plugin.py
+msgid "YouTube preview"
+msgstr "YouTube のプレビュー"
 
 #: e3/telegram/Session.py
 msgid "Hi! I added you to my Telegram contacts."
@@ -3219,19 +3293,3 @@ msgstr "監視するプレーヤー:"
 #: plugins/nowplaying/plugin.py
 msgid "Players found now:"
 msgstr "見つかったプレーヤー:"
-
-#: plugins/nowplaying/plugin.py
-msgid "What I'm listening to"
-msgstr "いま聴いている曲"
-
-#: plugins/telegram_preview/plugin.py
-msgid "Telegram preview"
-msgstr "Telegram のプレビュー"
-
-#: plugins/tiktok_preview/plugin.py
-msgid "TikTok preview"
-msgstr "TikTok のプレビュー"
-
-#: plugins/youtube_preview/plugin.py
-msgid "YouTube preview"
-msgstr "YouTube のプレビュー"

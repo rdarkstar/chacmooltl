@@ -1,6 +1,7 @@
 {
     "name": "youtube_preview",
-    "description": "Vista previa de YouTube / YouTube preview: muestra miniatura, título y canal debajo de los enlaces de YouTube; al hacer clic se abre en el navegador. Linux y Windows.",
+    "title": "YouTube preview",
+    "description": "Shows the thumbnail, title and channel below YouTube links; clicking opens it in the browser. Linux and Windows.",
     "configurable": true,
     "version": "1.0",
     "authors": [

@@ -40,6 +40,10 @@ case "$1" in
     --estado) estado; exit 0 ;;
 esac
 
+# 0. el nombre y la descripción de los complementos (en su meta.json, no en
+#    el código) se copian a e3/common/plugin_meta_strings.py para xgettext
+python3 ../herramientas/plugin_meta_strings.py
+
 # 1. plantilla con todas las frases marcadas con _() en el código
 find . -name '*.py' -not -path './po/*' -not -path './test/*' | LC_ALL=C sort > /tmp/chacmool-archivos.txt
 xgettext --language=Python --keyword=_ --from-code=UTF-8 \
