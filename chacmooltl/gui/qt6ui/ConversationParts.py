@@ -511,6 +511,10 @@ class ConversationToolbar(QToolBar):
 
     def update_toggle_avatar_icon(self, show):
         on_left = self.session.config.get_or_set('b_avatar_on_left', False)
+        # de derecha a izquierda la ventana va al revés: la foto «a la
+        # izquierda» queda a la derecha (y la flecha apunta hacia ella)
+        if self.layoutDirection() == Qt.RightToLeft:
+            on_left = not on_left
         if show:
             self.toggle_avatar.setToolTip(_('Hide avatar'))
             standard = QStyle.SP_ArrowLeft if on_left else \

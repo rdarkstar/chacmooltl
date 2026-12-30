@@ -66,7 +66,12 @@ class ContactDelegate(QStyledItemDelegate):
             self._pictures[key] = pix
         return pix
 
-    def _document(self, html, width, selected, palette):
+    def _document(self, html, width, selected, palette, rtl=False):
+        if rtl:
+            # de derecha a izquierda: el texto pegado a la derecha, y cada
+            # nombre en la dirección de sus letras
+            html = '<div dir="%s" align="right">%s</div>' % (
+                utils.html_direction(html, 'rtl'), html)
         doc = QTextDocument()
         doc.setDocumentMargin(0)
         color = palette.color(QPalette.HighlightedText if selected
@@ -94,6 +99,11 @@ class ContactDelegate(QStyledItemDelegate):
         if status_size:
             right -= status_size + 4
         text = QRect(x, rect.y(), max(right - x, 10), rect.height())
+        if option.direction == Qt.RightToLeft:
+            # al revés: la foto a la derecha y el estado a la izquierda
+            picture, text, status = [
+                QStyle.visualRect(Qt.RightToLeft, rect, part)
+                for part in (picture, text, status)]
         return picture, text, status
 
     def paint(self, painter, option, index):
@@ -119,7 +129,8 @@ class ContactDelegate(QStyledItemDelegate):
             if obj.status == e3.status.OFFLINE:
                 painter.setOpacity(0.6)
 
-        doc = self._document(html, text.width(), selected, option.palette)
+        doc = self._document(html, text.width(), selected, option.palette,
+                             option.direction == Qt.RightToLeft)
         top = text.y() + max(0, (text.height() - doc.size().height()) / 2)
         painter.translate(text.x(), top)
         painter.setClipRect(0, 0, text.width(), text.height())

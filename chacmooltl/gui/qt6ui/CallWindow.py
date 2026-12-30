@@ -433,7 +433,11 @@ class Tile(QWidget):
             text += u'  \U0001f507'
         painter.setPen(QColor('white'))
         painter.drawText(band.adjusted(10, 0, -10, 0),
-                         Qt.AlignVCenter | Qt.AlignLeft, text)
+                         Qt.AlignVCenter | Qt.AlignAbsolute | (
+                             Qt.AlignRight if utils.text_direction(
+                                 self.name, 'rtl' if utils.is_rtl(self)
+                                 else 'ltr') == 'rtl' else Qt.AlignLeft),
+                         text)
         painter.end()
 
 

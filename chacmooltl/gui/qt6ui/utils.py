@@ -8,6 +8,8 @@
 '''utilidades de la interfaz de Qt: imágenes, íconos y texto con formato'''
 
 import os
+import re
+import unicodedata
 import logging
 
 from PySide6.QtCore import Qt, QSize
@@ -418,3 +420,37 @@ def readable_color(color):
     if not dark_theme and brightness > 0.75:
         return theme
     return color
+
+
+# --- dirección del texto (árabe, hebreo, persa) ---
+
+_TAG_RE = re.compile(r'<[^>]+>')
+_TIME_RE = re.compile(r'^\s*\[?\d{1,2}:\d{2}(?::\d{2})?\]?')
+
+
+def text_direction(text, default='ltr'):
+    '''«rtl» o «ltr» según la primera letra con dirección del texto
+    (hebreo, árabe, persa: rtl); default si no tiene ninguna (solo números
+    o emojis)'''
+    for char in text or '':
+        kind = unicodedata.bidirectional(char)
+        if kind in ('R', 'AL'):
+            return 'rtl'
+        if kind == 'L':
+            return 'ltr'
+    return default
+
+
+def html_direction(html, default='ltr'):
+    '''text_direction del texto de un mensaje en HTML, sin la hora'''
+    import html as html_module
+    text = html_module.unescape(_TAG_RE.sub(' ', html or ''))
+    return text_direction(_TIME_RE.sub('', text), default)
+
+
+def is_rtl(widget=None):
+    '''True si la ventana (o el programa) va de derecha a izquierda'''
+    from PySide6.QtWidgets import QApplication
+    direction = widget.layoutDirection() if widget is not None else \
+        QApplication.layoutDirection()
+    return direction == Qt.RightToLeft

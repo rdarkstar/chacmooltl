@@ -948,8 +948,9 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                                  '</td></tr></table>' % (chosen, anchor,
                                                         content))
                 else:
-                    parts.append('<div style="margin: 2px 6px">%s%s</div>' %
-                                 (anchor, content))
+                    parts.append('<div dir="%s" style="margin: 2px 6px">'
+                                 '%s%s</div>' % (self._entry_direction(entry),
+                                                 anchor, content))
                 last_kind = None
                 continue
             gap = 6 if (entry.first or entry.kind != last_kind) else 0
@@ -988,7 +989,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
     def _bubble_entry(self, index, entry, dim, group):
         anchor = '<a name="e%d"></a>' % entry.ident
         if entry.kind == 'info':
-            self._bubbles.append(('info', False, entry.ident))
+            self._bubbles.append(('info', False, entry.ident, False))
             return ('<div style="font-size: 3px">&nbsp;</div>'
                     '<table align="center" cellspacing="0" cellpadding="5">'
                     '<tr><td><span style="color: %s">%s%s</span></td></tr>'
@@ -1020,20 +1021,36 @@ class OutputText(gui.base.OutputText, QTextBrowser):
         if forced:
             content = '<div style="color: %s">%s</div>' % (forced['text'],
                                                            content)
-        cell = '<td>%s</td>' % content
+        # cada mensaje en la dirección de su texto: uno en hebreo se lee
+        # de derecha a izquierda aunque el programa esté en español, y uno
+        # en español de izquierda a derecha aunque esté en hebreo
+        cell = '<td><div dir="%s">%s</div></td>' % (
+            self._entry_direction(entry), content)
         spacer = '<td width="%d"></td>' % self._side
-        out = entry.kind == 'out'
-        self._bubbles.append((entry.kind, ends, entry.ident))
+        # las tuyas del lado del final del renglón: a la derecha, o a la
+        # izquierda en los idiomas que se escriben de derecha a izquierda
+        # (como en Telegram)
+        right = (entry.kind == 'out') != self._rtl()
+        self._bubbles.append((entry.kind, ends, entry.ident, right))
         gap = '<div style="font-size: %dpx">&nbsp;</div>' % (5 if starts
                                                               else 1)
         # Qt no respeta el margen del documento en las tablas alineadas a
         # la derecha: se les da uno propio (y lugar para el piquito)
-        if out:
+        if right:
             return gap + '<table align="right" cellspacing="0" ' \
                 'cellpadding="8" style="margin-right: 20px"><tr>%s%s' \
                 '</tr></table>' % (spacer, cell)
         return gap + '<table align="left" cellspacing="0" cellpadding="8">' \
             '<tr>%s%s</tr></table>' % (cell, spacer)
+
+    def _rtl(self):
+        return self.layoutDirection() == Qt.RightToLeft
+
+    def _entry_direction(self, entry):
+        default = 'rtl' if self._rtl() else 'ltr'
+        if entry.plain:
+            return utils.text_direction(entry.plain, default)
+        return utils.html_direction(entry.html, default)
 
     def _paint_background(self, bubbles):
         '''con burbujas, el fondo lo pinta paintEvent'''
@@ -1084,12 +1101,12 @@ class OutputText(gui.base.OutputText, QTextBrowser):
             painter.end()
             return
         painter.setPen(Qt.NoPen)
-        for table, (kind, tail, ident) in zip(tables, self._bubbles):
+        for table, (kind, tail, ident, right) in zip(tables, self._bubbles):
             frame = layout.frameBoundingRect(table)
             if frame.bottom() < visible.top() - 20 or \
                     frame.top() > visible.bottom() + 20:
                 continue
-            column = 1 if kind == 'out' else 0
+            column = 1 if right else 0
             rect = self._cell_rect(table, column)
             if rect is None:
                 continue
@@ -1110,7 +1127,7 @@ class OutputText(gui.base.OutputText, QTextBrowser):
                 # el piquito abajo, del lado de quien escribe
                 hook = QPainterPath()
                 bottom = rect.bottom()
-                if kind == 'out':
+                if right:
                     x = rect.right()
                     hook.moveTo(x - BUBBLE_RADIUS, bottom)
                     hook.lineTo(x + 7, bottom)

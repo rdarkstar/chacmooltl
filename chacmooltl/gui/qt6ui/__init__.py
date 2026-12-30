@@ -56,6 +56,12 @@ def application():
         # con ventanas escondidas en la bandeja, cerrar la última no debe
         # terminar el programa: eso lo decide el Controller
         _app.setQuitOnLastWindowClosed(False)
+        # árabe, hebreo y persa: las ventanas de derecha a izquierda
+        try:
+            from Language import get_language_manager
+            get_language_manager().apply_layout_direction()
+        except Exception:
+            pass
         from . import media
         media.init()
     return _app

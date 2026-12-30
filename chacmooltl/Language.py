@@ -143,6 +143,26 @@ class Language(object):
             self._lang = 'en'
 
         translation.install()
+        self.apply_layout_direction()
+
+    # idiomas que se escriben de derecha a izquierda
+    RTL_LANGUAGES = ('ar', 'fa', 'he')
+
+    def is_rtl(self):
+        '''True si el idioma puesto se escribe de derecha a izquierda'''
+        return (self._lang or '').split('_')[0] in self.RTL_LANGUAGES
+
+    def apply_layout_direction(self):
+        '''las ventanas de derecha a izquierda en árabe, hebreo y persa (si
+        la interfaz de Qt ya está cargada; si no, la pone al crearse)'''
+        if 'PySide6.QtWidgets' not in sys.modules:
+            return
+        from PySide6.QtCore import Qt
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance()
+        if app is not None:
+            app.setLayoutDirection(Qt.RightToLeft if self.is_rtl()
+                                   else Qt.LeftToRight)
 
     def install_default_translation(self):
         """

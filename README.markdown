@@ -14,7 +14,7 @@ el cliente para Escargot (MSN) y XMPP, que a su vez continúa el desarrollo de
 reconocimiento a sus autores (ver [Créditos](#créditos--credits)); el código
 sigue bajo la misma licencia GPL.
 
-> **Estado:** en desarrollo (versión 0.15.0). Ya hay paquetes para Windows,
+> **Estado:** en desarrollo (versión 0.16.0). Ya hay paquetes para Windows,
 > Flatpak y Debian/Ubuntu (ver [Instalar](#instalar)), todavía en pruebas.
 > Ya no incluye el protocolo de MSN (Escargot).
 
@@ -93,6 +93,12 @@ El número de versión sube así: un cambio importante (algo nuevo que se
 nota) aumenta el número después del primer punto (0.**11**.0); un arreglo o
 cambio pequeño, el que va después del segundo punto (0.11.**1**).
 
+* **0.16.0** — Árabe, hebreo y persa: las ventanas van de derecha a
+  izquierda (menús, Preferencias, lista de contactos con la foto a la
+  derecha, conversación con tus mensajes a la izquierda). Cada mensaje
+  y cada nombre se muestran en la dirección de su propio texto, en
+  cualquier idioma: uno en hebreo se lee bien aunque el programa esté en
+  español, y al revés.
 * **0.15.0** — Preferencias: página nueva «Voz y videollamadas» para elegir
   micrófono, altavoces y cámara («Primero disponible» o uno de los
   conectados). Se aplica en la siguiente llamada; si el elegido no está
@@ -263,7 +269,7 @@ of [emesene](https://github.com/emesene/emesene) (2008–2014), ported to
 **Python 3** with a **Qt 6** interface. Its full history and credit to its
 authors are kept; the code remains under the same GPL license.
 
-> **Status:** in development (version 0.15.0). There are packages for
+> **Status:** in development (version 0.16.0). There are packages for
 > Windows, Flatpak and Debian/Ubuntu on the
 > [Releases](https://github.com/rdarkstar/chacmooltl/releases) page, still
 > being tested. The MSN (Escargot) protocol has been removed.
